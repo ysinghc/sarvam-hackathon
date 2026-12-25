@@ -32,14 +32,15 @@ function setMode(next) {
   $("play").firstChild.textContent = moving ? "Pause " : "Play ";
 }
 
-/** Play one sound to its end. Resolves to false if something interrupted it. */
-function playSound(audio, url, mine) {
+/** Play one sound. Resolves to true only if it reached its end. */
+function playSound(audio, url) {
   return new Promise((resolve) => {
     if (url) audio.src = url;
     audio.currentTime = 0;
-    const done = () => resolve(mine === turn);
-    audio.onended = audio.onerror = audio.onpause = done;
-    audio.play().catch(done);
+    audio.onended = () => resolve(true);
+    audio.onerror = () => resolve(false);
+    audio.onpause = () => audio.ended || resolve(false); // a pause also comes just before the end
+    audio.play().catch(() => resolve(false));
   });
 }
 
@@ -59,10 +60,13 @@ async function narrate(index, text, url) {
   $("caption").lang = lecture.language;
   $("caption").hidden = false;
   [...$("moments").children].forEach((li, i) => li.classList.toggle("now", i === index));
-  const finished = (await playSound(bell, null, mine)) && (await playSound(voice, url, mine));
+  await playSound(bell);
+  if (mine !== turn) return false;
+  const finished = await playSound(voice, url);
   if (mine !== turn) return false;
   $("caption").hidden = true;
   setMode("idle");
+  if (!finished) say("The sound stopped early. Press R to hear the description, or K to carry on with the lecture.");
   return finished;
 }
 
@@ -113,6 +117,8 @@ async function askQuestion() {
   if (heard < 0 || mode === "thinking") return;
   if (mode === "asking") return recorder?.stop();
   const wasPlaying = !player.paused;
+  const asked = lecture; // the student may open another lecture before the answer comes
+  const about = heard;
   hush();
   player.pause();
   setMode("asking");
@@ -120,9 +126,11 @@ async function askQuestion() {
   try {
     stream = await navigator.mediaDevices.getUserMedia({ audio: true });
   } catch {
+    if (lecture !== asked) return;
     setMode("idle");
     return say("Drishya needs the microphone to hear your question. Allow it in the browser and press Q again.");
   }
+  if (lecture !== asked) return stream.getTracks().forEach((track) => track.stop());
   say("Listening. Ask in any Indian language, then press Q to send.");
   const parts = [];
   recorder = new MediaRecorder(stream);
@@ -131,13 +139,14 @@ async function askQuestion() {
   recorder.onstop = async () => {
     clearTimeout(limit);
     stream.getTracks().forEach((track) => track.stop());
+    if (lecture !== asked) return;
     setMode("thinking");
     say("Looking at the graph again…");
-    const about = heard;
     const form = new FormData();
     form.append("audio", new Blob(parts, { type: recorder.mimeType }), "question");
     try {
-      const reply = await api(`/api/lectures/${lecture.id}/moments/${about}/questions`, { method: "POST", body: form });
+      const reply = await api(`/api/lectures/${asked.id}/moments/${about}/questions`, { method: "POST", body: form });
+      if (lecture !== asked) return;
       const item = $("moments").children[about];
       const q = Object.assign(document.createElement("p"), { className: "q", textContent: reply.question });
       const a = Object.assign(document.createElement("p"), { textContent: reply.answer });
@@ -149,6 +158,7 @@ async function askQuestion() {
         if (wasPlaying) player.play();
       }
     } catch (error) {
+      if (lecture !== asked) return;
       setMode("idle");
       say(error.message);
     }
@@ -160,6 +170,7 @@ function show(found) {
   hush();
   lecture = found;
   heard = -1;
+  if (recorder?.state === "recording") recorder.stop(); // its question was about the lecture before
   lectureBox.hidden = false;
   $("title").textContent = lecture.title;
   $("credit").textContent = lecture.credit;

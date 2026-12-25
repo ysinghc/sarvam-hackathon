@@ -61,18 +61,20 @@ def narrate(
         earlier = moments[-1]["narration"] if moments else ""
         description = describe(sarvam, frame, language, said, model, earlier)
         sentences = split_sentences(description.narration)
-        scores = check_sentences(decider, frame, sentences)
-        # Say only what the picture supports. If nothing passes, keep the most likely sentence.
-        kept = [s for s, score in zip(sentences, scores) if score >= THRESHOLD]
-        description.narration = " ".join(kept) or sentences[scores.index(max(scores))]
+        scores = check_sentences(decider, frame, sentences) if sentences else []
         described.append(frame)
+        # Say only what the picture supports. If nothing passes, stay silent about this graph.
+        description.narration = " ".join(s for s, score in zip(sentences, scores) if score >= THRESHOLD)
+        if not description.narration:
+            continue
         name = f"{len(moments):02d}"
         frame.save(out / f"{name}.jpg", quality=92)
         (out / f"{name}.wav").write_bytes(sarvam.speak(description.narration, language, VOICES[language]))
         moments.append(
             {
                 "shot": asdict(shot),
-                "pause_at": pause_after(words, shot.start + 1, shot.end),
+                # Half a second early, because the next picture may already show at shot.end.
+                "pause_at": pause_after(words, shot.start + 1, shot.end - 0.5),
                 "decider": decider.name,
                 "probability": probability,
                 "audio": f"{name}.wav",

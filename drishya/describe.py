@@ -37,7 +37,7 @@ PROMPT = """What the teacher said around this moment:
 Reply with one JSON object and nothing else:
 {{"kind": "type of visual, in English",
  "facts": ["each thing you can read: title, axes, units, labels, printed values, trend. In English"],
- "narration": "3 to 5 short spoken sentences in {language}, in its own script. Say what kind of visual it is, then the axes, then what the data does: which lines or bars rise, fall, cross, or are highest and lowest, by name. Never say only that trends differ. Keep technical terms the teacher uses. No markdown."}}"""
+ "narration": "{limit} short spoken sentences in {language}, in its own script. Say what kind of visual it is, then the axes, then what the data does: which lines or bars rise, fall, cross, or are highest and lowest, by name. Never say only that trends differ. Keep technical terms the teacher uses. No markdown."}}"""
 
 FIND_PANELS = """Is this one figure made of several separate chart panels, each with its own axes?
 Reply with one JSON object and nothing else: {"panels": [{"title": "...", "box_2d": [ymin, xmin, ymax, xmax]}]}
@@ -55,8 +55,7 @@ This figure has {count} panels. Each was read on its own, close up. Trust these 
 In the narration, first say what kind of charts they are and that there are {count}. Give the axes once. Then give each panel one short sentence of its own that starts with its
 name and follows its main line from start to end, with rounded values, saying that they are approximate, and every clear turn. The main line is the
 solid one if the others are dotted or dashed. Never call an axis a flat line. End with the biggest difference
-between the panels. Here the narration may be up to {limit} sentences,
-in {language} and in its own script.
+between the panels. Write it in {language}, in its own script.
 """
 
 EARLIER = """
@@ -155,8 +154,9 @@ def describe(
     prompt = PROMPT.format(
         transcript=transcript or "(nothing)",
         language=LANGUAGES[language],
+        limit=f"up to {len(panels) + 3}" if panels else "3 to 5",
         earlier=EARLIER.format(narration=earlier) if earlier else "",
-        panels=PANELS.format(count=len(panels), readings=readings, limit=len(panels) + 3, language=LANGUAGES[language])
+        panels=PANELS.format(count=len(panels), readings=readings, language=LANGUAGES[language])
         if panels else "",
     )
     description = parse(look(sarvam, frame, prompt, model))

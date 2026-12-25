@@ -67,7 +67,31 @@ class Lecture:
         }
 
 
+class BodyLimit:
+    """Stop reading a request that is too large. FastAPI saves the whole body before an endpoint can check it."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        question = scope.get("path", "").endswith("/questions")
+        limit = (MAX_QUESTION_BYTES if question else MAX_BYTES) + 10_000  # room for the form around the file
+        seen = 0
+
+        async def counted():
+            nonlocal seen
+            message = await receive()
+            seen += len(message.get("body", b""))
+            if seen > limit:
+                video_advice = "This video is over 200 MB. Please send a shorter clip."
+                raise HTTPException(413, "Please keep the question under 25 seconds." if question else video_advice)
+            return message
+
+        await self.app(scope, counted, send)
+
+
 app = FastAPI(title="Drishya", docs_url=None, redoc_url=None)
+app.add_middleware(BodyLimit)
 lectures: dict[str, Lecture] = {}
 workers = ThreadPoolExecutor(2)
 used = {"day": "", "lectures": 0, "questions": 0}
@@ -104,6 +128,21 @@ def forget_old() -> None:
         if lecture.id not in samples and time.time() - lecture.made > KEEP_SECONDS:
             lectures.pop(lecture.id, None)
             shutil.rmtree(lecture.folder, ignore_errors=True)
+    for answer_file in WORK.glob("answer-*.wav"):
+        if time.time() - answer_file.stat().st_mtime > KEEP_SECONDS:
+            answer_file.unlink(missing_ok=True)
+
+
+def keep_clean() -> None:
+    while True:
+        time.sleep(60)
+        try:
+            forget_old()
+        except Exception:
+            log.exception("Cleaning up failed")
+
+
+threading.Thread(target=keep_clean, daemon=True).start()
 
 
 def work(lecture: Lecture, upload: Path) -> None:
@@ -118,15 +157,17 @@ def work(lecture: Lecture, upload: Path) -> None:
             "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags", "+faststart", "-y", str(video),
         ]  # fmt: skip
         if subprocess.run(command, capture_output=True, timeout=300).returncode:
-            raise ValueError("This file could not be read as a video with sound.")
+            lecture.status, lecture.step = "failed", "This file could not be read as a video with sound."
+            shutil.rmtree(lecture.folder, ignore_errors=True)
+            with lock:
+                used["lectures"] = max(0, used["lectures"] - 1)  # nothing was spent on it
+            return
         upload.unlink()
         sarvam = Sarvam()
         lecture.moments = narrate(
             sarvam, default_decider(sarvam), video, lecture.language, lecture.folder, progress=step
         )
         lecture.status, lecture.step = "ready", ""
-    except ValueError as error:
-        lecture.status, lecture.step = "failed", str(error)
     except Exception:
         log.exception("Lecture %s failed", lecture.id)
         lecture.status, lecture.step = "failed", "Something went wrong while describing this video. Please try again."
@@ -145,10 +186,7 @@ def start() -> dict:
 def add_lecture(video: UploadFile, language: str = Form()) -> dict:
     if language not in LANGUAGES:
         raise HTTPException(422, "Choose one of the listed languages.")
-    if (video.size or 0) > MAX_BYTES:
-        raise HTTPException(413, "This video is over 200 MB. Please send a shorter clip.")
     spend("lectures")
-    forget_old()
     lecture = Lecture(uuid.uuid4().hex, WORK / uuid.uuid4().hex, language, Path(video.filename or "Your video").stem)
     lecture.folder.mkdir()
     upload = lecture.folder / "upload"
@@ -187,14 +225,12 @@ def ask(lecture_id: str, index: int, audio: UploadFile) -> dict:
     lecture = find(lecture_id)
     if not 0 <= index < len(lecture.moments):
         raise HTTPException(404, "There is no such graph.")
-    recording = audio.file.read(MAX_QUESTION_BYTES + 1)
-    if len(recording) > MAX_QUESTION_BYTES:
-        raise HTTPException(413, "Please keep the question under 25 seconds.")
-    spend("questions")
+    recording = audio.file.read()
     convert = ["ffmpeg", "-nostdin", "-v", "error", "-i", "-", "-t", "28", "-ac", "1", "-ar", "16000", "-f", "wav", "-"]
     done = subprocess.run(convert, input=recording, capture_output=True, timeout=30)
     if done.returncode or len(done.stdout) < 8000:
         raise HTTPException(422, "I could not hear a question. Please try again.")
+    spend("questions")
     sarvam, moment = Sarvam(), lecture.moments[index]
     question = sarvam.transcribe(done.stdout)["transcript"].strip()
     if not question:

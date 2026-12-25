@@ -6,9 +6,10 @@ import numpy as np
 import pytest
 from PIL import Image
 
+from drishya import pipeline
 from drishya.audio import LONGEST, RATE, Word, pause_after, quiet_cuts, said_between
 from drishya.decide import Backup, Clef, has_visual, split_sentences
-from drishya.describe import LANGUAGES, answer, describe, parse
+from drishya.describe import LANGUAGES, Description, answer, describe, parse
 from drishya.frames import SAMPLE_FPS, find_shots
 from drishya.pipeline import VOICES, same_picture
 from drishya.sarvam import Sarvam
@@ -142,10 +143,12 @@ def test_backup_switches_once_and_stays_there():
 
 
 def test_backup_reports_a_failure_of_both():
-    decider = Backup(Fake("themis"), Fake("clef"))
+    themis, clef = Fake("themis"), Fake("clef")
+    decider = Backup(themis, clef)
     for _ in range(2):
         with pytest.raises(TimeoutError):
             has_visual(decider, None)
+    assert (themis.calls, clef.calls) == (1, 2)
 
 
 def test_sentences_split_in_both_scripts_but_not_inside_numbers():
@@ -192,3 +195,26 @@ def test_caption_font_matches_the_script():
     assert font_for("यह एक scatter plot है") == "Noto Sans Devanagari"
     assert font_for("இது ஒரு graph") == "Noto Sans Tamil"
     assert font_for("A graph") == "Noto Sans"
+
+
+def test_narrate_speaks_only_supported_sentences_and_pauses_before_the_picture_changes(monkeypatch, tmp_path):
+    slides = np.zeros((12, 90, 160), np.uint8)  # 6 seconds, a new picture every 3
+    slides[6:] = 255
+    speech = [Word("and", i / 5, (i + 1) / 5) for i in range(30)]  # the teacher never pauses
+    monkeypatch.setattr(pipeline, "transcribe", lambda *_: speech)
+    monkeypatch.setattr(pipeline, "thumbnails", lambda _: slides)
+    grey = lambda _, at: Image.new("RGB", (160, 90), "black" if at < 3 else "white")
+    monkeypatch.setattr(pipeline, "grab", grey)
+    told = iter(["Wrong. Also wrong.", "Right. Wrong."])
+    monkeypatch.setattr(pipeline, "describe", lambda *_: Description("chart", [], next(told)))
+
+    class Judge:
+        name = "judge"
+
+        def ask(self, frame, state, questions):
+            return {n: 0.1 if "Wrong" in str(q) or "wrong" in str(q) else 0.9 for n, q in questions.items()}
+
+    voice = fake(lambda request: httpx.Response(200, json={"audios": [""]}))
+    moments = pipeline.narrate(voice, Judge(), "lecture.mp4", "en-IN", tmp_path)
+    assert [m["narration"] for m in moments] == ["Right."]
+    assert moments[0]["pause_at"] < 6

@@ -27,6 +27,14 @@ def test_unknown_things_are_refused():
 
 def test_daily_limit(monkeypatch):
     monkeypatch.setitem(server.DAILY, "questions", 0)
-    files = {"audio": ("q.webm", b"x")}
-    reply = client.post("/api/lectures/charts-hindi/moments/0/questions", files=files)
-    assert reply.status_code == 429
+    recording = (server.SAMPLES / "charts-hindi" / "00.wav").read_bytes()[:200_000]
+    ask = lambda sound: client.post("/api/lectures/charts-hindi/moments/0/questions", files={"audio": ("q", sound)})
+    assert ask(b"not a recording").status_code == 422
+    assert ask(recording).status_code == 429
+
+
+def test_large_uploads_are_cut_off(monkeypatch):
+    monkeypatch.setattr(server, "MAX_BYTES", 1000)
+    monkeypatch.setitem(server.DAILY, "lectures", 0)  # without the limit, the reply would be 429
+    reply = client.post("/api/lectures", files={"video": ("a.mp4", b"x" * 50_000)}, data={"language": "hi-IN"})
+    assert reply.status_code == 413
