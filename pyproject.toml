@@ -1,0 +1,22 @@
+[project]
+name = "drishya"
+version = "0.1.0"
+description = "Explains the graphs in lecture videos aloud, in Indian languages, for blind and low-vision students."
+requires-python = ">=3.11"
+dependencies = [
+  "gradio-client>=1.4",
+  "httpx>=0.27",
+  "numpy>=1.26",
+  "pillow>=10",
+  "python-dotenv>=1.0",
+]
+
+[project.scripts]
+drishya = "drishya.cli:main"
+
+[dependency-groups]
+dev = ["matplotlib>=3.9", "pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
