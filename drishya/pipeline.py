@@ -1,13 +1,17 @@
 """Lecture in, spoken descriptions out: hear, find, decide, describe, speak."""
 
 import json
+from collections.abc import Callable
 from dataclasses import asdict
 from pathlib import Path
 
+import numpy as np
+from PIL import Image
+
 from .audio import pause_after, said_between, transcribe
-from .decide import Gate
+from .decide import Decider, check_sentences, has_visual, split_sentences
 from .describe import DEFAULT_MODEL, describe
-from .frames import find_shots, grab, thumbnails
+from .frames import SMALL, changed, find_shots, grab, thumbnails
 from .sarvam import Sarvam
 
 THRESHOLD = 0.5
@@ -26,30 +30,55 @@ VOICES = {
 }
 
 
+def same_picture(a: Image.Image, b: Image.Image) -> bool:
+    small = [np.asarray(image.convert("L").resize(SMALL)) for image in (a, b)]
+    return changed(*small) < 0.004
+
+
 def narrate(
-    sarvam: Sarvam, gate: Gate, video: Path, language: str, out: Path, model: str = DEFAULT_MODEL
+    sarvam: Sarvam,
+    decider: Decider,
+    video: Path,
+    language: str,
+    out: Path,
+    model: str = DEFAULT_MODEL,
+    progress: Callable[[str], None] = lambda step: None,
 ) -> list[dict]:
     out.mkdir(parents=True, exist_ok=True)
+    progress("Listening to the teacher")
     words = transcribe(sarvam, video)
-    moments = []
+    progress("Looking for graphs")
+    moments, described = [], []
     for shot in find_shots(thumbnails(video)):
         frame = grab(video, (shot.start + shot.end) / 2)
-        probability = gate.probability(frame)
+        if any(same_picture(frame, seen) for seen in described):
+            continue  # the student has already heard this one
+        probability = has_visual(decider, frame)
         if probability < THRESHOLD:
             continue
+        progress(f"Describing graph {len(moments) + 1}")
         said = said_between(words, shot.start - 5, shot.end)
-        description = describe(sarvam, frame, language, said, model)
+        earlier = moments[-1]["narration"] if moments else ""
+        description = describe(sarvam, frame, language, said, model, earlier)
+        sentences = split_sentences(description.narration)
+        scores = check_sentences(decider, frame, sentences)
+        # Say only what the picture supports. If nothing passes, keep the most likely sentence.
+        kept = [s for s, score in zip(sentences, scores) if score >= THRESHOLD]
+        description.narration = " ".join(kept) or sentences[scores.index(max(scores))]
+        described.append(frame)
         name = f"{len(moments):02d}"
-        frame.save(out / f"{name}.jpg")
+        frame.save(out / f"{name}.jpg", quality=92)
         (out / f"{name}.wav").write_bytes(sarvam.speak(description.narration, language, VOICES[language]))
         moments.append(
             {
                 "shot": asdict(shot),
                 "pause_at": pause_after(words, shot.start + 1, shot.end),
-                "gate": gate.name,
+                "decider": decider.name,
                 "probability": probability,
                 "audio": f"{name}.wav",
                 "frame": f"{name}.jpg",
+                "said": said,
+                "checked": [{"text": s, "probability": round(p, 3)} for s, p in zip(sentences, scores)],
                 **asdict(description),
             }
         )

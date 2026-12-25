@@ -1,0 +1,90 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 35.5
+    },
+    "pause_at": 6.592,
+    "decider": "clef",
+    "probability": 0.9843363512883317,
+    "audio": "00.wav",
+    "frame": "00.jpg",
+    "said": "So we know what A, O, and N, C, and W is in the text, but you cannot go back and refer to this. You cannot just open the the paper, uh start by the end if it's a working paper, the tables and graphs are usually at the end and try to understand what the paper is about from the graph. So it it it is not self-explanatory. um. So, yeah, generally I find it quite busy. There are lots of numbers that are kind of always the same, so maybe we should find a way to not repeat the, you know, the percentage sign. Do we really need to know every time that it's percentage? Yeah.",
+    "checked": [
+      {
+        "text": "यह चार लाइन चार्ट्स का एक सेट है।",
+        "probability": 0.951
+      },
+      {
+        "text": "X-axis पर Years और Y-axis पर Percent change in caseload दिखाया गया है।",
+        "probability": 0.961
+      },
+      {
+        "text": "Caseload AO में एक लाइन लगातार ऊपर जा रही है, जबकि Caseload WE में साल 2 के बाद एक लाइन तेज़ी से बढ़ती है।",
+        "probability": 0.714
+      },
+      {
+        "text": "Caseload SS में एक लाइन साल 2 और 4 पर काफी नीचे गिरती है।",
+        "probability": 0.898
+      }
+    ],
+    "kind": "four line charts",
+    "facts": [
+      "Title: Figure 1A An Original Line Chart",
+      "Y-axis label: Percent change in caseload",
+      "Y-axis values: -15%, -10%, -5%, 0%, 5%, 10%, 15%",
+      "X-axis label: Years",
+      "X-axis values: 0, 1, 2, 3, 4, 5",
+      "Chart 1 title: Caseload: AO",
+      "Chart 2 title: Caseload: NC",
+      "Chart 3 title: Caseload: WE",
+      "Chart 4 title: Caseload: SS",
+      "Source: Klerman and Danielson (2011)",
+      "In Caseload AO, one line rises steadily from year 0 to 5",
+      "In Caseload NC, one line peaks at year 2 and then decreases",
+      "In Caseload WE, one line rises sharply after year 2",
+      "In Caseload SS, one line drops significantly at year 2 and year 4"
+    ],
+    "narration": "यह चार लाइन चार्ट्स का एक सेट है। X-axis पर Years और Y-axis पर Percent change in caseload दिखाया गया है। Caseload AO में एक लाइन लगातार ऊपर जा रही है, जबकि Caseload WE में साल 2 के बाद एक लाइन तेज़ी से बढ़ती है। Caseload SS में एक लाइन साल 2 और 4 पर काफी नीचे गिरती है।"
+  },
+  {
+    "shot": {
+      "start": 35.5,
+      "end": 85.0
+    },
+    "pause_at": 43.75999999999999,
+    "decider": "clef",
+    "probability": 0.9826909042463318,
+    "audio": "01.wav",
+    "frame": "01.jpg",
+    "said": "sign. Do we really need to know every time that it's percentage? Yeah. So here is another one. That's actually a very popular, it used to be very popular when growth regression were very popular, although that's not one. Education and export of office machines. um, so what's the problem with this one? Yes, so you don't show the data because there is so much data that it's like all on top of each other, so you can't really see the the point. Yeah. It's funny that they have to add a label to point, like China pointing to a label of China. Yes, yes, I have to add a label of China is one of the labels. China. Why do they do that, you think? Why do they point China in China? Yeah, so because they are in the text, they are particularly interested in China. So one of the things they want to point out.",
+    "checked": [
+      {
+        "text": "यह एक स्कैटर प्लॉट है।",
+        "probability": 0.958
+      },
+      {
+        "text": "X-axis पर Years of schooling, 2005 और Y-axis पर Revealed comparative advantage in office machines, 2006-08 दिखाया गया है।",
+        "probability": 0.971
+      },
+      {
+        "text": "इसमें कई डेटा पॉइंट्स हैं जिन्हें कंट्री कोड्स से लेबल किया गया है और एक सीधी लाइन नीचे बाईं ओर से ऊपर दाईं ओर जा रही है।",
+        "probability": 0.965
+      },
+      {
+        "text": "एक तीर China लेबल वाले पॉइंट की ओर इशारा कर रहा है।",
+        "probability": 0.875
+      }
+    ],
+    "kind": "scatter plot",
+    "facts": [
+      "Title: Education and Exports of Office Machines",
+      "X-axis: Years of schooling, 2005",
+      "Y-axis: Revealed comparative advantage in office machines, 2006-08",
+      "Data: Numerous points labeled with country codes",
+      "Trend: A straight regression line slopes upwards from left to right",
+      "Specific detail: An arrow points to a data point labeled China"
+    ],
+    "narration": "यह एक स्कैटर प्लॉट है। X-axis पर Years of schooling, 2005 और Y-axis पर Revealed comparative advantage in office machines, 2006-08 दिखाया गया है। इसमें कई डेटा पॉइंट्स हैं जिन्हें कंट्री कोड्स से लेबल किया गया है और एक सीधी लाइन नीचे बाईं ओर से ऊपर दाईं ओर जा रही है। एक तीर China लेबल वाले पॉइंट की ओर इशारा कर रहा है।"
+  }
+]

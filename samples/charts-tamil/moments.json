@@ -1,0 +1,87 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 35.5
+    },
+    "pause_at": 6.592,
+    "decider": "themis-vl-2b",
+    "probability": 0.9974699020385742,
+    "audio": "00.wav",
+    "frame": "00.jpg",
+    "said": "So we know what A, O, and N, C, and W is in the text, but you cannot go back and refer to this. You cannot just open the the paper, uh start by the end if it's a working paper, the tables and graphs are usually at the end and try to understand what the paper is about from the graph. So it it it is not self-explanatory. um. So, yeah, generally I find it quite busy. There are lots of numbers that are kind of always the same, so maybe we should find a way to not repeat the, you know, the percentage sign. Do we really need to know every time that it's percentage? Yeah.",
+    "checked": [
+      {
+        "text": "இது நான்கு கோட்டு வரைபடங்களின் தொகுப்பு.",
+        "probability": 0.976
+      },
+      {
+        "text": "X-அச்சில் Years மற்றும் Y-அச்சில் Percent change in caseload குறிப்பிடப்பட்டுள்ளது.",
+        "probability": 0.994
+      },
+      {
+        "text": "Caseload AO மற்றும் NC-இல் கோடுகள் ஓரளவிற்கு நிலையாக உள்ளன.",
+        "probability": 0.145
+      },
+      {
+        "text": "Caseload WE-இல் கோடுகள் பொதுவாக உயர்கின்றன, ஆனால் Caseload SS-இல் ஒரு கோடு கணிசமாகக் குறைகிறது.",
+        "probability": 0.983
+      }
+    ],
+    "kind": "line charts",
+    "facts": [
+      "Title: Figure 1A An Original Line Chart",
+      "Y-axis: Percent change in caseload",
+      "X-axis: Years",
+      "Y-axis values: -15%, -10%, -5%, 0%, 5%, 10%, 15%",
+      "X-axis values: 0, 1, 2, 3, 4, 5",
+      "Four sub-charts: Caseload: AO, Caseload: NC, Caseload: WE, Caseload: SS",
+      "Caseload AO: Lines are mostly flat or slightly rising",
+      "Caseload NC: Lines fluctuate, with one peaking around year 2",
+      "Caseload WE: Lines generally trend upwards",
+      "Caseload SS: Lines fluctuate, with one dropping significantly between year 1 and 3",
+      "Source: Klerman and Danielson (2011)"
+    ],
+    "narration": "இது நான்கு கோட்டு வரைபடங்களின் தொகுப்பு. X-அச்சில் Years மற்றும் Y-அச்சில் Percent change in caseload குறிப்பிடப்பட்டுள்ளது. Caseload WE-இல் கோடுகள் பொதுவாக உயர்கின்றன, ஆனால் Caseload SS-இல் ஒரு கோடு கணிசமாகக் குறைகிறது."
+  },
+  {
+    "shot": {
+      "start": 35.5,
+      "end": 85.0
+    },
+    "pause_at": 43.75999999999999,
+    "decider": "clef",
+    "probability": 0.9826909042463318,
+    "audio": "01.wav",
+    "frame": "01.jpg",
+    "said": "sign. Do we really need to know every time that it's percentage? Yeah. So here is another one. That's actually a very popular, it used to be very popular when growth regression were very popular, although that's not one. Education and export of office machines. um, so what's the problem with this one? Yes, so you don't show the data because there is so much data that it's like all on top of each other, so you can't really see the the point. Yeah. It's funny that they have to add a label to point, like China pointing to a label of China. Yes, yes, I have to add a label of China is one of the labels. China. Why do they do that, you think? Why do they point China in China? Yeah, so because they are in the text, they are particularly interested in China. So one of the things they want to point out.",
+    "checked": [
+      {
+        "text": "இது Education and Exports of Office Machines என்ற தலைப்பிலான ஒரு scatter plot.",
+        "probability": 0.973
+      },
+      {
+        "text": "X-அச்சில் Years of schooling, 2005 மற்றும் Y-அச்சில் Revealed comparative advantage in office machines, 2006-08 குறிப்பிடப்பட்டுள்ளது.",
+        "probability": 0.979
+      },
+      {
+        "text": "ஒரு நேர்க்கோடு இடமிருந்து வலமாக மேல்நோக்கிச் செல்கிறது.",
+        "probability": 0.967
+      },
+      {
+        "text": "பல தரவுப் புள்ளிகள் நாட்டு குறியீடுகளுடன் குறிக்கப்பட்டுள்ளன, மேலும் ஒரு கோடு China என்ற லேபிளைக் குறிக்கிறது.",
+        "probability": 0.965
+      }
+    ],
+    "kind": "scatter plot",
+    "facts": [
+      "Title: Education and Exports of Office Machines",
+      "X-axis: Years of schooling, 2005",
+      "Y-axis: Revealed comparative advantage in office machines, 2006-08",
+      "A straight trend line slopes upwards from left to right",
+      "Numerous data points are labeled with country codes",
+      "A line points from the label 'China' to a specific data point"
+    ],
+    "narration": "இது Education and Exports of Office Machines என்ற தலைப்பிலான ஒரு scatter plot. X-அச்சில் Years of schooling, 2005 மற்றும் Y-அச்சில் Revealed comparative advantage in office machines, 2006-08 குறிப்பிடப்பட்டுள்ளது. ஒரு நேர்க்கோடு இடமிருந்து வலமாக மேல்நோக்கிச் செல்கிறது. பல தரவுப் புள்ளிகள் நாட்டு குறியீடுகளுடன் குறிக்கப்பட்டுள்ளன, மேலும் ஒரு கோடு China என்ற லேபிளைக் குறிக்கிறது."
+  }
+]

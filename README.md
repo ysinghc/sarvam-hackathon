@@ -6,28 +6,42 @@ Teachers say "as you can see here…" and never say what the graph shows. Drishy
 
 Built for the Sarvam Year-End Hackathon (25–30 December 2026).
 
+**[Watch the demo](demo/charts-hindi.mp4)**: 85 seconds of an MIT lecture, with two graphs described in Hindi. The lecture speech is the teacher's own. The descriptions are written and spoken by AI.
+
+![The web app, showing a graph, the Hindi description and an answered question](demo/web-app.png)
+
 ## How it works
 
 | Step | What runs it |
 |---|---|
 | 1. Hear the teacher, with a time for every word | Saaras v4 |
 | 2. Find each new picture that holds still | ffmpeg and NumPy, no model |
-| 3. Decide whether the picture needs describing | Clef, or [Themis](https://huggingface.co/lothnic/themis-vl-2b), our own 2B decision model |
-| 4. Read the graph and write the description | One vision model on Sarvam Token Factory |
-| 5. Speak it | Bulbul v4 Flash |
+| 3. Decide whether the picture needs describing | [Themis](https://huggingface.co/lothnic/themis-vl-2b), our own 2B decision model, with Clef as backup |
+| 4. Read the graph and write the description | Gemma 4 on Sarvam Token Factory |
+| 5. Check each sentence against the picture, and drop the ones it does not support | Themis, with Clef as backup |
+| 6. Speak it | Bulbul v4 Flash |
 
-It can describe in 11 languages: Bengali, English, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu.
+The student can then ask a question aloud. Saaras hears it, Gemma 4 looks at the graph again and Bulbul speaks the answer.
+
+It can describe in 11 languages: Bengali, English, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu. So far we have run it in Hindi, Tamil and Bengali.
 
 ## Status
 
-Day 1. The pipeline runs end to end: a 90-second lecture clip became two spoken Hindi descriptions in 15 seconds.
+Day 1. The pipeline, the narrated video, the web app and spoken questions all work on our test clip.
 
 - [x] Compare Clef and Themis on lecture frames
 - [x] Choose the vision model
-- [ ] When the same graph comes back, describe only what changed
-- [ ] Build the narrated video, which pauses the lecture at each graph
-- [ ] Spoken questions about a graph
-- [ ] Public web app
+- [x] Check every sentence before it is spoken
+- [x] Build the narrated video, which pauses the lecture at each graph
+- [x] Spoken questions about a graph
+- [x] Web app
+- [ ] Put the web app online
+- [ ] Try it with more lectures and with blind and low-vision students
+
+**Known limits**
+
+- Dense charts are still hard. On a chart with four small panels, Drishya said one line rose "continuously" when it dips slightly in year 3. In a Bengali run it said a line starts at 0% when it starts near 4%.
+- Themis runs on a free shared GPU with a small daily limit. When that runs out, Clef takes over for the rest of the run. Clef made every decision in the Hindi demo.
 
 ## Results so far
 
@@ -42,11 +56,13 @@ The times include the network and, for Themis, waiting for a shared GPU. This te
 
 **Which model reads the graph?** We ran three models on six graphs in Hindi and Tamil and checked the answers by eye. Two of the graphs have eight printed values each. Gemma 4 read all 16 correctly in the Hindi runs and was the fastest, at about 1 second. GLM-5.3 Flash and DeepSeek V4.1 Flash both misread some, so Drishya uses Gemma 4. Its weak spot is loose wording: it said wages fell for every other group when one had risen by 0.4%.
 
-To repeat these, run `bench/sample.sh`, then `bench/gates.py` and `bench/readers.py`.
+**Can the decision model catch a wrong sentence?** We wrote 17 true and false statements about our test graphs. Themis judged 16 correctly and Clef 15. That is a small test. Both missed "Wages fell for every group except College Graduates".
+
+To repeat the first two, run `bench/sample.sh`, then `bench/gates.py` and `bench/readers.py`.
 
 ## Run it
 
-You need Python 3.11 or later, [uv](https://docs.astral.sh/uv/), ffmpeg and a [Sarvam API key](https://indus.sarvam.ai/key-management).
+You need Python 3.11 or later, [uv](https://docs.astral.sh/uv/), ffmpeg, the Noto fonts (`fonts-noto` on Ubuntu, for captions) and a [Sarvam API key](https://indus.sarvam.ai/key-management).
 
 ```
 cp .env.example .env      # then add your key
@@ -54,12 +70,20 @@ uv sync
 uv run drishya lecture.mp4 --language hi-IN --out out
 ```
 
-`out/` gets `moments.json`, plus a picture and a WAV file for each description. Add `--gate themis` to use Themis in place of Clef.
+`out/` gets `narrated.mp4`, the lecture with the descriptions added. It also gets `moments.json`, and a picture and a WAV file for each description. Add `--decider clef` to skip Themis.
+
+To open the web app at http://localhost:8000:
+
+```
+uv run drishya-web
+```
+
+It works from the keyboard: K plays and pauses, R repeats a description, N goes to the next graph and Q asks a question. The two sample lectures play without using any credits.
 
 Run the tests with `uv run pytest`. They need no key.
 
 ## Credits
 
-The test frames come from MIT OpenCourseWare [14.310x](https://ocw.mit.edu/courses/14-310x-data-analysis-for-social-scientists-spring-2023/) and [14.01](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/) (CC BY-NC-SA 4.0). They are downloaded by the script and are not stored here.
+The test frames come from MIT OpenCourseWare [14.310x](https://ocw.mit.edu/courses/14-310x-data-analysis-for-social-scientists-spring-2023/) and [14.01](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/) (CC BY-NC-SA 4.0). The script downloads them and they are not stored here. The clip in `demo/` and `samples/` is from 14.310x, Lecture 23, and stays under the same licence. We added pauses, descriptions and captions.
 
 The idea of pausing a lecture to describe its graphs comes from [Visual Narrator](https://github.com/samarth6/visual-narrator) by samarth6 and mitvanshika. Drishya's code is written from scratch.

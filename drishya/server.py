@@ -1,0 +1,228 @@
+"""The web app: play a lecture that stops at each graph, and answer spoken questions about it."""
+
+import json
+import logging
+import os
+import shutil
+import subprocess
+import tempfile
+import threading
+import time
+import uuid
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from dotenv import load_dotenv
+from fastapi import FastAPI, Form, HTTPException, UploadFile
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from PIL import Image
+
+from .decide import default_decider
+from .describe import LANGUAGES, answer
+from .pipeline import VOICES, narrate
+from .sarvam import Sarvam
+from .video import chime
+
+load_dotenv()
+log = logging.getLogger("drishya")
+
+WEB = Path(__file__).parent / "web"
+SAMPLES = Path(__file__).parent.parent / "samples"
+WORK = Path(tempfile.mkdtemp(prefix="drishya-"))
+MAX_BYTES = 200 * 1024 * 1024
+MAX_SECONDS = 180
+MAX_QUESTION_BYTES = 3 * 1024 * 1024
+KEEP_SECONDS = 2 * 60 * 60
+# The public site spends one team's credits, so each day has a ceiling.
+DAILY = {
+    "lectures": int(os.environ.get("DRISHYA_LECTURES_PER_DAY", 40)),
+    "questions": int(os.environ.get("DRISHYA_QUESTIONS_PER_DAY", 400)),
+}
+
+
+@dataclass
+class Lecture:
+    id: str
+    folder: Path
+    language: str
+    title: str
+    status: str = "working"  # working, ready, failed
+    step: str = "Preparing the video"
+    moments: list[dict] = field(default_factory=list)
+    credit: str = ""
+    made: float = field(default_factory=time.time)
+
+    def public(self) -> dict:
+        shown = ("pause_at", "kind", "narration")
+        return {
+            "id": self.id,
+            "title": self.title,
+            "language": self.language,
+            "status": self.status,
+            "step": self.step,
+            "credit": self.credit,
+            "moments": [{key: moment[key] for key in shown} for moment in self.moments],
+        }
+
+
+app = FastAPI(title="Drishya", docs_url=None, redoc_url=None)
+lectures: dict[str, Lecture] = {}
+workers = ThreadPoolExecutor(2)
+used = {"day": "", "lectures": 0, "questions": 0}
+lock = threading.Lock()
+(WORK / "chime.wav").write_bytes(chime())
+
+for info in sorted(SAMPLES.glob("*/sample.json")):
+    sample = json.loads(info.read_text())
+    moments = json.loads((info.parent / "moments.json").read_text())
+    lectures[info.parent.name] = Lecture(
+        info.parent.name, info.parent, sample["language"], sample["title"], "ready", "", moments, sample["credit"]
+    )
+samples = list(lectures)
+
+
+def spend(kind: str) -> None:
+    with lock:
+        today = time.strftime("%Y-%m-%d")
+        if used["day"] != today:
+            used.update(day=today, lectures=0, questions=0)
+        if used[kind] >= DAILY[kind]:
+            raise HTTPException(429, f"Today's limit for new {kind} is used up. The samples still work.")
+        used[kind] += 1
+
+
+def find(lecture_id: str) -> Lecture:
+    if lecture_id not in lectures:
+        raise HTTPException(404, "This lecture is not here any more. Uploads are deleted after two hours.")
+    return lectures[lecture_id]
+
+
+def forget_old() -> None:
+    for lecture in list(lectures.values()):
+        if lecture.id not in samples and time.time() - lecture.made > KEEP_SECONDS:
+            lectures.pop(lecture.id, None)
+            shutil.rmtree(lecture.folder, ignore_errors=True)
+
+
+def work(lecture: Lecture, upload: Path) -> None:
+    def step(text: str) -> None:
+        lecture.step = text
+
+    video = lecture.folder / "lecture.mp4"
+    try:
+        command = [
+            "ffmpeg", "-nostdin", "-v", "error", "-i", str(upload), "-t", str(MAX_SECONDS),
+            "-map", "0:v:0", "-map", "0:a:0", "-vf", "scale=-2:'min(720,ih)'", "-c:v", "libx264",
+            "-preset", "veryfast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags", "+faststart", "-y", str(video),
+        ]  # fmt: skip
+        if subprocess.run(command, capture_output=True, timeout=300).returncode:
+            raise ValueError("This file could not be read as a video with sound.")
+        upload.unlink()
+        sarvam = Sarvam()
+        lecture.moments = narrate(
+            sarvam, default_decider(sarvam), video, lecture.language, lecture.folder, progress=step
+        )
+        lecture.status, lecture.step = "ready", ""
+    except ValueError as error:
+        lecture.status, lecture.step = "failed", str(error)
+    except Exception:
+        log.exception("Lecture %s failed", lecture.id)
+        lecture.status, lecture.step = "failed", "Something went wrong while describing this video. Please try again."
+
+
+@app.get("/api/start")
+def start() -> dict:
+    return {
+        "languages": LANGUAGES,
+        "samples": [{k: v for k, v in lectures[s].public().items() if k in ("id", "title", "language")} for s in samples],
+        "max_seconds": MAX_SECONDS,
+    }
+
+
+@app.post("/api/lectures")
+def add_lecture(video: UploadFile, language: str = Form()) -> dict:
+    if language not in LANGUAGES:
+        raise HTTPException(422, "Choose one of the listed languages.")
+    if (video.size or 0) > MAX_BYTES:
+        raise HTTPException(413, "This video is over 200 MB. Please send a shorter clip.")
+    spend("lectures")
+    forget_old()
+    lecture = Lecture(uuid.uuid4().hex, WORK / uuid.uuid4().hex, language, Path(video.filename or "Your video").stem)
+    lecture.folder.mkdir()
+    upload = lecture.folder / "upload"
+    with upload.open("wb") as out:
+        shutil.copyfileobj(video.file, out)
+    lectures[lecture.id] = lecture
+    workers.submit(work, lecture, upload)
+    return lecture.public()
+
+
+@app.get("/api/lectures/{lecture_id}")
+def get_lecture(lecture_id: str) -> dict:
+    return find(lecture_id).public()
+
+
+@app.get("/api/lectures/{lecture_id}/video")
+def get_video(lecture_id: str) -> FileResponse:
+    return FileResponse(find(lecture_id).folder / "lecture.mp4", media_type="video/mp4")
+
+
+@app.get("/api/lectures/{lecture_id}/moments/{index}/audio")
+def get_narration(lecture_id: str, index: int) -> FileResponse:
+    lecture = find(lecture_id)
+    if not 0 <= index < len(lecture.moments):
+        raise HTTPException(404, "There is no such description.")
+    return FileResponse(lecture.folder / lecture.moments[index]["audio"], media_type="audio/wav")
+
+
+@app.get("/api/chime")
+def get_chime() -> FileResponse:
+    return FileResponse(WORK / "chime.wav", media_type="audio/wav")
+
+
+@app.post("/api/lectures/{lecture_id}/moments/{index}/questions")
+def ask(lecture_id: str, index: int, audio: UploadFile) -> dict:
+    lecture = find(lecture_id)
+    if not 0 <= index < len(lecture.moments):
+        raise HTTPException(404, "There is no such graph.")
+    recording = audio.file.read(MAX_QUESTION_BYTES + 1)
+    if len(recording) > MAX_QUESTION_BYTES:
+        raise HTTPException(413, "Please keep the question under 25 seconds.")
+    spend("questions")
+    convert = ["ffmpeg", "-nostdin", "-v", "error", "-i", "-", "-t", "28", "-ac", "1", "-ar", "16000", "-f", "wav", "-"]
+    done = subprocess.run(convert, input=recording, capture_output=True, timeout=30)
+    if done.returncode or len(done.stdout) < 8000:
+        raise HTTPException(422, "I could not hear a question. Please try again.")
+    sarvam, moment = Sarvam(), lecture.moments[index]
+    question = sarvam.transcribe(done.stdout)["transcript"].strip()
+    if not question:
+        raise HTTPException(422, "I could not hear a question. Please try again.")
+    frame = Image.open(lecture.folder / moment["frame"])
+    text = answer(sarvam, frame, lecture.language, question, moment["facts"], moment["said"])
+    speech = sarvam.speak(text, lecture.language, VOICES[lecture.language])
+    name = f"answer-{uuid.uuid4().hex}.wav"
+    (WORK / name).write_bytes(speech)
+    return {"question": question, "answer": text, "audio": f"/api/answers/{name}"}
+
+
+@app.get("/api/answers/{name}")
+def get_answer(name: str) -> FileResponse:
+    path = WORK / Path(name).name
+    if not name.startswith("answer-") or not path.is_file():
+        raise HTTPException(404, "This answer is not here any more.")
+    return FileResponse(path, media_type="audio/wav")
+
+
+app.mount("/", StaticFiles(directory=WEB, html=True, check_dir=False), name="web")
+
+
+def main() -> None:
+    import uvicorn
+
+    uvicorn.run(app, host=os.environ.get("HOST", "127.0.0.1"), port=int(os.environ.get("PORT", 8000)))
+
+
+if __name__ == "__main__":
+    main()

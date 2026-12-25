@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drishya: hear the graphs in a lecture</title>
+<meta name="description" content="Drishya stops a lecture at each graph and describes it aloud in your language.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23143029'/><path d='M6 24 13 15l5 4 8-11' fill='none' stroke='%23ffd447' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Rozha+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#lecture">Skip to the lecture</a>
+<header>
+  <h1><span lang="hi">दृश्य</span> <span class="latin">Drishya</span></h1>
+  <p>The teacher says “as you can see here”. Drishya stops the lecture and tells you what is there.</p>
+</header>
+
+<main>
+  <section id="choose" aria-labelledby="choose-title">
+    <h2 id="choose-title">Choose a lecture</h2>
+    <div class="samples" id="samples"></div>
+    <form id="upload">
+      <h3>Or use your own video</h3>
+      <label for="language">Describe the graphs in</label>
+      <select id="language" name="language"></select>
+      <label for="video">Video file <span id="limit"></span></label>
+      <input id="video" name="video" type="file" accept="video/*" required>
+      <button type="submit">Describe this video</button>
+      <p class="note">Your video is sent to Sarvam AI and Hugging Face to be described, and is deleted from this site after two hours.</p>
+    </form>
+  </section>
+
+  <section id="lecture" aria-labelledby="title" tabindex="-1" hidden>
+    <h2 id="title"></h2>
+    <div class="stage">
+      <div class="screen">
+        <video id="player" playsinline preload="auto"></video>
+        <p id="caption" hidden></p>
+      </div>
+      <div class="timeline" id="timeline" aria-hidden="true"><i id="played"></i></div>
+      <div class="controls">
+        <button id="play" class="main">Play <kbd>K</kbd></button>
+        <button id="repeat" disabled>Repeat description <kbd>R</kbd></button>
+        <button id="next">Next graph <kbd>N</kbd></button>
+        <button id="ask" class="ask" disabled>Ask a question <kbd>Q</kbd></button>
+      </div>
+      <p id="status" role="status"></p>
+    </div>
+    <div class="notes">
+      <h3>What the narrator says</h3>
+      <ol id="moments"></ol>
+      <p id="credit" class="note"></p>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Descriptions are written by AI. Every sentence is checked against the picture by a second model, but mistakes can still get through.</p>
+  <p><a href="https://github.com/ysinghc/sarvam-hackathon">Code</a> · Built with Sarvam AI for the Year-End Hackathon</p>
+</footer>
+<script src="app.js" type="module"></script>
+</body>
+</html>

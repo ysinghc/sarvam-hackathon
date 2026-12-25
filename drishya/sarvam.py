@@ -12,6 +12,15 @@ BASE_URL = "https://api.sarvam.ai"
 RETRY = {429, 502, 503}
 
 
+READ_WIDTH = 1600  # lecture videos are often 360p; models read small charts better when enlarged
+
+
+def enlarge(image: Image.Image) -> Image.Image:
+    if image.width >= READ_WIDTH:
+        return image
+    return image.resize((READ_WIDTH, round(image.height * READ_WIDTH / image.width)), Image.LANCZOS)
+
+
 def data_uri(image: Image.Image) -> str:
     buffer = io.BytesIO()
     image.convert("RGB").save(buffer, "JPEG", quality=92)
@@ -57,7 +66,7 @@ class Sarvam:
         """Ask a Token Factory vision model about one image. Returns the whole response."""
         content = [
             {"type": "text", "text": prompt},
-            {"type": "image_url", "image_url": {"url": data_uri(image)}},
+            {"type": "image_url", "image_url": {"url": data_uri(enlarge(image))}},
         ]
         messages = [{"role": "system", "content": system}, {"role": "user", "content": content}]
         return self._post(
@@ -69,7 +78,7 @@ class Sarvam:
         """Clef (images) or Sarvam Prism (text only) on the Decisions API."""
         body = {"model": model, "state": state, "questions": questions}
         if images:
-            body["images"] = [data_uri(image) for image in images]
+            body["images"] = [data_uri(enlarge(image)) for image in images]
         return self._post("/v2/systemone", json=body)
 
     def speak(self, text: str, language: str, speaker: str) -> bytes:

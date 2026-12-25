@@ -7,11 +7,12 @@ import pytest
 from PIL import Image
 
 from drishya.audio import LONGEST, RATE, Word, pause_after, quiet_cuts, said_between
-from drishya.decide import ClefGate
-from drishya.describe import LANGUAGES, describe, parse
+from drishya.decide import Backup, Clef, has_visual, split_sentences
+from drishya.describe import LANGUAGES, answer, describe, parse
 from drishya.frames import SAMPLE_FPS, find_shots
-from drishya.pipeline import VOICES
+from drishya.pipeline import VOICES, same_picture
 from drishya.sarvam import Sarvam
+from drishya.video import captions, font_for
 
 
 def fake(handler) -> Sarvam:
@@ -65,7 +66,7 @@ def test_clef_gets_the_image_and_a_yes_no_question():
         assert body["questions"]["visual"]["type"] == "noul"
         return httpx.Response(200, json={"answers": {"visual": {"type": "noul", "noul": 0.9}}})
 
-    assert ClefGate(fake(handler)).probability(Image.new("RGB", (8, 8))) == 0.9
+    assert has_visual(Clef(fake(handler)), Image.new("RGB", (8, 8))) == 0.9
 
 
 def test_describe_asks_in_the_chosen_language():
@@ -93,3 +94,76 @@ def test_errors_show_what_sarvam_said():
 
 def test_every_language_has_a_voice():
     assert VOICES.keys() == LANGUAGES.keys()
+
+
+class Fake:
+    """A decision model that gives every question the same probability, or fails."""
+
+    def __init__(self, name, value=None):
+        self.name, self.value, self.calls = name, value, 0
+
+    def ask(self, frame, state, questions):
+        self.calls += 1
+        if self.value is None:
+            raise TimeoutError
+        return dict.fromkeys(questions, self.value)
+
+
+def test_backup_switches_once_and_stays_there():
+    themis, clef = Fake("themis"), Fake("clef", 0.8)
+    decider = Backup(themis, clef)
+    assert [has_visual(decider, None), has_visual(decider, None)] == [0.8, 0.8]
+    assert (themis.calls, clef.calls, decider.name) == (1, 2, "clef")
+
+
+def test_backup_reports_a_failure_of_both():
+    decider = Backup(Fake("themis"), Fake("clef"))
+    for _ in range(2):
+        with pytest.raises(TimeoutError):
+            has_visual(decider, None)
+
+
+def test_sentences_split_in_both_scripts_but_not_inside_numbers():
+    assert split_sentences("यह graph है। मान 11.3 है। It rises. Done.") == [
+        "यह graph है।",
+        "मान 11.3 है।",
+        "It rises.",
+        "Done.",
+    ]
+
+
+def test_same_picture_ignores_noise_but_not_a_new_curve():
+    slide = np.full((360, 640, 3), 255, np.uint8)
+    noisy = slide - np.random.default_rng(0).integers(0, 8, slide.shape, np.uint8)
+    curve = slide.copy()
+    curve[100:112, 100:500] = 0
+    assert same_picture(Image.fromarray(slide), Image.fromarray(noisy))
+    assert not same_picture(Image.fromarray(slide), Image.fromarray(curve))
+
+
+def test_captions_follow_the_longer_clock():
+    moments = [{"pause_at": 10, "narration": "एक। दो।"}, {"pause_at": 20, "narration": "Three."}]
+    assert captions(moments, [4.0, 2.0], lead=1.0) == [
+        (11, 13, "एक।"),
+        (13, 15, "दो।"),
+        (26.4, 28.4, "Three."),  # 20 + (1 + 4 + 0.4) + 1
+    ]
+
+
+def test_answer_sends_the_question_and_rejects_silence():
+    replies = ["600 roses", ""]
+
+    def handler(request):
+        assert "How many?" in json.loads(request.content)["messages"][1]["content"][0]["text"]
+        return httpx.Response(200, json={"choices": [{"message": {"content": replies.pop(0)}}]})
+
+    ask = lambda: answer(fake(handler), Image.new("RGB", (8, 8)), "en-IN", "How many?", ["x"])
+    assert ask() == "600 roses"
+    with pytest.raises(ValueError):
+        ask()
+
+
+def test_caption_font_matches_the_script():
+    assert font_for("यह एक scatter plot है") == "Noto Sans Devanagari"
+    assert font_for("இது ஒரு graph") == "Noto Sans Tamil"
+    assert font_for("A graph") == "Noto Sans"

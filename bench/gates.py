@@ -22,7 +22,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from PIL import Image
 
-from drishya.decide import ClefGate, ThemisGate
+from drishya.decide import Clef, Themis, has_visual
 from drishya.sarvam import Sarvam
 
 DATA = Path(__file__).parent / "data"
@@ -53,7 +53,7 @@ def summary(rows: list[dict], threshold: float = 0.5) -> dict:
 
 def main(which: str) -> None:
     load_dotenv()
-    gate = ThemisGate() if which == "themis" else ClefGate(Sarvam())
+    gate = Themis() if which == "themis" else Clef(Sarvam())
     saved = DATA / f"answers-{which}.jsonl"
     done = {}
     if saved.exists():
@@ -63,7 +63,7 @@ def main(which: str) -> None:
 
     def ask(name: str) -> dict:
         started = time.perf_counter()
-        probability = gate.probability(Image.open(DATA / name))
+        probability = has_visual(gate, Image.open(DATA / name))
         return {"file": name, "probability": probability, "seconds": time.perf_counter() - started}
 
     with ThreadPoolExecutor(4) as pool, saved.open("a") as log:

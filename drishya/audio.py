@@ -3,6 +3,7 @@
 import io
 import subprocess
 import wave
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -51,14 +52,15 @@ def to_wav(samples: np.ndarray) -> bytes:
 def transcribe(sarvam: Sarvam, video: Path, language: str = "unknown") -> list[Word]:
     samples = read_audio(video)
     cuts = quiet_cuts(samples)
-    words = []
-    for start, end in zip(cuts, cuts[1:]):
-        result = sarvam.transcribe(to_wav(samples[start:end]), language)
-        offset = start / RATE
-        for word in result.get("words") or []:
-            if word["start"] is not None and word["end"] is not None:
-                words.append(Word(word["text"], word["start"] + offset, word["end"] + offset))
-    return words
+    spans = list(zip(cuts, cuts[1:]))
+    with ThreadPoolExecutor(4) as pool:
+        results = pool.map(lambda span: sarvam.transcribe(to_wav(samples[slice(*span)]), language), spans)
+        return [
+            Word(word["text"], word["start"] + start / RATE, word["end"] + start / RATE)
+            for (start, _), result in zip(spans, results)
+            for word in result.get("words") or []
+            if word["start"] is not None and word["end"] is not None
+        ]
 
 
 def said_between(words: list[Word], start: float, end: float) -> str:
