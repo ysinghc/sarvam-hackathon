@@ -9,6 +9,8 @@ from PIL import Image
 from .sarvam import Sarvam
 
 DEFAULT_MODEL = "gemma4"
+# These models think at "high" by default, which is slow and not needed to read a graph.
+EFFORT = {"glm5.3-flash": "low", "deepseekv4.1-flash-1214": "low"}
 LANGUAGES = {
     "bn-IN": "Bengali",
     "en-IN": "English",
@@ -56,5 +58,6 @@ def describe(
     sarvam: Sarvam, frame: Image.Image, language: str, transcript: str = "", model: str = DEFAULT_MODEL
 ) -> Description:
     prompt = PROMPT.format(transcript=transcript or "(nothing)", language=LANGUAGES[language])
-    reply = sarvam.see(model, SYSTEM, prompt, frame)
+    options = {"reasoning_effort": EFFORT[model]} if model in EFFORT else {}
+    reply = sarvam.see(model, SYSTEM, prompt, frame, **options)
     return parse(reply["choices"][0]["message"]["content"] or "")

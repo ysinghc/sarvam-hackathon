@@ -1,0 +1,12 @@
+{
+  "gate": "themis-vl-2b",
+  "frames": 113,
+  "visual_frames": 29,
+  "accuracy": 1.0,
+  "recall": 1.0,
+  "false_alarm_rate": 0.0,
+  "auc": 1.0,
+  "median_seconds": 3.95,
+  "missed": [],
+  "false_alarms": []
+}

@@ -20,13 +20,29 @@ It can describe in 11 languages: Bengali, English, Gujarati, Hindi, Kannada, Mal
 
 ## Status
 
-Day 1. The steps are written and covered by offline tests, but the full pipeline has not been run against the live Sarvam APIs yet.
+Day 1. The pipeline runs end to end: a 90-second lecture clip became two spoken Hindi descriptions in 15 seconds.
 
-- [ ] Compare Clef and Themis on lecture frames
-- [ ] Choose the vision model by testing Indian-language descriptions
+- [x] Compare Clef and Themis on lecture frames
+- [x] Choose the vision model
+- [ ] When the same graph comes back, describe only what changed
 - [ ] Build the narrated video, which pauses the lecture at each graph
 - [ ] Spoken questions about a graph
 - [ ] Public web app
+
+## Results so far
+
+**Which model decides that a frame needs describing?** We sampled 124 frames from five MIT lectures and labelled them by eye before scoring. 11 unclear frames were left out. Of the other 113, 29 show a graph, chart, map or diagram.
+
+| Model | Correct | Graphs missed | False alarms | Median time per frame |
+|---|---|---|---|---|
+| Clef, 27B, Sarvam Token Factory | 113 / 113 | 0 | 0 | 0.28 s |
+| Themis, 2B, ours, Hugging Face shared GPU | 113 / 113 | 0 | 0 | 3.95 s |
+
+The times include the network and, for Themis, waiting for a shared GPU. This test was too easy to separate the two models, and some frames show the same slide twice.
+
+**Which model reads the graph?** We ran three models on six graphs in Hindi and Tamil and checked the answers by eye. Two of the graphs have eight printed values each. Gemma 4 read all 16 correctly in the Hindi runs and was the fastest, at about 1 second. GLM-5.3 Flash and DeepSeek V4.1 Flash both misread some, so Drishya uses Gemma 4. Its weak spot is loose wording: it said wages fell for every other group when one had risen by 0.4%.
+
+To repeat these, run `bench/sample.sh`, then `bench/gates.py` and `bench/readers.py`.
 
 ## Run it
 
@@ -43,5 +59,7 @@ uv run drishya lecture.mp4 --language hi-IN --out out
 Run the tests with `uv run pytest`. They need no key.
 
 ## Credits
+
+The test frames come from MIT OpenCourseWare [14.310x](https://ocw.mit.edu/courses/14-310x-data-analysis-for-social-scientists-spring-2023/) and [14.01](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/) (CC BY-NC-SA 4.0). They are downloaded by the script and are not stored here.
 
 The idea of pausing a lecture to describe its graphs comes from [Visual Narrator](https://github.com/samarth6/visual-narrator) by samarth6 and mitvanshika. Drishya's code is written from scratch.

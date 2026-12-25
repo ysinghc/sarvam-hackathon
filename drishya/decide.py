@@ -6,6 +6,7 @@ Clef and Themis answer the same typed question, so either can be the gate.
 import json
 import os
 import tempfile
+import threading
 from pathlib import Path
 from typing import Protocol
 
@@ -50,9 +51,16 @@ class ThemisGate:
     name = "themis-vl-2b"
 
     def __init__(self):
-        from gradio_client import Client
+        self.local = threading.local()
 
-        self.client = Client(THEMIS_SPACE, token=os.environ.get("HF_TOKEN") or None, verbose=False)
+    def client(self):
+        """One client per thread: a shared one cancels calls that overlap."""
+        if not hasattr(self.local, "client"):
+            from gradio_client import Client
+
+            token = os.environ.get("HF_TOKEN") or None
+            self.local.client = Client(THEMIS_SPACE, token=token, verbose=False)
+        return self.local.client
 
     def probability(self, frame: Image.Image) -> float:
         from gradio_client import handle_file
@@ -60,7 +68,7 @@ class ThemisGate:
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "frame.png"
             frame.convert("RGB").save(path)
-            _, response = self.client.predict(
+            _, response = self.client().predict(
                 state=STATE,
                 questions=json.dumps(QUESTIONS),
                 model="2b",

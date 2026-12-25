@@ -1,9 +1,12 @@
 """Compare the two gates, Clef and Themis, on labelled lecture frames.
 
-bench/data/labels.csv has two columns: file, visual (1 when the frame shows a
-graph, chart, table or labelled diagram). Each answer is saved as it arrives, so
-an interrupted run carries on where it stopped.
+bench/labels.csv has two columns: file, visual. visual is 1 when the frame shows a
+graph, chart, table, map or labelled diagram, 0 when it does not, and "unsure" for
+frames such as a graph half hidden behind the teacher, which are not scored. The
+labels were made by eye before either model was scored. Each answer is saved as it
+arrives, so an interrupted run carries on where it stopped.
 
+    bench/sample.sh
     uv run python bench/gates.py themis
     uv run python bench/gates.py clef
 """
@@ -55,7 +58,8 @@ def main(which: str) -> None:
     done = {}
     if saved.exists():
         done = {row["file"]: row for row in map(json.loads, saved.read_text().splitlines())}
-    labels = {r["file"]: int(r["visual"]) for r in csv.DictReader((DATA / "labels.csv").open())}
+    with (DATA.parent / "labels.csv").open() as table:
+        labels = {r["file"]: int(r["visual"]) for r in csv.DictReader(table) if r["visual"] != "unsure"}
 
     def ask(name: str) -> dict:
         started = time.perf_counter()
