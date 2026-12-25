@@ -17,7 +17,7 @@ Built for the Sarvam Year-End Hackathon (25–30 December 2026).
 | 1. Hear the teacher, with a time for every word | Saaras v4 |
 | 2. Find each new picture that holds still | ffmpeg and NumPy, no model |
 | 3. Decide whether the picture needs describing | [Themis](https://huggingface.co/lothnic/themis-vl-2b), our own 2B decision model, with Clef as backup |
-| 4. Read the graph and write the description | Gemma 4 on Sarvam Token Factory |
+| 4. Read the graph, one panel at a time if it has several, and write the description | Gemma 4 on Sarvam Token Factory |
 | 5. Check each sentence against the picture, and drop the ones it does not support | Themis, with Clef as backup |
 | 6. Speak it | Bulbul v4 Flash |
 
@@ -40,7 +40,7 @@ Day 1. The pipeline, the narrated video, the web app and spoken questions all wo
 
 **Known limits**
 
-- Dense charts are still hard. On a chart with four small panels, Drishya said one line rose "continuously" when it dips slightly in year 3. In a Bengali run it said a line starts at 0% when it starts near 4%. In a Kannada run it said a line falls in year 3 when it rises. The sentence check missed all three. The simpler scatter plot was described correctly in every language.
+- Figures with several small charts were often misread. Drishya now finds the panels and reads each one close up before it describes the figure. In the 1080p Hindi demo, all four panels are now right to within about 1%. In one of two test runs on a 360p frame, one panel was still wrong, and the sentence check dropped it. The runs in `bench/results-languages.json` were made before this change.
 - Themis runs on a free shared GPU with a small daily limit. When that runs out, Clef takes over for the rest of the run. Clef made every decision in the Hindi demo.
 
 ## Results so far
@@ -84,6 +84,6 @@ Run the tests with `uv run pytest`. They need no key.
 
 ## Credits
 
-The test frames come from MIT OpenCourseWare [14.310x](https://ocw.mit.edu/courses/14-310x-data-analysis-for-social-scientists-spring-2023/) and [14.01](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/) (CC BY-NC-SA 4.0). The script downloads them and they are not stored here. The clip in `demo/` and `samples/` is from 14.310x, Lecture 23, and stays under the same licence. We added pauses, descriptions and captions.
+The test frames come from MIT OpenCourseWare [14.310x](https://ocw.mit.edu/courses/14-310x-data-analysis-for-social-scientists-spring-2023/) and [14.01](https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/) (CC BY-NC-SA 4.0). The script downloads them and they are not stored here. The clip in `demo/` and `samples/` is from 14.310x, Lecture 23 ([1080p version](https://www.youtube.com/watch?v=C5JjMP8m-4E)), and stays under the same licence. We added pauses, descriptions and captions.
 
 The idea of pausing a lecture to describe its graphs comes from [Visual Narrator](https://github.com/samarth6/visual-narrator) by samarth6 and mitvanshika. Drishya's code is written from scratch.

@@ -69,14 +69,39 @@ def test_clef_gets_the_image_and_a_yes_no_question():
     assert has_visual(Clef(fake(handler)), Image.new("RGB", (8, 8))) == 0.9
 
 
-def test_describe_asks_in_the_chosen_language():
-    def handler(request):
-        body = json.loads(request.content)
-        assert "in Tamil" in body["messages"][1]["content"][0]["text"]
-        content = json.dumps({"kind": "line graph", "facts": [], "narration": "ok"})
-        return httpx.Response(200, json={"choices": [{"message": {"content": content}}]})
+def replies(*texts):
+    """A fake Sarvam that gives these replies in turn, and the list of prompts it was sent."""
+    left, prompts = list(texts), []
 
-    assert describe(fake(handler), Image.new("RGB", (8, 8)), "ta-IN").kind == "line graph"
+    def handler(request):
+        prompts.append(json.loads(request.content)["messages"][1]["content"][0]["text"])
+        return httpx.Response(200, json={"choices": [{"message": {"content": left.pop(0)}}]})
+
+    return fake(handler), prompts
+
+
+def narration(text):
+    return json.dumps({"kind": "line graph", "facts": [], "narration": text})
+
+
+def test_describe_asks_in_the_chosen_language():
+    sarvam, prompts = replies('{"panels": []}', narration("இது ஒரு வரைபடம்"))
+    assert describe(sarvam, Image.new("RGB", (80, 80)), "ta-IN").kind == "line graph"
+    assert "in Tamil" in prompts[1]
+
+
+def test_describe_asks_again_when_the_script_is_wrong():
+    sarvam, prompts = replies('{"panels": []}', narration("Yeh ek chart hai"), narration("यह एक चार्ट है"))
+    assert describe(sarvam, Image.new("RGB", (80, 80)), "hi-IN").narration == "यह एक चार्ट है"
+    assert "not in English letters" in prompts[2]
+
+
+def test_panels_are_read_one_by_one():
+    boxes = [{"title": t, "box_2d": b} for t, b in (("A", [0, 0, 500, 1000]), ("B", [500, 0, 1000, 1000]))]
+    found, reading = json.dumps({"panels": boxes}), '{"title": "one panel", "data": []}'
+    sarvam, prompts = replies(found, reading, reading, narration("Two charts."))
+    describe(sarvam, Image.new("RGB", (80, 80)), "en-IN")
+    assert "has 2 panels" in prompts[3] and prompts[3].count("one panel") == 2
 
 
 def test_speech_is_decoded_and_busy_replies_are_retried():

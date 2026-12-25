@@ -90,6 +90,7 @@ class Sarvam:
                 "language_code": language,
                 "model": "bulbul:v4-flash",
                 "speaker": speaker,
+                "speech_sample_rate": 48000,
                 "enable_preprocessing": True,
             },
         )

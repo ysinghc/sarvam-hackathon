@@ -3,6 +3,7 @@
 import functools
 import io
 import json
+import re
 import subprocess
 import wave
 from pathlib import Path
@@ -15,6 +16,7 @@ from .decide import split_sentences
 from .frames import duration
 
 RATE = 16_000
+LOUDNESS = -16  # LUFS, a common level for speech online
 TAIL = 0.4  # seconds of quiet before the teacher carries on
 SCRIPTS = {
     "Devanagari": (0x0900, 0x097F),
@@ -49,7 +51,7 @@ def caption_image(text: str, width: int, height: int) -> Image.Image:
     Drawn with Pillow because ffmpeg's subtitle filter does not join Indic letters correctly.
     The font is chosen word by word because the Indic fonts have no English letters.
     """
-    size = max(12, height // 20)
+    size = max(12, height // 22)
     space, step = size * 0.3, size * 1.6
     lines, used = [[]], 0.0
     for word in text.split():
@@ -88,6 +90,15 @@ def seconds(wav: Path | bytes) -> float:
         return audio.getnframes() / audio.getframerate()
 
 
+def gain(path: Path) -> str:
+    """The ffmpeg filter that brings a recording to LOUDNESS, so teacher and narrator sound equally loud."""
+    command = ["ffmpeg", "-nostdin", "-hide_banner", "-i", str(path), "-vn", "-af", "ebur128", "-f", "null", "-"]
+    report = subprocess.run(command, capture_output=True, text=True, check=True).stderr
+    measured = re.findall(r"I:\s+(-?[\d.]+) LUFS", report)
+    change = LOUDNESS - float(measured[-1]) if measured else 0
+    return f"volume={max(-20, min(20, change)):.1f}dB"
+
+
 def captions(moments: list[dict], lengths: list[float], lead: float) -> list[tuple[float, float, str]]:
     """Each sentence of the narration with its start and end on the narrated video's clock."""
     shown, added = [], 0.0
@@ -121,10 +132,11 @@ def build(video: Path, folder: Path, out: Path, burn_captions: bool = True) -> P
 
     picture = "scale=trunc(iw/2)*2:trunc(ih/2)*2,fps=25,setsar=1,format=yuv420p"
     sound = "aresample=48000,aformat=channel_layouts=stereo"
+    teacher = gain(video)
     cuts = [0.0, *(m["pause_at"] for m in moments), duration(video)]
     for i, (start, end) in enumerate(zip(cuts, cuts[1:])):
         clip = add("-ss", f"{start:.3f}", "-t", f"{end - start:.3f}", "-i", str(video))
-        chains += [f"[{clip}:v]{picture}[v{i}]", f"[{clip}:a]{sound}[a{i}]"]
+        chains += [f"[{clip}:v]{picture}[v{i}]", f"[{clip}:a]{teacher},{sound}[a{i}]"]
         labels.append(f"[v{i}][a{i}]")
         if i < len(moments):
             length = lead + lengths[i] + TAIL
@@ -133,11 +145,12 @@ def build(video: Path, folder: Path, out: Path, burn_captions: bool = True) -> P
             chains += [
                 f"[{still}:v]{picture}[s{i}]",
                 f"[{bell}:a]{sound}[b{i}]",
-                f"[{voice}:a]{sound}[n{i}]",
+                f"[{voice}:a]{gain(folder / moments[i]['audio'])},{sound}[n{i}]",
                 f"[b{i}][n{i}]concat=n=2:v=0:a=1,apad=whole_dur={length:.3f}[d{i}]",
             ]
             labels.append(f"[s{i}][d{i}]")
-    chains.append(f"{''.join(labels)}concat=n={len(labels)}:v=1:a=1[v][a]")
+    chains.append(f"{''.join(labels)}concat=n={len(labels)}:v=1:a=1[v][mix]")
+    chains.append("[mix]alimiter=limit=0.84:level=false[a]")
     shown = "[v]"
     if burn_captions:
         size = Image.open(folder / moments[0]["frame"]).size if moments else (0, 0)
@@ -148,8 +161,8 @@ def build(video: Path, folder: Path, out: Path, burn_captions: bool = True) -> P
             shown = f"[c{i}]"
     command = [
         "ffmpeg", "-nostdin", "-v", "error", *inputs, "-filter_complex", ";".join(chains),
-        "-map", shown, "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
-        "-c:a", "aac", "-movflags", "+faststart", "-y", str(out),
+        "-map", shown, "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+        "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-y", str(out),
     ]  # fmt: skip
     subprocess.run(command, check=True)
     return out
