@@ -1,0 +1,372 @@
+{
+ "gu-IN": [
+  {
+   "pause_at": 6.592,
+   "decider": "clef",
+   "kind": "Grid of four line charts",
+   "narration": "આ ચાર લાઇન ચાર્ટ્સનું ગ્રિડ છે. X-axis 'Years' છે અને Y-axis 'Percent change in caseload' છે. 'Caseload: WE' માં એક લાઇન સતત ઉપર જાય છે. 'Caseload: SS' માં એક લાઇન 0% થી નીચે ઝડપથી ઘટે છે.",
+   "checked": [
+    {
+     "text": "આ ચાર લાઇન ચાર્ટ્સનું ગ્રિડ છે.",
+     "probability": 0.921
+    },
+    {
+     "text": "X-axis 'Years' છે અને Y-axis 'Percent change in caseload' છે.",
+     "probability": 0.945
+    },
+    {
+     "text": "'Caseload: WE' માં એક લાઇન સતત ઉપર જાય છે.",
+     "probability": 0.752
+    },
+    {
+     "text": "'Caseload: SS' માં એક લાઇન 0% થી નીચે ઝડપથી ઘટે છે.",
+     "probability": 0.903
+    },
+    {
+     "text": "'Caseload: NC' માં એક લાઇન વર્ષ 2 પર સૌથી વધુ છે.",
+     "probability": 0.116
+    }
+   ]
+  },
+  {
+   "pause_at": 43.75999999999999,
+   "decider": "clef",
+   "kind": "scatter plot",
+   "narration": "આ એક સ્કેટર પ્લોટ છે જેનું શીર્ષક Education and Exports of Office Machines છે. X-axis Years of schooling, 2005 છે અને Y-axis Revealed comparative advantage in office machines, 2006-08 છે. અહીં દેશો દર્શાવતા ઘણા બ્લુ ડોટ્સ છે અને એક બ્લેક લાઇન ઉપરની તરફ જાય છે. China લેબલ એક ચોક્કસ ડોટ તરફ નિર્દેશ કરે છે.",
+   "checked": [
+    {
+     "text": "આ એક સ્કેટર પ્લોટ છે જેનું શીર્ષક Education and Exports of Office Machines છે.",
+     "probability": 0.966
+    },
+    {
+     "text": "X-axis Years of schooling, 2005 છે અને Y-axis Revealed comparative advantage in office machines, 2006-08 છે.",
+     "probability": 0.97
+    },
+    {
+     "text": "અહીં દેશો દર્શાવતા ઘણા બ્લુ ડોટ્સ છે અને એક બ્લેક લાઇન ઉપરની તરફ જાય છે.",
+     "probability": 0.933
+    },
+    {
+     "text": "China લેબલ એક ચોક્કસ ડોટ તરફ નિર્દેશ કરે છે.",
+     "probability": 0.953
+    }
+   ]
+  }
+ ],
+ "kn-IN": [
+  {
+   "pause_at": 6.592,
+   "decider": "clef",
+   "kind": "four line charts",
+   "narration": "ಇದು ನಾಲ್ಕು ಲೈನ್ ಚಾರ್ಟ್‌ಗಳ ಗುಂಪಾಗಿದೆ. X-ಅಕ್ಷವು Years ಅನ್ನು ಮತ್ತು Y-ಅಕ್ಷವು Percent change in caseload ಅನ್ನು ತೋರಿಸುತ್ತದೆ. Caseload AO ಮತ್ತು WE ಚಾರ್ಟ್‌ಗಳಲ್ಲಿ ಲೈನ್‌ಗಳು ಸ್ಥಿರವಾಗಿ ಏರುತ್ತವೆ. Caseload NC ನಲ್ಲಿ ಲೈನ್ ವರ್ಷ 2 ರಲ್ಲಿ ಕುಸಿಯುತ್ತದೆ ಮತ್ತು Caseload SS ನಲ್ಲಿ ವರ್ಷ 3 ರಲ್ಲಿ ಕುಸಿಯುತ್ತದೆ.",
+   "checked": [
+    {
+     "text": "ಇದು ನಾಲ್ಕು ಲೈನ್ ಚಾರ್ಟ್‌ಗಳ ಗುಂಪಾಗಿದೆ.",
+     "probability": 0.942
+    },
+    {
+     "text": "X-ಅಕ್ಷವು Years ಅನ್ನು ಮತ್ತು Y-ಅಕ್ಷವು Percent change in caseload ಅನ್ನು ತೋರಿಸುತ್ತದೆ.",
+     "probability": 0.951
+    },
+    {
+     "text": "Caseload AO ಮತ್ತು WE ಚಾರ್ಟ್‌ಗಳಲ್ಲಿ ಲೈನ್‌ಗಳು ಸ್ಥಿರವಾಗಿ ಏರುತ್ತವೆ.",
+     "probability": 0.825
+    },
+    {
+     "text": "Caseload NC ನಲ್ಲಿ ಲೈನ್ ವರ್ಷ 2 ರಲ್ಲಿ ಕುಸಿಯುತ್ತದೆ ಮತ್ತು Caseload SS ನಲ್ಲಿ ವರ್ಷ 3 ರಲ್ಲಿ ಕುಸಿಯುತ್ತದೆ.",
+     "probability": 0.698
+    }
+   ]
+  },
+  {
+   "pause_at": 43.75999999999999,
+   "decider": "clef",
+   "kind": "scatter plot",
+   "narration": "ಇದು Education and Exports of Office Machines ಎಂಬ ಶೀರ್ಷಿಕೆಯ ಸ್ಕ್ಯಾಟರ್ ಪ್ಲಾಟ್ ಆಗಿದೆ. X-ಅಕ್ಷವು Years of schooling, 2005 ಅನ್ನು ಮತ್ತು Y-ಅಕ್ಷವು Revealed comparative advantage in office machines, 2006-08 ಅನ್ನು ತೋರಿಸುತ್ತದೆ. ಇಲ್ಲಿ ದೇಶಗಳ ಕೋಡ್‌ಗಳೊಂದಿಗೆ ಅನೇಕ ಡೇಟಾ ಪಾಯಿಂಟ್‌ಗಳಿದ್ದು, ಒಂದು ಲೈನ್ China ಎಂಬ ಲೇಬಲ್‌ಗೆ ಪಾಯಿಂಟ್ ಮಾಡಿದೆ. ಒಂದು ರಿಗ್ರೆಷನ್ ಲೈನ್ ಎಡದಿಂದ ಬಲಕ್ಕೆ ಮೇಲ್ಮುಖವಾಗಿ ಚಲಿಸುತ್ತಿದೆ.",
+   "checked": [
+    {
+     "text": "ಇದು Education and Exports of Office Machines ಎಂಬ ಶೀರ್ಷಿಕೆಯ ಸ್ಕ್ಯಾಟರ್ ಪ್ಲಾಟ್ ಆಗಿದೆ.",
+     "probability": 0.966
+    },
+    {
+     "text": "X-ಅಕ್ಷವು Years of schooling, 2005 ಅನ್ನು ಮತ್ತು Y-ಅಕ್ಷವು Revealed comparative advantage in office machines, 2006-08 ಅನ್ನು ತೋರಿಸುತ್ತದೆ.",
+     "probability": 0.973
+    },
+    {
+     "text": "ಇಲ್ಲಿ ದೇಶಗಳ ಕೋಡ್‌ಗಳೊಂದಿಗೆ ಅನೇಕ ಡೇಟಾ ಪಾಯಿಂಟ್‌ಗಳಿದ್ದು, ಒಂದು ಲೈನ್ China ಎಂಬ ಲೇಬಲ್‌ಗೆ ಪಾಯಿಂಟ್ ಮಾಡಿದೆ.",
+     "probability": 0.947
+    },
+    {
+     "text": "ಒಂದು ರಿಗ್ರೆಷನ್ ಲೈನ್ ಎಡದಿಂದ ಬಲಕ್ಕೆ ಮೇಲ್ಮುಖವಾಗಿ ಚಲಿಸುತ್ತಿದೆ.",
+     "probability": 0.965
+    }
+   ]
+  }
+ ],
+ "ml-IN": [
+  {
+   "pause_at": 6.592,
+   "decider": "clef",
+   "kind": "set of four line charts",
+   "narration": "ഇത് നാല് ലൈൻ ചാർട്ടുകളുടെ ഒരു കൂട്ടമാണ്. X-അക്ഷം Years-ഉം Y-അക്ഷം Percent change in caseload-ഉം കാണിക്കുന്നു. Caseload AO, WE എന്നിവയിൽ ഒരു ലൈൻ ക്രമമായി ഉയരുന്നു.",
+   "checked": [
+    {
+     "text": "ഇത് നാല് ലൈൻ ചാർട്ടുകളുടെ ഒരു കൂട്ടമാണ്.",
+     "probability": 0.943
+    },
+    {
+     "text": "X-അക്ഷം Years-ഉം Y-അക്ഷം Percent change in caseload-ഉം കാണിക്കുന്നു.",
+     "probability": 0.953
+    },
+    {
+     "text": "Caseload AO, WE എന്നിവയിൽ ഒരു ലൈൻ ക്രമമായി ഉയരുന്നു.",
+     "probability": 0.835
+    },
+    {
+     "text": "Caseload NC-യിൽ ഒരു ലൈൻ രണ്ടാം വർഷത്തിൽ ഉയരുകയും പിന്നീട് താഴുകയും ചെയ്യുന്നു.",
+     "probability": 0.417
+    },
+    {
+     "text": "Caseload SS-ൽ ഒരു ലൈൻ വലിയ തോതിൽ താഴുകയും പിന്നീട് ഉയരുകയും ചെയ്യുന്നു.",
+     "probability": 0.148
+    }
+   ]
+  },
+  {
+   "pause_at": 43.75999999999999,
+   "decider": "clef",
+   "kind": "scatter plot",
+   "narration": "ഇതൊരു സ്കാറ്റർ പ്ലോട്ടാണ്. X-അക്ഷം Years of schooling, 2005-ഉം Y-അക്ഷം Revealed comparative advantage in office machines, 2006-08-ഉം കാണിക്കുന്നു. ഇതിൽ ഇടത്തുനിന്ന് വലത്തോട്ട് മുകളിലേക്ക് ഉയരുന്ന ഒരു ട്രെൻഡ് ലൈൻ ഉണ്ട്. രാജ്യങ്ങളെ സൂചിപ്പിക്കുന്ന നിരവധി പോയിന്റുകൾ ചിതറിക്കിടക്കുന്നു, അതിൽ China പ്രത്യേകം ലേബൽ ചെയ്തിട്ടുണ്ട്.",
+   "checked": [
+    {
+     "text": "ഇതൊരു സ്കാറ്റർ പ്ലോട്ടാണ്.",
+     "probability": 0.967
+    },
+    {
+     "text": "X-അക്ഷം Years of schooling, 2005-ഉം Y-അക്ഷം Revealed comparative advantage in office machines, 2006-08-ഉം കാണിക്കുന്നു.",
+     "probability": 0.976
+    },
+    {
+     "text": "ഇതിൽ ഇടത്തുനിന്ന് വലത്തോട്ട് മുകളിലേക്ക് ഉയരുന്ന ഒരു ട്രെൻഡ് ലൈൻ ഉണ്ട്.",
+     "probability": 0.963
+    },
+    {
+     "text": "രാജ്യങ്ങളെ സൂചിപ്പിക്കുന്ന നിരവധി പോയിന്റുകൾ ചിതറിക്കിടക്കുന്നു, അതിൽ China പ്രത്യേകം ലേബൽ ചെയ്തിട്ടുണ്ട്.",
+     "probability": 0.962
+    }
+   ]
+  }
+ ],
+ "mr-IN": [
+  {
+   "pause_at": 6.592,
+   "decider": "clef",
+   "kind": "four line charts",
+   "narration": "येथे चार लाइन चार्ट्स आहेत. X-अक्ष Years दर्शवतो आणि Y-अक्ष Percent change in caseload दर्शवतो. Caseload: AO आणि Caseload: WE मध्ये एक रेषा सातत्याने वर जाते.",
+   "checked": [
+    {
+     "text": "येथे चार लाइन चार्ट्स आहेत.",
+     "probability": 0.93
+    },
+    {
+     "text": "X-अक्ष Years दर्शवतो आणि Y-अक्ष Percent change in caseload दर्शवतो.",
+     "probability": 0.938
+    },
+    {
+     "text": "Caseload: AO आणि Caseload: WE मध्ये एक रेषा सातत्याने वर जाते.",
+     "probability": 0.773
+    },
+    {
+     "text": "Caseload: NC मध्ये एक रेषा वर्ष २ ला सर्वोच्च बिंदूवर पोहोचते, तर Caseload: SS मध्ये एक रेषा वर्ष ३ ला सर्वात खाली येते.",
+     "probability": 0.133
+    }
+   ]
+  },
+  {
+   "pause_at": 43.75999999999999,
+   "decider": "clef",
+   "kind": "scatter plot",
+   "narration": "हा एक स्कॅटर प्लॉट आहे. X-अक्ष Years of schooling, 2005 आणि Y-अक्ष Revealed comparative advantage in office machines, 2006-08 दर्शवतो. एक रिग्रेशन लाईन डावीकडून उजवीकडे वर जाते. CRI हा सर्वात वरचा बिंदू आहे आणि SDN हा सर्वात खालचा बिंदू आहे. एक लेबल China च्या डेटा पॉइंटकडे निर्देश करते.",
+   "checked": [
+    {
+     "text": "हा एक स्कॅटर प्लॉट आहे.",
+     "probability": 0.946
+    },
+    {
+     "text": "X-अक्ष Years of schooling, 2005 आणि Y-अक्ष Revealed comparative advantage in office machines, 2006-08 दर्शवतो.",
+     "probability": 0.96
+    },
+    {
+     "text": "एक रिग्रेशन लाईन डावीकडून उजवीकडे वर जाते.",
+     "probability": 0.941
+    },
+    {
+     "text": "CRI हा सर्वात वरचा बिंदू आहे आणि SDN हा सर्वात खालचा बिंदू आहे.",
+     "probability": 0.898
+    },
+    {
+     "text": "एक लेबल China च्या डेटा पॉइंटकडे निर्देश करते.",
+     "probability": 0.922
+    }
+   ]
+  }
+ ],
+ "od-IN": [
+  {
+   "pause_at": 6.592,
+   "decider": "clef",
+   "kind": "grid of line charts",
+   "narration": "ଏହା ଚାରୋଟି ଲାଇନ୍ ଚାର୍ଟର ଏକ ଗ୍ରିଡ୍ ଅଟେ। X-axis ରେ Years ଏବଂ Y-axis ରେ Percent change in caseload ଦର୍ଶାଯାଇଛି। Caseload WE ରେ ଏକ ଲାଇନ୍ ଧୀରେ ଧୀରେ ଉପରକୁ ଯାଉଛି। Caseload SS ରେ ଏକ ଲାଇନ୍ ଶୂନ୍ୟରୁ ବହୁତ ତଳକୁ ଯାଉଛି। Caseload AO ଏବଂ NC ରେ ଲାଇନ୍ ଗୁଡିକ ଅଧିକ ସ୍ଥିର ଅଟନ୍ତି।",
+   "checked": [
+    {
+     "text": "ଏହା ଚାରୋଟି ଲାଇନ୍ ଚାର୍ଟର ଏକ ଗ୍ରିଡ୍ ଅଟେ।",
+     "probability": 0.941
+    },
+    {
+     "text": "X-axis ରେ Years ଏବଂ Y-axis ରେ Percent change in caseload ଦର୍ଶାଯାଇଛି।",
+     "probability": 0.955
+    },
+    {
+     "text": "Caseload WE ରେ ଏକ ଲାଇନ୍ ଧୀରେ ଧୀରେ ଉପରକୁ ଯାଉଛି।",
+     "probability": 0.739
+    },
+    {
+     "text": "Caseload SS ରେ ଏକ ଲାଇନ୍ ଶୂନ୍ୟରୁ ବହୁତ ତଳକୁ ଯାଉଛି।",
+     "probability": 0.919
+    },
+    {
+     "text": "Caseload AO ଏବଂ NC ରେ ଲାଇନ୍ ଗୁଡିକ ଅଧିକ ସ୍ଥିର ଅଟନ୍ତି।",
+     "probability": 0.676
+    }
+   ]
+  },
+  {
+   "pause_at": 43.75999999999999,
+   "decider": "clef",
+   "kind": "scatter plot",
+   "narration": "ଏହା ଏକ ସ୍କାଟର ପ୍ଲଟ୍, ଯାହାର ଶୀର୍ଷକ ହେଉଛି Education and Exports of Office Machines। X-axis ରେ Years of schooling, 2005 ଏବଂ Y-axis ରେ Revealed comparative advantage in office machines, 2006-08 ଦର୍ଶାଯାଇଛି। ଏଥିରେ ଅନେକ ନୀଳ ରଙ୍ଗର ବିନ୍ଦୁ ଅଛି ଏବଂ ଏକ କଳା ରେଖା ବାମରୁ ଡାହାଣକୁ ଉପରକୁ ଯାଉଛି। China ଲେବଲଟି ଏକ ନିର୍ଦ୍ଦିଷ୍ଟ ବିନ୍ଦୁକୁ ସୂଚିତ କରୁଛି।",
+   "checked": [
+    {
+     "text": "ଏହା ଏକ ସ୍କାଟର ପ୍ଲଟ୍, ଯାହାର ଶୀର୍ଷକ ହେଉଛି Education and Exports of Office Machines।",
+     "probability": 0.968
+    },
+    {
+     "text": "X-axis ରେ Years of schooling, 2005 ଏବଂ Y-axis ରେ Revealed comparative advantage in office machines, 2006-08 ଦର୍ଶାଯାଇଛି।",
+     "probability": 0.972
+    },
+    {
+     "text": "ଏଥିରେ ଅନେକ ନୀଳ ରଙ୍ଗର ବିନ୍ଦୁ ଅଛି ଏବଂ ଏକ କଳା ରେଖା ବାମରୁ ଡାହାଣକୁ ଉପରକୁ ଯାଉଛି।",
+     "probability": 0.964
+    },
+    {
+     "text": "China ଲେବଲଟି ଏକ ନିର୍ଦ୍ଦିଷ୍ଟ ବିନ୍ଦୁକୁ ସୂଚିତ କରୁଛି।",
+     "probability": 0.915
+    }
+   ]
+  }
+ ],
+ "pa-IN": [
+  {
+   "pause_at": 6.592,
+   "decider": "clef",
+   "kind": "four line charts",
+   "narration": "ਇਹ ਚਾਰ ਲਾਈਨ ਚਾਰਟਾਂ ਦਾ ਇੱਕ ਸਮੂਹ ਹੈ। X-axis ਸਾਲ ਦਿਖਾਉਂਦਾ ਹੈ ਅਤੇ y-axis caseload ਵਿੱਚ ਪ੍ਰਤੀਸ਼ਤ ਤਬਦੀਲੀ ਦਿਖਾਉਂਦਾ ਹੈ। AO ਅਤੇ WE ਵਿੱਚ, ਇੱਕ ਲਾਈਨ ਲਗਾਤਾਰ ਉੱਪਰ ਵੱਲ ਜਾਂਦੀ ਹੈ।",
+   "checked": [
+    {
+     "text": "ਇਹ ਚਾਰ ਲਾਈਨ ਚਾਰਟਾਂ ਦਾ ਇੱਕ ਸਮੂਹ ਹੈ।",
+     "probability": 0.92
+    },
+    {
+     "text": "X-axis ਸਾਲ ਦਿਖਾਉਂਦਾ ਹੈ ਅਤੇ y-axis caseload ਵਿੱਚ ਪ੍ਰਤੀਸ਼ਤ ਤਬਦੀਲੀ ਦਿਖਾਉਂਦਾ ਹੈ।",
+     "probability": 0.93
+    },
+    {
+     "text": "AO ਅਤੇ WE ਵਿੱਚ, ਇੱਕ ਲਾਈਨ ਲਗਾਤਾਰ ਉੱਪਰ ਵੱਲ ਜਾਂਦੀ ਹੈ।",
+     "probability": 0.732
+    },
+    {
+     "text": "NC ਵਿੱਚ ਲਾਈਨ ਉਤਾਰ-ਚੜ੍ਹਾਅ ਦਿਖਾਉਂਦੀ ਹੈ, ਅਤੇ SS ਵਿੱਚ ਇੱਕ ਲਾਈਨ ਕਾਫੀ ਹੇਠਾਂ ਡਿੱਗ ਕੇ ਫਿਰ ਉੱਪਰ ਜਾਂਦੀ ਹੈ।",
+     "probability": 0.389
+    }
+   ]
+  },
+  {
+   "pause_at": 43.75999999999999,
+   "decider": "clef",
+   "kind": "scatter plot",
+   "narration": "ਇਹ ਇੱਕ scatter plot ਹੈ ਜਿਸਦਾ ਸਿਰਲੇਖ Education and Exports of Office Machines ਹੈ। X-axis Years of schooling, 2005 ਦਿਖਾਉਂਦਾ ਹੈ ਅਤੇ y-axis Revealed comparative advantage in office machines, 2006-08 ਦਿਖਾਉਂਦਾ ਹੈ। ਇੱਕ regression line ਖੱਬੇ ਤੋਂ ਸੱਜੇ ਵੱਲ ਉੱਪਰ ਵੱਲ ਜਾਂਦੀ ਹੈ। ਕਈ ਦੇਸ਼ਾਂ ਦੇ ਕੋਡ ਬਿੰਦੂਆਂ ਵਜੋਂ ਦਿਖਾਏ ਗਏ ਹਨ, ਜਿਨ੍ਹਾਂ ਵਿੱਚੋਂ ਇੱਕ ਤੀਰ China ਵੱਲ ਇਸ਼ਾਰਾ ਕਰ ਰਿਹਾ ਹੈ। CRI ਅਤੇ IRL ਸਭ ਤੋਂ ਉੱਪਰ ਹਨ, ਜਦੋਂ ਕਿ SDN ਸਭ ਤੋਂ ਹੇਠਾਂ ਹੈ।",
+   "checked": [
+    {
+     "text": "ਇਹ ਇੱਕ scatter plot ਹੈ ਜਿਸਦਾ ਸਿਰਲੇਖ Education and Exports of Office Machines ਹੈ।",
+     "probability": 0.966
+    },
+    {
+     "text": "X-axis Years of schooling, 2005 ਦਿਖਾਉਂਦਾ ਹੈ ਅਤੇ y-axis Revealed comparative advantage in office machines, 2006-08 ਦਿਖਾਉਂਦਾ ਹੈ।",
+     "probability": 0.969
+    },
+    {
+     "text": "ਇੱਕ regression line ਖੱਬੇ ਤੋਂ ਸੱਜੇ ਵੱਲ ਉੱਪਰ ਵੱਲ ਜਾਂਦੀ ਹੈ।",
+     "probability": 0.953
+    },
+    {
+     "text": "ਕਈ ਦੇਸ਼ਾਂ ਦੇ ਕੋਡ ਬਿੰਦੂਆਂ ਵਜੋਂ ਦਿਖਾਏ ਗਏ ਹਨ, ਜਿਨ੍ਹਾਂ ਵਿੱਚੋਂ ਇੱਕ ਤੀਰ China ਵੱਲ ਇਸ਼ਾਰਾ ਕਰ ਰਿਹਾ ਹੈ।",
+     "probability": 0.908
+    },
+    {
+     "text": "CRI ਅਤੇ IRL ਸਭ ਤੋਂ ਉੱਪਰ ਹਨ, ਜਦੋਂ ਕਿ SDN ਸਭ ਤੋਂ ਹੇਠਾਂ ਹੈ।",
+     "probability": 0.85
+    }
+   ]
+  }
+ ],
+ "te-IN": [
+  {
+   "pause_at": 6.592,
+   "decider": "clef",
+   "kind": "set of line charts",
+   "narration": "ఇది Figure 1A అనే నాలుగు లైన్ చార్ట్‌ల సమూహం. X-అక్షం 0 నుండి 5 సంవత్సరాలను, Y-అక్షం caseload లోని శాతం మార్పును చూపుతుంది. Caseload AO మరియు NC లలో లైన్లు దాదాపు స్థిరంగా ఉన్నాయి లేదా స్వల్పంగా మారుతున్నాయి. Caseload WE లో లైన్లు సాధారణంగా పెరుగుతున్నాయి, కానీ Caseload SS లో ఒక లైన్ గణనీయంగా తగ్గుతోంది.",
+   "checked": [
+    {
+     "text": "ఇది Figure 1A అనే నాలుగు లైన్ చార్ట్‌ల సమూహం.",
+     "probability": 0.956
+    },
+    {
+     "text": "X-అక్షం 0 నుండి 5 సంవత్సరాలను, Y-అక్షం caseload లోని శాతం మార్పును చూపుతుంది.",
+     "probability": 0.967
+    },
+    {
+     "text": "Caseload AO మరియు NC లలో లైన్లు దాదాపు స్థిరంగా ఉన్నాయి లేదా స్వల్పంగా మారుతున్నాయి.",
+     "probability": 0.655
+    },
+    {
+     "text": "Caseload WE లో లైన్లు సాధారణంగా పెరుగుతున్నాయి, కానీ Caseload SS లో ఒక లైన్ గణనీయంగా తగ్గుతోంది.",
+     "probability": 0.958
+    }
+   ]
+  },
+  {
+   "pause_at": 43.75999999999999,
+   "decider": "clef",
+   "kind": "scatter plot",
+   "narration": "ఇది Education and Exports of Office Machines అనే టైటిల్‌తో ఉన్న స్కాటర్ ప్లాట్. X-అక్షం Years of schooling, 2005 ను మరియు Y-అక్షం Revealed comparative advantage in office machines, 2006-08 ను చూపుతుంది. గ్రాఫ్‌లో అనేక డేటా పాయింట్లు ఉన్నాయి మరియు ఒక రిగ్రెషన్ లైన్ ఎడమ నుండి కుడికి పైకి పెరుగుతూ ఉంది. China అనే లేబుల్ ఒక బాణం గుర్తుతో ఒక డేటా పాయింట్‌ను సూచిస్తోంది.",
+   "checked": [
+    {
+     "text": "ఇది Education and Exports of Office Machines అనే టైటిల్‌తో ఉన్న స్కాటర్ ప్లాట్.",
+     "probability": 0.968
+    },
+    {
+     "text": "X-అక్షం Years of schooling, 2005 ను మరియు Y-అక్షం Revealed comparative advantage in office machines, 2006-08 ను చూపుతుంది.",
+     "probability": 0.973
+    },
+    {
+     "text": "గ్రాఫ్‌లో అనేక డేటా పాయింట్లు ఉన్నాయి మరియు ఒక రిగ్రెషన్ లైన్ ఎడమ నుండి కుడికి పైకి పెరుగుతూ ఉంది.",
+     "probability": 0.969
+    },
+    {
+     "text": "China అనే లేబుల్ ఒక బాణం గుర్తుతో ఒక డేటా పాయింట్‌ను సూచిస్తోంది.",
+     "probability": 0.956
+    }
+   ]
+  }
+ ]
+}

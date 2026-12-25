@@ -23,7 +23,7 @@ Built for the Sarvam Year-End Hackathon (25–30 December 2026).
 
 The student can then ask a question aloud. Saaras hears it, Gemma 4 looks at the graph again and Bulbul speaks the answer.
 
-It can describe in 11 languages: Bengali, English, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu. So far we have run it in Hindi, Tamil and Bengali.
+It can describe in 11 languages: Bengali, English, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu. We have run all ten Indian languages on the demo clip. For Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi and Telugu, we also transcribed the spoken audio back with Saaras and it matched the text closely. No native speakers have checked them yet. The text of seven of these runs is in `bench/results-languages.json`.
 
 ## Status
 
@@ -40,7 +40,7 @@ Day 1. The pipeline, the narrated video, the web app and spoken questions all wo
 
 **Known limits**
 
-- Dense charts are still hard. On a chart with four small panels, Drishya said one line rose "continuously" when it dips slightly in year 3. In a Bengali run it said a line starts at 0% when it starts near 4%.
+- Dense charts are still hard. On a chart with four small panels, Drishya said one line rose "continuously" when it dips slightly in year 3. In a Bengali run it said a line starts at 0% when it starts near 4%. In a Kannada run it said a line falls in year 3 when it rises. The sentence check missed all three. The simpler scatter plot was described correctly in every language.
 - Themis runs on a free shared GPU with a small daily limit. When that runs out, Clef takes over for the rest of the run. Clef made every decision in the Hindi demo.
 
 ## Results so far
