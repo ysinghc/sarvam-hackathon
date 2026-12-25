@@ -9,12 +9,13 @@ import tempfile
 import threading
 import time
 import uuid
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, Form, HTTPException, UploadFile
+from fastapi import FastAPI, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from PIL import Image
@@ -40,6 +41,7 @@ DAILY = {
     "lectures": int(os.environ.get("DRISHYA_LECTURES_PER_DAY", 40)),
     "questions": int(os.environ.get("DRISHYA_QUESTIONS_PER_DAY", 400)),
 }
+SHARE = 5  # one visitor may use a fifth of each
 
 
 @dataclass
@@ -94,7 +96,7 @@ app = FastAPI(title="Drishya", docs_url=None, redoc_url=None)
 app.add_middleware(BodyLimit)
 lectures: dict[str, Lecture] = {}
 workers = ThreadPoolExecutor(2)
-used = {"day": "", "lectures": 0, "questions": 0}
+used = Counter()
 lock = threading.Lock()
 (WORK / "chime.wav").write_bytes(chime())
 
@@ -107,14 +109,23 @@ for info in sorted(SAMPLES.glob("*/sample.json")):
 samples = list(lectures)
 
 
-def spend(kind: str) -> None:
+def visitor(request: Request) -> str:
+    """The address the host's proxy saw. A visitor can invent the entries before the last one."""
+    forwarded = request.headers.get("x-forwarded-for", "")
+    return forwarded.split(",")[-1].strip() or (request.client.host if request.client else "")
+
+
+def spend(kind: str, who: str) -> list[tuple]:
+    """Count one use for today, for everyone and for this visitor. Returns the counts, so they can be given back."""
+    today = time.strftime("%Y-%m-%d")
+    everyone, one = (today, kind), (today, kind, who)
     with lock:
-        today = time.strftime("%Y-%m-%d")
-        if used["day"] != today:
-            used.update(day=today, lectures=0, questions=0)
-        if used[kind] >= DAILY[kind]:
+        if used[everyone] >= DAILY[kind]:
             raise HTTPException(429, f"Today's limit for new {kind} is used up. The samples still work.")
-        used[kind] += 1
+        if used[one] >= max(1, DAILY[kind] // SHARE):
+            raise HTTPException(429, f"That is today's limit of {kind} for one person. The samples still work.")
+        used.update([everyone, one])
+    return [everyone, one]
 
 
 def find(lecture_id: str) -> Lecture:
@@ -145,7 +156,7 @@ def keep_clean() -> None:
 threading.Thread(target=keep_clean, daemon=True).start()
 
 
-def work(lecture: Lecture, upload: Path) -> None:
+def work(lecture: Lecture, upload: Path, spent: list[tuple]) -> None:
     def step(text: str) -> None:
         lecture.step = text
 
@@ -160,7 +171,7 @@ def work(lecture: Lecture, upload: Path) -> None:
             lecture.status, lecture.step = "failed", "This file could not be read as a video with sound."
             shutil.rmtree(lecture.folder, ignore_errors=True)
             with lock:
-                used["lectures"] = max(0, used["lectures"] - 1)  # nothing was spent on it
+                used.subtract(spent)  # it cost nothing
             return
         upload.unlink()
         sarvam = Sarvam()
@@ -183,17 +194,17 @@ def start() -> dict:
 
 
 @app.post("/api/lectures")
-def add_lecture(video: UploadFile, language: str = Form()) -> dict:
+def add_lecture(request: Request, video: UploadFile, language: str = Form()) -> dict:
     if language not in LANGUAGES:
         raise HTTPException(422, "Choose one of the listed languages.")
-    spend("lectures")
+    spent = spend("lectures", visitor(request))
     lecture = Lecture(uuid.uuid4().hex, WORK / uuid.uuid4().hex, language, Path(video.filename or "Your video").stem)
     lecture.folder.mkdir()
     upload = lecture.folder / "upload"
     with upload.open("wb") as out:
         shutil.copyfileobj(video.file, out)
     lectures[lecture.id] = lecture
-    workers.submit(work, lecture, upload)
+    workers.submit(work, lecture, upload, spent)
     return lecture.public()
 
 
@@ -221,7 +232,7 @@ def get_chime() -> FileResponse:
 
 
 @app.post("/api/lectures/{lecture_id}/moments/{index}/questions")
-def ask(lecture_id: str, index: int, audio: UploadFile) -> dict:
+def ask(request: Request, lecture_id: str, index: int, audio: UploadFile) -> dict:
     lecture = find(lecture_id)
     if not 0 <= index < len(lecture.moments):
         raise HTTPException(404, "There is no such graph.")
@@ -230,7 +241,7 @@ def ask(lecture_id: str, index: int, audio: UploadFile) -> dict:
     done = subprocess.run(convert, input=recording, capture_output=True, timeout=30)
     if done.returncode or len(done.stdout) < 8000:
         raise HTTPException(422, "I could not hear a question. Please try again.")
-    spend("questions")
+    spend("questions", visitor(request))
     sarvam, moment = Sarvam(), lecture.moments[index]
     question = sarvam.transcribe(done.stdout)["transcript"].strip()
     if not question:

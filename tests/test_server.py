@@ -1,3 +1,4 @@
+import pytest
 from fastapi.testclient import TestClient
 
 from drishya import server
@@ -38,3 +39,13 @@ def test_large_uploads_are_cut_off(monkeypatch):
     monkeypatch.setitem(server.DAILY, "lectures", 0)  # without the limit, the reply would be 429
     reply = client.post("/api/lectures", files={"video": ("a.mp4", b"x" * 50_000)}, data={"language": "hi-IN"})
     assert reply.status_code == 413
+
+
+def test_one_visitor_cannot_use_everything(monkeypatch):
+    monkeypatch.setattr(server, "used", server.Counter())
+    monkeypatch.setitem(server.DAILY, "questions", 10)
+    for _ in range(2):
+        server.spend("questions", "a")
+    with pytest.raises(server.HTTPException, match="one person"):
+        server.spend("questions", "a")
+    server.spend("questions", "b")
