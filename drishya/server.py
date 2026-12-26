@@ -301,7 +301,15 @@ def ask(request: Request, lecture_id: str, index: int, audio: UploadFile) -> dic
     wav, sarvam = recorded(request, audio), Sarvam()
     question = heard(sarvam, wav)
     frame = Image.open(lecture.folder / moment["frame"])
-    text = answer(sarvam, frame, lecture.language, question, moment["facts"], moment["said"])
+    text = answer(
+        sarvam,
+        frame,
+        lecture.language,
+        question,
+        moment["facts"],
+        moment["said"],
+        readings=moment.get("readings"),
+    )
     return {"question": question, "answer": text, "audio": speak_answer(sarvam, text, lecture.language)}
 
 

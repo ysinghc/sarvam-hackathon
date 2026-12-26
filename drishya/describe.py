@@ -4,7 +4,7 @@ import json
 import logging
 import re
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import httpx
 from PIL import Image
@@ -92,11 +92,16 @@ If it is a different graph, describe it in full.
 QUESTION = """A blind student paused the lecture at this visual and asked a question aloud.
 
 What was already read from the visual: {facts}
+Close-up readings of each panel, if it has several. Trust these for values: {readings}
 What the teacher said around this moment: <transcript>{transcript}</transcript>
 The student's question: <question>{question}</question>
 
-Look at the image again and answer in {language}, in its own script, in 1 to 3 short spoken sentences.
-If the visual does not show the answer, say so plainly. No markdown."""
+The question was written down by speech recognition, so a name can be spelled by sound or in another script.
+First find the exact label, point, line or bar that the student means. Then judge it from the image, not from memory.
+Answer in {language}, in its own script, in 1 to 3 short spoken sentences. Give a value if you have one, not a range.
+If the visual does not show the answer, say so plainly. No markdown.
+Reply with one JSON object and nothing else:
+{{"found": "the label as printed, and where it is", "compare": "what it is compared with, if anything, and where that is at the same place on the x-axis", "answer": "..."}}"""
 
 
 @dataclass
@@ -104,6 +109,7 @@ class Description:
     kind: str
     facts: list[str]
     narration: str
+    readings: list[dict] = field(default_factory=list)  # one for each panel, if there are several
 
 
 def read_json(text: str) -> dict:
@@ -212,6 +218,7 @@ def describe(
     if not in_own_script(description.narration, language):
         reminder = f"\n\nWrite the narration in the {LANGUAGES[language]} script, not in English letters."
         description = parse(look(sarvam, frame, prompt + reminder, model))
+    description.readings = panels
     return description
 
 
@@ -223,11 +230,16 @@ def answer(
     facts: list[str],
     transcript: str = "",
     model: str = DEFAULT_MODEL,
+    readings: list[dict] | None = None,
 ) -> str:
     prompt = QUESTION.format(
-        facts="; ".join(facts), transcript=transcript, question=question, language=LANGUAGES[language]
+        facts="; ".join(facts),
+        readings=json.dumps(readings, ensure_ascii=False) if readings else "(none)",
+        transcript=transcript,
+        question=question,
+        language=LANGUAGES[language],
     )
-    text = look(sarvam, frame, prompt, model)
+    text = str(look_for_json(sarvam, frame, prompt, model).get("answer") or "").strip()
     if not text:
         raise ValueError("The model returned an empty answer")
     return text

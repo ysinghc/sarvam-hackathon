@@ -190,7 +190,7 @@ def test_captions_follow_the_longer_clock():
 
 
 def test_answer_sends_the_question_and_rejects_silence():
-    replies = ["600 roses", ""]
+    replies = ['{"found": "bar", "answer": "600 roses"}', "", '{"answer": ""}']
 
     def handler(request):
         assert "How many?" in json.loads(request.content)["messages"][1]["content"][0]["text"]

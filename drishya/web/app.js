@@ -60,12 +60,24 @@ function hush() {
   $("caption").hidden = true;
 }
 
+/** Show the sentence being spoken, so the caption does not cover the graph. Timed by length, which is close enough. */
+function captionFor(text) {
+  const sentences = text.split(/(?<=[.!?।])\s+/);
+  $("caption").textContent = sentences[0];
+  voice.ontimeupdate = () => {
+    if (!voice.duration) return;
+    let left = (voice.currentTime / voice.duration) * text.length;
+    const now = sentences.find((sentence) => (left -= sentence.length + 1) < 0) ?? sentences.at(-1);
+    if ($("caption").textContent !== now) $("caption").textContent = now;
+  };
+}
+
 async function narrate(index, text, url) {
   hush();
   const mine = turn;
   player.pause();
   setMode("narrating");
-  $("caption").textContent = text;
+  captionFor(text);
   $("caption").lang = lecture.language;
   $("caption").hidden = false;
   [...$("moments").children].forEach((li, i) => li.classList.toggle("now", i === index));

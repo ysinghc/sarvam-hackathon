@@ -60,7 +60,173 @@
       "question": "Caseload WE आणि Caseload SS यांच्यातील बदलांच्या स्वरूपात कोणता मुख्य फरक आहे?",
       "answer": "Caseload WE मध्ये सर्वात जास्त वाढ आहे, तर Caseload SS मध्ये सर्वात जास्त चढ-उतार आणि नकारात्मक मूल्ये आहेत.",
       "audio": "00-practice.mp3"
-    }
+    },
+    "readings": [
+      {
+        "title": "Caseload: AO",
+        "data": [
+          {
+            "style": "solid black line",
+            "values": {
+              "0": "5%",
+              "1": "5%",
+              "2": "7%",
+              "3": "8%",
+              "4": "8%",
+              "5": "10%"
+            },
+            "trend": "flat from 0 to 1, rises to 2, stays relatively flat from 2 to 4, and rises to 5"
+          },
+          {
+            "style": "upper dotted black line",
+            "values": {
+              "0": "6%",
+              "1": "7%",
+              "2": "10%",
+              "3": "11%",
+              "4": "12%",
+              "5": "13%"
+            },
+            "trend": "rises from 0 to 5"
+          },
+          {
+            "style": "lower dotted black line",
+            "values": {
+              "0": "4%",
+              "1": "4%",
+              "2": "5%",
+              "3": "5%",
+              "4": "6%",
+              "5": "7%"
+            },
+            "trend": "rises from 0 to 5"
+          }
+        ]
+      },
+      {
+        "title": "Caseload: NC",
+        "data": [
+          {
+            "style": "solid thick black line",
+            "values": {
+              "0": "4%",
+              "1": "6%",
+              "2": "5%",
+              "3": "3%",
+              "4": "5%",
+              "5": "5%"
+            },
+            "trend": "rises from 0 to 1, falls from 1 to 3, and rises from 3 to 5"
+          },
+          {
+            "style": "upper dotted line",
+            "values": {
+              "0": "5%",
+              "1": "10%",
+              "2": "10%",
+              "3": "9%",
+              "4": "11%",
+              "5": "12%"
+            },
+            "trend": "rises from 0 to 1, stays relatively flat with a slight dip at 3, and rises from 3 to 5"
+          },
+          {
+            "style": "lower dotted line",
+            "values": {
+              "0": "2%",
+              "1": "2%",
+              "2": "1%",
+              "3": "-2%",
+              "4": "-1%",
+              "5": "-1%"
+            },
+            "trend": "stays flat from 0 to 1, falls from 1 to 3, and rises slightly from 3 to 5"
+          }
+        ]
+      },
+      {
+        "title": "Caseload: WE",
+        "data": [
+          {
+            "style": "solid black line",
+            "values": {
+              "0": "4%",
+              "1": "4%",
+              "2": "6%",
+              "3": "9%",
+              "4": "9%",
+              "5": "12%"
+            },
+            "trend": "flat from 0 to 1, rises to 3, flat to 4, and rises to 5"
+          },
+          {
+            "style": "upper dotted line",
+            "values": {
+              "0": "7%",
+              "1": "8%",
+              "2": "9%",
+              "3": "12%",
+              "4": "13%",
+              "5": "17%"
+            },
+            "trend": "rises steadily from 0 to 5"
+          },
+          {
+            "style": "lower dotted line",
+            "values": {
+              "0": "1%",
+              "1": "0%",
+              "2": "3%",
+              "3": "5%",
+              "4": "4%",
+              "5": "6%"
+            },
+            "trend": "falls from 0 to 1, rises to 3, falls to 4, and rises to 5"
+          }
+        ]
+      },
+      {
+        "title": "Caseload: SS",
+        "data": [
+          {
+            "style": "thick solid line",
+            "values": {
+              "0": "0%",
+              "1": "2%",
+              "2": "-2%",
+              "3": "0%",
+              "4": "-6%",
+              "5": "-6%"
+            },
+            "trend": "rises from 0 to 1, falls from 1 to 2, rises from 2 to 3, falls from 3 to 4, and is flat from 4 to 5"
+          },
+          {
+            "style": "upper dotted line",
+            "values": {
+              "0": "5%",
+              "1": "8%",
+              "2": "6%",
+              "3": "6%",
+              "4": "2%",
+              "5": "2%"
+            },
+            "trend": "rises from 0 to 1, falls from 1 to 2, is flat from 2 to 3, falls from 3 to 4, and is flat from 4 to 5"
+          },
+          {
+            "style": "lower dotted line",
+            "values": {
+              "0": "-5%",
+              "1": "-4%",
+              "2": "-12%",
+              "3": "-7%",
+              "4": "-15%",
+              "5": "-15%"
+            },
+            "trend": "rises from 0 to 1, falls from 1 to 2, rises from 2 to 3, falls from 3 to 4, and is flat from 4 to 5"
+          }
+        ]
+      }
+    ]
   },
   {
     "shot": {
@@ -114,6 +280,7 @@
       "question": "या स्कॅटर प्लॉटमधील CRI आणि SDN या देशांच्या बिंदूंच्या सापेक्ष स्थितीतील फरक काय आहे?",
       "answer": "CRI हा सर्वात वरच्या बिंदूंपैकी एक आहे, तर SDN सर्वात खालच्या बिंदूंपैकी एक आहे.",
       "audio": "01-practice.mp3"
-    }
+    },
+    "readings": []
   }
 ]
