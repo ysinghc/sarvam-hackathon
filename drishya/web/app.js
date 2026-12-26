@@ -3,6 +3,8 @@ const player = $("player");
 const lectureBox = $("lecture");
 const voice = new Audio();
 const bell = new Audio("/api/chime");
+const films = [...document.querySelectorAll("#demo video")];
+const stopFilms = (except) => films.forEach((film) => film !== except && film.pause());
 
 let lecture = null; // what the server knows about the open lecture
 let heard = -1; // the last graph whose description was played
@@ -57,6 +59,7 @@ function hush() {
   turn += 1;
   voice.pause();
   bell.pause();
+  stopFilms();
   $("caption").hidden = true;
 }
 
@@ -345,6 +348,18 @@ $("teacher").onclick = hearTeacher;
 $("note").onclick = keys.d;
 $("save").onclick = saveNotes;
 player.onplay = player.onpause = () => setMode(mode);
+player.addEventListener("play", () => stopFilms());
+// Two voices at once are hard to follow, so only one demo or lecture plays at a time.
+for (const film of films) {
+  film.onplay = () => {
+    if (mode === "narrating") {
+      togglePlay(); // this also stops the film
+      film.play();
+    }
+    player.pause();
+    stopFilms(film);
+  };
+}
 $("upload").onsubmit = upload;
 
 const start = await api("/api/start");

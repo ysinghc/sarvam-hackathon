@@ -340,6 +340,7 @@ def write_note(request: Request, lecture_id: str, index: int, audio: UploadFile)
     return {"note": text}
 
 
+app.mount("/demo", StaticFiles(directory=SAMPLES.parent / "demo", check_dir=False), name="demo")
 app.mount("/", StaticFiles(directory=WEB, html=True, check_dir=False), name="web")
 
 

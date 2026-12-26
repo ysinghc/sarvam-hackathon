@@ -8,7 +8,9 @@ Built for the Sarvam Year-End Hackathon (25–30 December 2026).
 
 **[Try it online](https://drishya.lothnic.dev)**: choose a language, press K to play, and press Q after a description to ask about the graph.
 
-**[Watch the demo](demo/charts-hindi.mp4)**: two minutes. A student hears a graph described in Hindi, asks a question about it and answers a practice question. Then you hear all ten languages and the dubbed lecture. The English lecture speech is the teacher's own. Drishya, the student and the narrator are AI voices, and the replies are ones the app gave. Waiting times and one description are shortened.
+**[Watch the demo](https://drishya.lothnic.dev/#demo)**: two minutes. A student hears a graph described in Hindi, asks a question about it and answers a practice question. Then you hear all ten languages and the dubbed lecture. The English lecture speech is the teacher's own. Drishya, the student and the narrator are AI voices, and the replies are ones the app gave. Waiting times and one description are shortened.
+
+The short clips play on the site too: [a question asked on the live site](https://drishya.lothnic.dev/#demo-question), [a practice question](https://drishya.lothnic.dev/#demo-practice) and [one graph in ten languages](https://drishya.lothnic.dev/#demo-languages).
 
 ![The web app, showing a graph, the Hindi description and an answered question](demo/web-app.png)
 

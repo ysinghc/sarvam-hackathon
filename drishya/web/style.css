@@ -91,6 +91,9 @@ video { display: block; width: 100%; height: 100%; }
 #save { margin-top: 1rem; }
 footer { padding: 1.4rem 0 2.5rem; border-top: 3px solid var(--rail); font-size: 1rem; color: var(--dust); }
 footer p { margin: 0 0 .3rem; }
+#demo { margin: 2.5rem 0; padding-top: 1.4rem; border-top: 3px solid var(--rail); }
+#demo video { display: block; width: min(100%, 60rem); aspect-ratio: 16 / 9; margin-top: 1rem; background: var(--board-deep); border-radius: .6rem; }
+.clips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2rem 1.5rem; margin-top: 2.5rem; }
 @media (max-width: 860px) {
   #choose, #lecture { grid-template-columns: minmax(0, 1fr); }
   #upload, #no-upload { margin-top: 2rem; }

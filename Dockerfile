@@ -7,6 +7,7 @@ WORKDIR /app
 COPY pyproject.toml uv.lock README.md ./
 COPY drishya drishya
 COPY samples samples
+COPY demo demo
 RUN uv sync --frozen --no-dev
 USER user
 ENV HOST=0.0.0.0 PORT=7860
