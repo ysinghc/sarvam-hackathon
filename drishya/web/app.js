@@ -349,6 +349,8 @@ $("upload").onsubmit = upload;
 
 const start = await api("/api/start");
 names = start.languages;
+$("upload").hidden = !start.uploads;
+$("no-upload").hidden = start.uploads;
 $("language").replaceChildren(...Object.entries(names).map(([code, name]) => new Option(name, code, code === "hi-IN", code === "hi-IN")));
 $("limit").textContent = `(the first ${start.max_seconds / 60} minutes are used)`;
 // Browsers do not know the name of every Indian language in its own script.

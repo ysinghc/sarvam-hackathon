@@ -6,6 +6,8 @@ Teachers say "as you can see here…" and never say what the graph shows. Drishy
 
 Built for the Sarvam Year-End Hackathon (25–30 December 2026).
 
+**[Try it online](https://drishya-mauve.vercel.app)**: choose a language, press K to play, and press Q after a description to ask about the graph.
+
 **[Watch the demo](demo/charts-hindi.mp4)**: two minutes. A student hears a graph described in Hindi, asks a question about it and answers a practice question. Then you hear all ten languages and the dubbed lecture. The English lecture speech is the teacher's own. Drishya, the student and the narrator are AI voices, and the replies are ones the app gave. Waiting times and one description are shortened.
 
 ![The web app, showing a graph, the Hindi description and an answered question](demo/web-app.png)
@@ -50,7 +52,8 @@ Day 2. Everything above works on our test clip.
 - [x] Practice questions, notes and the teacher's words
 - [x] Samples in all ten Indian languages
 - [x] Dub the whole lecture
-- [ ] Put the web app online
+- [x] Put the [web app](https://drishya-mauve.vercel.app) online, with the samples and live questions
+- [ ] Take new videos on the public site
 - [ ] Try it with more lectures and with blind and low-vision students
 
 **Known limits**
@@ -102,6 +105,8 @@ uv run drishya-web
 ```
 
 It works from the keyboard: K plays and pauses, R repeats a description, N goes to the next graph, and Q, P, T and D work as described above. The samples play without using any credits. To make them again, run `samples/make.py`.
+
+The public site runs on Vercel. It has the samples, and it answers spoken questions, marks practice answers and writes notes live. It does not take new videos, because Vercel limits the size of a request and keeps no files between requests. To put up your own copy, add `SARVAM_API_KEY` to the project's environment variables on Vercel and run `vercel deploy --prod`.
 
 Run the tests with `uv run pytest`. They need no key.
 

@@ -1,0 +1,10 @@
+.env*
+.venv
+.git
+.pytest_cache
+__pycache__
+out
+demo
+bench
+deploy
+tests

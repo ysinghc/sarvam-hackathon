@@ -1,3 +1,5 @@
+import base64
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -21,9 +23,15 @@ def test_samples_play_without_a_key(monkeypatch):
 def test_unknown_things_are_refused():
     assert client.get("/api/lectures/nope").status_code == 404
     assert client.get("/api/lectures/charts-hindi/moments/99/audio").status_code == 404
-    assert client.get("/api/answers/chime.wav").status_code == 404
     files = {"video": ("a.mp4", b"x")}
     assert client.post("/api/lectures", files=files, data={"language": "xx"}).status_code == 422
+
+
+def test_uploads_can_be_off(monkeypatch):
+    monkeypatch.setattr(server, "UPLOADS", False)
+    assert client.get("/api/start").json()["uploads"] is False
+    reply = client.post("/api/lectures", files={"video": ("a.mp4", b"x")}, data={"language": "hi-IN"})
+    assert reply.status_code == 403
 
 
 def test_daily_limit(monkeypatch):
@@ -73,7 +81,7 @@ def talk(monkeypatch):
 def test_practice_answer_is_marked_and_spoken(talk):
     reply = talk("practice").json()
     assert reply["correct"] and reply["said"] == "AO बढ़ा"
-    assert client.get(reply["audio"]).content == b"RIFF"
+    assert base64.b64decode(reply["audio"].removeprefix("data:audio/wav;base64,")) == b"RIFF"
     sample = client.get("/api/lectures/charts-hindi").json()
     assert sample["moments"][0]["practice"] == "कौन बढ़ा?"
     assert "AO" not in str(sample["moments"][0]["practice"])  # the page must not give the answer away

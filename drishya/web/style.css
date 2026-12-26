@@ -93,7 +93,7 @@ footer { padding: 1.4rem 0 2.5rem; border-top: 3px solid var(--rail); font-size:
 footer p { margin: 0 0 .3rem; }
 @media (max-width: 860px) {
   #choose, #lecture { grid-template-columns: minmax(0, 1fr); }
-  #upload { margin-top: 2rem; }
+  #upload, #no-upload { margin-top: 2rem; }
   .controls button { flex: 1 1 45%; }
   .notes { margin-top: 1rem; }
 }

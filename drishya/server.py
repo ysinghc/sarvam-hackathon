@@ -1,5 +1,6 @@
 """The web app: play a lecture that stops at each graph, and answer spoken questions about it."""
 
+import base64
 import json
 import logging
 import os
@@ -14,6 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import imageio_ffmpeg
 from dotenv import load_dotenv
 from fastapi import FastAPI, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse
@@ -37,6 +39,10 @@ MAX_BYTES = 200 * 1024 * 1024
 MAX_SECONDS = 180
 MAX_QUESTION_BYTES = 3 * 1024 * 1024
 KEEP_SECONDS = 2 * 60 * 60
+# Vercel has no ffmpeg of its own, so there we use the one that comes with imageio-ffmpeg.
+FFMPEG = shutil.which("ffmpeg") or imageio_ffmpeg.get_ffmpeg_exe()
+# Vercel takes small requests only and keeps no files between them, so new videos need another host.
+UPLOADS = not os.environ.get("VERCEL")
 # The public site spends one team's credits, so each day has a ceiling.
 DAILY = {
     "lectures": int(os.environ.get("DRISHYA_LECTURES_PER_DAY", 40)),
@@ -163,9 +169,6 @@ def forget_old() -> None:
         if lecture.id not in samples and time.time() - lecture.made > KEEP_SECONDS:
             lectures.pop(lecture.id, None)
             shutil.rmtree(lecture.folder, ignore_errors=True)
-    for answer_file in WORK.glob("answer-*.wav"):
-        if time.time() - answer_file.stat().st_mtime > KEEP_SECONDS:
-            answer_file.unlink(missing_ok=True)
 
 
 def keep_clean() -> None:
@@ -217,11 +220,14 @@ def start() -> dict:
             for s in samples
         ],
         "max_seconds": MAX_SECONDS,
+        "uploads": UPLOADS,
     }
 
 
 @app.post("/api/lectures")
 def add_lecture(request: Request, video: UploadFile, language: str = Form()) -> dict:
+    if not UPLOADS:
+        raise HTTPException(403, "This site plays the samples only. Run Drishya yourself to use your own video.")
     if language not in LANGUAGES:
         raise HTTPException(422, "Choose one of the listed languages.")
     spent = spend("lectures", visitor(request))
@@ -273,7 +279,7 @@ def get_chime() -> FileResponse:
 
 def recorded(request: Request, audio: UploadFile) -> bytes:
     """The student's recording as WAV, counted against the day's limit."""
-    convert = ["ffmpeg", "-nostdin", "-v", "error", "-i", "-", "-t", "28", "-ac", "1", "-ar", "16000", "-f", "wav", "-"]
+    convert = [FFMPEG, "-nostdin", "-v", "error", "-i", "-", "-t", "28", "-ac", "1", "-ar", "16000", "-f", "wav", "-"]
     done = subprocess.run(convert, input=audio.file.read(), capture_output=True, timeout=30)
     if done.returncode or len(done.stdout) < 8000:
         raise HTTPException(422, UNHEARD)
@@ -289,10 +295,8 @@ def heard(sarvam: Sarvam, wav: bytes) -> str:
 
 
 def speak_answer(sarvam: Sarvam, text: str, language: str) -> str:
-    """Save the spoken answer and return its address."""
-    name = f"answer-{uuid.uuid4().hex}.wav"
-    (WORK / name).write_bytes(sarvam.speak(text, language, VOICES[language]))
-    return f"/api/answers/{name}"
+    """The spoken answer as a data address, so nothing has to be kept for a second request."""
+    return "data:audio/wav;base64," + base64.b64encode(sarvam.speak(text, language, VOICES[language])).decode()
 
 
 @app.post("/api/lectures/{lecture_id}/moments/{index}/questions")
@@ -334,14 +338,6 @@ def write_note(request: Request, lecture_id: str, index: int, audio: UploadFile)
     if not text:
         raise HTTPException(422, UNHEARD)
     return {"note": text}
-
-
-@app.get("/api/answers/{name}")
-def get_answer(name: str) -> FileResponse:
-    path = WORK / Path(name).name
-    if not name.startswith("answer-") or not path.is_file():
-        raise HTTPException(404, "This answer is not here any more.")
-    return FileResponse(path, media_type="audio/wav")
 
 
 app.mount("/", StaticFiles(directory=WEB, html=True, check_dir=False), name="web")
