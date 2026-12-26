@@ -1,0 +1,113 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 35.5
+    },
+    "pause_at": 6.592,
+    "decider": "clef",
+    "probability": 0.9853843298993641,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "So we know what A, O, and N, C, and W is in the text, but you cannot go back and refer to this. You cannot just open the the paper, uh start by the end if it's a working paper, the tables and graphs are usually at the end and try to understand what the paper is about from the graph. So it it it is not self-explanatory. um. So, yeah, generally I find it quite busy. There are lots of numbers that are kind of always the same, so maybe we should find a way to not repeat the, you know, the percentage sign. Do we really need to know every time that it's percentage? Yeah.",
+    "checked": [
+      {
+        "text": "এখানে চারটি লাইন চার্ট আছে।",
+        "probability": 0.944
+      },
+      {
+        "text": "এক্স-অক্ষ ০ থেকে ৫ বছর এবং ওয়াই-অক্ষ -১৫% থেকে ১৫% পর্যন্ত caseload-এর শতাংশ পরিবর্তন দেখায়।",
+        "probability": 0.956
+      },
+      {
+        "text": "Caseload: AO-তে সলিড লাইনটি প্রায় ৫% থেকে ২ বছর পর্যন্ত ৮%-এ ওঠে, ৩ বছরে ৭%-এ নামে এবং ৫ বছরে ১০%-এ পৌঁছায়।",
+        "probability": 0.918
+      },
+      {
+        "text": "Caseload: NC-তে সলিড লাইনটি প্রায় ৪% থেকে ১ বছরে ৬%-এ ওঠে, ৩ বছরে ৩%-এ নামে এবং ৫ বছরে ৬%-এ ফিরে আসে।",
+        "probability": 0.928
+      },
+      {
+        "text": "Caseload: WE-তে সলিড লাইনটি প্রায় ৪% থেকে ১ বছর পর্যন্ত স্থির থাকে, ৩ বছরে ৯%-এ ওঠে, ৪ বছরে স্থির থাকে এবং ৫ বছরে ১২%-এ পৌঁছায়।",
+        "probability": 0.921
+      },
+      {
+        "text": "Caseload: SS-তে সলিড লাইনটি প্রায় ০% থেকে ১ বছরে ২%-এ ওঠে, ২ বছরে -২%-এ নামে, ৩ বছরে ০%-এ ওঠে, এবং ৪ থেকে ৫ বছর পর্যন্ত -৬%-এ থাকে।",
+        "probability": 0.921
+      },
+      {
+        "text": "সবচেয়ে বড় পার্থক্য হলো Caseload: WE-তে caseload সবচেয়ে বেশি বৃদ্ধি পেয়েছে, আর Caseload: SS-তে এটি কমেছে।",
+        "probability": 0.847
+      }
+    ],
+    "kind": "line chart",
+    "facts": [
+      "Title: Figure 1A An Original Line Chart",
+      "X-axis: Years, from 0 to 5",
+      "Y-axis: Percent change in caseload, from -15% to 15%",
+      "Panel 'Caseload: AO': Solid line rises from 5% to 8% at year 2, falls to 7% at year 3, and rises to 10% at year 5",
+      "Panel 'Caseload: NC': Solid line rises from 4% to 6% at year 1, falls to 3% at year 3, and rises to 6% at year 5",
+      "Panel 'Caseload: WE': Solid line is flat at 4% from year 0 to 1, rises to 9% at year 3, is flat at year 4, and rises to 12% at year 5",
+      "Panel 'Caseload: SS': Solid line rises from 0% to 2% at year 1, falls to -2% at year 2, rises to 0% at year 3, falls to -6% at year 4, and is flat at year 5",
+      "Source: Klerman and Danielson (2011)"
+    ],
+    "narration": "এখানে চারটি লাইন চার্ট আছে। এক্স-অক্ষ ০ থেকে ৫ বছর এবং ওয়াই-অক্ষ -১৫% থেকে ১৫% পর্যন্ত caseload-এর শতাংশ পরিবর্তন দেখায়। Caseload: AO-তে সলিড লাইনটি প্রায় ৫% থেকে ২ বছর পর্যন্ত ৮%-এ ওঠে, ৩ বছরে ৭%-এ নামে এবং ৫ বছরে ১০%-এ পৌঁছায়। Caseload: NC-তে সলিড লাইনটি প্রায় ৪% থেকে ১ বছরে ৬%-এ ওঠে, ৩ বছরে ৩%-এ নামে এবং ৫ বছরে ৬%-এ ফিরে আসে। Caseload: WE-তে সলিড লাইনটি প্রায় ৪% থেকে ১ বছর পর্যন্ত স্থির থাকে, ৩ বছরে ৯%-এ ওঠে, ৪ বছরে স্থির থাকে এবং ৫ বছরে ১২%-এ পৌঁছায়। Caseload: SS-তে সলিড লাইনটি প্রায় ০% থেকে ১ বছরে ২%-এ ওঠে, ২ বছরে -২%-এ নামে, ৩ বছরে ০%-এ ওঠে, এবং ৪ থেকে ৫ বছর পর্যন্ত -৬%-এ থাকে। সবচেয়ে বড় পার্থক্য হলো Caseload: WE-তে caseload সবচেয়ে বেশি বৃদ্ধি পেয়েছে, আর Caseload: SS-তে এটি কমেছে।",
+    "teacher": {
+      "text": "সুতরাং আমরা জানি A, O, এবং N, C, এবং W টেক্সটে কী আছে, কিন্তু আপনি পিছনে ফিরে গিয়ে এটি উল্লেখ করতে পারবেন না। আপনি শুধু কাগজটি খুলে, যদি এটি একটি ওয়ার্কিং পেপার হয়, তাহলে শেষ থেকে শুরু করতে পারবেন না, টেবিল এবং গ্রাফগুলি সাধারণত শেষে থাকে এবং গ্রাফ থেকে কাগজটি কী নিয়ে, তা বোঝার চেষ্টা করতে পারেন। তাই এটা নিজে থেকে ব্যাখ্যা করা যায় না। উম। তাই, হ্যাঁ, সাধারণত আমি এটিকে বেশ ব্যস্ত মনে করি। এখানে অনেক সংখ্যা আছে যা প্রায় সবসময় একই রকম, তাই সম্ভবত আমাদের এমন একটি উপায় খুঁজে বের করা উচিত যাতে শতাংশ চিহ্নের পুনরাবৃত্তি না হয়। প্রতিবার কি আমাদের সত্যিই জানতে হবে যে এটা শতাংশ? হ্যাঁ।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "একটা কথা ভেবে বলো তো, Caseload: SS-তে caseload কোন বছরে প্রথমবার ঋণাত্মক মানে পৌঁছেছিল?",
+      "answer": "২ বছরে caseload প্রথমবার ঋণাত্মক মানে পৌঁছেছিল।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 35.5,
+      "end": 85.0
+    },
+    "pause_at": 43.748999999999995,
+    "decider": "clef",
+    "probability": 0.9849273716910543,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "sign. Do we really need to know every time that it's percentage? Yeah. So here is another one. That's actually a very popular, it used to be very popular when growth regression were very popular, although that's not one. Education and export of office machines. um, so what's the problem with this one? Yes, so you don't show the data because there is so much data that it's like all on top of each other, so you can't really see the the point. Yeah. It's funny that they have to add a label to point, like China pointing to a label of China. Yes, yes, they have to add a label of China is one of the labels. China. Why do they do that, you think? Why do they point China in China? Yeah, so because they are in the text, they are particularly interested in China. So one of the things they want to point out.",
+    "checked": [
+      {
+        "text": "এটি একটি স্ক্যাটার প্লট যার শিরোনাম Education and Exports of Office Machines।",
+        "probability": 0.941
+      },
+      {
+        "text": "এক্স-অক্ষ ০ থেকে ১৪ পর্যন্ত Years of schooling, 2005 এবং ওয়াই-অক্ষ -৫ থেকে ৫ পর্যন্ত Revealed comparative advantage in office machines, 2006-2008 দেখায়।",
+        "probability": 0.942
+      },
+      {
+        "text": "এখানে অনেকগুলো ডেটা পয়েন্ট আছে যেগুলোতে দেশের কোড লেখা এবং একটি পজিটিভ ট্রেন্ড লাইন উপরের দিকে যাচ্ছে।",
+        "probability": 0.933
+      },
+      {
+        "text": "একটি তীর চিহ্ন বিশেষভাবে China লেবেলের দিকে নির্দেশ করছে।",
+        "probability": 0.415
+      }
+    ],
+    "kind": "scatter plot",
+    "facts": [
+      "Title: Education and Exports of Office Machines",
+      "X-axis: Years of schooling, 2005, from 0 to 14",
+      "Y-axis: Revealed comparative advantage in office machines, 2006-2008, from -5 to 5",
+      "Trend: Positive trend line",
+      "Highlight: An arrow points to the data point for China"
+    ],
+    "narration": "এটি একটি স্ক্যাটার প্লট যার শিরোনাম Education and Exports of Office Machines। এক্স-অক্ষ ০ থেকে ১৪ পর্যন্ত Years of schooling, 2005 এবং ওয়াই-অক্ষ -৫ থেকে ৫ পর্যন্ত Revealed comparative advantage in office machines, 2006-2008 দেখায়। এখানে অনেকগুলো ডেটা পয়েন্ট আছে যেগুলোতে দেশের কোড লেখা এবং একটি পজিটিভ ট্রেন্ড লাইন উপরের দিকে যাচ্ছে।",
+    "teacher": {
+      "text": "সাইন। আমাদের কি সত্যিই প্রতিবার জানতে হবে যে এটা শতাংশ? হ্যাঁ। তাহলে এখানে আরেকটা আছে। এটা আসলে খুব জনপ্রিয়, এটা আগে খুব জনপ্রিয় ছিল যখন গ্রোথ রিগ্রেশন খুব জনপ্রিয় ছিল, যদিও এটা সেটা নয়। শিক্ষা এবং অফিস মেশিনের রপ্তানি। উম, তাহলে এইটার সমস্যাটা কী? হ্যাঁ, তাই আপনি ডেটা দেখাবেন না কারণ এত ডেটা আছে যে এটা একে অপরের উপরে স্তূপীকৃত, তাই আপনি আসলে মূল বিষয়টি দেখতে পারবেন না। হ্যাঁ। এটা মজার যে তাদের একটি লেবেল যোগ করতে হবে, যেমন চীন চীনের একটি লেবেলের দিকে নির্দেশ করছে। হ্যাঁ, হ্যাঁ, তাদের চীনের একটি লেবেল যোগ করতে হবে, এটা লেবেলগুলোর মধ্যে একটি। চীন। তারা এটা কেন করে, আপনি কী মনে করেন? তারা কেন চীনে চীনকে নির্দেশ করছে? হ্যাঁ, তাই যেহেতু তারা টেক্সটে আছে, তাই তারা বিশেষভাবে চীনের প্রতি আগ্রহী। তাই তারা যে জিনিসগুলো তুলে ধরতে চায় তার মধ্যে এটা একটা।",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "আচ্ছা, এই স্ক্যাটার প্লটের পজিটিভ ট্রেন্ড লাইনটি কোন দিকে যাচ্ছে?",
+      "answer": "উপরের দিকে যাচ্ছে।",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

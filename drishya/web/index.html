@@ -21,7 +21,11 @@
 <main>
   <section id="choose" aria-labelledby="choose-title">
     <h2 id="choose-title">Choose a lecture</h2>
-    <div class="samples" id="samples"></div>
+    <div>
+      <h3 id="sample-title"></h3>
+      <p class="note">A minute and a half of an MIT lecture with two graphs. Choose the language to hear them in.</p>
+      <div class="samples" id="samples" role="group" aria-label="Languages for the sample lecture"></div>
+    </div>
     <form id="upload">
       <h3>Or use your own video</h3>
       <label for="language">Describe the graphs in</label>
@@ -45,13 +49,19 @@
         <button id="play" class="main">Play <kbd>K</kbd></button>
         <button id="repeat" disabled>Repeat description <kbd>R</kbd></button>
         <button id="next">Next graph <kbd>N</kbd></button>
-        <button id="ask" class="ask" disabled>Ask a question <kbd>Q</kbd></button>
+      </div>
+      <div class="controls study" role="group" aria-label="About this graph">
+        <button id="ask" disabled><span>Ask a question</span> <kbd>Q</kbd></button>
+        <button id="practice" disabled><span>Practice question</span> <kbd>P</kbd></button>
+        <button id="teacher" disabled><span>Teacher’s words</span> <kbd>T</kbd></button>
+        <button id="note" disabled><span>Speak a note</span> <kbd>D</kbd></button>
       </div>
       <p id="status" role="status"></p>
     </div>
     <div class="notes">
       <h3>What the narrator says</h3>
       <ol id="moments"></ol>
+      <button id="save">Save my notes</button>
       <p id="credit" class="note"></p>
     </div>
   </section>

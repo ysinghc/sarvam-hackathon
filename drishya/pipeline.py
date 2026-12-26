@@ -1,18 +1,24 @@
 """Lecture in, spoken descriptions out: hear, find, decide, describe, speak."""
 
 import json
+import logging
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict
 from pathlib import Path
 
+import httpx
 import numpy as np
 from PIL import Image
 
-from .audio import pause_after, said_between, transcribe
+from .audio import pause_after, said_between, spoken_language, transcribe
 from .decide import Decider, check_sentences, has_visual, split_sentences
-from .describe import DEFAULT_MODEL, describe
+from .describe import DEFAULT_MODEL, describe, stray_letters
 from .frames import SMALL, changed, find_shots, grab, thumbnails
 from .sarvam import Sarvam
+from .tutor import practice, teacher_words
+
+log = logging.getLogger("drishya")
 
 THRESHOLD = 0.5
 VOICES = {
@@ -33,6 +39,33 @@ VOICES = {
 def same_picture(a: Image.Image, b: Image.Image) -> bool:
     small = [np.asarray(image.convert("L").resize(SMALL)) for image in (a, b)]
     return changed(*small) < 0.004
+
+
+def extras(sarvam: Sarvam, narration: str, said: str, spoken_in: str, language: str, out: Path, name: str) -> dict:
+    """The teacher's words in the student's language and a practice question, each with its sound.
+
+    The lecture works without them, so a failure leaves one out and does not stop the run.
+    """
+
+    def translated() -> dict:
+        text = teacher_words(sarvam, said, spoken_in, language)
+        return {"text": text} if text else {}
+
+    def voiced(part: str, make: Callable[[], dict], spoken: str) -> dict:
+        try:
+            made = make()
+            if not made:
+                return {}
+            (out / f"{name}-{part}.wav").write_bytes(sarvam.speak(made[spoken], language, VOICES[language]))
+            return {part: {**made, "audio": f"{name}-{part}.wav"}}
+        except (RuntimeError, ValueError, KeyError, httpx.HTTPError) as error:
+            log.warning("No %s for graph %s: %s", part, name, str(error)[:200])
+            return {}
+
+    with ThreadPoolExecutor(2) as pool:
+        teacher = pool.submit(voiced, "teacher", translated, "text")
+        question = pool.submit(voiced, "practice", lambda: practice(sarvam, narration, language), "question")
+        return teacher.result() | question.result()
 
 
 def narrate(
@@ -64,7 +97,9 @@ def narrate(
         scores = check_sentences(decider, frame, sentences) if sentences else []
         described.append(frame)
         # Say only what the picture supports. If nothing passes, stay silent about this graph.
-        description.narration = " ".join(s for s, score in zip(sentences, scores) if score >= THRESHOLD)
+        description.narration = " ".join(
+            s for s, score in zip(sentences, scores) if score >= THRESHOLD and not stray_letters(s, language)
+        )
         if not description.narration:
             continue
         name = f"{len(moments):02d}"
@@ -82,6 +117,7 @@ def narrate(
                 "said": said,
                 "checked": [{"text": s, "probability": round(p, 3)} for s, p in zip(sentences, scores)],
                 **asdict(description),
+                **extras(sarvam, description.narration, said, spoken_language(words), language, out, name),
             }
         )
     (out / "moments.json").write_text(json.dumps(moments, ensure_ascii=False, indent=2))

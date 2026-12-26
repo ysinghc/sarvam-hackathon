@@ -24,6 +24,7 @@ from .decide import default_decider
 from .describe import LANGUAGES, answer
 from .pipeline import VOICES, narrate
 from .sarvam import Sarvam
+from .tutor import mark, note
 from .video import chime
 
 load_dotenv()
@@ -41,6 +42,7 @@ DAILY = {
     "lectures": int(os.environ.get("DRISHYA_LECTURES_PER_DAY", 40)),
     "questions": int(os.environ.get("DRISHYA_QUESTIONS_PER_DAY", 400)),
 }
+UNHEARD = "I could not hear anything. Please try again."
 SHARE = 5  # one visitor may use a fifth of each
 
 
@@ -55,6 +57,12 @@ class Lecture:
     moments: list[dict] = field(default_factory=list)
     credit: str = ""
     made: float = field(default_factory=time.time)
+    shared_video: Path | None = None  # the samples play one file in many languages
+    dubbed: bool = False
+
+    @property
+    def video(self) -> Path:
+        return self.shared_video or self.folder / "lecture.mp4"
 
     def public(self) -> dict:
         shown = ("pause_at", "kind", "narration")
@@ -65,7 +73,14 @@ class Lecture:
             "status": self.status,
             "step": self.step,
             "credit": self.credit,
-            "moments": [{key: moment[key] for key in shown} for moment in self.moments],
+            "moments": [
+                {
+                    **{key: moment[key] for key in shown},
+                    "teacher": moment.get("teacher", {}).get("text"),
+                    "practice": moment.get("practice", {}).get("question"),
+                }
+                for moment in self.moments
+            ],
         }
 
 
@@ -76,8 +91,8 @@ class BodyLimit:
         self.app = app
 
     async def __call__(self, scope, receive, send):
-        question = scope.get("path", "").endswith("/questions")
-        limit = (MAX_QUESTION_BYTES if question else MAX_BYTES) + 10_000  # room for the form around the file
+        recording = "/moments/" in scope.get("path", "")
+        limit = (MAX_QUESTION_BYTES if recording else MAX_BYTES) + 10_000  # room for the form around the file
         seen = 0
 
         async def counted():
@@ -86,7 +101,7 @@ class BodyLimit:
             seen += len(message.get("body", b""))
             if seen > limit:
                 video_advice = "This video is over 200 MB. Please send a shorter clip."
-                raise HTTPException(413, "Please keep the question under 25 seconds." if question else video_advice)
+                raise HTTPException(413, "Please keep it under 25 seconds." if recording else video_advice)
             return message
 
         await self.app(scope, counted, send)
@@ -100,11 +115,20 @@ used = Counter()
 lock = threading.Lock()
 (WORK / "chime.wav").write_bytes(chime())
 
-for info in sorted(SAMPLES.glob("*/sample.json")):
-    sample = json.loads(info.read_text())
-    moments = json.loads((info.parent / "moments.json").read_text())
-    lectures[info.parent.name] = Lecture(
-        info.parent.name, info.parent, sample["language"], sample["title"], "ready", "", moments, sample["credit"]
+about = json.loads((SAMPLES / "samples.json").read_text())
+for sample in about["lectures"]:
+    folder = SAMPLES / sample["id"]
+    lectures[sample["id"]] = Lecture(
+        sample["id"],
+        folder,
+        sample["language"],
+        about["title"],
+        "ready",
+        "",
+        json.loads((folder / "moments.json").read_text()),
+        about["credit"],
+        shared_video=SAMPLES / sample["video"],
+        dubbed=sample.get("dubbed", False),
     )
 samples = list(lectures)
 
@@ -160,7 +184,7 @@ def work(lecture: Lecture, upload: Path, spent: list[tuple]) -> None:
     def step(text: str) -> None:
         lecture.step = text
 
-    video = lecture.folder / "lecture.mp4"
+    video = lecture.video
     try:
         command = [
             "ffmpeg", "-nostdin", "-v", "error", "-i", str(upload), "-t", str(MAX_SECONDS),
@@ -188,7 +212,10 @@ def work(lecture: Lecture, upload: Path, spent: list[tuple]) -> None:
 def start() -> dict:
     return {
         "languages": LANGUAGES,
-        "samples": [{k: v for k, v in lectures[s].public().items() if k in ("id", "title", "language")} for s in samples],
+        "samples": [
+            {"id": s, "title": lectures[s].title, "language": lectures[s].language, "dubbed": lectures[s].dubbed}
+            for s in samples
+        ],
         "max_seconds": MAX_SECONDS,
     }
 
@@ -215,15 +242,28 @@ def get_lecture(lecture_id: str) -> dict:
 
 @app.get("/api/lectures/{lecture_id}/video")
 def get_video(lecture_id: str) -> FileResponse:
-    return FileResponse(find(lecture_id).folder / "lecture.mp4", media_type="video/mp4")
+    return FileResponse(find(lecture_id).video, media_type="video/mp4")
+
+
+def find_moment(lecture_id: str, index: int) -> tuple[Lecture, dict]:
+    lecture = find(lecture_id)
+    if not 0 <= index < len(lecture.moments):
+        raise HTTPException(404, "There is no such graph.")
+    return lecture, lecture.moments[index]
 
 
 @app.get("/api/lectures/{lecture_id}/moments/{index}/audio")
 def get_narration(lecture_id: str, index: int) -> FileResponse:
-    lecture = find(lecture_id)
-    if not 0 <= index < len(lecture.moments):
-        raise HTTPException(404, "There is no such description.")
-    return FileResponse(lecture.folder / lecture.moments[index]["audio"], media_type="audio/wav")
+    lecture, moment = find_moment(lecture_id, index)
+    return FileResponse(lecture.folder / moment["audio"])
+
+
+@app.get("/api/lectures/{lecture_id}/moments/{index}/audio/{part}")
+def get_extra(lecture_id: str, index: int, part: str) -> FileResponse:
+    lecture, moment = find_moment(lecture_id, index)
+    if part not in ("teacher", "practice") or part not in moment:
+        raise HTTPException(404, "There is no such sound.")
+    return FileResponse(lecture.folder / moment[part]["audio"])
 
 
 @app.get("/api/chime")
@@ -231,27 +271,61 @@ def get_chime() -> FileResponse:
     return FileResponse(WORK / "chime.wav", media_type="audio/wav")
 
 
+def recorded(request: Request, audio: UploadFile) -> bytes:
+    """The student's recording as WAV, counted against the day's limit."""
+    convert = ["ffmpeg", "-nostdin", "-v", "error", "-i", "-", "-t", "28", "-ac", "1", "-ar", "16000", "-f", "wav", "-"]
+    done = subprocess.run(convert, input=audio.file.read(), capture_output=True, timeout=30)
+    if done.returncode or len(done.stdout) < 8000:
+        raise HTTPException(422, UNHEARD)
+    spend("questions", visitor(request))
+    return done.stdout
+
+
+def heard(sarvam: Sarvam, wav: bytes) -> str:
+    text = sarvam.transcribe(wav)["transcript"].strip()
+    if not text:
+        raise HTTPException(422, UNHEARD)
+    return text
+
+
+def speak_answer(sarvam: Sarvam, text: str, language: str) -> str:
+    """Save the spoken answer and return its address."""
+    name = f"answer-{uuid.uuid4().hex}.wav"
+    (WORK / name).write_bytes(sarvam.speak(text, language, VOICES[language]))
+    return f"/api/answers/{name}"
+
+
 @app.post("/api/lectures/{lecture_id}/moments/{index}/questions")
 def ask(request: Request, lecture_id: str, index: int, audio: UploadFile) -> dict:
-    lecture = find(lecture_id)
-    if not 0 <= index < len(lecture.moments):
-        raise HTTPException(404, "There is no such graph.")
-    recording = audio.file.read()
-    convert = ["ffmpeg", "-nostdin", "-v", "error", "-i", "-", "-t", "28", "-ac", "1", "-ar", "16000", "-f", "wav", "-"]
-    done = subprocess.run(convert, input=recording, capture_output=True, timeout=30)
-    if done.returncode or len(done.stdout) < 8000:
-        raise HTTPException(422, "I could not hear a question. Please try again.")
-    spend("questions", visitor(request))
-    sarvam, moment = Sarvam(), lecture.moments[index]
-    question = sarvam.transcribe(done.stdout)["transcript"].strip()
-    if not question:
-        raise HTTPException(422, "I could not hear a question. Please try again.")
+    lecture, moment = find_moment(lecture_id, index)
+    wav, sarvam = recorded(request, audio), Sarvam()
+    question = heard(sarvam, wav)
     frame = Image.open(lecture.folder / moment["frame"])
     text = answer(sarvam, frame, lecture.language, question, moment["facts"], moment["said"])
-    speech = sarvam.speak(text, lecture.language, VOICES[lecture.language])
-    name = f"answer-{uuid.uuid4().hex}.wav"
-    (WORK / name).write_bytes(speech)
-    return {"question": question, "answer": text, "audio": f"/api/answers/{name}"}
+    return {"question": question, "answer": text, "audio": speak_answer(sarvam, text, lecture.language)}
+
+
+@app.post("/api/lectures/{lecture_id}/moments/{index}/practice")
+def mark_practice(request: Request, lecture_id: str, index: int, audio: UploadFile) -> dict:
+    lecture, moment = find_moment(lecture_id, index)
+    if "practice" not in moment:
+        raise HTTPException(404, "There is no practice question for this graph.")
+    wav, sarvam = recorded(request, audio), Sarvam()
+    said = heard(sarvam, wav)
+    asked = {key: moment["practice"][key] for key in ("question", "answer")}
+    marked = mark(sarvam, moment["narration"], asked, said, lecture.language)
+    return {"said": said, **marked, "audio": speak_answer(sarvam, marked["reply"], lecture.language)}
+
+
+@app.post("/api/lectures/{lecture_id}/moments/{index}/notes")
+def write_note(request: Request, lecture_id: str, index: int, audio: UploadFile) -> dict:
+    """Clean up a spoken note. It goes back to the student's browser and is not kept here."""
+    _, moment = find_moment(lecture_id, index)
+    wav = recorded(request, audio)
+    text = note(Sarvam(), wav, moment)
+    if not text:
+        raise HTTPException(422, UNHEARD)
+    return {"note": text}
 
 
 @app.get("/api/answers/{name}")

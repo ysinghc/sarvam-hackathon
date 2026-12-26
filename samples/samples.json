@@ -1,0 +1,62 @@
+{
+  "title": "What makes a good chart",
+  "credit": "Lecture clip: MIT OpenCourseWare 14.310x, Data Analysis for Social Scientists, Lecture 23 (CC BY-NC-SA 4.0). The descriptions are written and spoken by AI. So are the practice questions and translations. In the dubbed version, the teacher's speech is an AI translation in a stock voice.",
+  "lectures": [
+    {
+      "id": "charts-hindi",
+      "language": "hi-IN",
+      "video": "lecture.mp4"
+    },
+    {
+      "id": "charts-bengali",
+      "language": "bn-IN",
+      "video": "lecture.mp4"
+    },
+    {
+      "id": "charts-gujarati",
+      "language": "gu-IN",
+      "video": "lecture.mp4"
+    },
+    {
+      "id": "charts-kannada",
+      "language": "kn-IN",
+      "video": "lecture.mp4"
+    },
+    {
+      "id": "charts-malayalam",
+      "language": "ml-IN",
+      "video": "lecture.mp4"
+    },
+    {
+      "id": "charts-marathi",
+      "language": "mr-IN",
+      "video": "lecture.mp4"
+    },
+    {
+      "id": "charts-odia",
+      "language": "od-IN",
+      "video": "lecture.mp4"
+    },
+    {
+      "id": "charts-punjabi",
+      "language": "pa-IN",
+      "video": "lecture.mp4"
+    },
+    {
+      "id": "charts-tamil",
+      "language": "ta-IN",
+      "video": "lecture.mp4"
+    },
+    {
+      "id": "charts-telugu",
+      "language": "te-IN",
+      "video": "lecture.mp4"
+    },
+    {
+      "id": "charts-hindi-dubbed",
+      "language": "hi-IN",
+      "video": "lecture-hindi.mp4",
+      "dubbed": true
+    }
+  ]
+}

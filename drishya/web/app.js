@@ -9,6 +9,8 @@ let heard = -1; // the last graph whose description was played
 let mode = "idle"; // idle, narrating, asking, thinking
 let turn = 0; // goes up whenever the narrator is interrupted, so old sound cannot carry on
 let recorder = null;
+let recording = ""; // which of `tasks` the microphone is open for
+let posed = -1; // the graph whose practice question was just asked
 let names = {};
 
 const say = (text) => ($("status").textContent = text);
@@ -25,8 +27,15 @@ function setMode(next) {
   mode = next;
   lectureBox.classList.toggle("narrating", mode === "narrating");
   lectureBox.classList.toggle("asking", mode === "asking");
-  $("ask").firstChild.textContent = mode === "asking" ? "Send question " : "Ask a question ";
-  $("ask").disabled = heard < 0 || mode === "thinking";
+  const busy = heard < 0 || mode === "thinking";
+  for (const [name, task] of Object.entries(tasks)) {
+    const live = mode === "asking" && recording === name;
+    $(name).classList.toggle("live", live);
+    $(name).firstElementChild.textContent = live ? "Send" : name === "practice" && posed === heard && posed >= 0 ? "Answer it" : task.label;
+    $(name).disabled = busy || (mode === "asking" && !live);
+  }
+  if (!busy && !lecture.moments[heard].practice) $("practice").disabled = true;
+  $("teacher").disabled = busy || mode === "asking" || !lecture.moments[heard].teacher;
   $("repeat").disabled = heard < 0 || mode === "asking" || mode === "thinking";
   const moving = !player.paused || mode === "narrating";
   $("play").firstChild.textContent = moving ? "Pause " : "Play ";
@@ -76,7 +85,7 @@ async function describe(index) {
   const moment = lecture.moments[index];
   const url = `/api/lectures/${lecture.id}/moments/${index}/audio`;
   if (await narrate(index, moment.narration, url)) {
-    say("The lecture carries on. Press Q to ask about this graph.");
+    say("The lecture carries on. Press Q to ask about this graph, or P for a practice question.");
     player.play();
   }
 }
@@ -113,14 +122,59 @@ function nextGraph() {
   describe(heard + 1);
 }
 
-async function askQuestion() {
+/** Add a line under a graph: what was asked, answered or noted. */
+function write(index, text, { label = "", mine = false, lang = lecture.language } = {}) {
+  const line = document.createElement("p");
+  if (label) line.append(Object.assign(document.createElement("b"), { textContent: label, lang: "en" }));
+  line.append(text);
+  line.classList.toggle("q", mine);
+  line.lang = lang;
+  $("moments").children[index].append(line);
+}
+
+// What the student can say into the microphone. `done` gets the server's reply.
+const tasks = {
+  ask: {
+    label: "Ask a question", path: "questions", waiting: "Looking at the graph again…",
+    listening: "Listening. Ask in any Indian language, then press Q to send.",
+    async done(reply, about) {
+      write(about, reply.question, { label: "Your question", mine: true });
+      write(about, reply.answer, { label: "Answer" });
+      return narrate(about, reply.answer, reply.audio);
+    },
+  },
+  practice: {
+    label: "Practice question", path: "practice", waiting: "Checking your answer…",
+    listening: "Listening. Say your answer, then press P to send.",
+    async done(reply, about) {
+      posed = -1;
+      write(about, reply.said, { label: "Your answer", mine: true });
+      write(about, reply.reply, { label: reply.correct ? "Right" : "Not quite" });
+      return narrate(about, reply.reply, reply.audio);
+    },
+  },
+  note: {
+    label: "Speak a note", path: "notes", waiting: "Writing your note…",
+    listening: "Listening. Say your note, then press D to save it.",
+    async done(reply, about) {
+      write(about, reply.note, { label: "My note", mine: true });
+      setMode("idle");
+      say(`Note saved: ${reply.note}`);
+      return false;
+    },
+  },
+};
+
+async function listen(name) {
   if (heard < 0 || mode === "thinking") return;
-  if (mode === "asking") return recorder?.stop();
+  if (mode === "asking") return recording === name ? recorder?.stop() : undefined;
+  const task = tasks[name];
   const wasPlaying = !player.paused;
   const asked = lecture; // the student may open another lecture before the answer comes
   const about = heard;
   hush();
   player.pause();
+  recording = name;
   setMode("asking");
   let stream;
   try {
@@ -128,10 +182,10 @@ async function askQuestion() {
   } catch {
     if (lecture !== asked) return;
     setMode("idle");
-    return say("Drishya needs the microphone to hear your question. Allow it in the browser and press Q again.");
+    return say("Drishya needs the microphone to hear you. Allow it in the browser and try again.");
   }
   if (lecture !== asked) return stream.getTracks().forEach((track) => track.stop());
-  say("Listening. Ask in any Indian language, then press Q to send.");
+  say(task.listening);
   const parts = [];
   recorder = new MediaRecorder(stream);
   recorder.ondataavailable = (event) => parts.push(event.data);
@@ -141,20 +195,15 @@ async function askQuestion() {
     stream.getTracks().forEach((track) => track.stop());
     if (lecture !== asked) return;
     setMode("thinking");
-    say("Looking at the graph again…");
+    say(task.waiting);
     const form = new FormData();
-    form.append("audio", new Blob(parts, { type: recorder.mimeType }), "question");
+    form.append("audio", new Blob(parts, { type: recorder.mimeType }), "recording");
     try {
-      const reply = await api(`/api/lectures/${asked.id}/moments/${about}/questions`, { method: "POST", body: form });
+      const reply = await api(`/api/lectures/${asked.id}/moments/${about}/${task.path}`, { method: "POST", body: form });
       if (lecture !== asked) return;
-      const item = $("moments").children[about];
-      const q = Object.assign(document.createElement("p"), { className: "q", textContent: reply.question });
-      const a = Object.assign(document.createElement("p"), { textContent: reply.answer });
-      a.lang = lecture.language;
-      item.append(q, a);
       say("");
-      if (await narrate(about, reply.answer, reply.audio)) {
-        say("Press Q to ask again, or K to carry on.");
+      if (await task.done(reply, about)) {
+        say("Press K to carry on.");
         if (wasPlaying) player.play();
       }
     } catch (error) {
@@ -166,10 +215,52 @@ async function askQuestion() {
   recorder.start();
 }
 
+/** The first press asks the question aloud. The next one opens the microphone for the answer. */
+async function practise() {
+  const moment = lecture.moments[heard];
+  if (!moment?.practice || mode === "thinking") return;
+  if (mode === "asking" || posed === heard) return listen("practice");
+  const about = heard;
+  say("Practice question.");
+  const finished = await narrate(about, moment.practice, `/api/lectures/${lecture.id}/moments/${about}/audio/practice`);
+  if (!finished || heard !== about) return;
+  write(about, moment.practice, { label: "Practice question" });
+  posed = about;
+  setMode("idle");
+  say("Press P to answer.");
+}
+
+async function hearTeacher() {
+  const moment = lecture.moments[heard];
+  if (!moment?.teacher || mode === "asking" || mode === "thinking") return;
+  say(`What the teacher says about this graph, in ${names[lecture.language]}.`);
+  if (await narrate(heard, moment.teacher, `/api/lectures/${lecture.id}/moments/${heard}/audio/teacher`)) say("Press K to carry on.");
+}
+
+/** Everything on the page about this lecture as a text file. Nothing is kept on the server. */
+function saveNotes() {
+  const lines = [lecture.title, ""];
+  [...$("moments").children].forEach((item, i) => {
+    lines.push(`Graph ${i + 1}, at ${item.querySelector("time").textContent}`);
+    for (const line of item.querySelectorAll("p")) {
+      const label = line.querySelector("b")?.textContent;
+      lines.push(label ? `${label}: ${line.textContent.slice(label.length)}` : line.textContent);
+    }
+    if (lecture.moments[i].teacher) lines.push(`Teacher: ${lecture.moments[i].teacher}`);
+    lines.push("");
+  });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/plain" }));
+  link.download = "drishya-notes.txt";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 10000); // some browsers read it after the click
+  say("Your notes are saved as a text file.");
+}
+
 function show(found) {
   hush();
   lecture = found;
-  heard = -1;
+  heard = posed = -1;
   if (recorder?.state === "recording") recorder.stop(); // its question was about the lecture before
   lectureBox.hidden = false;
   $("title").textContent = lecture.title;
@@ -223,7 +314,7 @@ async function upload(event) {
   button.disabled = false;
 }
 
-const keys = { k: togglePlay, r: () => heard >= 0 && mode !== "asking" && mode !== "thinking" && describe(heard), n: nextGraph, q: askQuestion };
+const keys = { k: togglePlay, r: () => heard >= 0 && mode !== "asking" && mode !== "thinking" && describe(heard), n: nextGraph, q: () => listen("ask"), p: practise, t: hearTeacher, d: () => listen("note") };
 document.addEventListener("keydown", (event) => {
   if (!lecture || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
   if (event.target.closest("input, select")) return;
@@ -236,7 +327,11 @@ document.addEventListener("keydown", (event) => {
 $("play").onclick = togglePlay;
 $("repeat").onclick = keys.r;
 $("next").onclick = nextGraph;
-$("ask").onclick = askQuestion;
+$("ask").onclick = keys.q;
+$("practice").onclick = practise;
+$("teacher").onclick = hearTeacher;
+$("note").onclick = keys.d;
+$("save").onclick = saveNotes;
 player.onplay = player.onpause = () => setMode(mode);
 $("upload").onsubmit = upload;
 
@@ -244,15 +339,18 @@ const start = await api("/api/start");
 names = start.languages;
 $("language").replaceChildren(...Object.entries(names).map(([code, name]) => new Option(name, code, code === "hi-IN", code === "hi-IN")));
 $("limit").textContent = `(the first ${start.max_seconds / 60} minutes are used)`;
+// Browsers do not know the name of every Indian language in its own script.
+const own = (code) =>
+  code === "od-IN" ? "ଓଡ଼ିଆ" : new Intl.DisplayNames([code], { type: "language" }).of(code.slice(0, 2));
 $("samples").replaceChildren(
   ...start.samples.map((sample) => {
     const button = document.createElement("button");
-    button.append(
-      Object.assign(document.createElement("strong"), { textContent: sample.title }),
-      Object.assign(document.createElement("span"), { textContent: `Graphs described in ${names[sample.language]}` }),
-    );
+    const strong = Object.assign(document.createElement("strong"), { textContent: own(sample.language), lang: sample.language });
+    const what = sample.dubbed ? `${names[sample.language]}, teacher too` : names[sample.language];
+    button.append(strong, Object.assign(document.createElement("span"), { textContent: what }));
     button.onclick = async () => show(await api(`/api/lectures/${sample.id}`));
     return button;
   }),
 );
+$("sample-title").textContent = start.samples[0]?.title ?? "";
 requestAnimationFrame(watch);

@@ -5,83 +5,109 @@
       "end": 35.5
     },
     "pause_at": 6.592,
-    "decider": "themis-vl-2b",
-    "probability": 0.9974699020385742,
-    "audio": "00.wav",
+    "decider": "clef",
+    "probability": 0.9853843298993641,
+    "audio": "00.mp3",
     "frame": "00.jpg",
     "said": "So we know what A, O, and N, C, and W is in the text, but you cannot go back and refer to this. You cannot just open the the paper, uh start by the end if it's a working paper, the tables and graphs are usually at the end and try to understand what the paper is about from the graph. So it it it is not self-explanatory. um. So, yeah, generally I find it quite busy. There are lots of numbers that are kind of always the same, so maybe we should find a way to not repeat the, you know, the percentage sign. Do we really need to know every time that it's percentage? Yeah.",
     "checked": [
       {
-        "text": "இது நான்கு கோட்டு வரைபடங்களின் தொகுப்பு.",
-        "probability": 0.976
+        "text": "இங்கு 4 கோட்டு வரைபடங்கள் உள்ளன.",
+        "probability": 0.951
       },
       {
-        "text": "X-அச்சில் Years மற்றும் Y-அச்சில் Percent change in caseload குறிப்பிடப்பட்டுள்ளது.",
-        "probability": 0.994
+        "text": "X-அச்சு 0 முதல் 5 வரையிலான ஆண்டுகளையும், Y-அச்சு -15% முதல் 15% வரையிலான caseload-ன் சதவீத மாற்றத்தையும் குறிக்கிறது.",
+        "probability": 0.963
       },
       {
-        "text": "Caseload AO மற்றும் NC-இல் கோடுகள் ஓரளவிற்கு நிலையாக உள்ளன.",
-        "probability": 0.145
+        "text": "Caseload: AO-வில், திடமான கோடு தோராயமாக 5%-லிருந்து தொடங்கி 2-ஆம் ஆண்டில் 8% ஆக உயர்ந்து, 3-ஆம் ஆண்டில் 7% ஆகக் குறைந்து, 5-ஆம் ஆண்டில் 10% ஆக உயர்கிறது.",
+        "probability": 0.911
       },
       {
-        "text": "Caseload WE-இல் கோடுகள் பொதுவாக உயர்கின்றன, ஆனால் Caseload SS-இல் ஒரு கோடு கணிசமாகக் குறைகிறது.",
-        "probability": 0.983
+        "text": "Caseload: NC-வில், திடமான கோடு தோராயமாக 4%-லிருந்து தொடங்கி 1-ஆம் ஆண்டில் 6% ஆக உயர்ந்து, 3-ஆம் ஆண்டில் 3% ஆகக் குறைந்து, 5-ஆம் ஆண்டில் 6% ஆக உயர்கிறது.",
+        "probability": 0.927
+      },
+      {
+        "text": "Caseload: WE-வில், திடமான கோடு தோராயமாக 4%-லிருந்து தொடங்கி 3-ஆம் ஆண்டில் 9% ஆக உயர்ந்து, 5-ஆம் ஆண்டில் 12% ஆக உயர்கிறது.",
+        "probability": 0.936
+      },
+      {
+        "text": "Caseload: SS-வில், திடமான கோடு தோராயமாக 0%-லிருந்து தொடங்கி 1-ஆம் ஆண்டில் 3% ஆக உயர்ந்து, 2-ஆம் ஆண்டில் -3% ஆகக் குறைந்து, 3-ஆம் ஆண்டில் 0% ஆக உயர்ந்து, 5-ஆம் ஆண்டில் -6% ஆகக் குறைகிறது.",
+        "probability": 0.878
+      },
+      {
+        "text": "மற்ற மூன்று வரைபடங்களில் திடமான கோடுகள் நேர்மறை மதிப்புகளில் முடிவடைவதான நிலையில், Caseload: SS மட்டும் எதிர்மறை மதிப்பில் முடிவடைகிறது.",
+        "probability": 0.949
       }
     ],
     "kind": "line charts",
     "facts": [
       "Title: Figure 1A An Original Line Chart",
-      "Y-axis: Percent change in caseload",
-      "X-axis: Years",
-      "Y-axis values: -15%, -10%, -5%, 0%, 5%, 10%, 15%",
-      "X-axis values: 0, 1, 2, 3, 4, 5",
-      "Four sub-charts: Caseload: AO, Caseload: NC, Caseload: WE, Caseload: SS",
-      "Caseload AO: Lines are mostly flat or slightly rising",
-      "Caseload NC: Lines fluctuate, with one peaking around year 2",
-      "Caseload WE: Lines generally trend upwards",
-      "Caseload SS: Lines fluctuate, with one dropping significantly between year 1 and 3",
-      "Source: Klerman and Danielson (2011)"
+      "X-axis: Years, from 0 to 5",
+      "Y-axis: Percent change in caseload, from -15% to 15%",
+      "Caseload: AO solid line: starts at approx 5% at year 0, rises to 8% at year 2, falls to 7% at year 3, and rises to 10% at year 5",
+      "Caseload: NC solid line: starts at approx 4% at year 0, rises to 6% at year 1, falls to 3% at year 3, and rises to 6% at year 5",
+      "Caseload: WE solid line: starts at approx 4% at year 0, remains flat until year 1, rises to 9% at year 3, remains flat until year 4, and rises to 12% at year 5",
+      "Caseload: SS solid line: starts at approx 0% at year 0, rises to 3% at year 1, falls to -3% at year 2, rises to 0% at year 3, and falls to -6% at year 4 and 5"
     ],
-    "narration": "இது நான்கு கோட்டு வரைபடங்களின் தொகுப்பு. X-அச்சில் Years மற்றும் Y-அச்சில் Percent change in caseload குறிப்பிடப்பட்டுள்ளது. Caseload WE-இல் கோடுகள் பொதுவாக உயர்கின்றன, ஆனால் Caseload SS-இல் ஒரு கோடு கணிசமாகக் குறைகிறது."
+    "narration": "இங்கு 4 கோட்டு வரைபடங்கள் உள்ளன. X-அச்சு 0 முதல் 5 வரையிலான ஆண்டுகளையும், Y-அச்சு -15% முதல் 15% வரையிலான caseload-ன் சதவீத மாற்றத்தையும் குறிக்கிறது. Caseload: AO-வில், திடமான கோடு தோராயமாக 5%-லிருந்து தொடங்கி 2-ஆம் ஆண்டில் 8% ஆக உயர்ந்து, 3-ஆம் ஆண்டில் 7% ஆகக் குறைந்து, 5-ஆம் ஆண்டில் 10% ஆக உயர்கிறது. Caseload: NC-வில், திடமான கோடு தோராயமாக 4%-லிருந்து தொடங்கி 1-ஆம் ஆண்டில் 6% ஆக உயர்ந்து, 3-ஆம் ஆண்டில் 3% ஆகக் குறைந்து, 5-ஆம் ஆண்டில் 6% ஆக உயர்கிறது. Caseload: WE-வில், திடமான கோடு தோராயமாக 4%-லிருந்து தொடங்கி 3-ஆம் ஆண்டில் 9% ஆக உயர்ந்து, 5-ஆம் ஆண்டில் 12% ஆக உயர்கிறது. Caseload: SS-வில், திடமான கோடு தோராயமாக 0%-லிருந்து தொடங்கி 1-ஆம் ஆண்டில் 3% ஆக உயர்ந்து, 2-ஆம் ஆண்டில் -3% ஆகக் குறைந்து, 3-ஆம் ஆண்டில் 0% ஆக உயர்ந்து, 5-ஆம் ஆண்டில் -6% ஆகக் குறைகிறது. மற்ற மூன்று வரைபடங்களில் திடமான கோடுகள் நேர்மறை மதிப்புகளில் முடிவடைவதான நிலையில், Caseload: SS மட்டும் எதிர்மறை மதிப்பில் முடிவடைகிறது.",
+    "teacher": {
+      "text": "எனவே A, O, மற்றும் N, C, மற்றும் W ஆகியவை உரையில் என்னவென்று எங்களுக்குத் தெரியும், ஆனால் நீங்கள் திரும்பிச் சென்று இதைக் குறிப்பிட முடியாது. நீங்கள் வெறுமனே காகிதத்தைத் திறந்து, ஒரு வேலை செய்யும் காகிதமாக இருந்தால், முடிவில் இருந்து தொடங்க முடியாது, அட்டவணைகள் மற்றும் வரைபடங்கள் பொதுவாக இறுதியில் இருக்கும், மேலும் வரைபடத்திலிருந்து காகிதம் எதைப் பற்றியது என்பதைப் புரிந்துகொள்ள முயற்சிக்கவும். எனவே இது சுய விளக்கமாக இல்லை. உம். எனவே, ஆமாம், பொதுவாக நான் அதை மிகவும் பரபரப்பாகக் காண்கிறேன். நிறைய எண்கள் எப்போதும் ஒரே மாதிரியாக இருக்கின்றன, எனவே சதவீதக் குறியீட்டை மீண்டும் செய்யாமல் இருக்க ஒரு வழியைக் கண்டுபிடிக்க வேண்டும். ஒவ்வொரு முறையும் அது சதவீதம் என்று நாம் தெரிந்து கொள்ள வேண்டுமா? ஆமாம்.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "அன்பான மாணவரே, AO மற்றும் NC caseload-களின் 3-ஆம் ஆண்டு மதிப்புகளை ஒப்பிட்டால் என்ன கிடைக்கும்?",
+      "answer": "AO-வில் 3-ஆம் ஆண்டு 7% ஆகவும், NC-வில் 3-ஆம் ஆண்டு 3% ஆகவும் இருந்தது.",
+      "audio": "00-practice.mp3"
+    }
   },
   {
     "shot": {
       "start": 35.5,
       "end": 85.0
     },
-    "pause_at": 43.75999999999999,
+    "pause_at": 43.748999999999995,
     "decider": "clef",
-    "probability": 0.9826909042463318,
-    "audio": "01.wav",
+    "probability": 0.9849273716910543,
+    "audio": "01.mp3",
     "frame": "01.jpg",
-    "said": "sign. Do we really need to know every time that it's percentage? Yeah. So here is another one. That's actually a very popular, it used to be very popular when growth regression were very popular, although that's not one. Education and export of office machines. um, so what's the problem with this one? Yes, so you don't show the data because there is so much data that it's like all on top of each other, so you can't really see the the point. Yeah. It's funny that they have to add a label to point, like China pointing to a label of China. Yes, yes, I have to add a label of China is one of the labels. China. Why do they do that, you think? Why do they point China in China? Yeah, so because they are in the text, they are particularly interested in China. So one of the things they want to point out.",
+    "said": "sign. Do we really need to know every time that it's percentage? Yeah. So here is another one. That's actually a very popular, it used to be very popular when growth regression were very popular, although that's not one. Education and export of office machines. um, so what's the problem with this one? Yes, so you don't show the data because there is so much data that it's like all on top of each other, so you can't really see the the point. Yeah. It's funny that they have to add a label to point, like China pointing to a label of China. Yes, yes, they have to add a label of China is one of the labels. China. Why do they do that, you think? Why do they point China in China? Yeah, so because they are in the text, they are particularly interested in China. So one of the things they want to point out.",
     "checked": [
       {
-        "text": "இது Education and Exports of Office Machines என்ற தலைப்பிலான ஒரு scatter plot.",
-        "probability": 0.973
+        "text": "இது Education and Exports of Office Machines என்ற தலைப்பிலான ஒரு scatter plot ஆகும்.",
+        "probability": 0.971
       },
       {
-        "text": "X-அச்சில் Years of schooling, 2005 மற்றும் Y-அச்சில் Revealed comparative advantage in office machines, 2006-08 குறிப்பிடப்பட்டுள்ளது.",
-        "probability": 0.979
+        "text": "X-அச்சு 0 முதல் 14 வரையிலான Years of schooling, 2005 என்பதையும், Y-அச்சு -5 முதல் 5 வரையிலான Revealed comparative advantage in office machines, 2006-08 என்பதையும் குறிக்கிறது.",
+        "probability": 0.974
       },
       {
-        "text": "ஒரு நேர்க்கோடு இடமிருந்து வலமாக மேல்நோக்கிச் செல்கிறது.",
-        "probability": 0.967
+        "text": "இடமிருந்து வலமாக மேல்நோக்கிச் செல்லும் ஒரு நேர்மறைப் போக்குக் கோடு (positive trend line) வரையப்பட்டுள்ளது.",
+        "probability": 0.966
       },
       {
-        "text": "பல தரவுப் புள்ளிகள் நாட்டு குறியீடுகளுடன் குறிக்கப்பட்டுள்ளன, மேலும் ஒரு கோடு China என்ற லேபிளைக் குறிக்கிறது.",
-        "probability": 0.965
+        "text": "பல தரவுப் புள்ளிகள் ஒன்றன் மேல் ஒன்றாகக் குவிந்துள்ளன, அதில் China என்ற லேபிள் குறிப்பாகக் குறிக்கப்பட்டுள்ளது.",
+        "probability": 0.949
       }
     ],
     "kind": "scatter plot",
     "facts": [
       "Title: Education and Exports of Office Machines",
-      "X-axis: Years of schooling, 2005",
-      "Y-axis: Revealed comparative advantage in office machines, 2006-08",
-      "A straight trend line slopes upwards from left to right",
-      "Numerous data points are labeled with country codes",
-      "A line points from the label 'China' to a specific data point"
+      "X-axis: Years of schooling, 2005, from 0 to 14",
+      "Y-axis: Revealed comparative advantage in office machines, 2006-08, from -5 to 5",
+      "A positive linear trend line is drawn from the bottom left towards the top right",
+      "Many data points are labeled with ISO country codes",
+      "A label for China is specifically pointed to with a line"
     ],
-    "narration": "இது Education and Exports of Office Machines என்ற தலைப்பிலான ஒரு scatter plot. X-அச்சில் Years of schooling, 2005 மற்றும் Y-அச்சில் Revealed comparative advantage in office machines, 2006-08 குறிப்பிடப்பட்டுள்ளது. ஒரு நேர்க்கோடு இடமிருந்து வலமாக மேல்நோக்கிச் செல்கிறது. பல தரவுப் புள்ளிகள் நாட்டு குறியீடுகளுடன் குறிக்கப்பட்டுள்ளன, மேலும் ஒரு கோடு China என்ற லேபிளைக் குறிக்கிறது."
+    "narration": "இது Education and Exports of Office Machines என்ற தலைப்பிலான ஒரு scatter plot ஆகும். X-அச்சு 0 முதல் 14 வரையிலான Years of schooling, 2005 என்பதையும், Y-அச்சு -5 முதல் 5 வரையிலான Revealed comparative advantage in office machines, 2006-08 என்பதையும் குறிக்கிறது. இடமிருந்து வலமாக மேல்நோக்கிச் செல்லும் ஒரு நேர்மறைப் போக்குக் கோடு (positive trend line) வரையப்பட்டுள்ளது. பல தரவுப் புள்ளிகள் ஒன்றன் மேல் ஒன்றாகக் குவிந்துள்ளன, அதில் China என்ற லேபிள் குறிப்பாகக் குறிக்கப்பட்டுள்ளது.",
+    "teacher": {
+      "text": "சிக்ன். ஒவ்வொரு முறையும் அது சதவீதமாக இருக்கிறதா என்று நாம் தெரிந்து கொள்ள வேண்டுமா? ஆமாம். இதோ இன்னொன்று. அது உண்மையில் மிகவும் பிரபலமானது, வளர்ச்சி பின்னடைவு மிகவும் பிரபலமாக இருந்தபோது அது மிகவும் பிரபலமாக இருந்தது, இருப்பினும் அது ஒன்று கிடையாது. கல்வி மற்றும் அலுவலக இயந்திரங்களின் ஏற்றுமதி. உம், இதில் என்ன பிரச்சனை? ஆமாம், நீங்கள் தரவைக் காட்ட மாட்டீர்கள், ஏனென்றால் நிறைய தரவு ஒன்றுடன் ஒன்று மேலே இருப்பது போல் உள்ளது, அதனால் நீங்கள் உண்மையில் விஷயத்தைப் பார்க்க முடியாது. ஆமாம். அவர்கள் ஒரு லேபிளைச் சேர்க்க வேண்டியது வேடிக்கையாக இருக்கிறது, சீனா ஒரு லேபிளைச் சுட்டிக்காட்டுகிறது. ஆமாம், ஆமாம், அவர்கள் சீனா ஒரு லேபிளைச் சேர்க்க வேண்டும் என்பது லேபிள்களில் ஒன்று. சீனா. அவர்கள் ஏன் அப்படி செய்கிறார்கள் என்று நினைக்கிறீர்கள்? அவர்கள் ஏன் சீனாவில் சீனாவைக் காட்டுகிறார்கள்? ஆமாம், ஏனென்றால் அவர்கள் உரையில் இருப்பதால், அவர்கள் குறிப்பாக சீனாவில் ஆர்வமாக உள்ளனர். அதனால் அவர்கள் சுட்டிக்காட்ட விரும்பும் விஷயங்களில் ஒன்று.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "நண்பரே, இடமிருந்து வலமாக மேல்நோக்கிச் செல்லும் நேர்மறைப் போக்குக் கோட்டின் அடிப்படையில், அலுவலக இயந்திரங்களின் வெளிப்படுத்தப்பட்ட ஒப்பீட்டு நன்மைக்கும் கல்வி ஆண்டுகளுக்கும் இடையே உள்ள தொடர்பு என்னவாக இருக்கிறது?",
+      "answer": "கல்வி ஆண்டுகள் அதிகரிக்கும்போது, வெளிப்படுத்தப்பட்ட ஒப்பீட்டு நன்மையும் அதிகரிக்கும் போக்கைக் கொண்டுள்ளது.",
+      "audio": "01-practice.mp3"
+    }
   }
 ]

@@ -1,0 +1,119 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 35.5
+    },
+    "pause_at": 6.592,
+    "decider": "clef",
+    "probability": 0.9853843298993641,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "So we know what A, O, and N, C, and W is in the text, but you cannot go back and refer to this. You cannot just open the the paper, uh start by the end if it's a working paper, the tables and graphs are usually at the end and try to understand what the paper is about from the graph. So it it it is not self-explanatory. um. So, yeah, generally I find it quite busy. There are lots of numbers that are kind of always the same, so maybe we should find a way to not repeat the, you know, the percentage sign. Do we really need to know every time that it's percentage? Yeah.",
+    "checked": [
+      {
+        "text": "येथे ४ लाईन चार्ट्स आहेत.",
+        "probability": 0.947
+      },
+      {
+        "text": "X-अक्ष 'Years' ० ते ५ आहे आणि Y-अक्ष 'Percent change in caseload' -१५% ते १५% आहे.",
+        "probability": 0.956
+      },
+      {
+        "text": "Caseload AO ची मुख्य लाईन अंदाजे ४% वरून सुरू होऊन २ व्या वर्षी ७% पर्यंत वाढते, ३ व्या वर्षी थोडी खाली येते आणि ५ व्या वर्षी १०% पर्यंत पोहोचते.",
+        "probability": 0.893
+      },
+      {
+        "text": "Caseload NC ची मुख्य लाईन अंदाजे ४% वरून सुरू होऊन १ ल्या वर्षी ६% पर्यंत वाढते, ३ व्या वर्षी ३% पर्यंत खाली येते आणि ५ व्या वर्षी ५% पर्यंत वाढते.",
+        "probability": 0.943
+      },
+      {
+        "text": "Caseload WE ची मुख्य लाईन अंदाजे ४% वर स्थिर राहून ३ व्या वर्षी ९% पर्यंत वाढते, ४ थ्या वर्षी स्थिर राहते आणि ५ व्या वर्षी १२% पर्यंत पोहोचते.",
+        "probability": 0.923
+      },
+      {
+        "text": "Caseload SS ची मुख्य लाईन अंदाजे ०% वरून सुरू होऊन १ ल्या वर्षी २% पर्यंत वाढते, २ व्या वर्षी -२% पर्यंत पडते, ३ व्या वर्षी ०% होते, ४ थ्या वर्षी -६% पर्यंत पडते आणि ५ व्या वर्षी तिथेच स्थिर राहते.",
+        "probability": 0.904
+      },
+      {
+        "text": "Caseload WE मध्ये सर्वात जास्त वाढ दिसते, तर Caseload SS मध्ये सर्वात जास्त चढ-उतार आणि नकारात्मक मूल्ये आहेत.",
+        "probability": 0.901
+      }
+    ],
+    "kind": "line charts",
+    "facts": [
+      "Title: Figure 1A An Original Line Chart",
+      "X-axis: Years, ranging from 0 to 5",
+      "Y-axis: Percent change in caseload, ranging from -15% to 15%",
+      "Caseload AO solid line: starts at approximately 4%, rises to 7% at year 2, dips slightly at year 3, and rises to 10% at year 5",
+      "Caseload NC solid line: starts at approximately 4%, rises to 6% at year 1, falls to 3% at year 3, and rises to 5% at year 5",
+      "Caseload WE solid line: stays flat at approximately 4% from year 0 to 1, rises to 9% at year 3, stays flat at year 4, and rises to 12% at year 5",
+      "Caseload SS solid line: starts at approximately 0%, rises to 2% at year 1, falls to -2% at year 2, rises to 0% at year 3, falls to -6% at year 4, and stays flat to year 5",
+      "Source: Klerman and Danielson (2011)"
+    ],
+    "narration": "येथे ४ लाईन चार्ट्स आहेत. X-अक्ष 'Years' ० ते ५ आहे आणि Y-अक्ष 'Percent change in caseload' -१५% ते १५% आहे. Caseload AO ची मुख्य लाईन अंदाजे ४% वरून सुरू होऊन २ व्या वर्षी ७% पर्यंत वाढते, ३ व्या वर्षी थोडी खाली येते आणि ५ व्या वर्षी १०% पर्यंत पोहोचते. Caseload NC ची मुख्य लाईन अंदाजे ४% वरून सुरू होऊन १ ल्या वर्षी ६% पर्यंत वाढते, ३ व्या वर्षी ३% पर्यंत खाली येते आणि ५ व्या वर्षी ५% पर्यंत वाढते. Caseload WE ची मुख्य लाईन अंदाजे ४% वर स्थिर राहून ३ व्या वर्षी ९% पर्यंत वाढते, ४ थ्या वर्षी स्थिर राहते आणि ५ व्या वर्षी १२% पर्यंत पोहोचते. Caseload SS ची मुख्य लाईन अंदाजे ०% वरून सुरू होऊन १ ल्या वर्षी २% पर्यंत वाढते, २ व्या वर्षी -२% पर्यंत पडते, ३ व्या वर्षी ०% होते, ४ थ्या वर्षी -६% पर्यंत पडते आणि ५ व्या वर्षी तिथेच स्थिर राहते. Caseload WE मध्ये सर्वात जास्त वाढ दिसते, तर Caseload SS मध्ये सर्वात जास्त चढ-उतार आणि नकारात्मक मूल्ये आहेत.",
+    "teacher": {
+      "text": "म्हणून आपल्याला माहित आहे की A, O, आणि N, C, आणि W मजकुरात काय आहे, पण तुम्ही मागे जाऊन याचा संदर्भ घेऊ शकत नाही. तुम्ही फक्त पेपर उघडू शकत नाही, जर तो एक कार्य पेपर असेल तर शेवटपासून सुरुवात करू शकत नाही, तक्ते आणि आलेख सहसा शेवटी असतात आणि आलेखानुसार पेपर कशाबद्दल आहे हे समजून घेण्याचा प्रयत्न करा. त्यामुळे ते स्वतःहून स्पष्ट होत नाही. अं. तर, होय, साधारणपणे मला ते खूप व्यस्त वाटते. बऱ्याच संख्या अशा आहेत ज्या नेहमी सारख्याच असतात, त्यामुळे आपण टक्केवारी चिन्ह पुन्हा न वापरण्याचा मार्ग शोधायला हवा. आपल्याला प्रत्येक वेळी हे माहित असणे आवश्यक आहे का की ते टक्केवारी आहे? हो.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "Caseload WE आणि Caseload SS यांच्यातील बदलांच्या स्वरूपात कोणता मुख्य फरक आहे?",
+      "answer": "Caseload WE मध्ये सर्वात जास्त वाढ आहे, तर Caseload SS मध्ये सर्वात जास्त चढ-उतार आणि नकारात्मक मूल्ये आहेत.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 35.5,
+      "end": 85.0
+    },
+    "pause_at": 43.748999999999995,
+    "decider": "clef",
+    "probability": 0.9849273716910543,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "sign. Do we really need to know every time that it's percentage? Yeah. So here is another one. That's actually a very popular, it used to be very popular when growth regression were very popular, although that's not one. Education and export of office machines. um, so what's the problem with this one? Yes, so you don't show the data because there is so much data that it's like all on top of each other, so you can't really see the the point. Yeah. It's funny that they have to add a label to point, like China pointing to a label of China. Yes, yes, they have to add a label of China is one of the labels. China. Why do they do that, you think? Why do they point China in China? Yeah, so because they are in the text, they are particularly interested in China. So one of the things they want to point out.",
+    "checked": [
+      {
+        "text": "हा एक स्कॅटर प्लॉट आहे ज्याचे शीर्षक \"Education and Exports of Office Machines\" आहे.",
+        "probability": 0.97
+      },
+      {
+        "text": "X-अक्ष \"Years of schooling, 2005\" ० ते १४ पर्यंत आहे आणि Y-अक्ष \"Revealed comparative advantage in office machines, 2006-08\" -५ ते ५ पर्यंत आहे.",
+        "probability": 0.969
+      },
+      {
+        "text": "अनेक देशांचे बिंदू दर्शवले असून एक सकारात्मक ट्रेंड लाईन डावीकडून उजवीकडे वर जात आहे.",
+        "probability": 0.967
+      },
+      {
+        "text": "\"China\" नावाचे एक लेबल एका विशिष्ट बिंदूकडे निर्देश करते.",
+        "probability": 0.962
+      },
+      {
+        "text": "CRI हा सर्वात वरच्या बिंदूंपैकी एक आहे, तर SDN सर्वात खालच्या बिंदूंपैकी एक आहे.",
+        "probability": 0.942
+      }
+    ],
+    "kind": "scatter plot",
+    "facts": [
+      "Title: Education and Exports of Office Machines",
+      "X-axis: Years of schooling, 2005, ranging from 0 to 14",
+      "Y-axis: Revealed comparative advantage in office machines, 2006-08, ranging from -5 to 5",
+      "Data points are labeled with three-letter country codes",
+      "A positive linear trend line is drawn through the points",
+      "A label 'China' with a line points to a specific data point",
+      "CRI is at the top of the plot, and SDN is near the bottom"
+    ],
+    "narration": "हा एक स्कॅटर प्लॉट आहे ज्याचे शीर्षक \"Education and Exports of Office Machines\" आहे. X-अक्ष \"Years of schooling, 2005\" ० ते १४ पर्यंत आहे आणि Y-अक्ष \"Revealed comparative advantage in office machines, 2006-08\" -५ ते ५ पर्यंत आहे. अनेक देशांचे बिंदू दर्शवले असून एक सकारात्मक ट्रेंड लाईन डावीकडून उजवीकडे वर जात आहे. \"China\" नावाचे एक लेबल एका विशिष्ट बिंदूकडे निर्देश करते. CRI हा सर्वात वरच्या बिंदूंपैकी एक आहे, तर SDN सर्वात खालच्या बिंदूंपैकी एक आहे.",
+    "teacher": {
+      "text": "चिन्ह. आपल्याला प्रत्येक वेळी टक्केवारी माहीत असणे खरोखरच आवश्यक आहे का? हो. तर हे आणखी एक आहे. हे खरं तर खूप लोकप्रिय आहे, पूर्वी खूप लोकप्रिय होते जेव्हा वाढ प्रतिगमन खूप लोकप्रिय होते, जरी ते त्यापैकी एक नाही. शिक्षण आणि ऑफिस मशीनची निर्यात. अं, तर यात काय समस्या आहे? हो, तर तुम्ही डेटा दाखवत नाही कारण खूप डेटा आहे की तो एकमेकांवर आहे, त्यामुळे तुम्हाला मुद्दा नीट दिसत नाही. हो. गंमत म्हणजे त्यांना पॉइंट करण्यासाठी लेबल जोडावे लागते, जसे चीन चीनच्या लेबलकडे निर्देश करत आहे. हो, हो, त्यांना चीनचे लेबल जोडणे आवश्यक आहे, हे त्यापैकी एक लेबल आहे. चीन. ते असे का करतात, तुम्हाला काय वाटते? ते चीनला चीनमध्ये का निर्देश करतात? हो, कारण ते टेक्स्टमध्ये आहेत, त्यांना चीनमध्ये विशेष रस आहे. त्यामुळे त्यांना ज्या गोष्टी निदर्शनास आणून द्यायच्या आहेत, त्यापैकी ही एक आहे.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "या स्कॅटर प्लॉटमधील CRI आणि SDN या देशांच्या बिंदूंच्या सापेक्ष स्थितीतील फरक काय आहे?",
+      "answer": "CRI हा सर्वात वरच्या बिंदूंपैकी एक आहे, तर SDN सर्वात खालच्या बिंदूंपैकी एक आहे.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

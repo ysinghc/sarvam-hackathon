@@ -1,0 +1,108 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 35.5
+    },
+    "pause_at": 8.122,
+    "decider": "clef",
+    "probability": 0.9853843298993641,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "तो हमें पता है कि लेख में ए, ओ और एन, सी और डब्ल्यू क्या हैं। पर तुम पीछे मुड़कर इसे देख नहीं सकते। बस पेपर नहीं खोल सकते। अंत से शुरू करो। वर्किंग पेपर में तालिकाएं और ग्राफ अक्सर अंत में होते हैं। तो ग्राफ से समझो पेपर किस बारे में है। यह खुद सब स्पष्ट नहीं करता। हाँ। मुझे यह काफी भरासा लगता है। कई आंकड़े लगभग एक जैसे हैं। तो हमें प्रतिशत का निशान ना दोहराने का रास्ता खोजना चाहिए। क्या सच में जानना ज़रूरी है? हर बार की यह प्रतिशत है। हाँ।",
+    "checked": [
+      {
+        "text": "यहाँ चार लाइन चार्ट हैं।",
+        "probability": 0.947
+      },
+      {
+        "text": "X-axis 0 से 5 साल तक है और Y-axis -15% से 15% तक caseload में प्रतिशत बदलाव दिखाता है।",
+        "probability": 0.961
+      },
+      {
+        "text": "Caseload AO लगभग 5% से शुरू होकर 2 साल में 8% तक बढ़ता है, फिर 3 साल में 7% गिरकर 5 साल में 10% तक पहुँचता है।",
+        "probability": 0.918
+      },
+      {
+        "text": "Caseload NC लगभग 4% से शुरू होकर 1 साल में 6% तक बढ़ता है, फिर 3 साल में 3% गिरकर 5 साल में 5% तक पहुँचता है।",
+        "probability": 0.923
+      },
+      {
+        "text": "Caseload WE लगभग 4% से शुरू होकर 3 साल में 9% तक बढ़ता है, फिर 4 साल तक स्थिर रहकर 5 साल में 12% तक पहुँचता है।",
+        "probability": 0.878
+      },
+      {
+        "text": "Caseload SS लगभग 0% से शुरू होकर 1 साल में 3% बढ़ता है, फिर 4 साल में -6% तक गिरकर 5 साल तक स्थिर रहता है।",
+        "probability": 0.926
+      },
+      {
+        "text": "सबसे बड़ा अंतर यह है कि SS का ट्रेंड अन्य तीनों के विपरीत नकारात्मक दिशा में है।",
+        "probability": 0.921
+      }
+    ],
+    "kind": "line charts",
+    "facts": [
+      "Figure 1A: An Original Line Chart",
+      "4 panels: Caseload: AO, Caseload: NC, Caseload: WE, Caseload: SS",
+      "X-axis: Years, from 0 to 5",
+      "Y-axis: Percent change in caseload, from -15% to 15%",
+      "Caseload AO solid line: starts at 5%, rises to 8% at year 2, falls to 7% at year 3, rises to 10% at year 5",
+      "Caseload NC solid line: starts at 4%, rises to 6% at year 1, falls to 3% at year 3, rises to 5% at year 5",
+      "Caseload WE solid line: starts at 4%, stays flat to year 1, rises to 9% at year 3, stays flat to year 4, rises to 12% at year 5",
+      "Caseload SS solid line: starts at 0%, rises to 3% at year 1, falls to -2% at year 2, rises to -1% at year 3, falls to -6% at year 4, stays flat to year 5"
+    ],
+    "narration": "यहाँ चार लाइन चार्ट हैं। X-axis 0 से 5 साल तक है और Y-axis -15% से 15% तक caseload में प्रतिशत बदलाव दिखाता है। Caseload AO लगभग 5% से शुरू होकर 2 साल में 8% तक बढ़ता है, फिर 3 साल में 7% गिरकर 5 साल में 10% तक पहुँचता है। Caseload NC लगभग 4% से शुरू होकर 1 साल में 6% तक बढ़ता है, फिर 3 साल में 3% गिरकर 5 साल में 5% तक पहुँचता है। Caseload WE लगभग 4% से शुरू होकर 3 साल में 9% तक बढ़ता है, फिर 4 साल तक स्थिर रहकर 5 साल में 12% तक पहुँचता है। Caseload SS लगभग 0% से शुरू होकर 1 साल में 3% बढ़ता है, फिर 4 साल में -6% तक गिरकर 5 साल तक स्थिर रहता है। सबसे बड़ा अंतर यह है कि SS का ट्रेंड अन्य तीनों के विपरीत नकारात्मक दिशा में है।",
+    "practice": {
+      "question": "बताइए, SS का Caseload 1 साल में 3% तक बढ़ने के बाद किस साल -6% तक गिरकर 5 साल तक स्थिर रहता है, जबकि अन्य तीन Caseloads में सामान्यतः वृद्धि का रुझान है?",
+      "answer": "4 साल में यह -6% तक गिरता है।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 35.5,
+      "end": 85.0
+    },
+    "pause_at": 44.25699999999999,
+    "decider": "clef",
+    "probability": 0.9842760094722643,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "में जानना ज़रूरी है? हर बार की यह प्रतिशत है। हाँ। तो यह एक और उदाहरण है। असल में यह बहुत लोकप्रिय है। जब ग्रोथ रिग्रेशन काफी चलते थे, तब यह बहुत लोकप्रिय था। हालांकि ये वैसा नहीं है। तालीम और दफ़्तरी मशीनों का निर्यात ओम। तो इसके साथ क्या दिक्कत है? हाँ, तो डेटा नहीं दिखाते क्योंकि डेटा इतना ज़्यादा है कि सब एक पर एक चढ़ा है। तो असल में... पॉइंट साफ दिखता ही नहीं। हाँ। तुम्हारे ख्याल से वे ऐसा क्यों करते हैं? वे चाइना को क्यों दर्शाते हैं? हाँ, क्योंकि लेख में उनकी खास दिलचस्पी चाइना में है, तो वे उन चीजों में से एक हैं जिसे वे उभारना चाहते हैं।",
+    "checked": [
+      {
+        "text": "यह एक स्कैटर प्लॉट है जिसका शीर्षक Education and Exports of Office Machines है।",
+        "probability": 0.966
+      },
+      {
+        "text": "X-axis 'Years of schooling, 2005' 0 से 14 तक है और Y-axis 'Revealed comparative advantage in office machines, 2006-08' -5 से 5 तक है।",
+        "probability": 0.968
+      },
+      {
+        "text": "डेटा पॉइंट्स एक ऊपर की ओर बढ़ते हुए ट्रेंड को दिखाते हैं, जहाँ CRI और IRL सबसे ऊपर हैं और SDN और BOL सबसे नीचे हैं।",
+        "probability": 0.841
+      },
+      {
+        "text": "चाइना को एक लेबल के साथ अलग से दर्शाया गया है।",
+        "probability": 0.95
+      }
+    ],
+    "kind": "scatter plot",
+    "facts": [
+      "Title: Education and Exports of Office Machines",
+      "X-axis: Years of schooling, 2005, from 0 to 14",
+      "Y-axis: Revealed comparative advantage in office machines, 2006-08, from -5 to 5",
+      "Data points: A cluster of points representing various countries",
+      "Highest points: CRI, IRL, and CZE",
+      "Lowest points: SDN and BOL",
+      "Highlighted point: China is labeled with a line pointing to its data point",
+      "Trend: General upward trend from left to right"
+    ],
+    "narration": "यह एक स्कैटर प्लॉट है जिसका शीर्षक Education and Exports of Office Machines है। X-axis 'Years of schooling, 2005' 0 से 14 तक है और Y-axis 'Revealed comparative advantage in office machines, 2006-08' -5 से 5 तक है। डेटा पॉइंट्स एक ऊपर की ओर बढ़ते हुए ट्रेंड को दिखाते हैं, जहाँ CRI और IRL सबसे ऊपर हैं और SDN और BOL सबसे नीचे हैं। चाइना को एक लेबल के साथ अलग से दर्शाया गया है।",
+    "practice": {
+      "question": "बताइए, इस स्कैटर प्लॉट में CRI और IRL की स्थिति SDN और BOL की तुलना में कैसी है?",
+      "answer": "CRI और IRL सबसे ऊपर हैं जबकि SDN और BOL सबसे नीचे हैं।",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

@@ -1,0 +1,108 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 35.5
+    },
+    "pause_at": 6.592,
+    "decider": "clef",
+    "probability": 0.9853843298993641,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "So we know what A, O, and N, C, and W is in the text, but you cannot go back and refer to this. You cannot just open the the paper, uh start by the end if it's a working paper, the tables and graphs are usually at the end and try to understand what the paper is about from the graph. So it it it is not self-explanatory. um. So, yeah, generally I find it quite busy. There are lots of numbers that are kind of always the same, so maybe we should find a way to not repeat the, you know, the percentage sign. Do we really need to know every time that it's percentage? Yeah.",
+    "checked": [
+      {
+        "text": "આ ચાર લાઇન ચાર્ટ્સ છે.",
+        "probability": 0.937
+      },
+      {
+        "text": "Y-અક્ષ -15% થી 15% સુધી Percent change in caseload દર્શાવે છે અને X-અક્ષ 0 થી 5 વર્ષ દર્શાવે છે.",
+        "probability": 0.95
+      },
+      {
+        "text": "Caseload: AO આશરે 5% થી શરૂ થાય છે, વર્ષ 2 માં 8% સુધી વધે છે, વર્ષ 3 માં 7% સુધી ઘટે છે, અને વર્ષ 5 માં 10% સુધી વધે છે.",
+        "probability": 0.904
+      },
+      {
+        "text": "Caseload: NC આશરે 4% થી શરૂ થાય છે, વર્ષ 1 માં 6% સુધી વધે છે, વર્ષ 3 માં 3% સુધી ઘટે છે, અને વર્ષ 5 માં 6% સુધી વધે છે.",
+        "probability": 0.911
+      },
+      {
+        "text": "Caseload: WE આશરે 4% થી શરૂ થાય છે, વર્ષ 1 સુધી સ્થિર રહે છે, વર્ષ 3 માં 9% સુધી વધે છે, અને વર્ષ 5 માં 12% સુધી વધે છે.",
+        "probability": 0.916
+      },
+      {
+        "text": "Caseload: SS આશરે 0% થી શરૂ થાય છે, વર્ષ 1 માં 2% સુધી વધે છે, વર્ષ 2 માં -3% સુધી ઘટે છે, વર્ષ 3 માં -1% સુધી વધે છે, અને વર્ષ 5 માં -6% સુધી ઘટે છે.",
+        "probability": 0.865
+      },
+      {
+        "text": "સૌથી મોટો તફાવત એ છે કે Caseload: SS મોટે ભાગે નકારાત્મક છે જ્યારે અન્ય બધા હકારાત્મક છે.",
+        "probability": 0.885
+      }
+    ],
+    "kind": "line charts",
+    "facts": [
+      "Title: Figure 1A, An Original Line Chart",
+      "4 panels: Caseload: AO, Caseload: NC, Caseload: WE, Caseload: SS",
+      "Y-axis: Percent change in caseload, from -15% to 15%",
+      "X-axis: Years, from 0 to 5",
+      "Caseload: AO solid line: starts at ~5%, rises to ~8% at year 2, falls to ~7% at year 3, and rises to ~10% at year 5",
+      "Caseload: NC solid line: starts at ~4%, rises to ~6% at year 1, falls to ~3% at year 3, and rises to ~6% at year 5",
+      "Caseload: WE solid line: starts at ~4%, stays flat until year 1, rises to ~9% at year 3, stays flat until year 4, and rises to ~12% at year 5",
+      "Caseload: SS solid line: starts at ~0%, rises to ~2% at year 1, falls to ~-3% at year 2, rises to ~-1% at year 3, and falls to ~-6% at year 5"
+    ],
+    "narration": "આ ચાર લાઇન ચાર્ટ્સ છે. Y-અક્ષ -15% થી 15% સુધી Percent change in caseload દર્શાવે છે અને X-અક્ષ 0 થી 5 વર્ષ દર્શાવે છે. Caseload: AO આશરે 5% થી શરૂ થાય છે, વર્ષ 2 માં 8% સુધી વધે છે, વર્ષ 3 માં 7% સુધી ઘટે છે, અને વર્ષ 5 માં 10% સુધી વધે છે. Caseload: NC આશરે 4% થી શરૂ થાય છે, વર્ષ 1 માં 6% સુધી વધે છે, વર્ષ 3 માં 3% સુધી ઘટે છે, અને વર્ષ 5 માં 6% સુધી વધે છે. Caseload: WE આશરે 4% થી શરૂ થાય છે, વર્ષ 1 સુધી સ્થિર રહે છે, વર્ષ 3 માં 9% સુધી વધે છે, અને વર્ષ 5 માં 12% સુધી વધે છે. Caseload: SS આશરે 0% થી શરૂ થાય છે, વર્ષ 1 માં 2% સુધી વધે છે, વર્ષ 2 માં -3% સુધી ઘટે છે, વર્ષ 3 માં -1% સુધી વધે છે, અને વર્ષ 5 માં -6% સુધી ઘટે છે. સૌથી મોટો તફાવત એ છે કે Caseload: SS મોટે ભાગે નકારાત્મક છે જ્યારે અન્ય બધા હકારાત્મક છે.",
+    "teacher": {
+      "text": "તો આપણે જાણીએ છીએ કે ટેક્સ્ટમાં A, O, અને N, C, અને W શું છે, પરંતુ તમે પાછા જઈને આનો સંદર્ભ લઈ શકતા નથી. તમે ફક્ત પેપર ખોલી શકતા નથી, અહ, જો તે વર્કિંગ પેપર હોય તો અંતથી શરૂ કરો, કોષ્ટકો અને ગ્રાફ સામાન્ય રીતે અંતમાં હોય છે અને ગ્રાફમાંથી પેપર શેના વિશે છે તે સમજવાનો પ્રયાસ કરો. તેથી તે સ્વયંસ્પષ્ટ નથી. અહ. તો, હા, સામાન્ય રીતે મને તે ખૂબ વ્યસ્ત લાગે છે. ત્યાં ઘણા નંબરો છે જે હંમેશા સમાન હોય છે, તેથી કદાચ આપણે ટકાવારી ચિહ્નનું પુનરાવર્તન ન કરવાની રીત શોધવી જોઈએ. શું આપણે ખરેખર દર વખતે જાણવાની જરૂર છે કે તે ટકાવારી છે? હા.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ચાલો, Caseload: SS અને Caseload: AO માટે વર્ષ 5 માં Percent change ની કિંમતો વચ્ચે શું તફાવત છે?",
+      "answer": "Caseload: SS -6% છે જ્યારે Caseload: AO 10% છે.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 35.5,
+      "end": 85.0
+    },
+    "pause_at": 43.748999999999995,
+    "decider": "clef",
+    "probability": 0.9849273716910543,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "sign. Do we really need to know every time that it's percentage? Yeah. So here is another one. That's actually a very popular, it used to be very popular when growth regression were very popular, although that's not one. Education and export of office machines. um, so what's the problem with this one? Yes, so you don't show the data because there is so much data that it's like all on top of each other, so you can't really see the the point. Yeah. It's funny that they have to add a label to point, like China pointing to a label of China. Yes, yes, they have to add a label of China is one of the labels. China. Why do they do that, you think? Why do they point China in China? Yeah, so because they are in the text, they are particularly interested in China. So one of the things they want to point out.",
+    "checked": [
+      {
+        "text": "આ એક સ્કેટર પ્લોટ છે જેનું શીર્ષક \"Education and Exports of Office Machines\" છે.",
+        "probability": 0.969
+      },
+      {
+        "text": "X-અક્ષ \"Years of schooling, 2005\" 0 થી 14 સુધી છે, અને Y-અક્ષ \"Revealed comparative advantage in office machines, 2006-08\" -5 થી 5 સુધી છે.",
+        "probability": 0.969
+      },
+      {
+        "text": "ગ્રાફમાં એક પોઝિટિવ ટ્રેન્ડ લાઇન છે જે ડાબેથી જમણે ઉપર તરફ જાય છે.",
+        "probability": 0.967
+      }
+    ],
+    "kind": "scatter plot",
+    "facts": [
+      "Title: Education and Exports of Office Machines",
+      "X-axis: Years of schooling, 2005, from 0 to 14",
+      "Y-axis: Revealed comparative advantage in office machines, 2006-08, from -5 to 5",
+      "Trend: Positive linear trend line moving upwards from left to right"
+    ],
+    "narration": "આ એક સ્કેટર પ્લોટ છે જેનું શીર્ષક \"Education and Exports of Office Machines\" છે. X-અક્ષ \"Years of schooling, 2005\" 0 થી 14 સુધી છે, અને Y-અક્ષ \"Revealed comparative advantage in office machines, 2006-08\" -5 થી 5 સુધી છે. ગ્રાફમાં એક પોઝિટિવ ટ્રેન્ડ લાઇન છે જે ડાબેથી જમણે ઉપર તરફ જાય છે.",
+    "teacher": {
+      "text": "સાઇન. શું આપણે ખરેખર દર વખતે જાણવાની જરૂર છે કે તે ટકાવારી છે? હા. તો આ બીજું એક છે. તે ખરેખર ખૂબ જ લોકપ્રિય છે, તે ખૂબ જ લોકપ્રિય હતું જ્યારે ગ્રોથ રિગ્રેશન ખૂબ જ લોકપ્રિય હતું, જો કે તે એક નથી. શિક્ષણ અને ઓફિસ મશીનોની નિકાસ. અમ્મ, તો આમાં શું સમસ્યા છે? હા, તેથી તમે ડેટા બતાવતા નથી કારણ કે ત્યાં એટલો બધો ડેટા છે કે તે એકબીજાની ઉપર છે, તેથી તમે ખરેખર મુદ્દો જોઈ શકતા નથી. હા. તે રમુજી છે કે તેઓએ પોઇન્ટ કરવા માટે લેબલ ઉમેરવું પડે છે, જેમ કે ચીન ચીનના લેબલ તરફ નિર્દેશ કરે છે. હા, હા, તેઓએ ચીનનું લેબલ ઉમેરવું પડે છે તે લેબલોમાંનું એક છે. ચીન. તેઓ આવું શા માટે કરે છે, તમને શું લાગે છે? તેઓ ચીનમાં ચીન તરફ શા માટે નિર્દેશ કરે છે? હા, તેથી કારણ કે તેઓ ટેક્સ્ટમાં છે, તેઓને ખાસ કરીને ચીનમાં રસ છે. તેથી તેઓ જે બાબતો દર્શાવવા માંગે છે તેમાંથી એક.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "બેટા, જ્યારે શાળાકીય શિક્ષણના વર્ષો વધે છે, ત્યારે ઓફિસ મશીનોમાં રિવિલ્ડ કમ્પેરેટિવ એડવાન્ટેજનું શું વલણ બને છે?",
+      "answer": "તે ઉપર તરફ જાય છે.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

@@ -1,0 +1,114 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 35.5
+    },
+    "pause_at": 6.592,
+    "decider": "clef",
+    "probability": 0.9853843298993641,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "So we know what A, O, and N, C, and W is in the text, but you cannot go back and refer to this. You cannot just open the the paper, uh start by the end if it's a working paper, the tables and graphs are usually at the end and try to understand what the paper is about from the graph. So it it it is not self-explanatory. um. So, yeah, generally I find it quite busy. There are lots of numbers that are kind of always the same, so maybe we should find a way to not repeat the, you know, the percentage sign. Do we really need to know every time that it's percentage? Yeah.",
+    "checked": [
+      {
+        "text": "ಇಲ್ಲಿ ನಾಲ್ಕು ಲೈನ್ ಚಾರ್ಟ್‌ಗಳಿವೆ.",
+        "probability": 0.948
+      },
+      {
+        "text": "Y-ಅಕ್ಷವು -15% ರಿಂದ 15% ವರೆಗೆ Percent change in caseload ಅನ್ನು ಮತ್ತು X-ಅಕ್ಷವು 0 ರಿಂದ 5 ವರೆಗೆ Years ಅನ್ನು ತೋರಿಸುತ್ತದೆ.",
+        "probability": 0.957
+      },
+      {
+        "text": "Caseload AO ನ ಘನ ರೇಖೆಯು ಸುಮಾರು 4% ರಿಂದ ಪ್ರಾರಂಭವಾಗಿ, 2ನೇ ವರ್ಷದಲ್ಲಿ 8% ಕ್ಕೆ ಏರಿ, 3ನೇ ವರ್ಷದಲ್ಲಿ 7% ಕ್ಕೆ ಇಳಿದು, 5ನೇ ವರ್ಷದಲ್ಲಿ 10% ಕ್ಕೆ ಏರುತ್ತದೆ.",
+        "probability": 0.898
+      },
+      {
+        "text": "Caseload NC ನ ಘನ ರೇಖೆಯು ಸುಮಾರು 4% ರಿಂದ ಪ್ರಾರಂಭವಾಗಿ, 1ನೇ ವರ್ಷದಲ್ಲಿ 6% ಕ್ಕೆ ಏರಿ, 3ನೇ ವರ್ಷದಲ್ಲಿ 3% ಕ್ಕೆ ಇಳಿದು, 5ನೇ ವರ್ಷದಲ್ಲಿ 5% ಕ್ಕೆ ಏರುತ್ತದೆ.",
+        "probability": 0.935
+      },
+      {
+        "text": "Caseload WE ನ ಘನ ರೇಖೆಯು ಸುಮಾರು 4% ರಿಂದ ಪ್ರಾರಂಭವಾಗಿ, 1ನೇ ವರ್ಷದವರೆಗೆ ಸ್ಥಿರವಾಗಿ, 3ನೇ ವರ್ಷದಲ್ಲಿ 9% ಕ್ಕೆ ಏರಿ, 4ನೇ ವರ್ಷದವರೆಗೆ ಸ್ಥಿರವಾಗಿ, 5ನೇ ವರ್ಷದಲ್ಲಿ 12% ಕ್ಕೆ ಏರುತ್ತದೆ.",
+        "probability": 0.91
+      },
+      {
+        "text": "Caseload SS ನ ಘನ ರೇಖೆಯು ಸುಮಾರು 0% ರಿಂದ ಪ್ರಾರಂಭವಾಗಿ, 1ನೇ ವರ್ಷದಲ್ಲಿ 2% ಕ್ಕೆ ಏರಿ, 2ನೇ ವರ್ಷದಲ್ಲಿ -2% ಕ್ಕೆ ಇಳಿದು, 3ನೇ ವರ್ಷದಲ್ಲಿ 0% ಕ್ಕೆ ಏರಿ, 5ನೇ ವರ್ಷದಲ್ಲಿ -6% ಕ್ಕೆ ಇಳಿಯುತ್ತದೆ.",
+        "probability": 0.878
+      },
+      {
+        "text": "ಇತರ ಪ್ಯಾನಲ್‌ಗಳಿಗೆ ಹೋಲಿಸಿದರೆ Caseload SS ನು ನಕಾರಾತ್ಮಕ ಮೌಲ್ಯಗಳನ್ನು ತೋರಿಸುವುದು ದೊಡ್ಡ ವ್ಯತ್ಯಾಸವಾಗಿದೆ.",
+        "probability": 0.906
+      }
+    ],
+    "kind": "line charts",
+    "facts": [
+      "Title: Figure 1A An Original Line Chart",
+      "Y-axis: Percent change in caseload, ranging from -15% to 15%",
+      "X-axis: Years, ranging from 0 to 5",
+      "Panel 'Caseload: AO': Solid line rises from approx 4% at year 0 to 8% at year 2, falls to 7% at year 3, and rises to 10% at year 5",
+      "Panel 'Caseload: NC': Solid line rises from approx 4% at year 0 to 6% at year 1, falls to 3% at year 3, and rises to 5% at year 5",
+      "Panel 'Caseload: WE': Solid line stays flat at approx 4% from year 0 to 1, rises to 9% at year 3, stays flat to year 4, and rises to 12% at year 5",
+      "Panel 'Caseload: SS': Solid line rises from approx 0% at year 0 to 2% at year 1, falls to -2% at year 2, rises to 0% at year 3, and falls to -6% at year 5",
+      "Source: Klerman and Danielson (2011)"
+    ],
+    "narration": "ಇಲ್ಲಿ ನಾಲ್ಕು ಲೈನ್ ಚಾರ್ಟ್‌ಗಳಿವೆ. Y-ಅಕ್ಷವು -15% ರಿಂದ 15% ವರೆಗೆ Percent change in caseload ಅನ್ನು ಮತ್ತು X-ಅಕ್ಷವು 0 ರಿಂದ 5 ವರೆಗೆ Years ಅನ್ನು ತೋರಿಸುತ್ತದೆ. Caseload AO ನ ಘನ ರೇಖೆಯು ಸುಮಾರು 4% ರಿಂದ ಪ್ರಾರಂಭವಾಗಿ, 2ನೇ ವರ್ಷದಲ್ಲಿ 8% ಕ್ಕೆ ಏರಿ, 3ನೇ ವರ್ಷದಲ್ಲಿ 7% ಕ್ಕೆ ಇಳಿದು, 5ನೇ ವರ್ಷದಲ್ಲಿ 10% ಕ್ಕೆ ಏರುತ್ತದೆ. Caseload NC ನ ಘನ ರೇಖೆಯು ಸುಮಾರು 4% ರಿಂದ ಪ್ರಾರಂಭವಾಗಿ, 1ನೇ ವರ್ಷದಲ್ಲಿ 6% ಕ್ಕೆ ಏರಿ, 3ನೇ ವರ್ಷದಲ್ಲಿ 3% ಕ್ಕೆ ಇಳಿದು, 5ನೇ ವರ್ಷದಲ್ಲಿ 5% ಕ್ಕೆ ಏರುತ್ತದೆ. Caseload WE ನ ಘನ ರೇಖೆಯು ಸುಮಾರು 4% ರಿಂದ ಪ್ರಾರಂಭವಾಗಿ, 1ನೇ ವರ್ಷದವರೆಗೆ ಸ್ಥಿರವಾಗಿ, 3ನೇ ವರ್ಷದಲ್ಲಿ 9% ಕ್ಕೆ ಏರಿ, 4ನೇ ವರ್ಷದವರೆಗೆ ಸ್ಥಿರವಾಗಿ, 5ನೇ ವರ್ಷದಲ್ಲಿ 12% ಕ್ಕೆ ಏರುತ್ತದೆ. Caseload SS ನ ಘನ ರೇಖೆಯು ಸುಮಾರು 0% ರಿಂದ ಪ್ರಾರಂಭವಾಗಿ, 1ನೇ ವರ್ಷದಲ್ಲಿ 2% ಕ್ಕೆ ಏರಿ, 2ನೇ ವರ್ಷದಲ್ಲಿ -2% ಕ್ಕೆ ಇಳಿದು, 3ನೇ ವರ್ಷದಲ್ಲಿ 0% ಕ್ಕೆ ಏರಿ, 5ನೇ ವರ್ಷದಲ್ಲಿ -6% ಕ್ಕೆ ಇಳಿಯುತ್ತದೆ. ಇತರ ಪ್ಯಾನಲ್‌ಗಳಿಗೆ ಹೋಲಿಸಿದರೆ Caseload SS ನು ನಕಾರಾತ್ಮಕ ಮೌಲ್ಯಗಳನ್ನು ತೋರಿಸುವುದು ದೊಡ್ಡ ವ್ಯತ್ಯಾಸವಾಗಿದೆ.",
+    "teacher": {
+      "text": "ಆದ್ದರಿಂದ ಪಠ್ಯದಲ್ಲಿ A, O, ಮತ್ತು N, C, ಮತ್ತು W ಏನಿದೆ ಎಂದು ನಮಗೆ ತಿಳಿದಿದೆ, ಆದರೆ ನೀವು ಹಿಂದಕ್ಕೆ ಹೋಗಿ ಅದನ್ನು ಉಲ್ಲೇಖಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ. ನೀವು ಕಾಗದವನ್ನು ತೆರೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ, ಅದು ಕಾರ್ಯನಿರ್ವಹಣಾ ಕಾಗದವಾಗಿದ್ದರೆ ಕೊನೆಯಿಂದ ಪ್ರಾರಂಭಿಸಿ, ಕೋಷ್ಟಕಗಳು ಮತ್ತು ಗ್ರಾಫ್‌ಗಳು ಸಾಮಾನ್ಯವಾಗಿ ಕೊನೆಯಲ್ಲಿರುತ್ತವೆ ಮತ್ತು ಗ್ರಾಫ್‌ನಿಂದ ಕಾಗದದ ಬಗ್ಗೆ ಏನು ಎಂದು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಪ್ರಯತ್ನಿಸಿ. ಆದ್ದರಿಂದ ಅದು ಸ್ವಯಂ-ವಿವರಣಾತ್ಮಕವಾಗಿಲ್ಲ. ಅಮ್. ಆದ್ದರಿಂದ, ಹೌದು, ಸಾಮಾನ್ಯವಾಗಿ ನಾನು ಅದನ್ನು ತುಂಬಾ ಕಾರ್ಯನಿರತ ಎಂದು ಕಂಡುಕೊಳ್ಳುತ್ತೇನೆ. ಬಹಳಷ್ಟು ಸಂಖ್ಯೆಗಳು ಯಾವಾಗಲೂ ಒಂದೇ ಆಗಿರುತ್ತವೆ, ಆದ್ದರಿಂದ ನಾವು ಪುನರಾವರ್ತಿಸದಿರಲು ಒಂದು ಮಾರ್ಗವನ್ನು ಕಂಡುಕೊಳ್ಳಬೇಕು, ನಿಮಗೆ ಗೊತ್ತಲ್ಲ, ಶೇಕಡಾವಾರು ಚಿಹ್ನೆ. ಪ್ರತಿ ಬಾರಿ ಅದು ಶೇಕಡಾವಾರು ಎಂದು ನಮಗೆ ನಿಜವಾಗಿಯೂ ತಿಳಿದುಕೊಳ್ಳಬೇಕೇ? ಹೌದು.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "5ನೇ ವರ್ಷದಲ್ಲಿ Caseload WE ಮತ್ತು Caseload AO ಗಳಲ್ಲಿ ಯಾರದು ಹೆಚ್ಚು ಎಂದು ಹೇಳಬಹುದು?",
+      "answer": "Caseload WE 12% ತಲುಪಿದ್ದರಿಂದ ಅದು ಹೆಚ್ಚು.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 35.5,
+      "end": 85.0
+    },
+    "pause_at": 43.748999999999995,
+    "decider": "clef",
+    "probability": 0.9849273716910543,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "sign. Do we really need to know every time that it's percentage? Yeah. So here is another one. That's actually a very popular, it used to be very popular when growth regression were very popular, although that's not one. Education and export of office machines. um, so what's the problem with this one? Yes, so you don't show the data because there is so much data that it's like all on top of each other, so you can't really see the the point. Yeah. It's funny that they have to add a label to point, like China pointing to a label of China. Yes, yes, they have to add a label of China is one of the labels. China. Why do they do that, you think? Why do they point China in China? Yeah, so because they are in the text, they are particularly interested in China. So one of the things they want to point out.",
+    "checked": [
+      {
+        "text": "ಇದು Education and Exports of Office Machines ಎಂಬ ಶೀರ್ಷಿಕೆಯ ಸ್ಕ್ಯಾಟರ್ ಪ್ಲಾಟ್ ಆಗಿದೆ.",
+        "probability": 0.966
+      },
+      {
+        "text": "X-ಅಕ್ಷವು 0 ರಿಂದ 14 ರವರೆಗೆ Years of schooling, 2005 ಅನ್ನು ಮತ್ತು Y-ಅಕ್ಷವು -5 ರಿಂದ 5 ರವರೆಗೆ Revealed comparative advantage in office machines, 2006-08 ಅನ್ನು ತೋರಿಸುತ್ತದೆ.",
+        "probability": 0.966
+      },
+      {
+        "text": "ಒಂದು ಟ್ರೆಂಡ್ ಲೈನ್ ಎಡದಿಂದ ಬಲಕ್ಕೆ ಮೇಲ್ಮುಖವಾಗಿ ಚಲಿಸುತ್ತದೆ.",
+        "probability": 0.961
+      },
+      {
+        "text": "ಅನೇಕ ಬಿಂದುಗಳನ್ನು ದೇಶದ ಕೋಡ್‌ಗಳಿಂದ ಗುರುತಿಸಲಾಗಿದೆ, ಮತ್ತು ಚೀನಾ (China) ಟ್ರೆಂಡ್ ಲೈನ್‌ನ ಸಾಕಷ್ಟು ಮೇಲೆ ಇದೆ.",
+        "probability": 0.822
+      }
+    ],
+    "kind": "scatter plot",
+    "facts": [
+      "Title: Education and Exports of Office Machines",
+      "X-axis: Years of schooling, 2005, ranging from 0 to 14",
+      "Y-axis: Revealed comparative advantage in office machines, 2006-08, ranging from -5 to 5",
+      "A trend line slopes upwards from left to right",
+      "Data points are labeled with three-letter ISO codes",
+      "China is labeled and positioned above the trend line"
+    ],
+    "narration": "ಇದು Education and Exports of Office Machines ಎಂಬ ಶೀರ್ಷಿಕೆಯ ಸ್ಕ್ಯಾಟರ್ ಪ್ಲಾಟ್ ಆಗಿದೆ. X-ಅಕ್ಷವು 0 ರಿಂದ 14 ರವರೆಗೆ Years of schooling, 2005 ಅನ್ನು ಮತ್ತು Y-ಅಕ್ಷವು -5 ರಿಂದ 5 ರವರೆಗೆ Revealed comparative advantage in office machines, 2006-08 ಅನ್ನು ತೋರಿಸುತ್ತದೆ. ಒಂದು ಟ್ರೆಂಡ್ ಲೈನ್ ಎಡದಿಂದ ಬಲಕ್ಕೆ ಮೇಲ್ಮುಖವಾಗಿ ಚಲಿಸುತ್ತದೆ. ಅನೇಕ ಬಿಂದುಗಳನ್ನು ದೇಶದ ಕೋಡ್‌ಗಳಿಂದ ಗುರುತಿಸಲಾಗಿದೆ, ಮತ್ತು ಚೀನಾ (China) ಟ್ರೆಂಡ್ ಲೈನ್‌ನ ಸಾಕಷ್ಟು ಮೇಲೆ ಇದೆ.",
+    "teacher": {
+      "text": "ಸಹಿ. ಪ್ರತಿಶತ ಎಂದು ಹೇಳುವಾಗಲೆಲ್ಲಾ ನಮಗೆ ನಿಜವಾಗಿಯೂ ತಿಳಿಯಬೇಕೇ? ಹೌದು. ಹಾಗಾದರೆ ಇಲ್ಲಿದೆ ಇನ್ನೊಂದು. ಅದು ನಿಜವಾಗಿ ಬಹಳ ಜನಪ್ರಿಯವಾದದ್ದು, ಬೆಳವಣಿಗೆ ಹಿಂಜರಿತಗಳು ಬಹಳ ಜನಪ್ರಿಯವಾಗಿದ್ದಾಗ ಅದು ಬಹಳ ಜನಪ್ರಿಯವಾಗಿತ್ತು, ಆದರೂ ಅದು ಒಂದಲ್ಲ. ಶಿಕ್ಷಣ ಮತ್ತು ಕಚೇರಿ ಯಂತ್ರಗಳ ರಫ್ತು. ಆ, ಹಾಗಾದರೆ ಇದರಲ್ಲಿ ಸಮಸ್ಯೆ ಏನು? ಹೌದು, ಆದ್ದರಿಂದ ನೀವು ಡೇಟಾವನ್ನು ತೋರಿಸುವುದಿಲ್ಲ ಏಕೆಂದರೆ ಅಲ್ಲಿ ತುಂಬಾ ಡೇಟಾ ಇದೆ, ಅದು ಒಂದರ ಮೇಲೊಂದು ಇದೆ, ಆದ್ದರಿಂದ ನೀವು ನಿಜವಾಗಿಯೂ ಅಂಶವನ್ನು ನೋಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ಹೌದು. ಅವರು ಚೀನಾದ ಲೇಬಲ್ ಅನ್ನು ಚೀನಾ ಸೂಚಿಸುವಂತೆ ಪಾಯಿಂಟ್‌ಗೆ ಲೇಬಲ್ ಅನ್ನು ಸೇರಿಸಬೇಕಾಗಿರುವುದು ತಮಾಷೆಯಾಗಿದೆ. ಹೌದು, ಹೌದು, ಅವರು ಚೀನಾದ ಲೇಬಲ್ ಅನ್ನು ಸೇರಿಸಬೇಕಾಗಿದೆ, ಅದು ಲೇಬಲ್‌ಗಳಲ್ಲಿ ಒಂದು. ಚೀನಾ. ಅವರು ಹಾಗೆ ಏಕೆ ಮಾಡುತ್ತಾರೆ ಎಂದು ನೀವು ಭಾವಿಸುತ್ತೀರಿ? ಅವರು ಚೀನಾದಲ್ಲಿ ಚೀನಾವನ್ನು ಏಕೆ ಸೂಚಿಸುತ್ತಾರೆ? ಹೌದು, ಆದ್ದರಿಂದ ಅವರು ಪಠ್ಯದಲ್ಲಿ ಇರುವುದರಿಂದ, ಅವರು ಚೀನಾದಲ್ಲಿ ವಿಶೇಷವಾಗಿ ಆಸಕ್ತಿ ಹೊಂದಿದ್ದಾರೆ. ಆದ್ದರಿಂದ ಅವರು ಸೂಚಿಸಲು ಬಯಸುವ ವಿಷಯಗಳಲ್ಲಿ ಒಂದು.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಚೀನಾ ಟ್ರೆಂಡ್ ಲೈನ್‌ನ ಸ್ಥಾನಕ್ಕೆ ಹೋಲಿಸಿದರೆ ಯಾವ ಕಡೆ ಇದೆ?",
+      "answer": "ಚೀನಾ ಟ್ರೆಂಡ್ ಲೈನ್‌ನ ಸಾಕಷ್ಟು ಮೇಲೆ ಇದೆ.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

@@ -3,6 +3,7 @@
 import io
 import subprocess
 import wave
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -21,6 +22,7 @@ class Word:
     text: str
     start: float
     end: float
+    language: str = "en-IN"  # what Saaras heard
 
 
 def read_audio(video: Path) -> np.ndarray:
@@ -56,7 +58,12 @@ def transcribe(sarvam: Sarvam, video: Path, language: str = "unknown") -> list[W
     with ThreadPoolExecutor(4) as pool:
         results = pool.map(lambda span: sarvam.transcribe(to_wav(samples[slice(*span)]), language), spans)
         return [
-            Word(word["text"], word["start"] + start / RATE, word["end"] + start / RATE)
+            Word(
+                word["text"],
+                word["start"] + start / RATE,
+                word["end"] + start / RATE,
+                result.get("language_code") or "en-IN",
+            )
             for (start, _), result in zip(spans, results)
             for word in result.get("words") or []
             if word["start"] is not None and word["end"] is not None
@@ -65,6 +72,10 @@ def transcribe(sarvam: Sarvam, video: Path, language: str = "unknown") -> list[W
 
 def said_between(words: list[Word], start: float, end: float) -> str:
     return " ".join(word.text for word in words if word.end >= start and word.start <= end)
+
+
+def spoken_language(words: list[Word]) -> str:
+    return Counter(word.language for word in words).most_common(1)[0][0] if words else "en-IN"
 
 
 def pause_after(words: list[Word], at: float, limit: float, gap: float = 0.35) -> float:

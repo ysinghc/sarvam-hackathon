@@ -1,0 +1,114 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 35.5
+    },
+    "pause_at": 6.592,
+    "decider": "clef",
+    "probability": 0.9853843298993641,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "So we know what A, O, and N, C, and W is in the text, but you cannot go back and refer to this. You cannot just open the the paper, uh start by the end if it's a working paper, the tables and graphs are usually at the end and try to understand what the paper is about from the graph. So it it it is not self-explanatory. um. So, yeah, generally I find it quite busy. There are lots of numbers that are kind of always the same, so maybe we should find a way to not repeat the, you know, the percentage sign. Do we really need to know every time that it's percentage? Yeah.",
+    "checked": [
+      {
+        "text": "ਇਹ ਚਾਰ ਲਾਈਨ ਚਾਰਟ ਹਨ।",
+        "probability": 0.939
+      },
+      {
+        "text": "ਐਕਸ-ਐਕਸਿਸ ਸਾਲ ਹਨ ਜੋ 0 ਤੋਂ 5 ਤੱਕ ਹਨ, ਅਤੇ ਵਾਈ-ਐਕਸਿਸ ਕੇਸਲੋਡ ਵਿੱਚ ਪ੍ਰਤੀਸ਼ਤ ਤਬਦੀਲੀ ਹੈ ਜੋ -15% ਤੋਂ 15% ਤੱਕ ਹੈ।",
+        "probability": 0.95
+      },
+      {
+        "text": "Caseload: AO ਲਗਭਗ 5% ਤੋਂ ਸ਼ੁਰੂ ਹੋ ਕੇ ਸਾਲ 2 ਵਿੱਚ 8% ਤੱਕ ਵਧਦਾ ਹੈ, ਸਾਲ 3 ਵਿੱਚ ਥੋੜਾ ਘਟਦਾ ਹੈ, ਅਤੇ ਸਾਲ 5 ਵਿੱਚ ਲਗਭਗ 10% ਤੱਕ ਵਧਦਾ ਹੈ।",
+        "probability": 0.914
+      },
+      {
+        "text": "Caseload: NC ਲਗਭਗ 4% ਤੋਂ ਸ਼ੁਰੂ ਹੋ ਕੇ ਸਾਲ 1 ਵਿੱਚ 6% ਤੱਕ ਵਧਦਾ ਹੈ, ਸਾਲ 3 ਵਿੱਚ ਲਗਭਗ 3% ਤੱਕ ਘਟਦਾ ਹੈ, ਅਤੇ ਸਾਲ 5 ਵਿੱਚ ਲਗਭਗ 5% ਤੱਕ ਵਧਦਾ ਹੈ।",
+        "probability": 0.938
+      },
+      {
+        "text": "Caseload: WE ਸਾਲ 1 ਤੱਕ ਲਗਭਗ 4% 'ਤੇ ਸਥਿਰ ਰਹਿੰਦਾ ਹੈ, ਸਾਲ 3 ਵਿੱਚ ਲਗਭਗ 9% ਤੱਕ ਵਧਦਾ ਹੈ, ਅਤੇ ਫਿਰ ਸਾਲ 5 ਵਿੱਚ ਲਗਭਗ 12% ਤੱਕ ਵਧਦਾ ਹੈ।",
+        "probability": 0.922
+      },
+      {
+        "text": "Caseload: SS 0% ਤੋਂ ਸ਼ੁਰੂ ਹੋ ਕੇ ਸਾਲ 1 ਵਿੱਚ ਲਗਭਗ 2% ਤੱਕ ਵਧਦਾ ਹੈ, ਸਾਲ 2 ਵਿੱਚ ਲਗਭਗ -3% ਤੱਕ ਘਟਦਾ ਹੈ, ਸਾਲ 3 ਵਿੱਚ ਲਗਭਗ -1% ਤੱਕ ਵਧਦਾ ਹੈ, ਅਤੇ ਸਾਲ 5 ਤੱਕ ਲਗਭਗ -6% ਤੱਕ ਘਟਦਾ ਹੈ।",
+        "probability": 0.894
+      },
+      {
+        "text": "ਸਭ ਤੋਂ ਵੱਡਾ ਅੰਤਰ ਇਹ ਹੈ ਕਿ Caseload: SS ਜ਼ਿਆਦਾਤਰ 0% ਤੋਂ ਹੇਠਾਂ ਰਹਿੰਦਾ ਹੈ ਜਦੋਂ ਕਿ ਬਾਕੀ ਸਾਰੇ ਉੱਪਰ ਰਹਿੰਦੇ ਹਨ।",
+        "probability": 0.835
+      }
+    ],
+    "kind": "line charts",
+    "facts": [
+      "Title: Figure 1A, An Original Line Chart",
+      "There are 4 panels: Caseload: AO, Caseload: NC, Caseload: WE, and Caseload: SS",
+      "X-axis: Years, from 0 to 5",
+      "Y-axis: Percent change in caseload, from -15% to 15%",
+      "Caseload: AO solid line: starts at 5%, rises to 8% at year 2, falls to 7% at year 3, and rises to 10% at year 5",
+      "Caseload: NC solid line: starts at 4%, rises to 6% at year 1, falls to 3% at year 3, and rises to 5% at year 5",
+      "Caseload: WE solid line: stays at 4% until year 1, rises to 9% at year 3, and rises to 12% at year 5",
+      "Caseload: SS solid line: starts at 0%, rises to 2% at year 1, falls to -3% at year 2, rises to -1% at year 3, and falls to -6% at year 5"
+    ],
+    "narration": "ਇਹ ਚਾਰ ਲਾਈਨ ਚਾਰਟ ਹਨ। ਐਕਸ-ਐਕਸਿਸ ਸਾਲ ਹਨ ਜੋ 0 ਤੋਂ 5 ਤੱਕ ਹਨ, ਅਤੇ ਵਾਈ-ਐਕਸਿਸ ਕੇਸਲੋਡ ਵਿੱਚ ਪ੍ਰਤੀਸ਼ਤ ਤਬਦੀਲੀ ਹੈ ਜੋ -15% ਤੋਂ 15% ਤੱਕ ਹੈ। Caseload: AO ਲਗਭਗ 5% ਤੋਂ ਸ਼ੁਰੂ ਹੋ ਕੇ ਸਾਲ 2 ਵਿੱਚ 8% ਤੱਕ ਵਧਦਾ ਹੈ, ਸਾਲ 3 ਵਿੱਚ ਥੋੜਾ ਘਟਦਾ ਹੈ, ਅਤੇ ਸਾਲ 5 ਵਿੱਚ ਲਗਭਗ 10% ਤੱਕ ਵਧਦਾ ਹੈ। Caseload: NC ਲਗਭਗ 4% ਤੋਂ ਸ਼ੁਰੂ ਹੋ ਕੇ ਸਾਲ 1 ਵਿੱਚ 6% ਤੱਕ ਵਧਦਾ ਹੈ, ਸਾਲ 3 ਵਿੱਚ ਲਗਭਗ 3% ਤੱਕ ਘਟਦਾ ਹੈ, ਅਤੇ ਸਾਲ 5 ਵਿੱਚ ਲਗਭਗ 5% ਤੱਕ ਵਧਦਾ ਹੈ। Caseload: WE ਸਾਲ 1 ਤੱਕ ਲਗਭਗ 4% 'ਤੇ ਸਥਿਰ ਰਹਿੰਦਾ ਹੈ, ਸਾਲ 3 ਵਿੱਚ ਲਗਭਗ 9% ਤੱਕ ਵਧਦਾ ਹੈ, ਅਤੇ ਫਿਰ ਸਾਲ 5 ਵਿੱਚ ਲਗਭਗ 12% ਤੱਕ ਵਧਦਾ ਹੈ। Caseload: SS 0% ਤੋਂ ਸ਼ੁਰੂ ਹੋ ਕੇ ਸਾਲ 1 ਵਿੱਚ ਲਗਭਗ 2% ਤੱਕ ਵਧਦਾ ਹੈ, ਸਾਲ 2 ਵਿੱਚ ਲਗਭਗ -3% ਤੱਕ ਘਟਦਾ ਹੈ, ਸਾਲ 3 ਵਿੱਚ ਲਗਭਗ -1% ਤੱਕ ਵਧਦਾ ਹੈ, ਅਤੇ ਸਾਲ 5 ਤੱਕ ਲਗਭਗ -6% ਤੱਕ ਘਟਦਾ ਹੈ। ਸਭ ਤੋਂ ਵੱਡਾ ਅੰਤਰ ਇਹ ਹੈ ਕਿ Caseload: SS ਜ਼ਿਆਦਾਤਰ 0% ਤੋਂ ਹੇਠਾਂ ਰਹਿੰਦਾ ਹੈ ਜਦੋਂ ਕਿ ਬਾਕੀ ਸਾਰੇ ਉੱਪਰ ਰਹਿੰਦੇ ਹਨ।",
+    "teacher": {
+      "text": "ਇਸ ਲਈ ਸਾਨੂੰ ਪਤਾ ਹੈ ਕਿ ਟੈਕਸਟ ਵਿੱਚ A, O, ਅਤੇ N, C, ਅਤੇ W ਕੀ ਹਨ, ਪਰ ਤੁਸੀਂ ਵਾਪਸ ਜਾ ਕੇ ਇਸਦਾ ਹਵਾਲਾ ਨਹੀਂ ਦੇ ਸਕਦੇ। ਤੁਸੀਂ ਸਿੱਧਾ ਪੇਪਰ ਨਹੀਂ ਖੋਲ੍ਹ ਸਕਦੇ, ਅੰਤ ਤੋਂ ਸ਼ੁਰੂ ਨਹੀਂ ਕਰ ਸਕਦੇ ਜੇ ਇਹ ਵਰਕਿੰਗ ਪੇਪਰ ਹੈ, ਟੇਬਲ ਅਤੇ ਗ੍ਰਾਫ ਆਮ ਤੌਰ 'ਤੇ ਅੰਤ ਵਿੱਚ ਹੁੰਦੇ ਹਨ ਅਤੇ ਇਹ ਸਮਝਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ ਕਿ ਪੇਪਰ ਕਿਸ ਬਾਰੇ ਹੈ ਗ੍ਰਾਫ ਤੋਂ। ਇਸ ਲਈ ਇਹ ਆਪਣੇ ਆਪ ਵਿੱਚ ਸਪੱਸ਼ਟ ਨਹੀਂ ਹੈ। ਅਮ। ਇਸ ਲਈ, ਹਾਂ, ਆਮ ਤੌਰ 'ਤੇ ਮੈਨੂੰ ਇਹ ਬਹੁਤ ਰੁਝੇਵਾਂ ਵਾਲਾ ਲੱਗਦਾ ਹੈ। ਇੱਥੇ ਬਹੁਤ ਸਾਰੇ ਨੰਬਰ ਹਨ ਜੋ ਹਮੇਸ਼ਾ ਇੱਕੋ ਜਿਹੇ ਹੁੰਦੇ ਹਨ, ਇਸ ਲਈ ਸ਼ਾਇਦ ਸਾਨੂੰ ਪ੍ਰਤੀਸ਼ਤ ਚਿੰਨ੍ਹ ਨੂੰ ਦੁਹਰਾਉਣ ਤੋਂ ਬਚਣ ਦਾ ਤਰੀਕਾ ਲੱਭਣਾ ਚਾਹੀਦਾ ਹੈ। ਕੀ ਸਾਨੂੰ ਸੱਚਮੁੱਚ ਹਰ ਵਾਰ ਇਹ ਜਾਣਨ ਦੀ ਲੋੜ ਹੈ ਕਿ ਇਹ ਪ੍ਰਤੀਸ਼ਤ ਹੈ? ਹਾਂ।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਪਿਆਰੇ ਵਿਦਿਆਰਥੀ, Caseload: SS ਅਤੇ ਬਾਕੀ caseloads ਦੇ ਰੁਝਾਨਾਂ ਵਿੱਚ ਸਭ ਤੋਂ ਵੱਡਾ ਅੰਤਰ ਕਿਸ ਪ੍ਰਤੀਸ਼ਤ ਰੇਖਾ ਦੇ ਆਲੇ-ਦੁਆਲੇ ਹੈ?",
+      "answer": "Caseload: SS ਜ਼ਿਆਦਾਤਰ 0% ਤੋਂ ਹੇਠਾਂ ਰਹਿੰਦਾ ਹੈ ਜਦੋਂ ਕਿ ਬਾਕੀ ਸਾਰੇ ਉੱਪਰ ਰਹਿੰਦੇ ਹਨ।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 35.5,
+      "end": 85.0
+    },
+    "pause_at": 43.748999999999995,
+    "decider": "clef",
+    "probability": 0.9849273716910543,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "sign. Do we really need to know every time that it's percentage? Yeah. So here is another one. That's actually a very popular, it used to be very popular when growth regression were very popular, although that's not one. Education and export of office machines. um, so what's the problem with this one? Yes, so you don't show the data because there is so much data that it's like all on top of each other, so you can't really see the the point. Yeah. It's funny that they have to add a label to point, like China pointing to a label of China. Yes, yes, they have to add a label of China is one of the labels. China. Why do they do that, you think? Why do they point China in China? Yeah, so because they are in the text, they are particularly interested in China. So one of the things they want to point out.",
+    "checked": [
+      {
+        "text": "ਇਹ ਇੱਕ ਸਕੈਟਰ ਪਲਾਟ ਹੈ ਜਿਸਦਾ ਸਿਰਲੇਖ \"Education and Exports of Office Machines\" ਹੈ।",
+        "probability": 0.973
+      },
+      {
+        "text": "ਐਕਸ-ਐਕਸਿਸ \"Years of schooling, 2005\" ਹੈ ਜੋ 0 ਤੋਂ 14 ਤੱਕ ਹੈ, ਅਤੇ ਵਾਈ-ਐਕਸਿਸ \"Revealed comparative advantage in office machines, 2006-08\" ਹੈ ਜੋ -5 ਤੋਂ 5 ਤੱਕ ਹੈ।",
+        "probability": 0.972
+      },
+      {
+        "text": "ਇਸ ਵਿੱਚ ਦੇਸ਼ਾਂ ਦੇ ਕੋਡਾਂ ਵਾਲੇ ਬਹੁਤ ਸਾਰੇ ਬਿੰਦੂ ਹਨ ਅਤੇ ਇੱਕ ਟ੍ਰੈਂਡ ਲਾਈਨ ਖੱਬੇ ਤੋਂ ਸੱਜੇ ਉੱਪਰ ਵੱਲ ਜਾ ਰਹੀ ਹੈ।",
+        "probability": 0.973
+      },
+      {
+        "text": "\"China\" ਦਾ ਇੱਕ ਲੇਬਲ ਡਾਟਾ ਦੇ ਇੱਕ ਬਿੰਦੂ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰ ਰਿਹਾ ਹੈ।",
+        "probability": 0.971
+      }
+    ],
+    "kind": "scatter plot",
+    "facts": [
+      "Title: Education and Exports of Office Machines",
+      "X-axis: Years of schooling, 2005, ranging from 0 to 14",
+      "Y-axis: Revealed comparative advantage in office machines, 2006-08, ranging from -5 to 5",
+      "A positive linear trend line slopes upward from left to right",
+      "Many data points are labeled with three-letter country codes",
+      "A label for China points to a specific data point"
+    ],
+    "narration": "ਇਹ ਇੱਕ ਸਕੈਟਰ ਪਲਾਟ ਹੈ ਜਿਸਦਾ ਸਿਰਲੇਖ \"Education and Exports of Office Machines\" ਹੈ। ਐਕਸ-ਐਕਸਿਸ \"Years of schooling, 2005\" ਹੈ ਜੋ 0 ਤੋਂ 14 ਤੱਕ ਹੈ, ਅਤੇ ਵਾਈ-ਐਕਸਿਸ \"Revealed comparative advantage in office machines, 2006-08\" ਹੈ ਜੋ -5 ਤੋਂ 5 ਤੱਕ ਹੈ। ਇਸ ਵਿੱਚ ਦੇਸ਼ਾਂ ਦੇ ਕੋਡਾਂ ਵਾਲੇ ਬਹੁਤ ਸਾਰੇ ਬਿੰਦੂ ਹਨ ਅਤੇ ਇੱਕ ਟ੍ਰੈਂਡ ਲਾਈਨ ਖੱਬੇ ਤੋਂ ਸੱਜੇ ਉੱਪਰ ਵੱਲ ਜਾ ਰਹੀ ਹੈ। \"China\" ਦਾ ਇੱਕ ਲੇਬਲ ਡਾਟਾ ਦੇ ਇੱਕ ਬਿੰਦੂ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰ ਰਿਹਾ ਹੈ।",
+    "teacher": {
+      "text": "ਸਾਈਨ। ਕੀ ਸਾਨੂੰ ਸੱਚਮੁੱਚ ਹਰ ਵਾਰ ਇਹ ਜਾਣਨ ਦੀ ਲੋੜ ਹੈ ਕਿ ਇਹ ਪ੍ਰਤੀਸ਼ਤ ਹੈ? ਹਾਂ। ਤਾਂ ਇੱਥੇ ਇੱਕ ਹੋਰ ਹੈ। ਇਹ ਅਸਲ ਵਿੱਚ ਬਹੁਤ ਮਸ਼ਹੂਰ ਹੈ, ਇਹ ਬਹੁਤ ਮਸ਼ਹੂਰ ਹੁੰਦਾ ਸੀ ਜਦੋਂ ਵਿਕਾਸ ਰਿਗਰੈਸ਼ਨ ਬਹੁਤ ਮਸ਼ਹੂਰ ਸਨ, ਹਾਲਾਂਕਿ ਇਹ ਉਹ ਨਹੀਂ ਹੈ। ਸਿੱਖਿਆ ਅਤੇ ਦਫਤਰੀ ਮਸ਼ੀਨਾਂ ਦਾ ਨਿਰਯਾਤ। ਅਮ, ਤਾਂ ਇਸ ਵਿੱਚ ਕੀ ਸਮੱਸਿਆ ਹੈ? ਹਾਂ, ਤਾਂ ਤੁਸੀਂ ਡੇਟਾ ਨਹੀਂ ਦਿਖਾਉਂਦੇ ਕਿਉਂਕਿ ਇੱਥੇ ਬਹੁਤ ਸਾਰਾ ਡੇਟਾ ਹੈ ਕਿ ਇਹ ਇੱਕ ਦੂਜੇ ਦੇ ਉੱਪਰ ਹੈ, ਇਸ ਲਈ ਤੁਸੀਂ ਅਸਲ ਵਿੱਚ ਨੁਕਤਾ ਨਹੀਂ ਦੇਖ ਸਕਦੇ। ਹਾਂ। ਇਹ ਮਜ਼ਾਕੀਆ ਹੈ ਕਿ ਉਹਨਾਂ ਨੂੰ ਇੱਕ ਲੇਬਲ ਜੋੜਨਾ ਪੈਂਦਾ ਹੈ, ਜਿਵੇਂ ਕਿ ਚੀਨ ਚੀਨ ਦੇ ਲੇਬਲ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰ ਰਿਹਾ ਹੈ। ਹਾਂ, ਹਾਂ, ਉਹਨਾਂ ਨੂੰ ਚੀਨ ਦਾ ਇੱਕ ਲੇਬਲ ਜੋੜਨਾ ਪੈਂਦਾ ਹੈ, ਇਹ ਲੇਬਲਾਂ ਵਿੱਚੋਂ ਇੱਕ ਹੈ। ਚੀਨ। ਉਹ ਅਜਿਹਾ ਕਿਉਂ ਕਰਦੇ ਹਨ, ਤੁਸੀਂ ਕੀ ਸੋਚਦੇ ਹੋ? ਉਹ ਚੀਨ ਵਿੱਚ ਚੀਨ ਵੱਲ ਕਿਉਂ ਇਸ਼ਾਰਾ ਕਰਦੇ ਹਨ? ਹਾਂ, ਇਸ ਲਈ ਕਿਉਂਕਿ ਉਹ ਟੈਕਸਟ ਵਿੱਚ ਹਨ, ਉਹ ਖਾਸ ਤੌਰ 'ਤੇ ਚੀਨ ਵਿੱਚ ਦਿਲਚਸਪੀ ਰੱਖਦੇ ਹਨ। ਇਸ ਲਈ ਉਹਨਾਂ ਵਿੱਚੋਂ ਇੱਕ ਚੀਜ਼ ਜਿਸ ਵੱਲ ਉਹ ਇਸ਼ਾਰਾ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹਨ।",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਦੱਸੋ, ਜਿਵੇਂ-ਜਿਵੇਂ ਸਕੂਲੀ ਸਿੱਖਿਆ ਦੇ ਸਾਲ ਵਧਦੇ ਹਨ,Revealed comparative advantage ਦਾ ਰੁਝਾਨ ਕਿਸ ਪਾਸੇ ਜਾਂਦਾ ਹੈ?",
+      "answer": "ਟ੍ਰੈਂਡ ਲਾਈਨ ਖੱਬੇ ਤੋਂ ਸੱਜੇ ਉੱਪਰ ਵੱਲ ਜਾ ਰਹੀ ਹੈ।",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

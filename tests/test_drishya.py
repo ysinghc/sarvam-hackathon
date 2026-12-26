@@ -9,7 +9,16 @@ from PIL import Image
 from drishya import pipeline
 from drishya.audio import LONGEST, RATE, Word, pause_after, quiet_cuts, said_between
 from drishya.decide import Backup, Clef, has_visual, split_sentences
-from drishya.describe import LANGUAGES, Description, answer, describe, parse
+from drishya.describe import (
+    LANGUAGES,
+    SCRIPTS,
+    Description,
+    answer,
+    describe,
+    in_own_script,
+    parse,
+    stray_letters,
+)
 from drishya.frames import SAMPLE_FPS, find_shots
 from drishya.pipeline import VOICES, same_picture
 from drishya.sarvam import Sarvam
@@ -75,6 +84,8 @@ def replies(*texts):
     left, prompts = list(texts), []
 
     def handler(request):
+        if "doc-ai" in request.url.path:
+            return httpx.Response(404)  # Document AI is down, and the description is written anyway
         prompts.append(json.loads(request.content)["messages"][1]["content"][0]["text"])
         return httpx.Response(200, json={"choices": [{"message": {"content": left.pop(0)}}]})
 
@@ -218,3 +229,10 @@ def test_narrate_speaks_only_supported_sentences_and_pauses_before_the_picture_c
     moments = pipeline.narrate(voice, Judge(), "lecture.mp4", "en-IN", tmp_path)
     assert [m["narration"] for m in moments] == ["Right."]
     assert moments[0]["pause_at"] < 6
+
+
+def test_letters_of_another_script_are_noticed():
+    assert stray_letters("ಚೀನಾವನ್ನು 標記 ಮಾಡಲಾಗಿದೆ", "kn-IN") == "標記"
+    assert not in_own_script("ಚೀನಾವನ್ನು 標記 ಮಾಡಲಾಗಿದೆ", "kn-IN")
+    assert in_own_script("α बढ़ने पर GDP 3% बढ़ता है।", "hi-IN")
+    assert SCRIPTS.keys() == LANGUAGES.keys() - {"en-IN"}

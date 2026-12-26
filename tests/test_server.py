@@ -28,7 +28,7 @@ def test_unknown_things_are_refused():
 
 def test_daily_limit(monkeypatch):
     monkeypatch.setitem(server.DAILY, "questions", 0)
-    recording = (server.SAMPLES / "charts-hindi" / "00.wav").read_bytes()[:200_000]
+    recording = (server.SAMPLES / "charts-hindi" / "00.mp3").read_bytes()
     ask = lambda sound: client.post("/api/lectures/charts-hindi/moments/0/questions", files={"audio": ("q", sound)})
     assert ask(b"not a recording").status_code == 422
     assert ask(recording).status_code == 429
@@ -49,3 +49,38 @@ def test_one_visitor_cannot_use_everything(monkeypatch):
     with pytest.raises(server.HTTPException, match="one person"):
         server.spend("questions", "a")
     server.spend("questions", "b")
+
+
+@pytest.fixture
+def talk(monkeypatch):
+    """Post a recording to a sample whose first graph has extras, with a fake Sarvam behind it."""
+    moment = server.lectures["charts-hindi"].moments[0]
+    monkeypatch.setitem(moment, "practice", {"question": "कौन बढ़ा?", "answer": "AO", "audio": "00.mp3"})
+    monkeypatch.setattr(server, "used", server.Counter())
+
+    class Fake:
+        said = "AO बढ़ा"
+        transcribe = lambda self, wav: {"transcript": self.said}
+        think = lambda self, prompt, quick: '{"correct": true, "reply": "हाँ, सही जवाब।"}'
+        dictate = lambda self, wav, about: "AO याद रखना है।"
+        speak = lambda self, *_: b"RIFF"
+
+    monkeypatch.setattr(server, "Sarvam", Fake)
+    recording = (server.SAMPLES / "charts-hindi" / "00.mp3").read_bytes()
+    return lambda path: client.post(f"/api/lectures/charts-hindi/moments/0/{path}", files={"audio": ("a", recording)})
+
+
+def test_practice_answer_is_marked_and_spoken(talk):
+    reply = talk("practice").json()
+    assert reply["correct"] and reply["said"] == "AO बढ़ा"
+    assert client.get(reply["audio"]).content == b"RIFF"
+    sample = client.get("/api/lectures/charts-hindi").json()
+    assert sample["moments"][0]["practice"] == "कौन बढ़ा?"
+    assert "AO" not in str(sample["moments"][0]["practice"])  # the page must not give the answer away
+    assert client.get("/api/lectures/charts-hindi/moments/0/audio/practice").status_code == 200
+    assert client.get("/api/lectures/charts-hindi/moments/0/audio/frame").status_code == 404
+
+
+def test_notes_come_back_as_text(talk):
+    assert talk("notes").json() == {"note": "AO याद रखना है।"}
+    assert server.used.total() == 2  # counted for the day and for the visitor

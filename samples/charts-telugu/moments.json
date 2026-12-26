@@ -1,0 +1,113 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 35.5
+    },
+    "pause_at": 6.592,
+    "decider": "clef",
+    "probability": 0.9853843298993641,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "So we know what A, O, and N, C, and W is in the text, but you cannot go back and refer to this. You cannot just open the the paper, uh start by the end if it's a working paper, the tables and graphs are usually at the end and try to understand what the paper is about from the graph. So it it it is not self-explanatory. um. So, yeah, generally I find it quite busy. There are lots of numbers that are kind of always the same, so maybe we should find a way to not repeat the, you know, the percentage sign. Do we really need to know every time that it's percentage? Yeah.",
+    "checked": [
+      {
+        "text": "ఇక్కడ నాలుగు లైన్ చార్ట్‌లు ఉన్నాయి.",
+        "probability": 0.956
+      },
+      {
+        "text": "X-అక్షం 0 నుండి 5 సంవత్సరాలను, Y-అక్షం -15% నుండి 15% వరకు caseload లోని శాతం మార్పును సూచిస్తుంది.",
+        "probability": 0.965
+      },
+      {
+        "text": "Caseload: AO లో, ప్రధాన లైన్ సుమారు 5% నుండి ప్రారంభమై 2 సంవత్సరాల వద్ద 8% కి పెరిగి, 3 సంవత్సరాల వద్ద 7% కి తగ్గి, చివరగా 10% కి పెరుగుతుంది.",
+        "probability": 0.927
+      },
+      {
+        "text": "Caseload: NC లో, ప్రధాన లైన్ సుమారు 4% నుండి ప్రారంభమై 1 సంవత్సరాల వద్ద 6% కి పెరిగి, 3 సంవత్సరాల వద్ద 3% కి తగ్గి, చివరగా 6% కి పెరుగుతుంది.",
+        "probability": 0.933
+      },
+      {
+        "text": "Caseload: WE లో, ప్రధాన లైన్ సుమారు 4% వద్ద స్థిరంగా ఉండి, 3 సంవత్సరాల వద్ద 9% కి పెరిగి, చివరగా 12% కి పెరుగుతుంది.",
+        "probability": 0.929
+      },
+      {
+        "text": "Caseload: SS లో, ప్రధాన లైన్ సుమారు 0% నుండి ప్రారంభమై 1 సంవత్సరాల వద్ద 2% కి పెరిగి, 2 సంవత్సరాల వద్ద -2% కి తగ్గి, 3 సంవత్సరాల వద్ద 0% కి పెరిగి, చివరగా -6% కి తగ్గుతుంది.",
+        "probability": 0.921
+      },
+      {
+        "text": "Caseload: WE లో అత్యధిక పెరుగుదల మరియు Caseload: SS లో అత్యధిక తగ్గుదల కనిపిస్తున్నాయి.",
+        "probability": 0.882
+      }
+    ],
+    "kind": "line charts",
+    "facts": [
+      "Title: Figure 1A, An Original Line Chart",
+      "4 panels: Caseload: AO, Caseload: NC, Caseload: WE, Caseload: SS",
+      "X-axis: Years, from 0 to 5",
+      "Y-axis: Percent change in caseload, from -15% to 15%",
+      "Caseload: AO solid line: approx 5% at 0, rises to 8% at 2, falls to 7% at 3, rises to 10% at 5",
+      "Caseload: NC solid line: approx 4% at 0, rises to 6% at 1, falls to 3% at 3, rises to 6% at 5",
+      "Caseload: WE solid line: approx 4% at 0, stays at 4% at 1, rises to 9% at 3, stays at 9% at 4, rises to 12% at 5",
+      "Caseload: SS solid line: approx 0% at 0, rises to 2% at 1, falls to -2% at 2, rises to 0% at 3, falls to -6% at 4, stays at -6% at 5"
+    ],
+    "narration": "ఇక్కడ నాలుగు లైన్ చార్ట్‌లు ఉన్నాయి. X-అక్షం 0 నుండి 5 సంవత్సరాలను, Y-అక్షం -15% నుండి 15% వరకు caseload లోని శాతం మార్పును సూచిస్తుంది. Caseload: AO లో, ప్రధాన లైన్ సుమారు 5% నుండి ప్రారంభమై 2 సంవత్సరాల వద్ద 8% కి పెరిగి, 3 సంవత్సరాల వద్ద 7% కి తగ్గి, చివరగా 10% కి పెరుగుతుంది. Caseload: NC లో, ప్రధాన లైన్ సుమారు 4% నుండి ప్రారంభమై 1 సంవత్సరాల వద్ద 6% కి పెరిగి, 3 సంవత్సరాల వద్ద 3% కి తగ్గి, చివరగా 6% కి పెరుగుతుంది. Caseload: WE లో, ప్రధాన లైన్ సుమారు 4% వద్ద స్థిరంగా ఉండి, 3 సంవత్సరాల వద్ద 9% కి పెరిగి, చివరగా 12% కి పెరుగుతుంది. Caseload: SS లో, ప్రధాన లైన్ సుమారు 0% నుండి ప్రారంభమై 1 సంవత్సరాల వద్ద 2% కి పెరిగి, 2 సంవత్సరాల వద్ద -2% కి తగ్గి, 3 సంవత్సరాల వద్ద 0% కి పెరిగి, చివరగా -6% కి తగ్గుతుంది. Caseload: WE లో అత్యధిక పెరుగుదల మరియు Caseload: SS లో అత్యధిక తగ్గుదల కనిపిస్తున్నాయి.",
+    "teacher": {
+      "text": "సరే, టెక్స్ట్లో A, O, మరియు N, C, మరియు W అంటే ఏమిటో మనకు తెలుసు, కానీ మీరు వెనక్కి వెళ్లి దీనిని చూడలేరు. మీరు పేపరును తెరవలేరు, ఒకవేళ అది వర్కింగ్ పేపర్ అయితే చివరి నుండి ప్రారంభించలేరు, సాధారణంగా పట్టికలు మరియు గ్రాఫ్‌లు చివరిలో ఉంటాయి మరియు గ్రాఫ్ నుండి పేపర్ దేని గురించి ఉందో అర్థం చేసుకోవడానికి ప్రయత్నించండి. కాబట్టి ఇది స్వయంగా వివరించదు. ఉమ్. కాబట్టి, సాధారణంగా ఇది చాలా బిజీగా ఉంటుందని నేను భావిస్తున్నాను. చాలా సంఖ్యలు ఎల్లప్పుడూ ఒకేలా ఉంటాయి, కాబట్టి మనం పునరావృతం చేయకుండా ఒక మార్గాన్ని కనుగొనాలి, మీకు తెలుసు, శాతం గుర్తు. ప్రతిసారీ అది శాతం అని మనకు నిజంగా తెలియాలా? అవును.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "మిత్రమా, Caseload: AO లో 2 సంవత్సరాల వద్ద 8% కి పెరిగిన తర్వాత, 3 సంవత్సరాల వద్ద ఏ విలువ వద్దకు తగ్గుతుంది?",
+      "answer": "3 సంవత్సరాల వద్ద అది 7% కి తగ్గుతుంది.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 35.5,
+      "end": 85.0
+    },
+    "pause_at": 43.748999999999995,
+    "decider": "clef",
+    "probability": 0.9849273716910543,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "sign. Do we really need to know every time that it's percentage? Yeah. So here is another one. That's actually a very popular, it used to be very popular when growth regression were very popular, although that's not one. Education and export of office machines. um, so what's the problem with this one? Yes, so you don't show the data because there is so much data that it's like all on top of each other, so you can't really see the the point. Yeah. It's funny that they have to add a label to point, like China pointing to a label of China. Yes, yes, they have to add a label of China is one of the labels. China. Why do they do that, you think? Why do they point China in China? Yeah, so because they are in the text, they are particularly interested in China. So one of the things they want to point out.",
+    "checked": [
+      {
+        "text": "ఇది ఒక స్కాటర్ ప్లాట్.",
+        "probability": 0.966
+      },
+      {
+        "text": "X-అక్షం 0 నుండి 14 వరకు Years of schooling, 2005 ను, Y-అక్షం -5 నుండి 5 వరకు Revealed comparative advantage in office machines, 2006-08 ను సూచిస్తుంది.",
+        "probability": 0.969
+      },
+      {
+        "text": "డేటా పాయింట్ల గుండా పైకి వెళ్లే ఒక పాజిటివ్ ట్రెండ్ లైన్ ఉంది.",
+        "probability": 0.966
+      },
+      {
+        "text": "గ్రాఫ్‌లో China అనే లేబుల్ ఒక నిర్దిష్ట డేటా పాయింట్‌ను సూచిస్తోంది.",
+        "probability": 0.966
+      }
+    ],
+    "kind": "scatter plot",
+    "facts": [
+      "Title: Education and Exports of Office Machines",
+      "X-axis: Years of schooling, 2005, ranging from 0 to 14",
+      "Y-axis: Revealed comparative advantage in office machines, 2006-08, ranging from -5 to 5",
+      "A positive linear trend line is drawn through the data points",
+      "A label 'China' with a line points to the data point 'CHN'"
+    ],
+    "narration": "ఇది ఒక స్కాటర్ ప్లాట్. X-అక్షం 0 నుండి 14 వరకు Years of schooling, 2005 ను, Y-అక్షం -5 నుండి 5 వరకు Revealed comparative advantage in office machines, 2006-08 ను సూచిస్తుంది. డేటా పాయింట్ల గుండా పైకి వెళ్లే ఒక పాజిటివ్ ట్రెండ్ లైన్ ఉంది. గ్రాఫ్‌లో China అనే లేబుల్ ఒక నిర్దిష్ట డేటా పాయింట్‌ను సూచిస్తోంది.",
+    "teacher": {
+      "text": "గుర్తు పెట్టండి. ప్రతిసారీ అది శాతం అని తెలుసుకోవాల్సిన అవసరం ఉందా? అవును. ఇదిగోండి మరొకటి. ఇది నిజానికి చాలా ప్రసిద్ధి చెందినది, వృద్ధి తిరోగమనం చాలా ప్రసిద్ధి చెందినప్పుడు ఇది చాలా ప్రసిద్ధి చెందింది, అయితే అది ఒకటి కాదు. విద్య మరియు కార్యాలయ యంత్రాల ఎగుమతి. ఉమ్, దీనితో సమస్య ఏమిటి? అవును, కాబట్టి మీరు డేటాను చూపించరు ఎందుకంటే చాలా డేటా ఒకదానిపై ఒకటి ఉన్నట్లుగా ఉంటుంది, కాబట్టి మీరు నిజంగా విషయాన్ని చూడలేరు. అవును. వారు చైనా ఒక లేబుల్‌ను సూచిస్తున్నట్లుగా, చైనా లేబుల్‌ను సూచించడానికి ఒక లేబుల్‌ను జోడించవలసి ఉండటం ఫన్నీగా ఉంది. అవును, అవును, వారు చైనా యొక్క లేబుల్‌ను జోడించాలి, అది లేబుల్స్‌లో ఒకటి. చైనా. వారు అలా ఎందుకు చేస్తారు, మీరు అనుకుంటున్నారా? వారు చైనాలో చైనాను ఎందుకు సూచిస్తారు? అవును, కాబట్టి వారు టెక్స్ట్‌లో ఉన్నారు కాబట్టి, వారు చైనాపై ప్రత్యేకంగా ఆసక్తి చూపుతున్నారు. కాబట్టి వారు సూచించాలనుకుంటున్న విషయాలలో ఇది ఒకటి.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ఈ స్కాటర్ ప్లాట్‌లో Years of schooling పెరిగేకొద్దీ, Revealed comparative advantage in office machines ఎలా మారుతుంది?",
+      "answer": "అది పైకి వెళ్తుంది.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

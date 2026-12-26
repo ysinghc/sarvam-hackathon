@@ -2,15 +2,19 @@
 
 import base64
 import io
+import json
 import os
 import time
+from collections.abc import Callable
+from pathlib import Path
 
 import httpx
 from PIL import Image
 
 BASE_URL = "https://api.sarvam.ai"
 RETRY = {429, 502, 503}
-
+DUB_VOICE = "ishita"
+LONGEST_TRANSLATION = 2000  # characters Sarvam Translate takes at once
 
 READ_WIDTH = 1600  # lecture videos are often 360p; models read small charts better when enlarged
 
@@ -45,9 +49,28 @@ class Sarvam:
             if response.status_code not in RETRY or attempt == 3:
                 break
             time.sleep(float(response.headers.get("retry-after", 2**attempt)))
+        return self._read(path, response)
+
+    def _get(self, path: str) -> dict:
+        return self._read(path, self.http.get(path))
+
+    @staticmethod
+    def _read(path: str, response: httpx.Response) -> dict:
         if response.is_error:
             raise RuntimeError(f"Sarvam {path} returned {response.status_code}: {response.text[:500]}")
         return response.json()
+
+    def _wait(self, path: str, status: Callable[[dict], str], seconds: float, every: float) -> dict:
+        """Ask about a job until it is over. Returns its last report."""
+        end = time.monotonic() + seconds
+        while time.monotonic() < end:
+            report = self._get(path)
+            if status(report) in ("completed", "partially_completed"):
+                return report
+            if status(report) in ("failed", "rejected", "partial_failure", "deleted"):
+                raise RuntimeError(f"Sarvam {path} failed: {str(report)[:500]}")
+            time.sleep(every)
+        raise RuntimeError(f"Sarvam {path} was not ready after {seconds:.0f} seconds.")
 
     def transcribe(self, wav: bytes, language: str = "unknown") -> dict:
         """Saaras v4 on one clip of up to 30 seconds, with a time for every word."""
@@ -95,3 +118,65 @@ class Sarvam:
             },
         )
         return base64.b64decode(result["audios"][0])
+
+    def think(self, prompt: str, quick: bool = False) -> str:
+        """Sarvam 105B, for text that needs no picture. `quick` answers in under a second, without thinking first."""
+        body = {
+            "model": "sarvam-105b-conversations" if quick else "sarvam-105b",
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0.2,
+            "max_tokens": 1000 if quick else 10_000,  # it can think for 3,000 before a short reply
+        }
+        reply = self._post("/v2/chat/completions", json=body)
+        return (reply["choices"][0]["message"]["content"] or "").strip()
+
+    def translate(self, text: str, source: str, target: str) -> str:
+        """Sarvam Translate."""
+        body = {
+            "model": "sarvam-translate:v1",
+            "input": text[:LONGEST_TRANSLATION],
+            "source_language_code": source,
+            "target_language_code": target,
+        }
+        return self._post("/translate", json=body)["translated_text"].strip()
+
+    def dictate(self, wav: bytes, about: str) -> str:
+        """Dictate: a spoken note of up to 30 seconds as clean text. `about` holds words the note may use."""
+        return self._post(
+            "/v2/dictate",
+            files={"file": ("note.wav", wav, "audio/wav")},
+            data={"context": json.dumps({"reference": about[:50_000]}, ensure_ascii=False)},
+        )["text"].strip()
+
+    def read_page(self, image: Image.Image) -> str:
+        """Document AI (Sarvam Vision): the printed words of a slide, and its own account of any chart."""
+        buffer = io.BytesIO()
+        enlarge(image).convert("RGB").save(buffer, "JPEG", quality=92)
+        files = {"file": ("slide.jpg", buffer.getvalue(), "image/jpeg")}
+        job = self._post("/doc-ai/v1/job/parse", files=files, data={"language": "en-IN", "output_format": "md"})
+        path = f"/doc-ai/v1/job/{job['job_id']}"
+        self._wait(f"{path}/status", lambda report: report["status"], seconds=45, every=1)
+        pages = [page for document in self._get(f"{path}/results")["documents"] for page in document["pages"]]
+        return "\n".join(block["text"] for page in pages for block in page["blocks"] if block.get("text"))
+
+    def dub(self, video: Path, target: str, out: Path, source: str = "en-IN") -> Path:
+        """Content Studio: the whole lecture spoken in another language, by a stock voice.
+
+        It costs about 40 rupees a minute. The teacher's own voice is not cloned.
+        """
+        target = "or-IN" if target == "od-IN" else target  # dubbing has its own code for Odia
+        body = {
+            "src_lang": source, "target_langs": [target], "export_options": ["video"],
+            "voice_cloning": False, "voice_id": DUB_VOICE, "num_speakers": 1, "job_name": video.stem,
+        }  # fmt: skip
+        job = self._post("/dubbing/jobs", json=body)["data"]
+        headers = {"x-ms-blob-type": "BlockBlob", "Content-Type": "video/mp4"}
+        # A plain request: the key must not go to the storage address.
+        httpx.put(job["upload_url"], content=video.read_bytes(), headers=headers, timeout=600).raise_for_status()
+        path = f"/dubbing/jobs/{job['job_id']}"
+        self._post(f"{path}/start")
+        self._wait(f"{path}/live-status", lambda report: report["data"]["status"], seconds=1800, every=5)
+        export = lambda report: (report["data"]["exports"] or [{"status": "waiting"}])[0]
+        done = self._wait(f"{path}/export-status", lambda report: export(report)["status"], seconds=900, every=5)
+        out.write_bytes(httpx.get(export(done)["download_url"], timeout=600).raise_for_status().content)
+        return out

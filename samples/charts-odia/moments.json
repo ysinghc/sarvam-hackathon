@@ -1,0 +1,114 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 35.5
+    },
+    "pause_at": 6.592,
+    "decider": "clef",
+    "probability": 0.9853843298993641,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "So we know what A, O, and N, C, and W is in the text, but you cannot go back and refer to this. You cannot just open the the paper, uh start by the end if it's a working paper, the tables and graphs are usually at the end and try to understand what the paper is about from the graph. So it it it is not self-explanatory. um. So, yeah, generally I find it quite busy. There are lots of numbers that are kind of always the same, so maybe we should find a way to not repeat the, you know, the percentage sign. Do we really need to know every time that it's percentage? Yeah.",
+    "checked": [
+      {
+        "text": "ଏଠାରେ ୪ଟି ଲାଇନ୍ ଚାର୍ଟ ଅଛି।",
+        "probability": 0.953
+      },
+      {
+        "text": "X-ଅକ୍ସରେ ବର୍ଷ ୦ ରୁ ୫ ଏବଂ Y-ଅକ୍ସରେ caseload ର ପ୍ରତିଶତ ପରିବର୍ତ୍ତନ -୧୫% ରୁ ୧୫% ପର୍ଯ୍ୟନ୍ତ ଦର୍ଶାଯାଇଛି।",
+        "probability": 0.957
+      },
+      {
+        "text": "Caseload: AO ର ସଲିଡ୍ ଲାଇନ୍ ପ୍ରାୟ ୪% ରୁ ଆରମ୍ଭ ହୋଇ ୨ ବର୍ଷରେ ୭% କୁ ଯାଏ, ୩ ବର୍ଷରେ ସାମାନ୍ୟ କମି ପୁଣି ୫ ବର୍ଷରେ ୧୦% କୁ ଉଠେ।",
+        "probability": 0.901
+      },
+      {
+        "text": "Caseload: NC ର ସଲିଡ୍ ଲାଇନ୍ ପ୍ରାୟ ୪% ରୁ ଆରମ୍ଭ ହୋଇ ୧ ବର୍ଷରେ ୬% କୁ ଯାଏ, ୩ ବର୍ଷରେ ୩% କୁ ଖସି ପୁଣି ୫ ବର୍ଷରେ ୫% କୁ ଉଠେ।",
+        "probability": 0.944
+      },
+      {
+        "text": "Caseload: WE ର ସଲିଡ୍ ଲାଇନ୍ ୧ ବର୍ଷ ପର୍ଯ୍ୟନ୍ତ ୪% ରେ ରହି, ୩ ବର୍ଷରେ ୯% କୁ ଉଠେ, ୪ ବର୍ଷରେ ସମାନ ରହି ପୁଣି ୫ ବର୍ଷରେ ୧୨% କୁ ଯାଏ।",
+        "probability": 0.915
+      },
+      {
+        "text": "Caseload: SS ର ସଲିଡ୍ ଲାଇନ୍ ୦% ରୁ ଆରମ୍ଭ ହୋଇ ୧ ବର୍ଷରେ ୨% କୁ ଯାଏ, ୨ ବର୍ଷରେ -୨% କୁ ଖସି, ୩ ବର୍ଷରେ ୦% କୁ ଉଠି ପୁଣି ୪ ଏବଂ ୫ ବର୍ଷରେ -୬% କୁ ଖସିଯାଏ।",
+        "probability": 0.919
+      },
+      {
+        "text": "ସବୁଠାରୁ ବଡ଼ ପାର୍ଥକ୍ୟ ହେଉଛି ଯେ Caseload: WE ରେ ସବୁଠାରୁ ଅଧିକ ବୃଦ୍ଧି ଦେଖାଯାଉଛି, କିନ୍ତୁ Caseload: SS ରେ ହ୍ରାସ ଦେଖାଯାଉଛି।",
+        "probability": 0.911
+      }
+    ],
+    "kind": "line charts",
+    "facts": [
+      "Title: Figure 1A An Original Line Chart",
+      "The figure contains 4 panels: Caseload: AO, Caseload: NC, Caseload: WE, and Caseload: SS",
+      "X-axis: Years, ranging from 0 to 5",
+      "Y-axis: Percent change in caseload, ranging from -15% to 15%",
+      "Caseload: AO solid line: starts at 4% at year 0, rises to 7% at year 2, dips slightly at year 3, and rises to 10% at year 5",
+      "Caseload: NC solid line: starts at 4% at year 0, rises to 6% at year 1, falls to 3% at year 3, and rises to 5% at year 5",
+      "Caseload: WE solid line: flat at 4% from year 0 to 1, rises to 9% at year 3, flat at year 4, and rises to 12% at year 5",
+      "Caseload: SS solid line: starts at 0% at year 0, rises to 2% at year 1, falls to -2% at year 2, rises to 0% at year 3, and falls to -6% at years 4 and 5"
+    ],
+    "narration": "ଏଠାରେ ୪ଟି ଲାଇନ୍ ଚାର୍ଟ ଅଛି। X-ଅକ୍ସରେ ବର୍ଷ ୦ ରୁ ୫ ଏବଂ Y-ଅକ୍ସରେ caseload ର ପ୍ରତିଶତ ପରିବର୍ତ୍ତନ -୧୫% ରୁ ୧୫% ପର୍ଯ୍ୟନ୍ତ ଦର୍ଶାଯାଇଛି। Caseload: AO ର ସଲିଡ୍ ଲାଇନ୍ ପ୍ରାୟ ୪% ରୁ ଆରମ୍ଭ ହୋଇ ୨ ବର୍ଷରେ ୭% କୁ ଯାଏ, ୩ ବର୍ଷରେ ସାମାନ୍ୟ କମି ପୁଣି ୫ ବର୍ଷରେ ୧୦% କୁ ଉଠେ। Caseload: NC ର ସଲିଡ୍ ଲାଇନ୍ ପ୍ରାୟ ୪% ରୁ ଆରମ୍ଭ ହୋଇ ୧ ବର୍ଷରେ ୬% କୁ ଯାଏ, ୩ ବର୍ଷରେ ୩% କୁ ଖସି ପୁଣି ୫ ବର୍ଷରେ ୫% କୁ ଉଠେ। Caseload: WE ର ସଲିଡ୍ ଲାଇନ୍ ୧ ବର୍ଷ ପର୍ଯ୍ୟନ୍ତ ୪% ରେ ରହି, ୩ ବର୍ଷରେ ୯% କୁ ଉଠେ, ୪ ବର୍ଷରେ ସମାନ ରହି ପୁଣି ୫ ବର୍ଷରେ ୧୨% କୁ ଯାଏ। Caseload: SS ର ସଲିଡ୍ ଲାଇନ୍ ୦% ରୁ ଆରମ୍ଭ ହୋଇ ୧ ବର୍ଷରେ ୨% କୁ ଯାଏ, ୨ ବର୍ଷରେ -୨% କୁ ଖସି, ୩ ବର୍ଷରେ ୦% କୁ ଉଠି ପୁଣି ୪ ଏବଂ ୫ ବର୍ଷରେ -୬% କୁ ଖସିଯାଏ। ସବୁଠାରୁ ବଡ଼ ପାର୍ଥକ୍ୟ ହେଉଛି ଯେ Caseload: WE ରେ ସବୁଠାରୁ ଅଧିକ ବୃଦ୍ଧି ଦେଖାଯାଉଛି, କିନ୍ତୁ Caseload: SS ରେ ହ୍ରାସ ଦେଖାଯାଉଛି।",
+    "teacher": {
+      "text": "ତେଣୁ ଆମେ ଜାଣୁ ଯେ A, O, ଏବଂ N, C, ଏବଂ W ଟେକ୍ସଟରେ କ’ଣ ଅଛି, କିନ୍ତୁ ତୁମେ ପଛକୁ ଯାଇ ଏହାକୁ ଦେଖିପାରିବ ନାହିଁ। ତୁମେ କେବଳ କାଗଜ ଖୋଲି ପାରିବ ନାହିଁ, ଯଦି ଏହା ଏକ ୱାର୍କିଙ୍ଗ୍ ପେପର୍, ତେବେ ଶେଷରୁ ଆରମ୍ଭ କର, ସାଧାରଣତଃ ଟେବୁଲ୍ ଏବଂ ଗ୍ରାଫ୍ ଶେଷରେ ଥାଏ ଏବଂ ଗ୍ରାଫ୍‌ରୁ କାଗଜଟି କ’ଣ ବିଷୟରେ ବୁଝିବାକୁ ଚେଷ୍ଟା କର। ତେଣୁ ଏହା ନିଜେ ବୁଝାଇବା ଭଳି ନୁହେଁ। ଉଁ। ତେଣୁ, ହଁ, ସାଧାରଣତଃ ମୁଁ ଏହାକୁ ବହୁତ ବ୍ୟସ୍ତ ବୋଲି ଭାବେ। ଏଠାରେ ଅନେକ ସଂଖ୍ୟା ଅଛି ଯାହା ସବୁବେଳେ ସମାନ, ତେଣୁ ଆମେ ବାରମ୍ବାର ଶତକଡ଼ା ଚିହ୍ନକୁ ନ ଦେଖାଇବା ପାଇଁ ଏକ ଉପାୟ ଖୋଜିବା ଉଚିତ୍। ପ୍ରତିଥର ଶତକଡ଼ା ହେଲେ ଆମକୁ ପ୍ରକୃତରେ ଜାଣିବା ଆବଶ୍ୟକ କି? ହଁ।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ଏହି ବର୍ଣ୍ଣନାରୁ କେଉଁ କେସଲୋଡ୍ ୨ୟ ବର୍ଷରେ -୨% କୁ ଖସି ୩ୟ ବର୍ଷରେ ୦% କୁ ଉଠିଥିଲା?",
+      "answer": "Caseload: SS ୨ୟ ବର୍ଷରେ -୨% କୁ ଖସି ୩ୟ ବର୍ଷରେ ୦% କୁ ଉଠିଥିଲା।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 35.5,
+      "end": 85.0
+    },
+    "pause_at": 43.748999999999995,
+    "decider": "clef",
+    "probability": 0.9849273716910543,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "sign. Do we really need to know every time that it's percentage? Yeah. So here is another one. That's actually a very popular, it used to be very popular when growth regression were very popular, although that's not one. Education and export of office machines. um, so what's the problem with this one? Yes, so you don't show the data because there is so much data that it's like all on top of each other, so you can't really see the the point. Yeah. It's funny that they have to add a label to point, like China pointing to a label of China. Yes, yes, they have to add a label of China is one of the labels. China. Why do they do that, you think? Why do they point China in China? Yeah, so because they are in the text, they are particularly interested in China. So one of the things they want to point out.",
+    "checked": [
+      {
+        "text": "ଏହା ଏକ ସ୍କାଟର ପ୍ଲଟ୍, ଯାହାର ଶୀର୍ଷକ ହେଉଛି Education and Exports of Office Machines।",
+        "probability": 0.97
+      },
+      {
+        "text": "X-ଅକ୍ସରେ Years of schooling, 2005, ୦ ରୁ ୧୪ ପର୍ଯ୍ୟନ୍ତ ଏବଂ Y-ଅକ୍ସରେ Revealed comparative advantage in office machines, 2006-08, -୫ ରୁ ୫ ପର୍ଯ୍ୟନ୍ତ ଦର୍ଶାଯାଇଛି।",
+        "probability": 0.966
+      },
+      {
+        "text": "ଏଥିରେ ଅନେକ ଡାଟା ପଏଣ୍ଟ ଅଛି ଏବଂ ଏକ ଟ୍ରେଣ୍ଡ ଲାଇନ୍ ବାମ ପଟୁ ଡାହାଣ ପଟକୁ ଉପରକୁ ଯାଉଛି।",
+        "probability": 0.972
+      },
+      {
+        "text": "China କୁ ଏକ ଲାଇନ୍ ଦ୍ୱାରା ସ୍ପଷ୍ଟ ଭାବରେ ଚିହ୍ନଟ କରାଯାଇଛି।",
+        "probability": 0.964
+      }
+    ],
+    "kind": "scatter plot",
+    "facts": [
+      "Title: Education and Exports of Office Machines",
+      "X-axis: Years of schooling, 2005, ranging from 0 to 14",
+      "Y-axis: Revealed comparative advantage in office machines, 2006-08, ranging from -5 to 5",
+      "A positive linear trend line slopes upwards from the bottom left to the top right",
+      "Many data points are clustered together, representing countries by ISO codes",
+      "A label for China has a line pointing to a specific data point in the upper half of the plot"
+    ],
+    "narration": "ଏହା ଏକ ସ୍କାଟର ପ୍ଲଟ୍, ଯାହାର ଶୀର୍ଷକ ହେଉଛି Education and Exports of Office Machines। X-ଅକ୍ସରେ Years of schooling, 2005, ୦ ରୁ ୧୪ ପର୍ଯ୍ୟନ୍ତ ଏବଂ Y-ଅକ୍ସରେ Revealed comparative advantage in office machines, 2006-08, -୫ ରୁ ୫ ପର୍ଯ୍ୟନ୍ତ ଦର୍ଶାଯାଇଛି। ଏଥିରେ ଅନେକ ଡାଟା ପଏଣ୍ଟ ଅଛି ଏବଂ ଏକ ଟ୍ରେଣ୍ଡ ଲାଇନ୍ ବାମ ପଟୁ ଡାହାଣ ପଟକୁ ଉପରକୁ ଯାଉଛି। China କୁ ଏକ ଲାଇନ୍ ଦ୍ୱାରା ସ୍ପଷ୍ଟ ଭାବରେ ଚିହ୍ନଟ କରାଯାଇଛି।",
+    "teacher": {
+      "text": "ସାଇନ୍। ପ୍ରତିଥର ଏହା ଶତକଡ଼ା ହେଲେ ଆମକୁ ଜାଣିବାକୁ ପଡ଼ିବ କି? ହଁ। ତେଣୁ ଏଠାରେ ଆଉ ଗୋଟିଏ ଅଛି। ତାହା ପ୍ରକୃତରେ ବହୁତ ଲୋକପ୍ରିୟ, ଏହା ବହୁତ ଲୋକପ୍ରିୟ ଥିଲା ଯେତେବେଳେ ଅଭିବୃଦ୍ଧି ରିଗ୍ରେସନ୍ ବହୁତ ଲୋକପ୍ରିୟ ଥିଲା, ଯଦିଓ ତାହା ସେମାନଙ୍କ ମଧ୍ୟରୁ ଗୋଟିଏ ନୁହେଁ। ଶିକ୍ଷା ଏବଂ ଅଫିସ୍ ମେସିନ୍ ର ରପ୍ତାନି। ଉଁ, ତେଣୁ ଏଥିରେ ସମସ୍ୟା କ'ଣ? ହଁ, ତେଣୁ ତୁମେ ତଥ୍ୟ ଦେଖାଉନାହଁ କାରଣ ଏଥିରେ ଏତେ ତଥ୍ୟ ଅଛି ଯେ ଏହା ସବୁ ପରସ୍ପର ଉପରେ ଥାଏ, ତେଣୁ ତୁମେ ପ୍ରକୃତରେ ବିଷୟଟି ଦେଖିପାରିବ ନାହିଁ। ହଁ। ଏହା ମଜାଳିଆ ଯେ ସେମାନଙ୍କୁ ଏକ ପଏଣ୍ଟକୁ ଲେବଲ୍ ଯୋଡିବାକୁ ପଡିବ, ଯେପରି ଚୀନ୍ ଚୀନ୍ର ଏକ ଲେବଲ୍କୁ ଦର୍ଶାଉଛି। ହଁ, ହଁ, ସେମାନଙ୍କୁ ଚୀନ୍ର ଏକ ଲେବଲ୍ ଯୋଡିବାକୁ ପଡିବ, ତାହା ଲେବଲ୍ ମାନଙ୍କ ମଧ୍ୟରୁ ଗୋଟିଏ। ଚୀନ୍। ସେମାନେ ତାହା କାହିଁକି କରନ୍ତି, ତୁମେ ଭାବୁଛ? ସେମାନେ ଚୀନ୍୍ରେ ଚୀନ୍୍ରୁ କାହିଁକି ଦର୍ଶାଉଛନ୍ତି? ହଁ, ତେଣୁ ସେମାନେ ଟେକ୍ସଟ୍ରେ ଥିବାରୁ, ସେମାନେ ବିଶେଷ ଭାବରେ ଚୀନ୍୍ରେ ଆଗ୍ରହୀ ଅଟନ୍ତି। ତେଣୁ ସେମାନେ ଯେଉଁ ଜିନିଷଗୁଡ଼ିକ ଦେଖାଇବାକୁ ଚାହୁଁଛନ୍ତି ତାହା ମଧ୍ୟରୁ ଗୋଟିଏ।",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ବନ୍ଧୁ, ଏହି ସ୍କାଟର୍ ପ୍ଲଟ୍ ରେ ଟ୍ରେଣ୍ଡ ଲାଇନ୍ ଅନୁଯାୟୀ, ସ୍କୁଲିଂ ବର୍ଷ ବୃଦ୍ଧି ହେଲେ ରିଭିଲ୍ଡ୍ କମ୍ପାରେଟିଭ୍ ଆଡଭାଣ୍ଟେଜ୍ କିପରି ବଦଳେ?",
+      "answer": "ସ୍କୁଲିଂ ବର୍ଷ ଓ ରିଭିଲ୍ଡ୍ କମ୍ପାରେଟିଭ୍ ଆଡଭାଣ୍ଟେଜ୍ ଏକାଠି ବୃଦ୍ଧି ପାଆନ୍ତି।",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

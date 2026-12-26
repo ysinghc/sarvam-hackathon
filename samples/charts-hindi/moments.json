@@ -7,51 +7,60 @@
     "pause_at": 6.592,
     "decider": "clef",
     "probability": 0.9853843298993641,
-    "audio": "00.wav",
+    "audio": "00.mp3",
     "frame": "00.jpg",
     "said": "So we know what A, O, and N, C, and W is in the text, but you cannot go back and refer to this. You cannot just open the the paper, uh start by the end if it's a working paper, the tables and graphs are usually at the end and try to understand what the paper is about from the graph. So it it it is not self-explanatory. um. So, yeah, generally I find it quite busy. There are lots of numbers that are kind of always the same, so maybe we should find a way to not repeat the, you know, the percentage sign. Do we really need to know every time that it's percentage? Yeah.",
     "checked": [
       {
         "text": "यहाँ चार लाइन चार्ट्स हैं।",
-        "probability": 0.957
+        "probability": 0.953
       },
       {
-        "text": "X-axis 'Years' है और Y-axis 'Percent change in caseload' है।",
-        "probability": 0.968
+        "text": "X-axis 'Years' है जो 0 से 5 तक है, और Y-axis 'Percent change in caseload' है जो -15% से 15% तक है।",
+        "probability": 0.963
       },
       {
-        "text": "Caseload AO में सॉलिड लाइन लगभग 4% से बढ़कर 10% हो जाती है।",
-        "probability": 0.895
+        "text": "Caseload AO की सॉलिड लाइन लगभग 4% से शुरू होकर साल 2 पर 8% तक बढ़ती है, साल 3 पर 7% गिरती है, और फिर साल 5 तक 10% तक पहुँचती है।",
+        "probability": 0.915
       },
       {
-        "text": "Caseload NC में सॉलिड लाइन लगभग 6% तक बढ़ती है, फिर 3% तक गिरती है, और अंत में 5% तक पहुँचती है।",
-        "probability": 0.939
+        "text": "Caseload NC की सॉलिड लाइन लगभग 4% से शुरू होकर साल 1 पर 6% तक बढ़ती है, साल 3 पर 3% तक गिरती है, और फिर साल 5 तक 5% पर रहती है।",
+        "probability": 0.951
       },
       {
-        "text": "Caseload WE में सॉलिड लाइन लगभग 4% से शुरू होकर 9% और फिर 12% तक बढ़ती है।",
-        "probability": 0.91
+        "text": "Caseload WE की सॉलिड लाइन लगभग 4% पर शुरू होकर साल 1 तक स्थिर रहती है, साल 3 पर 9% तक बढ़ती है, और फिर साल 5 तक 12% तक पहुँचती है।",
+        "probability": 0.926
       },
       {
-        "text": "Caseload SS में सॉलिड लाइन लगभग 2% तक बढ़ती है, फिर -2% तक गिरती है, 0% तक बढ़ती है, और अंत में -6% तक गिर जाती है।",
-        "probability": 0.907
+        "text": "Caseload SS की सॉलिड लाइन 0% से शुरू होकर साल 1 पर 2% तक बढ़ती है, साल 2 पर -2% तक गिरती है, साल 3 पर 0% तक बढ़ती है, और फिर साल 5 तक -6% पर रहती है।",
+        "probability": 0.885
       },
       {
-        "text": "सबसे बड़ा अंतर यह है कि SS पैनल में वैल्यूज़ नेगेटिव हैं, जबकि बाकी पैनल्स में ज़्यादातर पॉजिटिव हैं।",
-        "probability": 0.898
+        "text": "सबसे बड़ा अंतर यह है कि Caseload SS की वैल्यूज़ नेगेटिव हैं, जबकि बाकी सब पॉजिटिव हैं।",
+        "probability": 0.827
       }
     ],
     "kind": "line charts",
     "facts": [
-      "Title: Figure IA An Original Line Chart",
+      "Title: Figure 1A An Original Line Chart",
       "Four panels: Caseload: AO, Caseload: NC, Caseload: WE, Caseload: SS",
       "X-axis: Years, from 0 to 5",
       "Y-axis: Percent change in caseload, from -15% to 15%",
-      "Caseload: AO solid line: rises from 4% to 10%, with a slight dip at year 3",
-      "Caseload: NC solid line: rises to approximately 6%, falls to 3%, then rises to 5%",
-      "Caseload: WE solid line: starts at 4%, rises to 9%, then rises to 12%",
-      "Caseload: SS solid line: rises to 2%, falls to -2%, rises to 0%, then falls to -6%"
+      "Caseload AO solid line: starts at 4%, rises to 8% at year 2, falls to 7% at year 3, and rises to 10% at year 5",
+      "Caseload NC solid line: starts at approx 4%, rises to 6% at year 1, falls to 3% at year 3, and rises to 5% at year 5",
+      "Caseload WE solid line: starts at 4%, stays flat to year 1, rises to 9% at year 3, stays flat to year 4, and rises to 12% at year 5",
+      "Caseload SS solid line: starts at 0%, rises to 2% at year 1, falls to -2% at year 2, rises to 0% at year 3, and falls to -6% at year 5"
     ],
-    "narration": "यहाँ चार लाइन चार्ट्स हैं। X-axis 'Years' है और Y-axis 'Percent change in caseload' है। Caseload AO में सॉलिड लाइन लगभग 4% से बढ़कर 10% हो जाती है। Caseload NC में सॉलिड लाइन लगभग 6% तक बढ़ती है, फिर 3% तक गिरती है, और अंत में 5% तक पहुँचती है। Caseload WE में सॉलिड लाइन लगभग 4% से शुरू होकर 9% और फिर 12% तक बढ़ती है। Caseload SS में सॉलिड लाइन लगभग 2% तक बढ़ती है, फिर -2% तक गिरती है, 0% तक बढ़ती है, और अंत में -6% तक गिर जाती है। सबसे बड़ा अंतर यह है कि SS पैनल में वैल्यूज़ नेगेटिव हैं, जबकि बाकी पैनल्स में ज़्यादातर पॉजिटिव हैं।"
+    "narration": "यहाँ चार लाइन चार्ट्स हैं। X-axis 'Years' है जो 0 से 5 तक है, और Y-axis 'Percent change in caseload' है जो -15% से 15% तक है। Caseload AO की सॉलिड लाइन लगभग 4% से शुरू होकर साल 2 पर 8% तक बढ़ती है, साल 3 पर 7% गिरती है, और फिर साल 5 तक 10% तक पहुँचती है। Caseload NC की सॉलिड लाइन लगभग 4% से शुरू होकर साल 1 पर 6% तक बढ़ती है, साल 3 पर 3% तक गिरती है, और फिर साल 5 तक 5% पर रहती है। Caseload WE की सॉलिड लाइन लगभग 4% पर शुरू होकर साल 1 तक स्थिर रहती है, साल 3 पर 9% तक बढ़ती है, और फिर साल 5 तक 12% तक पहुँचती है। Caseload SS की सॉलिड लाइन 0% से शुरू होकर साल 1 पर 2% तक बढ़ती है, साल 2 पर -2% तक गिरती है, साल 3 पर 0% तक बढ़ती है, और फिर साल 5 तक -6% पर रहती है। सबसे बड़ा अंतर यह है कि Caseload SS की वैल्यूज़ नेगेटिव हैं, जबकि बाकी सब पॉजिटिव हैं।",
+    "teacher": {
+      "text": "तो हमें पता है कि पाठ में A, O, और N, C, और W क्या है, लेकिन आप वापस जाकर इसे संदर्भित नहीं कर सकतीं। आप बस पेपर नहीं खोल सकतीं, अह, अगर यह एक वर्किंग पेपर है तो अंत से शुरू करें, टेबल और ग्राफ आमतौर पर अंत में होते हैं और ग्राफ से समझने की कोशिश करें कि पेपर किस बारे में है। तो यह स्वयं-व्याख्यात्मक नहीं है। उम्। तो, हाँ, आम तौर पर मुझे यह काफी व्यस्त लगता है। बहुत सारे नंबर हैं जो हमेशा एक जैसे होते हैं, इसलिए शायद हमें प्रतिशत चिह्न को न दोहराने का एक तरीका खोजना चाहिए। क्या हमें वास्तव में हर बार यह जानने की आवश्यकता है कि यह प्रतिशत है? हाँ।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "दोस्त, क्या आप बता सकते हैं कि साल 5 तक Caseload WE और Caseload AO की Percent change in caseload में कौन सा caseload अधिक मान दिखाता है?",
+      "answer": "Caseload WE की Percent change in caseload 12% है जो Caseload AO के 10% से अधिक है।",
+      "audio": "00-practice.mp3"
+    }
   },
   {
     "shot": {
@@ -61,36 +70,40 @@
     "pause_at": 43.748999999999995,
     "decider": "clef",
     "probability": 0.9849273716910543,
-    "audio": "01.wav",
+    "audio": "01.mp3",
     "frame": "01.jpg",
     "said": "sign. Do we really need to know every time that it's percentage? Yeah. So here is another one. That's actually a very popular, it used to be very popular when growth regression were very popular, although that's not one. Education and export of office machines. um, so what's the problem with this one? Yes, so you don't show the data because there is so much data that it's like all on top of each other, so you can't really see the the point. Yeah. It's funny that they have to add a label to point, like China pointing to a label of China. Yes, yes, they have to add a label of China is one of the labels. China. Why do they do that, you think? Why do they point China in China? Yeah, so because they are in the text, they are particularly interested in China. So one of the things they want to point out.",
     "checked": [
       {
-        "text": "यह एक स्कैटर प्लॉट है जिसका शीर्षक Education and Exports of Office Machines है।",
-        "probability": 0.972
+        "text": "यह एक scatter plot है जिसका शीर्षक 'Education and Exports of Office Machines' है।",
+        "probability": 0.976
       },
       {
-        "text": "X-axis Years of schooling, 2005 है और Y-axis Revealed comparative advantage in office machines, 2006-08 है।",
-        "probability": 0.978
+        "text": "X-axis 'Years of schooling, 2005' है जो 0 से 14 तक है, और Y-axis 'Revealed comparative advantage in office machines, 2006-08' है जो -5 से 5 तक है।",
+        "probability": 0.975
       },
       {
-        "text": "इसमें कई नीले डॉट्स हैं और एक ट्रेंड लाइन नीचे बाईं ओर से ऊपर दाईं ओर जा रही है।",
-        "probability": 0.968
-      },
-      {
-        "text": "एक लाइन China शब्द से CHN लेबल वाले डेटा पॉइंट की ओर इशारा कर रही है।",
-        "probability": 0.949
+        "text": "ग्राफ में एक ऊपर की ओर जाती हुई trend line है, जिसके चारों ओर कई देशों के ISO कोड्स वाले पॉइंट्स बिखरे हुए हैं।",
+        "probability": 0.976
       }
     ],
     "kind": "scatter plot",
     "facts": [
       "Title: Education and Exports of Office Machines",
-      "X-axis: Years of schooling, 2005",
-      "Y-axis: Revealed comparative advantage in office machines, 2006-08",
-      "Data: Numerous blue dots labeled with three-letter country codes",
-      "Trend: A solid black trend line slopes upwards from left to right",
-      "Specific detail: A line connects the word China to a data point labeled CHN"
+      "X-axis: Years of schooling, 2005, ranging from 0 to 14",
+      "Y-axis: Revealed comparative advantage in office machines, 2006-08, ranging from -5 to 5",
+      "A positive linear trend line is drawn through the data points",
+      "Data points are labeled with three-letter ISO country codes such as CRI, IRL, CZE, and SDN"
     ],
-    "narration": "यह एक स्कैटर प्लॉट है जिसका शीर्षक Education and Exports of Office Machines है। X-axis Years of schooling, 2005 है और Y-axis Revealed comparative advantage in office machines, 2006-08 है। इसमें कई नीले डॉट्स हैं और एक ट्रेंड लाइन नीचे बाईं ओर से ऊपर दाईं ओर जा रही है। एक लाइन China शब्द से CHN लेबल वाले डेटा पॉइंट की ओर इशारा कर रही है।"
+    "narration": "यह एक scatter plot है जिसका शीर्षक 'Education and Exports of Office Machines' है। X-axis 'Years of schooling, 2005' है जो 0 से 14 तक है, और Y-axis 'Revealed comparative advantage in office machines, 2006-08' है जो -5 से 5 तक है। ग्राफ में एक ऊपर की ओर जाती हुई trend line है, जिसके चारों ओर कई देशों के ISO कोड्स वाले पॉइंट्स बिखरे हुए हैं।",
+    "teacher": {
+      "text": "साइन। क्या हमें वास्तव में हर बार यह जानने की आवश्यकता है कि यह प्रतिशत है? हाँ। तो यहाँ एक और है। यह वास्तव में बहुत लोकप्रिय है, यह बहुत लोकप्रिय हुआ करता था जब विकास प्रतिगमन बहुत लोकप्रिय थे, हालाँकि यह उनमें से एक नहीं है। शिक्षा और कार्यालय मशीनों का निर्यात। उम्, तो इसमें क्या समस्या है? हाँ, इसलिए आप डेटा नहीं दिखाते हैं क्योंकि इतना डेटा है कि यह एक दूसरे के ऊपर है, इसलिए आप वास्तव में बात नहीं देख सकते। हाँ। यह मजेदार है कि उन्हें एक लेबल जोड़ने के लिए कहना पड़ता है, जैसे चीन चीन के लेबल की ओर इशारा कर रहा है। हाँ, हाँ, उन्हें चीन का एक लेबल जोड़ने के लिए कहना पड़ता है, यह लेबल में से एक है। चीन। वे ऐसा क्यों करते हैं, आपको क्या लगता है? वे चीन को चीन में क्यों इंगित करते हैं? हाँ, इसलिए क्योंकि वे पाठ में हैं, वे विशेष रूप से चीन में रुचि रखते हैं। तो वे जिन चीजों को इंगित करना चाहते हैं उनमें से एक।",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "इस scatter plot की upward trend line से यह समझने में मदद मिलती है कि कम schooling वाले देशों की तुलना में अधिक schooling वाले देशों का revealed comparative advantage किस ओर है?",
+      "answer": "अधिक schooling वाले देशों का revealed comparative advantage ऊपर की ओर अधिक है।",
+      "audio": "01-practice.mp3"
+    }
   }
 ]

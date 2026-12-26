@@ -19,15 +19,21 @@ def main() -> None:
     parser.add_argument("--language", choices=LANGUAGES, default="hi-IN")
     parser.add_argument("--decider", choices=["themis", "clef"], help="default: Themis, with Clef as backup")
     parser.add_argument("--model", default=DEFAULT_MODEL, help="Token Factory vision model")
+    parser.add_argument("--dub", action="store_true", help="first dub the whole lecture; about 40 rupees a minute")
     parser.add_argument("--out", type=Path, default=Path("out"))
     args = parser.parse_args()
 
     sarvam = Sarvam()
     decider = {"themis": Themis, "clef": lambda: Clef(sarvam), None: lambda: default_decider(sarvam)}[args.decider]()
-    moments = narrate(sarvam, decider, args.video, args.language, args.out, args.model, print)
+    video = args.video
+    if args.dub:
+        args.out.mkdir(parents=True, exist_ok=True)
+        print("Dubbing the lecture. This takes a few minutes.")
+        video = sarvam.dub(video, args.language, args.out / "dubbed.mp4")
+    moments = narrate(sarvam, decider, video, args.language, args.out, args.model, print)
     for moment in moments:
         print(f"{moment['pause_at']:7.1f}s  {moment['kind']} ({moment['decider']}): {moment['narration']}")
         for sentence in moment["checked"]:
             if sentence["probability"] < THRESHOLD:
                 print(f"         dropped ({sentence['probability']:.2f}): {sentence['text']}")
-    print(build(args.video, args.out, args.out / "narrated.mp4"))
+    print(build(video, args.out, args.out / "narrated.mp4"))

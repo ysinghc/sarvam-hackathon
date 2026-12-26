@@ -1,17 +1,22 @@
 """One vision model reads the graph and writes the narration in the student's language."""
 
 import json
+import logging
 import re
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
+import httpx
 from PIL import Image
 
 from .sarvam import Sarvam
 
+log = logging.getLogger("drishya")
+
 DEFAULT_MODEL = "gemma4"
 PANEL_WIDTH = 480  # a soft, small copy gave boxes within 2% of the picture; at 640 and 960 they were 10% off
 MAX_PANELS = 9
+LONGEST_PAGE = 4000  # characters
 LANGUAGES = {
     "bn-IN": "Bengali",
     "en-IN": "English",
@@ -25,6 +30,18 @@ LANGUAGES = {
     "ta-IN": "Tamil",
     "te-IN": "Telugu",
 }
+SCRIPTS = {
+    "bn-IN": (0x0980, 0x09FF),
+    "gu-IN": (0x0A80, 0x0AFF),
+    "hi-IN": (0x0900, 0x097F),
+    "kn-IN": (0x0C80, 0x0CFF),
+    "ml-IN": (0x0D00, 0x0D7F),
+    "mr-IN": (0x0900, 0x097F),
+    "od-IN": (0x0B00, 0x0B7F),
+    "pa-IN": (0x0A00, 0x0A7F),
+    "ta-IN": (0x0B80, 0x0BFF),
+    "te-IN": (0x0C00, 0x0C7F),
+}
 
 SYSTEM = """You describe visuals in lecture videos for blind students. The video is paused while you speak.
 Only say what is visible in the image. Never guess a value: if a number is not printed or cannot be read
@@ -33,11 +50,11 @@ Do not repeat what the teacher already explained."""
 
 PROMPT = """What the teacher said around this moment:
 <transcript>{transcript}</transcript>
-{earlier}{panels}
+{earlier}{page}{panels}
 Reply with one JSON object and nothing else:
 {{"kind": "type of visual, in English",
  "facts": ["each thing you can read: title, axes, units, labels, printed values, trend. In English"],
- "narration": "{limit} short spoken sentences in {language}, in its own script. Say what kind of visual it is, then the axes, then what the data does: which lines or bars rise, fall, cross, or are highest and lowest, by name. Never say only that trends differ. Keep technical terms the teacher uses. No markdown."}}"""
+ "narration": "{limit} short spoken sentences in {language}, in its own script. Say what kind of visual it is, then the axes and where each starts and ends if that is printed, then what the data does: which lines or bars rise, fall, cross, or are highest and lowest, by name. Never say only that trends differ. Keep technical terms the teacher uses. No markdown."}}"""
 
 FIND_PANELS = """Is this one figure made of several separate chart panels, each with its own axes?
 Reply with one JSON object and nothing else: {"panels": [{"title": "...", "box_2d": [ymin, xmin, ymax, xmax]}]}
@@ -48,6 +65,13 @@ READ_PANEL = """This is one panel cut from a larger figure. An axis may be drawn
 For each line or set of bars, give its style, its approximate value at each labelled x position, and where it
 rises, falls and turns. Reply in English with one JSON object and nothing else:
 {"title": "...", "data": [{"style": "...", "values": {"x label": "value"}, "trend": "..."}]}"""
+
+PAGE = """
+A document reader also looked at this picture:
+<reader>{text}</reader>
+Use it for the exact printed words and for where each axis starts and ends. It can be wrong about shapes and
+trends: judge those from the image yourself.
+"""
 
 PANELS = """
 This figure has {count} panels. Each was read on its own, close up. Trust these readings over your own view:
@@ -108,8 +132,19 @@ def look_for_json(sarvam: Sarvam, frame: Image.Image, prompt: str, model: str) -
         return read_json(look(sarvam, frame, prompt, model))
 
 
+def stray_letters(text: str, language: str) -> str:
+    """Letters from a script that is neither English, Greek (for formulas) nor the language's own."""
+    first, last = SCRIPTS.get(language, (0, 0))
+    return "".join(c for c in text if c.isalpha() and ord(c) > 0x03FF and not first <= ord(c) <= last)
+
+
 def in_own_script(text: str, language: str) -> bool:
-    """False when an Indian language was written mostly in English letters. A few English terms are fine."""
+    """False when an Indian language was written mostly in English letters, or has letters of another script.
+
+    A few English terms are fine.
+    """
+    if stray_letters(text, language):
+        return False
     letters = [c for c in text if c.isalpha()]
     return language == "en-IN" or sum(ord(c) > 0x08FF for c in letters) > 0.25 * len(letters)
 
@@ -141,6 +176,15 @@ def read_panels(sarvam: Sarvam, frame: Image.Image, model: str) -> list[dict]:
         return []  # an unreadable reply: describe the figure as a whole instead
 
 
+def read_page(sarvam: Sarvam, frame: Image.Image) -> str:
+    """The printed words, from Document AI. Empty if it fails: the description can be written without them."""
+    try:
+        return sarvam.read_page(frame)[:LONGEST_PAGE]
+    except (RuntimeError, httpx.HTTPError, KeyError) as error:
+        log.warning("Document AI could not read a frame: %s", str(error)[:200])
+        return ""
+
+
 def describe(
     sarvam: Sarvam,
     frame: Image.Image,
@@ -149,13 +193,18 @@ def describe(
     model: str = DEFAULT_MODEL,
     earlier: str = "",
 ) -> Description:
-    panels = read_panels(sarvam, frame, model)
+    frame.load()  # Pillow reads files late, and two threads must not do that at once
+    with ThreadPoolExecutor(1) as pool:
+        reading = pool.submit(read_page, sarvam, frame)
+        panels = read_panels(sarvam, frame, model)
+        page = reading.result()
     readings = json.dumps(panels, ensure_ascii=False)
     prompt = PROMPT.format(
         transcript=transcript or "(nothing)",
         language=LANGUAGES[language],
         limit=f"up to {len(panels) + 3}" if panels else "3 to 5",
         earlier=EARLIER.format(narration=earlier) if earlier else "",
+        page=PAGE.format(text=page) if page else "",
         panels=PANELS.format(count=len(panels), readings=readings, language=LANGUAGES[language])
         if panels else "",
     )
