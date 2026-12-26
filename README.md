@@ -6,7 +6,7 @@ Teachers say "as you can see here…" and never say what the graph shows. Drishy
 
 Built for the Sarvam Year-End Hackathon (25–30 December 2026).
 
-**[Try it online](https://drishya-mauve.vercel.app)**: choose a language, press K to play, and press Q after a description to ask about the graph.
+**[Try it online](https://drishya.lothnic.dev)**: choose a language, press K to play, and press Q after a description to ask about the graph.
 
 **[Watch the demo](demo/charts-hindi.mp4)**: two minutes. A student hears a graph described in Hindi, asks a question about it and answers a practice question. Then you hear all ten languages and the dubbed lecture. The English lecture speech is the teacher's own. Drishya, the student and the narrator are AI voices, and the replies are ones the app gave. Waiting times and one description are shortened.
 
@@ -52,7 +52,7 @@ Day 2. Everything above works on our test clip.
 - [x] Practice questions, notes and the teacher's words
 - [x] Samples in all ten Indian languages
 - [x] Dub the whole lecture
-- [x] Put the [web app](https://drishya-mauve.vercel.app) online, with the samples and live questions
+- [x] Put the [web app](https://drishya.lothnic.dev) online, with the samples and live questions
 - [ ] Take new videos on the public site
 - [ ] Try it with more lectures and with blind and low-vision students
 
