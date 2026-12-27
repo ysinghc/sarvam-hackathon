@@ -26,6 +26,7 @@ The student takes a photo of a page or chooses a PDF, and picks a language. The 
 | 6. Describe each picture, then drop the sentences it does not support | Gemma 4, then Clef |
 | 7. Speak it | Bulbul v4 Flash |
 | 8. Answer spoken questions about the page | Saaras v4, Gemma 4, Bulbul |
+| 9. Talk through the page on a call, with no keys to press | Sarvam Voice Agents |
 
 For students with low vision, the sentence being read is lit up, its place is marked on the printed page, and the text can grow until one word fills a phone screen.
 
@@ -35,6 +36,7 @@ For students with low vision, the sentence being read is lit up, its place is ma
 | N, B | Next part, part before |
 | H | Next heading |
 | Q | Ask a question, then send it |
+| T | Start or end a call about the page |
 | J, L | Page before, page after |
 | +, − | Larger or smaller text |
 
@@ -97,6 +99,7 @@ Day 3. Everything above works on our test pages and test clip.
 - [x] Put the [web app](https://drishya.lothnic.dev) online, with the samples and live questions
 - [x] Read textbook pages from photos and PDFs, with tables, formulas and pictures
 - [x] Spoken questions about a page
+- [x] Calls about a page
 - [ ] Take new videos on the public site
 - [ ] Try it with more pages and lectures, and with blind and low-vision students
 
@@ -105,6 +108,7 @@ Day 3. Everything above works on our test pages and test clip.
 - We read 11 test pages and compared them with the print: school science pages in English and Hindi, OpenStax physics and biology, and a Hindi Wikipedia article. That is a small test. Handwritten pages, mathematics with long derivations and pages with three or more columns are not tested.
 - Translations into Tamil were weaker than into Hindi. A term can still come out wrong.
 - Labels inside a picture are sometimes left in English.
+- A call knows the words on the page and not the pictures, so use Q to ask about a picture. It mixes in English terms, and the site allows only a few calls a day.
 - Figures with several small charts were often misread. Drishya now finds the panels and reads each one close up before it describes the figure. In the 1080p Hindi demo, all four panels are now right to within about 1%. In one of two test runs on a 360p frame, one panel was still wrong, and the sentence check dropped it. The runs in `bench/results-languages.json` were made before this change.
 - Themis runs on a free shared GPU with a small daily limit. When that runs out, Clef takes over for the rest of the run. Clef made every decision in the Hindi demo.
 - The practice questions are written from the description, so a mistake there would carry over.
@@ -160,6 +164,8 @@ uv run drishya-web
 In a lecture, K plays and pauses, R repeats a description, N goes to the next graph, and Q, P, T and D work as described above. The samples play without using any credits. To make them again, run `samples/make.py` and `samples/make_page.py`.
 
 The public site runs on Vercel. It has the samples, reads new pages, answers spoken questions, marks practice answers and writes notes live. It does not take new videos, because Vercel limits the size of a request and keeps no files between requests. To put up your own copy, add `SARVAM_API_KEY` to the project's environment variables on Vercel and run `vercel deploy --prod`.
+
+To add the call button to your own copy, create a Voice Agent with the input variables `page`, `part` and `language`. Then set `DRISHYA_AGENT` to `organisation/workspace/agent` and `SARVAM_AGENT_KEY` to a Voice Agents key, which is not the same as the usual Sarvam key.
 
 Run the tests with `uv run pytest`. They need no key.
 
