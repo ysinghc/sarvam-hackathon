@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,7 +18,7 @@ if (location.hash.startsWith("#charts-")) location.replace(`watch.html?lecture=$
 else if (location.hash.startsWith("#demo")) location.replace(`demos.html${location.hash}`);
 </script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap nav-wrap">
@@ -32,11 +32,16 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="index.html" aria-current="page">Home</a>
-      <a href="read.html">Read a page</a>
-      <a href="watch.html">Live lecture</a>
-      <a href="demos.html">Demos</a>
-      <a href="languages.html">Languages</a>
-      <a class="nav-cta" href="read.html">Read a page</a>
+      <div class="nav-group" id="playground-menu">
+        <button class="nav-playground" id="playground-toggle" type="button" aria-expanded="false" aria-controls="playground-links" aria-haspopup="true">
+          Playground <span class="caret" aria-hidden="true"></span>
+        </button>
+        <div class="playground-links" id="playground-links" role="menu" aria-labelledby="playground-toggle">
+          <a href="watch.html" role="menuitem"><strong>Lecture demo</strong><small>Pause at every graph and ask aloud</small></a>
+          <a href="read.html" role="menuitem"><strong>Page reader</strong><small>Photos, PDFs, tables and pictures</small></a>
+          <a href="demos.html" role="menuitem"><strong>Live demos</strong><small>Recorded runs of both features</small></a>
+        </div>
+      </div>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.4 8.4 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -159,112 +164,116 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
     </div>
   </section>
 
-  <section class="section" id="product">
-    <div class="wrap split">
-      <div class="proof-stack stagger">
-        <div class="proof-card">
-          <span class="proof-tag">Sentence check</span>
-          <p>“Caseload AO rises from about 4% to 10% by year 5.”</p>
-          <div class="proof-meter" aria-hidden="true"><i></i></div>
-          <span class="proof-ok">Checked against the frame · 0.95</span>
+  <section class="section product-section" id="product" aria-roledescription="carousel" aria-label="Our two products">
+    <div class="product-sticky">
+      <div class="wrap product-wrap">
+        <div class="product-head reveal">
+          <div class="product-heading">
+            <p class="kicker">The product</p>
+            <h2>Two ways Drishya makes a page speak.</h2>
+            <p class="lead">One sits beside a lecture and explains every graph. The other reads a whole textbook page — text, tables, formulas and pictures — aloud in the student’s language.</p>
+          </div>
+          <div class="product-rail" role="tablist" aria-label="Our products">
+            <button class="prod-tab" id="tab-lecture" role="tab" type="button" aria-selected="true" aria-controls="slide-lecture" tabindex="0">
+              <span class="prod-tab-num">01</span><span>Lecture explainer</span>
+            </button>
+            <button class="prod-tab" id="tab-reader" role="tab" type="button" aria-selected="false" aria-controls="slide-reader" tabindex="-1">
+              <span class="prod-tab-num">02</span><span>Page reader</span>
+            </button>
+            <span class="product-progress" aria-hidden="true"><i></i></span>
+          </div>
         </div>
-        <div class="proof-card">
-          <span class="proof-tag">Student asks</span>
-          <p class="q">“Is the AO line above the trend at year 3?”</p>
-          <p class="a">“No — at year 3 it dips to about 7%.”</p>
-        </div>
-        <div class="proof-card">
-          <span class="proof-tag">Practice · Right</span>
-          <p>“What is on the y-axis?” — “Percent change in caseload.”</p>
-        </div>
-      </div>
-      <div class="reveal" style="--i:1">
-        <p class="kicker">The product</p>
-        <h2>It doesn’t just transcribe the lecture. It stops, looks, checks and speaks.</h2>
-        <p class="lead">Drishya watches for each new picture that holds still, decides whether it needs describing, reads the graph and talks about it in the student’s language — then lets the lecture carry on.</p>
-        <ul class="point-list">
-          <li><strong>Reads the slide first.</strong> Printed labels and axis ranges come from Document AI; graphs with several panels are read one panel at a time, close up.</li>
-          <li><strong>Checks every sentence.</strong> A second model compares each sentence against the picture and drops what it cannot support.</li>
-          <li><strong>Hands control to the student.</strong> Ask a question aloud, try a practice question, hear the teacher’s words in your language, or speak a note.</li>
-        </ul>
-        <p style="margin-top:1.7rem"><a class="btn btn-primary" href="watch.html">Open the live demo <span class="arrow" aria-hidden="true">→</span></a></p>
-      </div>
-    </div>
-  </section>
 
-  <section class="section" id="page-reader">
-    <div class="wrap split">
-      <div class="reveal">
-        <p class="kicker">New · Page reader</p>
-        <h2>Every textbook page, read aloud — pictures, tables and formulas included.</h2>
-        <p class="lead">A screen reader reads the text of a textbook, then goes silent at the diagram, runs a table together and drops the small 2 in H₂O. Drishya reads the whole page: the text in order, each table row with its headings, each formula sign by sign, and each picture described and checked.</p>
-        <ul class="point-list">
-          <li><strong>Photos and PDFs.</strong> Send a photo of a page or a multi-page PDF, and choose the language to hear it in.</li>
-          <li><strong>Tables and symbols.</strong> Every table row is spoken with its heading; formulas and small numbers are turned into words.</li>
-          <li><strong>Ask or talk.</strong> Ask a spoken question about the page, or talk through it with the Voice Agent where available.</li>
-        </ul>
-        <p style="margin-top:1.7rem"><a class="btn btn-primary" href="read.html">Open the page reader <span class="arrow" aria-hidden="true">→</span></a></p>
-      </div>
-      <div class="reveal" style="--i:1">
-        <div class="reader-feature-frame">
-          <img src="demo/read.jpg" alt="Drishya reading a textbook page aloud, with the current sentence lit and its place boxed on the printed page">
-        </div>
-        <p class="reader-feature-caption">The sentence being read is lit up, and its place is boxed on the printed page. For low vision, the text can grow until one word fills a phone screen.</p>
-      </div>
-    </div>
-  </section>
+        <div class="product-stage" id="product-stage" aria-live="polite">
+          <div class="product-track" id="product-track">
+            <article class="product-slide is-active" id="slide-lecture" role="tabpanel" aria-labelledby="tab-lecture">
+              <div class="product-slide-inner">
+                <div class="slide-copy">
+                  <h3>It doesn’t just transcribe the lecture. It stops, looks, checks and speaks.</h3>
+                  <p class="lead">Drishya watches for each new graph, reads the slide and chart, checks each sentence, and explains it aloud in the student’s language — then lets the lecture carry on.</p>
+                  <ul class="point-list slide-points">
+                    <li><strong>Reads the slide, then the graph.</strong> Document AI pulls labels and axis ranges; Gemma 4 describes each panel and Clef drops anything the picture doesn’t support.</li>
+                    <li><strong>Explains the chart in the student’s language.</strong> Each checked description is spoken aloud by Bulbul with every symbol spelled out.</li>
+                    <li><strong>Hands control to the student.</strong> Ask aloud <kbd>Q</kbd>, try practice <kbd>P</kbd>, hear the teacher <kbd>T</kbd>, or dictate a note <kbd>D</kbd>.</li>
+                  </ul>
+                  <div class="slide-actions">
+                    <a class="btn btn-primary" href="watch.html">Open the live lecture demo <span class="arrow" aria-hidden="true">→</span></a>
+                    <a class="slide-link" href="demos.html">Watch the film <span class="arrow" aria-hidden="true">→</span></a>
+                  </div>
+                </div>
+                <div class="slide-visual">
+                  <div class="proof-stack slide-proof">
+                    <div class="proof-card">
+                      <span class="proof-tag">Sentence check</span>
+                      <p>“Caseload AO rises from about 4% to 10% by year 5.”</p>
+                      <div class="proof-meter" aria-hidden="true"><i></i></div>
+                      <span class="proof-ok">Checked against the frame · 0.95</span>
+                    </div>
+                    <div class="proof-card">
+                      <span class="proof-tag">Student asks</span>
+                      <p class="q">“Is the AO line above the trend at year 3?”</p>
+                      <p class="a">“No — at year 3 it dips to about 7%.”</p>
+                    </div>
+                    <div class="proof-card">
+                      <span class="proof-tag">Practice · Right</span>
+                      <p>“What is on the y-axis?” — “Percent change in caseload.”</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="pipeline-line" aria-label="How the lecture explainer works">
+                  <span class="pipeline-title">Under the hood</span>
+                  <ol class="pipeline-flow">
+                    <li><b>01</b> Saaras v4 listens</li>
+                    <li><b>02</b> Graphs found</li>
+                    <li><b>03</b> Themis decides</li>
+                    <li><b>04</b> Document AI reads</li>
+                    <li><b>05</b> Gemma 4 describes</li>
+                    <li><b>06</b> Clef checks</li>
+                    <li><b>07</b> Bulbul speaks</li>
+                  </ol>
+                </div>
+              </div>
+            </article>
 
-  <section class="section" id="how">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker">How it works</p>
-        <h2>Seven automated steps, from the teacher’s voice to a spoken description.</h2>
+            <article class="product-slide" id="slide-reader" role="tabpanel" aria-labelledby="tab-reader" aria-hidden="true" inert>
+              <div class="product-slide-inner">
+                <div class="slide-copy">
+                  <h3>Every textbook page, read aloud — pictures, tables and formulas included.</h3>
+                  <p class="lead">A screen reader goes silent at the diagram, runs a table together and drops the small 2 in H₂O. Drishya reads the whole page in order and describes every picture.</p>
+                  <ul class="point-list slide-points">
+                    <li><strong>Photos and PDFs, part by part.</strong> Choose a language and follow the sentence on screen as it is spoken.</li>
+                    <li><strong>Tables, formulas and pictures.</strong> Rows are spoken with their headings, symbols are spelled out, and each picture is described and checked.</li>
+                    <li><strong>Ask or talk.</strong> Press <kbd>Q</kbd> for a spoken question, or <kbd>T</kbd> to talk through the page with the Voice Agent where available.</li>
+                  </ul>
+                  <div class="slide-actions">
+                    <a class="btn btn-primary" href="read.html">Open the page reader <span class="arrow" aria-hidden="true">→</span></a>
+                    <a class="slide-link" href="demos.html">See two pages read <span class="arrow" aria-hidden="true">→</span></a>
+                  </div>
+                </div>
+                <div class="slide-visual">
+                  <div class="reader-feature-frame">
+                    <img src="demo/read.jpg" alt="Drishya reading a textbook page aloud, with the current sentence lit and its place boxed on the printed page">
+                  </div>
+                </div>
+                <div class="pipeline-line" aria-label="How the page reader works">
+                  <span class="pipeline-title">Under the hood</span>
+                  <ol class="pipeline-flow">
+                    <li><b>01</b> Photo or PDF</li>
+                    <li><b>02</b> Document AI finds blocks</li>
+                    <li><b>03</b> Sarvam 105B translates</li>
+                    <li><b>04</b> Tables &amp; symbols spoken</li>
+                    <li><b>05</b> Gemma 4 + Clef describe pictures</li>
+                    <li><b>06</b> Bulbul · Saaras · Voice Agents</li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
-      <ol class="steps stagger">
-        <li class="step-card">
-          <span class="step-num">01</span>
-          <h3>Hear the teacher</h3>
-          <p>Speech is transcribed with a time for every word.</p>
-          <span class="step-model">Saaras v4</span>
-        </li>
-        <li class="step-card">
-          <span class="step-num">02</span>
-          <h3>Find the graphs</h3>
-          <p>Each picture that holds still is spotted automatically. No model needed.</p>
-          <span class="step-model">ffmpeg · NumPy</span>
-        </li>
-        <li class="step-card">
-          <span class="step-num">03</span>
-          <h3>Decide if it needs describing</h3>
-          <p>Our 2B decision model separates graphs from ordinary slides, with Clef as backup.</p>
-          <span class="step-model">Themis 2B · Clef</span>
-        </li>
-        <li class="step-card">
-          <span class="step-num">04</span>
-          <h3>Read the slide</h3>
-          <p>Printed words and axis ranges are pulled off the slide before the graph is read.</p>
-          <span class="step-model">Document AI · Sarvam Vision</span>
-        </li>
-        <li class="step-card">
-          <span class="step-num">05</span>
-          <h3>Read &amp; describe the graph</h3>
-          <p>Each panel is read close up, then the description is written in the student’s language.</p>
-          <span class="step-model">Gemma 4 on Sarvam Token Factory</span>
-        </li>
-        <li class="step-card">
-          <span class="step-num">06</span>
-          <h3>Check every sentence</h3>
-          <p>A second model compares each sentence against the picture and drops what it cannot support.</p>
-          <span class="step-model">Themis · Clef backup</span>
-        </li>
-        <li class="step-card">
-          <span class="step-num">07</span>
-          <h3>Speak it</h3>
-          <p>The checked description is spoken aloud in the student’s language.</p>
-          <span class="step-model">Bulbul v4 Flash</span>
-        </li>
-      </ol>
     </div>
+    <div class="product-snap" aria-hidden="true"></div>
+    <div class="product-snap product-snap-2" aria-hidden="true"></div>
   </section>
 
   <section class="section" id="languages">
@@ -286,10 +295,7 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
         <a class="lang-link" href="watch.html?lecture=charts-tamil"><span class="lang-native" lang="ta">தமிழ்</span><span class="lang-en">Tamil</span></a>
         <a class="lang-link" href="watch.html?lecture=charts-telugu"><span class="lang-native" lang="te">తెలుగు</span><span class="lang-en">Telugu</span></a>
       </div>
-      <div class="section-foot reveal">
-        <p class="note" style="margin:0">Plus a Hindi version with the whole lecture dubbed too.</p>
-        <a class="btn btn-small" href="languages.html">Explore all languages <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
+      <p class="note reveal" style="margin-top:.9rem">Plus a Hindi version with the whole lecture dubbed too.</p>
     </div>
   </section>
 
@@ -313,12 +319,12 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
   <section class="cta-band">
     <div class="wrap">
       <div class="cta-card reveal">
-        <p class="kicker">Try it yourself</p>
-        <h2>Play a lecture, pause at a graph, ask about it.</h2>
-        <p class="lead">Samples are free and need no sign-up. Open one in your language and press K to play.</p>
+        <p class="kicker">Playground</p>
+        <h2>Try it in the playground.</h2>
+        <p class="lead">Pick a feature from the Playground menu — pause a lecture at every graph, or hear a whole textbook page with its tables and pictures. Samples are free and need no sign-up.</p>
         <div class="cta-actions">
-          <a class="btn btn-primary" href="watch.html">Open the live demo <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn" href="languages.html">See all ten languages</a>
+          <a class="btn btn-primary" href="watch.html">Try the lecture demo <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="read.html">Open the page reader</a>
         </div>
       </div>
     </div>
@@ -339,7 +345,6 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
           <li><a href="read.html">Read a page</a></li>
           <li><a href="watch.html">Live lecture</a></li>
           <li><a href="demos.html">Demos</a></li>
-          <li><a href="languages.html">Languages</a></li>
         </ul>
       </div>
       <div>
