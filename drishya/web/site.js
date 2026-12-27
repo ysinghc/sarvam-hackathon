@@ -22,6 +22,38 @@ if (header) {
   window.addEventListener("scroll", onScroll, { passive: true });
 }
 
+const themeToggle = document.getElementById("theme-toggle");
+const syncTheme = () => {
+  const dark = document.documentElement.dataset.theme === "dark";
+  if (!themeToggle) return;
+  const label = dark ? "Switch to light mode" : "Switch to dark mode";
+  themeToggle.setAttribute("aria-label", label);
+  themeToggle.title = label;
+  themeToggle.setAttribute("aria-pressed", String(dark));
+};
+if (themeToggle) {
+  syncTheme();
+  themeToggle.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("drishya-theme", next);
+    } catch {}
+    syncTheme();
+  });
+  try {
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", (event) => {
+      let chosen = null;
+      try {
+        chosen = localStorage.getItem("drishya-theme");
+      } catch {}
+      if (chosen) return;
+      document.documentElement.dataset.theme = event.matches ? "dark" : "light";
+      syncTheme();
+    });
+  } catch {}
+}
+
 for (const group of document.querySelectorAll(".stagger")) {
   [...group.children].forEach((child, index) => {
     child.classList.add("reveal");

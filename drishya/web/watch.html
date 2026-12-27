@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Drishya · Try it on a lecture</title>
 <meta name="description" content="Pick a MIT OCW lecture and language, then watch Drishya pause at each graph and explain it aloud, with spoken questions, practice and notes.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23050f0c'/><path d='M6 24 13 15l5 4 8-11' fill='none' stroke='%23ffd447' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2313121e'/><path d='M6 24 13 15l5 4 8-11' fill='none' stroke='%236a88e2' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rozha+One&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add("js");</script>
+<script>document.documentElement.classList.add("js");try{const s=localStorage.getItem("drishya-theme");const d=s==="dark"||s==="light"?s:(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=d;}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,6 +31,10 @@
       <a href="demos.html">Demos</a>
       <a href="languages.html">Languages</a>
       <a class="nav-cta" href="#choose">Choose a lecture</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.4 8.4 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
     </nav>
   </div>
 </header>
@@ -192,9 +196,9 @@
                 <svg viewBox="0 0 24 24" width="20" height="20">
                   <defs>
                     <linearGradient id="sparkGrad" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0" stop-color="#7fe7c4"/>
-                      <stop offset=".5" stop-color="#ffd447"/>
-                      <stop offset="1" stop-color="#ff9d8a"/>
+                      <stop offset="0" stop-color="#6a88e2"/>
+                      <stop offset=".5" stop-color="#393cc1"/>
+                      <stop offset="1" stop-color="#f38858"/>
                     </linearGradient>
                   </defs>
                   <path d="M12 2l2.4 6.8L21 11l-6.6 2.2L12 20l-2.4-6.8L3 11l6.6-2.2L12 2z" fill="url(#sparkGrad)"/>
