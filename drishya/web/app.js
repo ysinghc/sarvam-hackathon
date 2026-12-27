@@ -375,3 +375,7 @@ $("samples").replaceChildren(
 );
 $("sample-title").textContent = start.samples[0]?.title ?? "";
 requestAnimationFrame(watch);
+
+// A link such as /#charts-tamil opens that sample.
+const wanted = start.samples.find((sample) => location.hash === `#${sample.id}`);
+if (wanted) show(await api(`/api/lectures/${wanted.id}`));

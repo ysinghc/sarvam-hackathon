@@ -16,7 +16,7 @@ from PIL import Image
 from .decide import Decider, split_sentences
 from .describe import DEFAULT_MODEL, LANGUAGES, SCRIPTS, in_own_script, look_for_json, read_json, stray_letters
 from .sarvam import Sarvam
-from .symbols import Unknown, flat, sayable
+from .symbols import FORMULA, Unknown, flat, sayable
 
 THRESHOLD = 0.6  # on the pages tested, false sentences got 0.27 and 0.50, and true ones 0.75 or more
 LONGEST_SPOKEN = 450  # characters in one piece of sound. A short piece starts sooner and fits in a web address
@@ -349,8 +349,11 @@ def translate(sarvam: Sarvam, text: str, page: str, printed: str, language: str)
     prompt = TRANSLATE.format(page=page[:LONGEST_CONTEXT], part=text, language=LANGUAGES[language])
     for _ in range(3):
         said = re.sub(r"</?part>|\*\*", "", sarvam.think(prompt, quick=True)).strip()
-        if in_own_script(said, language) and same_length(text, said) and not digits(text) - digits(said) and said.count("=") <= text.count("="):
+        words = FORMULA.sub("", said)  # the letters of a formula are no sign of English
+        if in_own_script(words, language) and same_length(text, said) and not digits(text) - digits(said) and said.count("=") <= text.count("="):
             return said
+    if len(FORMULA.sub("", text)) < len(text) / 2:
+        return text  # nearly all of it is a formula, which is the same in every language
     return sarvam.translate(text, printed, language)
 
 

@@ -118,3 +118,9 @@ def test_terms_come_before_the_page():
     reply = "| Mitosis | समसूत्रण |\n| G₁ phase | जी1 |\n| नाभिक | नाभिक |\n| Cell | cell |"
     page = with_terms(Translator(reply, reply), "Mitosis: a cell divides. G₁ phase", "en-IN", "hi-IN")
     assert page == "Terms in Hindi:\nmitosis = समसूत्रण\n\nMitosis: a cell divides. G₁ phase"
+
+
+def test_formulas_are_kept_when_a_line_is_translated():
+    text = "Test tube B: NaHCO₃ + HCl → NaCl + H₂O + CO₂"
+    said = "परखनली B: NaHCO₃ + HCl → NaCl + H₂O + CO₂"
+    assert translate(Translator(said), text, "", "en-IN", "hi-IN") == said

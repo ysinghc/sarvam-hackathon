@@ -1,5 +1,6 @@
 /** The page reader: open a photo or a PDF, hear it part by part, and ask about it. */
 import { api, onTakeOver, playSound, takeOver } from "./sound.js";
+import { call } from "./talk.js";
 
 const $ = (id) => document.getElementById(id);
 const PDF = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/";
@@ -13,7 +14,10 @@ const bell = new Audio("/api/chime");
 let book = null; // { title, count, page(number) }
 let page = null; // the open page: { number, language, printed, text, parts, blob, bitmap, asked }
 let at = { part: 0, piece: 0 };
-let mode = "idle"; // idle, reading, asking, thinking
+let mode = "idle"; // idle, reading, asking, thinking, talking
+let agent = null; // the Voice Agent for calls, when this site has one
+let names = {}; // language codes and their English names
+let hangUp = null;
 let turn = 0; // goes up when the reader is interrupted, so old sound cannot carry on
 let recorder = null;
 let size = Number(localStorage.getItem("drishya-size") ?? 1);
@@ -23,10 +27,13 @@ const say = (text) => ($("page-status").textContent = text);
 function setMode(next) {
   mode = next;
   $("page").classList.toggle("asking", mode === "asking");
-  const busy = mode === "thinking" || mode === "asking";
+  const busy = ["thinking", "asking", "talking"].includes(mode);
   $("page-play").firstChild.textContent = mode === "reading" ? "Pause " : "Play ";
   for (const id of ["page-play", "page-back", "page-next", "page-heading"]) $(id).disabled = busy || !page;
-  $("page-ask").disabled = mode === "thinking" || !page;
+  $("page-ask").disabled = mode === "thinking" || mode === "talking" || !page;
+  $("page-talk").disabled = mode === "asking" || (mode === "thinking" && !hangUp) || !page;
+  $("page-talk").classList.toggle("live", mode === "talking");
+  $("page-talk").firstElementChild.textContent = mode === "talking" ? "End the call" : "Talk about it";
   $("page-ask").classList.toggle("live", mode === "asking");
   $("page-ask").firstElementChild.textContent = mode === "asking" ? "Send" : "Ask a question";
   $("page-turn").hidden = !book || book.count < 2;
@@ -43,7 +50,8 @@ function hush() {
 onTakeOver("page", () => {
   hush();
   if (recorder?.state === "recording") recorder.stop();
-  if (mode === "reading") setMode("idle");
+  hangUp?.();
+  if (mode === "reading" || mode === "talking") setMode("idle");
 });
 
 // ---- opening a page ----
@@ -310,15 +318,17 @@ async function read() {
   say("That is the end. Press Q to ask about the page, or K to hear it again.");
 }
 
+const engaged = () => ["asking", "thinking", "talking"].includes(mode);
+
 function readFrom(part, piece = 0) {
-  if (mode === "asking" || mode === "thinking") return;
+  if (engaged()) return;
   at = { part, piece };
   say("");
   read();
 }
 
 function toggle() {
-  if (!page || mode === "asking" || mode === "thinking") return;
+  if (!page || engaged()) return;
   if (mode === "reading") {
     hush();
     setMode("idle");
@@ -329,7 +339,7 @@ function toggle() {
 }
 
 function step(by, wanted = () => true) {
-  if (!page || mode === "asking" || mode === "thinking") return;
+  if (!page || engaged()) return;
   let next = at.part + by;
   while (page.parts[next] && !wanted(page.parts[next])) next += by;
   if (page.parts[next]) return readFrom(next);
@@ -342,14 +352,14 @@ const nextHeading = () => step(1, (part) => part.kind === "heading");
 
 function leaf(by) {
   const number = page?.number + by;
-  if (mode === "asking" || mode === "thinking" || !(number >= 1 && number <= book?.count)) return;
+  if (engaged() || !(number >= 1 && number <= book?.count)) return;
   turnTo(number).catch(() => {});
 }
 
 // ---- questions ----
 
 async function ask() {
-  if (!page || mode === "thinking") return;
+  if (!page || mode === "thinking" || mode === "talking") return;
   if (mode === "asking") return recorder?.stop();
   takeOver("page");
   hush();
@@ -415,9 +425,52 @@ function write(part, reply) {
     return p;
   };
   const box = Object.assign(document.createElement("div"), { className: "answered", lang: page.language });
-  box.append(line("Your question", reply.question, true), line("Answer", reply.answer, false));
+  if (reply.question) box.append(line("Your question", reply.question, true));
+  if (reply.answer) box.append(line("Answer", reply.answer, false));
   (part?.element ?? $("page-text")).append(box);
   box.scrollIntoView({ block: "center" });
+  return box;
+}
+
+// ---- a call about the page ----
+
+async function talk() {
+  if (hangUp) return hangUp();
+  if (!agent || !page || engaged()) return;
+  takeOver("page");
+  hush();
+  const mine = turn;
+  const about = page;
+  const part = about.parts[at.part];
+  let line = null; // the line being written, because the words come in pieces
+  setMode("thinking");
+  say("Calling. Allow the microphone if the browser asks.");
+  const words = {
+    page: about.text,
+    part: [part?.text, ...(part?.pieces ?? []).map((piece) => piece.text)].join("\n"),
+    language: names[about.language],
+  };
+  const end = await call(agent, words, {
+    onState(state) {
+      if (mine !== turn) return;
+      if (mode !== "talking") setMode("talking");
+      say(state === "speaking" ? "Speaking. You can interrupt." : "Listening. Just talk. Press T to end the call.");
+    },
+    onWords(student, text) {
+      if (page !== about || !text?.trim()) return;
+      if (line?.student === student) line.box.lastChild.textContent += ` ${text}`;
+      else line = { student, box: write(part, student ? { question: text } : { answer: text }).lastChild };
+    },
+    onEnd(problem) {
+      hangUp = null;
+      if (mine !== turn) return;
+      setMode("idle");
+      say(problem ? "The call could not start. Press Q to ask a question instead." : "The call has ended. Press K to carry on reading.");
+    },
+  });
+  if (mine !== turn) return end(); // something else began while it was connecting
+  if (mode === "talking" || mode === "thinking") hangUp = end;
+  setMode(mode);
 }
 
 // ---- the size of the text ----
@@ -435,7 +488,7 @@ function resize(by) {
 }
 
 const keys = {
-  k: toggle, n: () => step(1), b: () => step(-1), h: nextHeading, q: ask, l: () => leaf(1), j: () => leaf(-1),
+  k: toggle, n: () => step(1), b: () => step(-1), h: nextHeading, q: ask, t: talk, l: () => leaf(1), j: () => leaf(-1),
   "+": () => resize(1), "=": () => resize(1), "-": () => resize(-1),
 };
 document.addEventListener("keydown", (event) => {
@@ -452,6 +505,7 @@ $("page-next").onclick = keys.n;
 $("page-back").onclick = keys.b;
 $("page-heading").onclick = nextHeading;
 $("page-ask").onclick = ask;
+$("page-talk").onclick = talk;
 $("page-before").onclick = keys.j;
 $("page-after").onclick = keys.l;
 $("page-smaller").onclick = keys["-"];
@@ -473,7 +527,10 @@ $("open-page").onsubmit = async (event) => {
   button.disabled = false;
 };
 
-export function start({ languages, pages }) {
+export function start({ languages, pages, agent: caller }) {
+  agent = caller;
+  names = languages;
+  $("page-talk").hidden = !agent;
   $("page-language").append(...Object.entries(languages).map(([code, name]) => new Option(name, code)));
   $("page-samples").replaceChildren(
     ...pages.map((sample) => {

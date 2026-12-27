@@ -1,6 +1,7 @@
 import base64
 
 import pytest
+import httpx
 from fastapi.testclient import TestClient
 
 from drishya import server
@@ -92,3 +93,40 @@ def test_practice_answer_is_marked_and_spoken(talk):
 def test_notes_come_back_as_text(talk):
     assert talk("notes").json() == {"note": "AO याद रखना है।"}
     assert server.used.total() == 2  # counted for the day and for the visitor
+
+
+def test_a_call_needs_our_own_agent(monkeypatch):
+    monkeypatch.setattr(server, "used", server.Counter())
+    assert client.get("/api/talk/orgs/a/workspaces/b/apps/c/url").status_code == 404
+    monkeypatch.setattr(server, "AGENT", ("a", "b", "c"))
+    assert client.get("/api/talk/orgs/a/workspaces/b/apps/other/url").status_code == 404
+    assert client.get("/api/start").json()["agent"] == {"org_id": "a", "workspace_id": "b", "app_id": "c"}
+
+
+def test_a_call_gets_its_address_and_has_a_daily_limit(monkeypatch):
+    asked = []
+
+    def get(url, params, headers, timeout):
+        asked.append((url, headers))
+        return httpx.Response(200, json={"signed_url": "wss://x"}, request=httpx.Request("GET", url))
+
+    monkeypatch.setattr(server.httpx, "get", get)
+    monkeypatch.setenv("SARVAM_AGENT_KEY", "secret")
+    monkeypatch.setattr(server, "used", server.Counter())
+    monkeypatch.setattr(server, "AGENT", ("a", "b", "c"))
+    monkeypatch.setitem(server.DAILY, "calls", 5)
+    reply = client.get("/api/talk/orgs/a/workspaces/b/apps/c/url?interaction_type=call")
+    assert reply.json() == {"signed_url": "wss://x"} and "secret" not in reply.text
+    assert asked == [("https://apps.sarvam.ai/api/app-runtime/orgs/a/workspaces/b/apps/c/url", {"X-API-Key": "secret"})]
+    assert client.get("/api/talk/orgs/a/workspaces/b/apps/c/url").status_code == 429
+
+
+def test_a_call_that_fails_is_not_counted(monkeypatch):
+    def get(*args, **kwargs):
+        raise httpx.ConnectError("no")
+
+    monkeypatch.setattr(server.httpx, "get", get)
+    monkeypatch.setattr(server, "used", server.Counter())
+    monkeypatch.setattr(server, "AGENT", ("a", "b", "c"))
+    assert client.get("/api/talk/orgs/a/workspaces/b/apps/c/url").status_code == 502
+    assert not +server.used

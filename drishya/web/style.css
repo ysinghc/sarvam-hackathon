@@ -133,7 +133,7 @@ h3.part { font: 400 1.35em/1.25 var(--display); margin-top: 1.4em; }
   .reader .controls button { flex: 1 1 auto; min-height: 2.9rem; padding: .3rem .7rem; font-size: 1.05rem; }
   .reader .controls .main { min-width: 4.6rem; }
   .reader .sizes { flex: 1; }
-  #page-heading, #page-ask, #page-turn { order: 1; }
+  #page-heading, #page-ask, #page-talk, #page-turn { order: 1; }
   .reader kbd { display: none; }
   #upload, #no-upload { margin-top: 2rem; }
   .controls button { flex: 1 1 45%; }

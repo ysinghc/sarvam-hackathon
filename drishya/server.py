@@ -18,6 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import httpx
 import imageio_ffmpeg
 from dotenv import load_dotenv
 from fastapi import FastAPI, Form, HTTPException, Query, Request, UploadFile
@@ -56,7 +57,11 @@ DAILY = {
     "questions": int(os.environ.get("DRISHYA_QUESTIONS_PER_DAY", 400)),
     "pages": int(os.environ.get("DRISHYA_PAGES_PER_DAY", 100)),
     "explanations": int(os.environ.get("DRISHYA_EXPLANATIONS_PER_DAY", 1000)),
+    "calls": int(os.environ.get("DRISHYA_CALLS_PER_DAY", 20)),
 }
+# The Voice Agent for calls about a page, as organisation/workspace/app. Without it there is no call button.
+AGENT = tuple(filter(None, os.environ.get("DRISHYA_AGENT", "").split("/")))
+AGENT_URL = "https://apps.sarvam.ai/api/app-runtime/orgs/{}/workspaces/{}/apps/{}/url"
 UNHEARD = "I could not hear anything. Please try again."
 SHARE = 5  # one visitor may use a fifth of each
 
@@ -236,6 +241,7 @@ def start() -> dict:
         "max_seconds": MAX_SECONDS,
         "uploads": UPLOADS,
         "pages": page_samples,
+        "agent": dict(zip(("org_id", "workspace_id", "app_id"), AGENT)) if len(AGENT) == 3 else None,
     }
 
 
@@ -462,6 +468,28 @@ def ask_page(
     question = heard(sarvam, wav)
     text = pages.answer(sarvam, picture, page, part, earlier, question, language)
     return {"question": question, "answer": text, "pieces": spoken(text, language)}
+
+
+@app.get("/api/talk/orgs/{org}/workspaces/{workspace}/apps/{agent}/url")
+def start_a_call(request: Request, org: str, workspace: str, agent: str) -> dict:
+    """A single-use address for one call with our Voice Agent, so that its key stays on the server."""
+    if len(AGENT) != 3 or (org, workspace, agent) != AGENT:
+        raise HTTPException(404, "There is no such agent here.")
+    spent = spend("calls", visitor(request))
+    try:
+        reply = httpx.get(
+            AGENT_URL.format(*AGENT),
+            params={"interaction_type": "call"},
+            headers={"X-API-Key": os.environ.get("SARVAM_AGENT_KEY", "")},
+            timeout=20,
+        )
+        reply.raise_for_status()
+        return reply.json()
+    except (httpx.HTTPError, ValueError):
+        log.exception("A call could not start")
+        with lock:
+            used.subtract(spent)  # it cost nothing
+        raise HTTPException(502, "The call could not start. Please try again.") from None
 
 
 app.mount("/samples/pages", StaticFiles(directory=SAMPLES / "pages", check_dir=False), name="pages")

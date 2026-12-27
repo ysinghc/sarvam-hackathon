@@ -45,6 +45,7 @@
         <button id="page-next">Next <kbd>N</kbd></button>
         <button id="page-heading">Next heading <kbd>H</kbd></button>
         <button id="page-ask" class="ask"><span>Ask a question</span> <kbd>Q</kbd></button>
+        <button id="page-talk" class="ask" hidden><span>Talk about it</span> <kbd>T</kbd></button>
         <span class="sizes" role="group" aria-label="Text size">
           <button id="page-smaller" aria-label="Smaller text">A−</button>
           <button id="page-larger" aria-label="Larger text">A+</button>
@@ -118,7 +119,12 @@
 
   <section id="demo" aria-labelledby="demo-title">
     <h2 id="demo-title">Watch the demos</h2>
-    <h3 id="demo-film-title">The full demo</h3>
+    <div id="demo-read">
+      <h3 id="demo-read-title">Reading two pages</h3>
+      <p class="note">47 seconds, recorded on this site. A biology page printed in English is read in Hindi, then a physics table in Bengali.</p>
+      <video controls preload="none" playsinline poster="demo/read.jpg" aria-labelledby="demo-read-title" src="demo/read.mp4"></video>
+    </div>
+    <h3 id="demo-film-title">Explaining a lecture</h3>
     <p class="note">Two minutes. A student hears a graph described in Hindi, asks about it and answers a practice question.</p>
     <video controls preload="none" playsinline poster="demo/poster.jpg" aria-labelledby="demo-film-title" src="demo/charts-hindi.mp4"></video>
     <div class="clips">
