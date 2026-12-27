@@ -27,10 +27,9 @@
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="read.html" aria-current="page">Read a page</a>
-      <a href="watch.html">Live lecture</a>
+      <a href="watch.html">Lectures</a>
       <a href="demos.html">Demos</a>
       <a href="languages.html">Languages</a>
-      <a class="nav-cta" href="read.html#read">Open a page</a>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.4 8.4 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -41,40 +40,13 @@
 
 <main id="main">
   <div id="read-browse">
-    <section class="page-hero">
+    <section class="page-hero tool-first" id="read" aria-labelledby="read-title">
       <div class="wrap">
-        <p class="kicker reveal">Page reader</p>
-        <h1 class="reveal" style="--i:1">Hear the whole page — not just its text.</h1>
-        <p class="lead reveal" style="--i:2">Send a photo of a textbook page or a PDF. Drishya reads the text in order, speaks each table row by row, turns formulas and small numbers into words, and describes every picture in your language.</p>
-        <div class="guide-row stagger">
-          <div class="guide-card">
-            <span class="guide-step">01 · Open</span>
-            <p><strong>Pick a sample page or send a photo or PDF.</strong> Choose the language to hear it in, or let Drishya detect the printed language.</p>
-          </div>
-          <div class="guide-card">
-            <span class="guide-step">02 · Listen</span>
-            <p><strong>Press K to play.</strong> Each sentence lights up while it is read, and its place is boxed on the printed page.</p>
-          </div>
-          <div class="guide-card">
-            <span class="guide-step">03 · Ask or talk</span>
-            <p><strong>Press Q to ask about the page.</strong> Where available, press T to talk through the page with the Voice Agent.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-tight" id="read" aria-labelledby="read-title">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="kicker">Step 1</p>
-          <h2 id="read-title">Read a page</h2>
-          <p class="lead">Tables, formulas, diagrams and photos are no longer silent. The page stays in your browser and is sent to Sarvam AI to be read.</p>
-          <p id="usage-read" class="usage-badge" role="status"></p>
-        </div>
+        <h1 id="read-title">Read a page</h1>
+        <p class="lead">Send a photo or PDF, or open a sample. Drishya reads the text, tables, formulas and pictures aloud.</p>
         <div class="panel-grid">
-          <form class="panel reader-open reveal" id="open-page">
-            <h3>Use a photo or PDF</h3>
-            <p class="note">A printed or handwritten page from a book, worksheet or notebook. A PDF can have several pages.</p>
+          <form class="panel reader-open" id="open-page">
+            <h2 class="panel-title">Your own page</h2>
             <label for="page-file">Photo or PDF</label>
             <input id="page-file" type="file" accept="image/*,application/pdf" required>
             <label for="page-language">Read it in</label>
@@ -84,10 +56,11 @@
             <button type="submit">Read this page</button>
             <p class="note" id="open-note" role="status"></p>
             <p class="note">The page is sent to Sarvam AI to be read. This site does not keep it.</p>
+            <p id="usage-read" class="usage-badge" role="status"></p>
           </form>
-          <div class="panel reveal" style="--i:1">
-            <h3>Or try a sample page</h3>
-            <p class="note">Four pages already prepared, so you can hear every part without spending credits.</p>
+          <div class="panel">
+            <h2 class="panel-title">Sample pages</h2>
+            <p class="note">Open one and press Play. Then press Ask and say your question.</p>
             <div id="page-samples" class="samples" role="group" aria-label="Sample pages"></div>
           </div>
         </div>
@@ -97,30 +70,23 @@
     <section class="section-tight">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="kicker">See it in action</p>
-          <h2>Two pages, read aloud.</h2>
-          <p class="lead">47 seconds. A biology page printed in English is read in Hindi, then a physics table in Bengali.</p>
+          <h2>Watch two pages being read</h2>
+          <p class="lead">A biology page printed in English is read in Hindi, then a physics table in Bengali. 47 seconds.</p>
         </div>
         <div class="media-frame reveal" style="--i:1">
           <video controls preload="none" playsinline poster="demo/read.jpg" src="demo/read.mp4" aria-label="Reading two textbook pages with Drishya"></video>
         </div>
         <div class="section-foot reveal">
-          <p class="note" style="margin:0">Recorded on this site. The pages are from OpenStax and Hindi Wikipedia.</p>
-          <a class="btn btn-small" href="demos.html">More demos <span class="arrow" aria-hidden="true">→</span></a>
+          <p class="note" style="margin:0">Recorded on this site, in an earlier design. The pages are from OpenStax and Hindi Wikipedia.</p>
+          <a class="btn btn-small" href="demos.html">More demos</a>
         </div>
       </div>
     </section>
 
-    <section class="cta-band">
+    <section class="next">
       <div class="wrap">
-        <div class="cta-card reveal">
-          <p class="kicker">Also for lectures</p>
-          <h2>Drishya pauses a lecture at every graph and explains it aloud.</h2>
-          <div class="cta-actions">
-            <a class="btn btn-primary" href="watch.html">Open the lecture demo <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn" href="languages.html">See all ten languages</a>
-          </div>
-        </div>
+        <h2>Drishya can describe lecture graphs too.</h2>
+        <a class="btn btn-primary" href="watch.html">Open a lecture</a>
       </div>
     </section>
   </div>
@@ -133,7 +99,6 @@
           Library
         </button>
         <div class="reader-heading">
-          <p class="kicker" style="margin-bottom:.25rem">Reading aloud</p>
           <h2 id="page-title"></h2>
         </div>
         <p id="usage-read-watch" class="usage-badge watch" role="status"></p>
@@ -215,7 +180,7 @@
         <ul class="footer-links">
           <li><a href="index.html">Home</a></li>
           <li><a href="read.html">Read a page</a></li>
-          <li><a href="watch.html">Live lecture</a></li>
+          <li><a href="watch.html">Lectures</a></li>
           <li><a href="demos.html">Demos</a></li>
           <li><a href="languages.html">Languages</a></li>
         </ul>

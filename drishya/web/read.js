@@ -732,7 +732,10 @@ export function start({ languages, pages, agent: caller }) {
   $("page-samples").replaceChildren(
     ...pages.map((sample) => {
       const button = document.createElement("button");
+      const picture = Object.assign(document.createElement("img"), { src: `img/${sample.folder.split("/").pop()}.jpg`, alt: "", loading: "lazy" });
+      picture.onerror = () => picture.remove();
       button.append(
+        picture,
         Object.assign(document.createElement("strong"), { textContent: sample.title }),
         Object.assign(document.createElement("span"), { textContent: sample.about }),
       );
