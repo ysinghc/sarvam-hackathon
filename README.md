@@ -140,6 +140,8 @@ The [main site](https://drishya.lothnic.dev) runs this app on Vercel. A [second 
 
 The app counts its own usage points, and `SARVAM_CREDIT_LIMIT` caps them for each day (100 unless you set it). On the Cloudflare copy the cap is 100 points in total (change `SARVAM_CREDIT_LIMIT` in the Worker's environment variables), with per-visitor rate limits (120 requests/min, 5 live requests per 10 minutes, 15 per day), a global daily live cap and a daily API request cap. This budget applies to people using the website; offline pre-processing uses the Sarvam key directly and is not counted against it. When the budget is reached the page shows a toast saying the API usage limit set for abuse protection has been reached. Worker invocations, Durable Object calls and R2 reads are bounded well below Cloudflare's free-plan limits. The Worker source is in `cloudflare/worker.js`.
 
+Pushes to `main` deploy the site and Worker automatically through GitHub Actions (`.github/workflows/deploy.yml`). The workflow compares tracked files under `drishya/web/`, `demo/` and `samples/` with R2 and uploads only changed keys; files deleted in the push are removed from R2. It then runs `wrangler deploy` from `cloudflare/wrangler.toml`. It needs repository secrets `CLOUDFLARE_API_TOKEN` (Workers Scripts Write, Workers R2 Storage Read/Write, Workers Routes Write for the zone, Account Settings Read and Zone Read) and `CLOUDFLARE_ACCOUNT_ID`. Run the workflow manually with `workflow_dispatch` when needed.
+
 Run the tests with `uv run pytest`. They need no key.
 
 ## Credits
