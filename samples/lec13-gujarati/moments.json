@@ -1,0 +1,55 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 1.44,
+    "decider": "clef",
+    "probability": 0.9674102552339746,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "And mean 0, okay? Because under the null, the mean is equal to 0. And then this is the distribution of the test statistic under the alternative. So it looks exactly the same, but it's shifted over 1. It has mean 1. Okay? So this is an important point. Is everyone on board with these two different distributions and where they came from? Okay. So I've drawn the distribution of the test statistic under the null and under the alternative. So the probability, so we set some k here, okay, and we accept the null for values of our test statistic less than k. And so this red shaded part here is the probability of accepting a false null. How did we get that? This means this is how the test statistic is distributed if the null is false. Okay? And so this is the probability that our test statistic is less than k under that presumption. Okay? What's the probability that we reject a true null? Well, the true null means that our test statistic is distributed this way.",
+    "checked": [
+      {
+        "text": "આ એક આંકડાકીય ગ્રાફ છે જેમાં ઉપર લખાણ છે.",
+        "probability": 0.932
+      },
+      {
+        "text": "આડી ધરી પર ડાબેથી જમણે beta, 0, k, 1 અને alpha લખેલું છે.",
+        "probability": 0.924
+      },
+      {
+        "text": "અહીં બે બેલ કર્વ છે: f_X-bar under H_0 જે 0 પર અને f_X-bar under H_A જે 1 પર સૌથી ઊંચા છે.",
+        "probability": 0.793
+      },
+      {
+        "text": "k પર એક ઉભી રેખા છે, જેના ડાબી બાજુ H_A કર્વ નીચે લાલ અને જમણી બાજુ H_0 કર્વ નીચે વાદળી રંગનો વિસ્તાર છે.",
+        "probability": 0.469
+      }
+    ],
+    "kind": "statistical graph with text",
+    "facts": [
+      "Title: Statistics---example",
+      "Text: So we'll base our testing procedure on the test statistic T = X-bar and reject for 'large' values. In other words, critical region C will take the form X-bar > k for some k yet to be determined. How do we choose k? Trade off two types of error.",
+      "Horizontal axis labels from left to right: beta, 0, k, 1, alpha",
+      "Two bell curves: f_X-bar under H_0 and f_X-bar under H_A",
+      "f_X-bar under H_0 peaks at 0",
+      "f_X-bar under H_A peaks at 1",
+      "Vertical line at k",
+      "Red shaded area under f_X-bar under H_A to the left of k",
+      "Blue shaded area under f_X-bar under H_0 to the right of k"
+    ],
+    "narration": "આ એક આંકડાકીય ગ્રાફ છે જેમાં ઉપર લખાણ છે. આડી ધરી પર ડાબેથી જમણે beta, 0, k, 1 અને alpha લખેલું છે. અહીં બે બેલ કર્વ છે: f_X-bar under H_0 જે 0 પર અને f_X-bar under H_A જે 1 પર સૌથી ઊંચા છે.",
+    "readings": [],
+    "teacher": {
+      "text": "અને સરેરાશ 0, બરાબર? કારણ કે નલ હેઠળ, સરેરાશ 0 ની બરાબર છે. અને પછી આ વૈકલ્પિક હેઠળ પરીક્ષણ આંકડાનું વિતરણ છે. તેથી તે બરાબર સમાન દેખાય છે, પરંતુ તે 1 પર ખસેડવામાં આવ્યું છે. તેનો સરેરાશ 1 છે. બરાબર? તેથી આ એક મહત્વપૂર્ણ મુદ્દો છે. શું દરેક જણ આ બે અલગ-અલગ વિતરણો અને તેઓ ક્યાંથી આવ્યા છે તેનાથી સંમત છે? બરાબર. તેથી મેં નલ અને વૈકલ્પિક હેઠળ પરીક્ષણ આંકડાનું વિતરણ દોર્યું છે. તેથી સંભાવના, તેથી અમે અહીં કેટલાક k સેટ કરીએ છીએ, બરાબર, અને અમે અમારા પરીક્ષણ આંકડાના k કરતા ઓછા મૂલ્યો માટે નલ સ્વીકારીએ છીએ. અને તેથી અહીં આ લાલ રંગનો ભાગ ખોટા નલને સ્વીકારવાની સંભાવના છે. તે આપણને કેવી રીતે મળ્યું? આનો અર્થ એ થાય છે કે જો નલ ખોટું હોય તો પરીક્ષણ આંકડાનું વિતરણ આ રીતે થાય છે. બરાબર? અને તેથી આ સંભાવના છે કે આપણો પરીક્ષણ આંકડો તે ધારણા હેઠળ k કરતા ઓછો છે. બરાબર? આપણે સાચા નલને નકારી કાઢવાની સંભાવના શું છે?",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "મિત્ર, H_0 હેઠળની f_X-bar ની બેલ કર્વની સૌથી ઊંચી બિંદુ 0 પર છે, તો H_A હેઠળની f_X-bar ની બેલ કર્વની સૌથી ઊંચી બિંદુ ક્યાં છે?",
+      "answer": "H_A હેઠળની f_X-bar ની બેલ કર્વની સૌથી ઊંચી બિંદુ 1 પર છે.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 7.906,
+    "decider": "clef",
+    "probability": 0.9815951096107584,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "uh, that uh, that's the probability that we we are say below uh below minus 2 or above 2. um, and uh, this there is no closed form formula for the integral of the of the PDF, but a number of people have worked very hard on approximating it for us. So that's that's rough, that's roughly how it looks like, which is uh the you have about 68% of the of of the area under the curve is between minus 1 and 1. uh, 95% in between minus 2 and 2. Something we make a lot of use of uh in uh in what follows. And then uh 97.7% is uh sorry, did I did I miss I missed I missed you. Yeah yeah yeah. Start again. I think this is mislabeled a little bit. Yeah, it's it's just too high, no? No. No no no. So 95 toy. Yeah, it's mislabeled. Yeah, my bad.",
+    "checked": [
+      {
+        "text": "ਇਹ ਇੱਕ ਬੈੱਲ ਕਰਵ ਗ੍ਰਾਫ ਹੈ।",
+        "probability": 0.937
+      },
+      {
+        "text": "ਐਕਸ-ਐਕਸਿਸ 'Standard deviations' ਹੈ ਜੋ -3 ਤੋਂ 3 ਤੱਕ ਹੈ, ਅਤੇ ਵਾਈ-ਐਕਸਿਸ 'Frequency' ਹੈ।",
+        "probability": 0.956
+      },
+      {
+        "text": "ਕਰਵ 0 'ਤੇ ਸਭ ਤੋਂ ਉੱਚਾ ਹੈ ਅਤੇ ਦੋਵਾਂ ਪਾਸਿਆਂ ਵੱਲ ਨੀਵਾਂ ਹੁੰਦਾ ਜਾਂਦਾ ਹੈ।",
+        "probability": 0.955
+      },
+      {
+        "text": "ਇਸ ਵਿੱਚ ਵੱਖ-ਵੱਖ ਹਿੱਸੇ ਲੇਬਲ ਕੀਤੇ ਗਏ ਹਨ: -1 ਅਤੇ 1 ਦੇ ਵਿਚਕਾਰ 68.2%, -2 ਅਤੇ 2 ਦੇ ਵਿਚਕਾਰ 95%, ਅਤੇ -3 ਅਤੇ 3 ਦੇ ਵਿਚਕਾਰ 99.7%।",
+        "probability": 0.86
+      }
+    ],
+    "kind": "bell curve graph",
+    "facts": [
+      "X-axis label: Standard deviations",
+      "X-axis range: -3 to 3",
+      "Y-axis label: Frequency",
+      "The curve is symmetric and bell-shaped, peaking at 0",
+      "Area between -1 and 1 is labeled 68.2% at the top, with two 34.1% sections",
+      "Area between -2 and 2 is labeled 95% at the top, with two 13.6% sections",
+      "Area between -3 and 3 is labeled 99.7% at the top, with two 2.1% sections",
+      "Footer text: (courtesy: John Canning for he tikzpicture code!)"
+    ],
+    "narration": "ਇਹ ਇੱਕ ਬੈੱਲ ਕਰਵ ਗ੍ਰਾਫ ਹੈ। ਐਕਸ-ਐਕਸਿਸ 'Standard deviations' ਹੈ ਜੋ -3 ਤੋਂ 3 ਤੱਕ ਹੈ, ਅਤੇ ਵਾਈ-ਐਕਸਿਸ 'Frequency' ਹੈ। ਕਰਵ 0 'ਤੇ ਸਭ ਤੋਂ ਉੱਚਾ ਹੈ ਅਤੇ ਦੋਵਾਂ ਪਾਸਿਆਂ ਵੱਲ ਨੀਵਾਂ ਹੁੰਦਾ ਜਾਂਦਾ ਹੈ। ਇਸ ਵਿੱਚ ਵੱਖ-ਵੱਖ ਹਿੱਸੇ ਲੇਬਲ ਕੀਤੇ ਗਏ ਹਨ: -1 ਅਤੇ 1 ਦੇ ਵਿਚਕਾਰ 68.2%, -2 ਅਤੇ 2 ਦੇ ਵਿਚਕਾਰ 95%, ਅਤੇ -3 ਅਤੇ 3 ਦੇ ਵਿਚਕਾਰ 99.7%।",
+    "readings": [],
+    "teacher": {
+      "text": "ਅਹ, ਉਹ, ਉਹ ਸੰਭਾਵਨਾ ਹੈ ਕਿ ਅਸੀਂ, ਅਸੀਂ ਕਹਿੰਦੇ ਹਾਂ, ਮਾਈਨਸ 2 ਤੋਂ ਹੇਠਾਂ ਜਾਂ 2 ਤੋਂ ਉੱਪਰ ਹਾਂ। ਅਹ, ਅਤੇ, ਪੀਡੀਐਫ ਦੇ ਇੰਟੈਗਰਲ ਲਈ ਕੋਈ ਬੰਦ ਫਾਰਮ ਫਾਰਮੂਲਾ ਨਹੀਂ ਹੈ, ਪਰ ਬਹੁਤ ਸਾਰੇ ਲੋਕਾਂ ਨੇ ਇਸਨੂੰ ਸਾਡੇ ਲਈ ਲਗਭਗ ਕਰਨ ਲਈ ਬਹੁਤ ਮਿਹਨਤ ਕੀਤੀ ਹੈ। ਇਸ ਲਈ ਇਹ ਮੋਟਾ ਹੈ, ਇਹ ਲਗਭਗ ਇਸ ਤਰ੍ਹਾਂ ਦਿਖਾਈ ਦਿੰਦਾ ਹੈ, ਜੋ ਕਿ, ਤੁਹਾਡੇ ਕੋਲ ਕਰਵ ਦੇ ਹੇਠਾਂ ਖੇਤਰ ਦਾ ਲਗਭਗ 68% ਮਾਈਨਸ 1 ਅਤੇ 1 ਦੇ ਵਿਚਕਾਰ ਹੈ। ਮਾਈਨਸ 2 ਅਤੇ 2 ਦੇ ਵਿਚਕਾਰ 95%। ਕੁਝ ਅਜਿਹਾ ਜਿਸਦੀ ਅਸੀਂ ਬਹੁਤ ਵਰਤੋਂ ਕਰਦੇ ਹਾਂ, ਜੋ ਕਿ ਅੱਗੇ ਆਉਂਦਾ ਹੈ। ਅਤੇ ਫਿਰ 97.7% ਹੈ, ਮਾਫ਼ ਕਰਨਾ, ਕੀ ਮੈਂ ਗਲਤ ਕੀਤਾ, ਮੈਂ ਗਲਤ ਕੀਤਾ, ਮੈਂ ਗਲਤ ਕੀਤਾ। ਹਾਂ ਹਾਂ ਹਾਂ। ਦੁਬਾਰਾ ਸ਼ੁਰੂ ਕਰੋ। ਮੈਨੂੰ ਲੱਗਦਾ ਹੈ ਕਿ ਇਸਨੂੰ ਥੋੜਾ ਜਿਹਾ ਗਲਤ ਲੇਬਲ ਕੀਤਾ ਗਿਆ ਹੈ। ਹਾਂ, ਇਹ ਬਹੁਤ ਜ਼ਿਆਦਾ ਹੈ, ਨਹੀਂ? ਨਹੀਂ। ਨਹੀਂ ਨਹੀਂ ਨਹੀਂ। ਇਸ ਲਈ 95 ਖਿਡੌਣਾ। ਹਾਂ, ਇਸਨੂੰ ਗਲਤ ਲੇਬਲ ਕੀਤਾ ਗਿਆ ਹੈ। ਹਾਂ, ਮੇਰੀ ਗਲਤੀ ਹੈ।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਪਿਆਰੇ ਵਿਦਿਆਰਥੀ, ਜਿਵੇਂ-ਜਿਵੇਂ ਸਟੈਂਡਰਡ ਡੈਵੀਏਸ਼ਨ 0 ਤੋਂ ਦੂਰ ਜਾਂਦੇ ਹਨ, ਫ੍ਰੀਕੁਐਂਸੀ ਕਿਸ ਪਾਸੇ ਜਾਂਦੀ ਹੈ?",
+      "answer": "ਫ੍ਰੀਕੁਐਂਸੀ ਨੀਵੀਂ ਹੁੰਦੀ ਜਾਂਦੀ ਹੈ।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

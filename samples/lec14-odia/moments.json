@@ -1,0 +1,54 @@
+[
+  {
+    "shot": {
+      "start": 5.0,
+      "end": 72.0
+    },
+    "pause_at": 8.368,
+    "decider": "clef",
+    "probability": 0.9665370653480092,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "each other and in what direction. So, this is what's represented in these DAGs. So, what makes it the DAG is that it's directed, which means that the arrow don't go both ways. So, the season causes the sprinkler, but the sprinkler doesn't cause the season. It's acyclical, which means it doesn't go back. So, we can't have like a long loop that brings back to season, otherwise that's again would complicate relationships of cause and effect. And it's it's a graph, that's for the G. So this is just a way, really a way to represent in in a graphical form, which which relationship are you going to rule out. between variables and which relationship you want to keep. So here, that's that's his representation of what's going on in this world. It's a dry season or it's a wet season. If it's a that affects whether or not I turn the sprinkler because in dry season I'm more likely to put them off on. This could be a basically, by the way, could be a probabilistic statement or a certain.",
+    "checked": [
+      {
+        "text": "ଏହା ଏକ DAG representation ଅଟେ।",
+        "probability": 0.965
+      },
+      {
+        "text": "ଏଥିରେ Season, Sprinkler, Rain, Wet, ଏବଂ Slippery ନାମକ nodes ରହିଛି।",
+        "probability": 0.972
+      },
+      {
+        "text": "Season ରୁ Sprinkler ଏବଂ Rain କୁ, Sprinkler ଏବଂ Rain ରୁ Wet କୁ, ଏବଂ Wet ରୁ Slippery କୁ arrows ଯାଇଛି।",
+        "probability": 0.971
+      },
+      {
+        "text": "ଡାହାଣ ପଟେ Conditional Probability Distributions ର ଏକ ତାଲିକା ଅଛି, ଯାହାର ମୋଟ table entries ୨୨ ଅଟେ।",
+        "probability": 0.969
+      }
+    ],
+    "kind": "Directed Acyclic Graph (DAG)",
+    "facts": [
+      "Title: DAG",
+      "Nodes: X1 (SEASON), X2 (SPRINKLER), X3 (RAIN), X4 (WET), X5 (SLIPPERY)",
+      "Edges: X1 to X2, X1 to X3, X2 to X4, X3 to X4, X4 to X5",
+      "Conditional Probability Distributions: P(X1): 2, P(X3|X1): 4, P(X2|X1): 4, P(X4|X2, X3): 8, P(X5|X4): 4",
+      "Total # of Table Entries = 22",
+      "Figure: DAG Representation",
+      "reference: Pearl, 2000, 2009 Causality",
+      "Page: 10/1"
+    ],
+    "narration": "ଏହା ଏକ DAG representation ଅଟେ। ଏଥିରେ Season, Sprinkler, Rain, Wet, ଏବଂ Slippery ନାମକ nodes ରହିଛି। Season ରୁ Sprinkler ଏବଂ Rain କୁ, Sprinkler ଏବଂ Rain ରୁ Wet କୁ, ଏବଂ Wet ରୁ Slippery କୁ arrows ଯାଇଛି। ଡାହାଣ ପଟେ Conditional Probability Distributions ର ଏକ ତାଲିକା ଅଛି, ଯାହାର ମୋଟ table entries ୨୨ ଅଟେ।",
+    "readings": [],
+    "teacher": {
+      "text": "ପରସ୍ପରକୁ ଏବଂ କେଉଁ ଦିଗରେ। ତେଣୁ, ଏହି DAG ଗୁଡ଼ିକରେ ଏହା ପ୍ରତିନିଧିତ୍ୱ କରାଯାଇଛି। ତେଣୁ, ଏହାକୁ DAG କ’ଣ କରିଥାଏ ତାହା ହେଉଛି ଏହା ନିର୍ଦ୍ଦେଶିତ, ଯାହାର ଅର୍ଥ ହେଉଛି ତୀର ଉଭୟ ଦିଗକୁ ଯାଏ ନାହିଁ। ତେଣୁ, ଋତୁ ସ୍ପ୍ରିଙ୍କଲର୍କୁ କାରଣ ହୁଏ, କିନ୍ତୁ ସ୍ପ୍ରିଙ୍କଲର ଋତୁକୁ କାରଣ ହୁଏ ନାହିଁ। ଏହା ଏକ ସାଇକ୍ଲିକାଲ୍, ଯାହାର ଅର୍ଥ ହେଉଛି ଏହା ପଛକୁ ଯାଏ ନାହିଁ। ତେଣୁ, ଆମେ ଏକ ଲମ୍ବା ଲୁପ୍ ପାଇପାରିବା ନାହିଁ ଯାହା ଋତୁକୁ ଫେରାଇ ଆଣେ, ଅନ୍ୟଥା ତାହା ପୁନର୍ବାର କାରଣ ଏବଂ ପ୍ରଭାବର ସମ୍ପର୍କକୁ ଜଟିଳ କରିବ। ଏବଂ ଏହା ଏକ ଗ୍ରାଫ୍, ତାହା G ପାଇଁ। ତେଣୁ ଏହା କେବଳ ଏକ ଉପାୟ, ପ୍ରକୃତରେ ଏକ ଗ୍ରାଫିକାଲ୍ ଫର୍ମରେ ପ୍ରତିନିଧିତ୍ୱ କରିବାର ଏକ ଉପାୟ, ଯେଉଁ ସମ୍ପର୍କକୁ ତୁମେ ବାଦ୍ ଦେବାକୁ ଯାଉଛ? ଭେରିଏବଲ୍ ମଧ୍ୟରେ ଏବଂ ତୁମେ କେଉଁ ସମ୍ପର୍କ ରଖିବାକୁ ଚାହୁଁଛ। ତେଣୁ ଏଠାରେ, ତାହା ହେଉଛି ଏହି ଦୁନିଆରେ କ’ଣ ଘଟୁଛି ତାହାର ତାଙ୍କର ପ୍ରତିନିଧିତ୍ୱ। ଏହା ଏକ ଶୁଷ୍କ ଋତୁ କିମ୍ବା ଏହା ଏକ ଆର୍ଦ୍ର ଋତୁ।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ଏହି DAG ରେ Season node ରୁ ବାହାରୁଥିବା arrows ସଂଖ୍ୟା ଏବଂ ଅନ୍ୟ node ଗୁଡ଼ିକରୁ ବାହାରୁଥିବା arrows ସଂଖ୍ୟା ମଧ୍ୟରେ କେଉଁଟି ଅଧିକ?",
+      "answer": "Season node ରୁ ବାହାରୁଥିବା arrows ସଂଖ୍ୟା ଅଧିକ।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

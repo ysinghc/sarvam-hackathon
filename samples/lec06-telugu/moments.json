@@ -1,0 +1,99 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 51.5
+    },
+    "pause_at": 1.2850000000000001,
+    "decider": "clef",
+    "probability": 0.9713473306904065,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Draw the line for x equals y. So this is the line here, x equals y. This is part of the support of the joint PDF. I didn't draw the entire support. I could have continued and drawn the whole thing, but the rest of it was irrelevant for this probability question. So I only drew part of the support. And basically, The um what I want to do is integrate over this slice because this slice is the part, it's the sort of intersection between the values where x is greater than y. So all the values sort of southeast of this line are values such that x is greater than y. And it's the intersection between those and the support. Okay? So is that clear? Okay, so once I",
+    "checked": [
+      {
+        "text": "ఇది కొన్ని గణిత పాఠ్యాంశాలతో కూడిన గ్రాఫ్.",
+        "probability": 0.895
+      },
+      {
+        "text": "ఇందులో x మరియు y అక్షాలు ఉన్నాయి.",
+        "probability": 0.952
+      },
+      {
+        "text": "y=x అనే సరళ రేఖ మరియు y=x^2 అనే వక్రరేఖ (1,1) బిందువు వద్ద ఖండించుకుంటాయి.",
+        "probability": 0.953
+      },
+      {
+        "text": "ఈ రెండు రేఖల మధ్య ఉన్న ప్రాంతం షేడ్ చేయబడింది.",
+        "probability": 0.939
+      }
+    ],
+    "kind": "mathematical graph with text",
+    "facts": [
+      "Title: Probability---example",
+      "Equation: f_XY(x,y) = (21/4)x^2y for x^2 <= y <= 1, and 0 otherwise",
+      "Question: What is P(X>Y)?",
+      "Axes: x-axis and y-axis",
+      "Line 1: y=x",
+      "Line 2: y=x^2",
+      "Intersection point: (1,1)",
+      "Shaded region: The area between the line y=x and the curve y=x^2 from the origin to the point (1,1)"
+    ],
+    "narration": "ఇది కొన్ని గణిత పాఠ్యాంశాలతో కూడిన గ్రాఫ్. ఇందులో x మరియు y అక్షాలు ఉన్నాయి. y=x అనే సరళ రేఖ మరియు y=x^2 అనే వక్రరేఖ (1,1) బిందువు వద్ద ఖండించుకుంటాయి. ఈ రెండు రేఖల మధ్య ఉన్న ప్రాంతం షేడ్ చేయబడింది.",
+    "readings": [],
+    "teacher": {
+      "text": "x సమానం y కోసం గీత గీయండి. కాబట్టి ఇది ఇక్కడ గీత, x సమానం y. ఇది ఉమ్మడి PDF యొక్క మద్దతులో భాగం. నేను మొత్తం మద్దతును గీయలేదు. నేను కొనసాగించి మొత్తం గీయగలిగేదాన్ని, కానీ మిగిలినది ఈ సంభావ్యత ప్రశ్నకు అసంబద్ధం. కాబట్టి నేను మద్దతులో కొంత భాగాన్ని మాత్రమే గీసాను. మరియు ప్రాథమికంగా, నేను ఏమి చేయాలనుకుంటున్నానంటే ఈ ముక్కపై సమగ్రపరచడం, ఎందుకంటే ఈ ముక్క భాగం, ఇది x, y కంటే ఎక్కువ ఉన్న విలువల మధ్య ఖండన వంటిది. కాబట్టి ఈ గీతకు ఆగ్నేయంగా ఉన్న అన్ని విలువలు x, y కంటే ఎక్కువ ఉన్న విలువలు. మరియు ఇది వాటికి మరియు మద్దతుకు మధ్య ఖండన. సరేనా? కాబట్టి అది స్పష్టంగా ఉందా? సరే, కాబట్టి నేను ఒకసారి...",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "y=x సరళ రేఖ మరియు y=x^2 వక్రరేఖలు ఏ బిందువు వద్ద ఖండించుకుంటాయి?",
+      "answer": "అవి (1,1) బిందువు వద్ద ఖండించుకుంటాయి.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 51.5,
+      "end": 72.0
+    },
+    "pause_at": 54.885,
+    "decider": "clef",
+    "probability": 0.9740426428022031,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "Okay? So is that clear? Okay, so once I know, once I've sort of identified what region we need to integrate over, then all we have to do is just remember our multivariable calculus and and figure out how to set the limits of integration, do the integral, and we're all done. Okay.",
+    "checked": [
+      {
+        "text": "ఈ స్లైడ్ పైన 'Probability---example' అని ఉంది.",
+        "probability": 0.972
+      },
+      {
+        "text": "ఇందులో joint PDF ఫార్ములా మరియు 'What is P(X>Y)?' అనే ప్రశ్న ఉన్నాయి.",
+        "probability": 0.974
+      },
+      {
+        "text": "గ్రాఫ్ కింద, ఈ షేడ్ చేయబడిన ప్రాంతం joint PDF సపోర్ట్ మరియు x > y అనే హాఫ్-ప్లేన్ మధ్య ఇంటర్సెక్షన్ అని రాసి ఉంది.",
+        "probability": 0.974
+      }
+    ],
+    "kind": "educational slide",
+    "facts": [
+      "Title: Probability---example",
+      "Joint PDF formula: f_XY(x,y) = (21/4)x^2y for x^2 <= y <= 1, and 0 otherwise",
+      "Question: What is P(X>Y)?",
+      "Graph labels: y=x, y=x^2, point (1,1), x-axis, y-axis",
+      "Bottom text: This is the intersection between the support of the joint PDF and the half-plane where x > y"
+    ],
+    "narration": "ఈ స్లైడ్ పైన 'Probability---example' అని ఉంది. ఇందులో joint PDF ఫార్ములా మరియు 'What is P(X>Y)?' అనే ప్రశ్న ఉన్నాయి. గ్రాఫ్ కింద, ఈ షేడ్ చేయబడిన ప్రాంతం joint PDF సపోర్ట్ మరియు x > y అనే హాఫ్-ప్లేన్ మధ్య ఇంటర్సెక్షన్ అని రాసి ఉంది.",
+    "readings": [],
+    "teacher": {
+      "text": "సరేనా? అది అర్థమైందా? సరే, ఒకసారి నాకు తెలిస్తే, మనం ఏ ప్రాంతంపై సమగ్రపరచాలో గుర్తించిన తర్వాత, మనం చేయాల్సిందల్లా మన మల్టీవేరియబుల్ కాలిక్యులస్‌ను గుర్తుంచుకుని, ఇంటిగ్రేషన్ యొక్క పరిమితులను ఎలా సెట్ చేయాలో తెలుసుకోవడం, ఇంటిగ్రల్ చేయడం, అంతే. సరే.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "మిత్రమా, ఈ వివరణ ప్రకారం joint PDF సపోర్ట్ మరియు x > y హాఫ్-ప్లేన్ మధ్య షేడ్ చేయబడిన ప్రాంతం ఏ విధంగా పోల్చబడుతుంది?",
+      "answer": "అది joint PDF సపోర్ట్ మరియు x > y హాఫ్-ప్లేన్ మధ్య ఇంటర్సెక్షన్.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

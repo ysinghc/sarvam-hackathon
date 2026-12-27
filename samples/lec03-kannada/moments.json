@@ -1,0 +1,51 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 34.5
+    },
+    "pause_at": 2.903,
+    "decider": "clef",
+    "probability": 0.9772842436755209,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "The probabilities with which a continuous random variable is in various regions, okay? And that function is called a density. um, so all of you have seen lots of examples of densities. The there over on the left is a normal density. This is a triangular density. These are examples of log beta densities. So, you've all seen examples of them, and we will sort of see many. Additional examples and sort of learn how to manipulate them in various ways. um,",
+    "checked": [
+      {
+        "text": "ಇದು ಹಲವಾರು ಪ್ಲಾಟ್‌ಗಳನ್ನು ಹೊಂದಿರುವ ಸ್ಲೈಡ್ ಆಗಿದೆ.",
+        "probability": 0.951
+      },
+      {
+        "text": "ಮೊದಲ ಪ್ಲಾಟ್ ಸ್ಟ್ಯಾಂಡರ್ಡ್ ನಾರ್ಮಲ್ ಡೆನ್ಸಿಟಿ ಫಂಕ್ಷನ್ ಆಗಿದ್ದು, x-ಅಕ್ಷವು -4 ರಿಂದ 4 ರವರೆಗೆ ಮತ್ತು y-ಅಕ್ಷವು 0.0 ರಿಂದ 0.4 ರವರೆಗೆ ಇದೆ, ಇದು 0 ರಲ್ಲಿ ಶಿಖರವನ್ನು ಹೊಂದಿರುವ ಬೆಲ್ ಆಕಾರವನ್ನು ತೋರಿಸುತ್ತದೆ.",
+        "probability": 0.951
+      },
+      {
+        "text": "ಎರಡನೇ ಪ್ಲಾಟ್ x-ಅಕ್ಷವು 0 ರಿಂದ 3 ರವರೆಗೆ ಮತ್ತು y-ಅಕ್ಷವು 0 ರಿಂದ 1 ರವರೆಗೆ ಇದೆ, ಇದು 1 ರಲ್ಲಿ ಶಿಖರವನ್ನು ಹೊಂದಿರುವ ತ್ರಿಕೋನ ಆಕಾರವನ್ನು ತೋರಿಸುತ್ತದೆ.",
+        "probability": 0.901
+      },
+      {
+        "text": "ಬಲಬದಿಯಲ್ಲಿ, ವಿವಿಧ ಆಕಾರಗಳ ನಾಲ್ಕು ಸಣ್ಣ ಲಾಗ್ ಬೀಟಾ ಡೆನ್ಸಿಟಿ ಪ್ಲಾಟ್‌ಗಳಿವೆ.",
+        "probability": 0.82
+      }
+    ],
+    "kind": "Slide with plots",
+    "facts": [
+      "Title: Probability---random variables",
+      "Text: For continuous random variables, we rarely start with a verbal description that we use to calculate probabilities. Instead, we are typically given a function, called a density, that describes the probability that the random variable is in various regions. You've seen these.",
+      "Plot 1: Standard Normal density function, y-axis labeled density from 0.0 to 0.4, x-axis labeled x from -4 to 4, bell-shaped curve peaking at x=0.",
+      "Plot 2: y-axis labeled p from 0 to 1, x-axis labeled x from 0 to 3, triangular shape peaking at x=1.",
+      "Plot 3: Four small plots titled Log Beta Probability Density Functions showing various curves."
+    ],
+    "narration": "ಇದು ಹಲವಾರು ಪ್ಲಾಟ್‌ಗಳನ್ನು ಹೊಂದಿರುವ ಸ್ಲೈಡ್ ಆಗಿದೆ. ಮೊದಲ ಪ್ಲಾಟ್ ಸ್ಟ್ಯಾಂಡರ್ಡ್ ನಾರ್ಮಲ್ ಡೆನ್ಸಿಟಿ ಫಂಕ್ಷನ್ ಆಗಿದ್ದು, x-ಅಕ್ಷವು -4 ರಿಂದ 4 ರವರೆಗೆ ಮತ್ತು y-ಅಕ್ಷವು 0.0 ರಿಂದ 0.4 ರವರೆಗೆ ಇದೆ, ಇದು 0 ರಲ್ಲಿ ಶಿಖರವನ್ನು ಹೊಂದಿರುವ ಬೆಲ್ ಆಕಾರವನ್ನು ತೋರಿಸುತ್ತದೆ. ಎರಡನೇ ಪ್ಲಾಟ್ x-ಅಕ್ಷವು 0 ರಿಂದ 3 ರವರೆಗೆ ಮತ್ತು y-ಅಕ್ಷವು 0 ರಿಂದ 1 ರವರೆಗೆ ಇದೆ, ಇದು 1 ರಲ್ಲಿ ಶಿಖರವನ್ನು ಹೊಂದಿರುವ ತ್ರಿಕೋನ ಆಕಾರವನ್ನು ತೋರಿಸುತ್ತದೆ. ಬಲಬದಿಯಲ್ಲಿ, ವಿವಿಧ ಆಕಾರಗಳ ನಾಲ್ಕು ಸಣ್ಣ ಲಾಗ್ ಬೀಟಾ ಡೆನ್ಸಿಟಿ ಪ್ಲಾಟ್‌ಗಳಿವೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ಒಂದು ನಿರಂತರ ಯಾದೃಚ್ಛಿಕ ವೇರಿಯೇಬಲ್ ವಿವಿಧ ಪ್ರದೇಶಗಳಲ್ಲಿ ಇರುವ ಸಂಭವನೀಯತೆಗಳು, ಸರಿ? ಮತ್ತು ಆ ಫಂಕ್ಷನ್ ಅನ್ನು ಡೆನ್ಸಿಟಿ ಎಂದು ಕರೆಯಲಾಗುತ್ತದೆ. ಉಮ್, ನೀವೆಲ್ಲರೂ ಡೆನ್ಸಿಟಿಗಳ ಬಹಳಷ್ಟು ಉದಾಹರಣೆಗಳನ್ನು ನೋಡಿದ್ದೀರಿ. ಎಡಭಾಗದಲ್ಲಿರುವುದು ಸಾಮಾನ್ಯ ಡೆನ್ಸಿಟಿ. ಇದು ತ್ರಿಕೋನ ಡೆನ್ಸಿಟಿ. ಇವು ಲಾಗ್ ಬೀಟಾ ಡೆನ್ಸಿಟಿಗಳ ಉದಾಹರಣೆಗಳು. ಆದ್ದರಿಂದ, ನೀವೆಲ್ಲರೂ ಅವುಗಳ ಉದಾಹರಣೆಗಳನ್ನು ನೋಡಿದ್ದೀರಿ, ಮತ್ತು ನಾವು ಅವುಗಳನ್ನು ವಿವಿಧ ರೀತಿಯಲ್ಲಿ ಹೇಗೆ ನಿರ್ವಹಿಸುವುದು ಎಂದು ನೋಡುತ್ತೇವೆ. ಉಮ್,",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಮೊದಲ ಸ್ಟ್ಯಾಂಡರ್ಡ್ ನಾರ್ಮಲ್ ಡೆನ್ಸಿಟಿ ಫಂಕ್ಷನ್ ಹಾಗೂ ಎರಡನೇ ತ್ರಿಕೋನ ಆಕಾರದ ಪ್ಲಾಟ್‌ನ ಶಿಖರಗಳು ಎಲ್ಲಿವೆ ಎಂಬುದರಲ್ಲಿ ಏನು ವ್ಯತ್ಯಾಸವಿದೆ?",
+      "answer": "ಮೊದಲ ಪ್ಲಾಟ್‌ನ ಶಿಖರ 0 ರಲ್ಲಿ ಮತ್ತು ಎರಡನೇ ಪ್ಲಾಟ್‌ನ ಶಿಖರ 1 ರಲ್ಲಿ ಇದೆ.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

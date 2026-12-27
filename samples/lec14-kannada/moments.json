@@ -1,0 +1,53 @@
+[
+  {
+    "shot": {
+      "start": 5.0,
+      "end": 72.0
+    },
+    "pause_at": 8.368,
+    "decider": "clef",
+    "probability": 0.9665370653480092,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "each other and in what direction. So, this is what's represented in these DAGs. So, what makes it the DAG is that it's directed, which means that the arrow don't go both ways. So, the season causes the sprinkler, but the sprinkler doesn't cause the season. It's acyclical, which means it doesn't go back. So, we can't have like a long loop that brings back to season, otherwise that's again would complicate relationships of cause and effect. And it's it's a graph, that's for the G. So this is just a way, really a way to represent in in a graphical form, which which relationship are you going to rule out. between variables and which relationship you want to keep. So here, that's that's his representation of what's going on in this world. It's a dry season or it's a wet season. If it's a that affects whether or not I turn the sprinkler because in dry season I'm more likely to put them off on. This could be a basically, by the way, could be a probabilistic statement or a certain.",
+    "checked": [
+      {
+        "text": "ಇದು ಒಂದು DAG ಪ್ರತಿನಿಧಿಸುವ ಚಿತ್ರವಾಗಿದೆ.",
+        "probability": 0.933
+      },
+      {
+        "text": "ಇದರಲ್ಲಿ ಸೀಸನ್, ಸ್ಪ್ರಿಂಕ್ಲರ್, ರೈನ್, ವೆಟ್ ಮತ್ತು ಸ್ಲಿಪ್ಪರಿ ಎಂಬ ನೋಡ್‌ಗಳಿವೆ.",
+        "probability": 0.956
+      },
+      {
+        "text": "ಬಾಣಗಳು ಸೀಸನ್‌ನಿಂದ ಸ್ಪ್ರಿಂಕ್ಲರ್ ಮತ್ತು ರೈನ್‌ಗೆ, ನಂತರ ಸ್ಪ್ರಿಂಕ್ಲರ್ ಮತ್ತು ರೈನ್‌ನಿಂದ ವೆಟ್‌ಗೆ, ಮತ್ತು ಕೊನೆಯದಾಗಿ ವೆಟ್‌ನಿಂದ ಸ್ಲಿಪ್ಪರಿಗೆ ಹೋಗುತ್ತವೆ.",
+        "probability": 0.962
+      },
+      {
+        "text": "ಬಲಬದಿಯಲ್ಲಿ ಒಟ್ಟು 22 ಎಂಟ್ರಿಗಳನ್ನು ಹೊಂದಿರುವ ಕಂಡಿಷನಲ್ ಪ್ರೊಬಬಿಲಿಟಿ ಡಿಸ್ಟ್ರಿಬ್ಯೂಷನ್‌ಗಳ ಪಟ್ಟಿಯಿದೆ.",
+        "probability": 0.952
+      }
+    ],
+    "kind": "Directed Acyclic Graph (DAG)",
+    "facts": [
+      "Title: DAG",
+      "Nodes: X1 (SEASON), X2 (SPRINKLER), X3 (RAIN), X4 (WET), X5 (SLIPPERY)",
+      "Edges: X1 to X2, X1 to X3, X2 to X4, X3 to X4, X4 to X5",
+      "Conditional Probability Distributions: P(X1): 2, P(X3|X1): 4, P(X2|X1): 4, P(X4|X2, X3): 8, P(X5|X4): 4",
+      "Total # of Table Entries = 22",
+      "Figure caption: Figure: DAG Representation",
+      "Reference: Pearl, 2000, 2009 Causality"
+    ],
+    "narration": "ಇದು ಒಂದು DAG ಪ್ರತಿನಿಧಿಸುವ ಚಿತ್ರವಾಗಿದೆ. ಇದರಲ್ಲಿ ಸೀಸನ್, ಸ್ಪ್ರಿಂಕ್ಲರ್, ರೈನ್, ವೆಟ್ ಮತ್ತು ಸ್ಲಿಪ್ಪರಿ ಎಂಬ ನೋಡ್‌ಗಳಿವೆ. ಬಾಣಗಳು ಸೀಸನ್‌ನಿಂದ ಸ್ಪ್ರಿಂಕ್ಲರ್ ಮತ್ತು ರೈನ್‌ಗೆ, ನಂತರ ಸ್ಪ್ರಿಂಕ್ಲರ್ ಮತ್ತು ರೈನ್‌ನಿಂದ ವೆಟ್‌ಗೆ, ಮತ್ತು ಕೊನೆಯದಾಗಿ ವೆಟ್‌ನಿಂದ ಸ್ಲಿಪ್ಪರಿಗೆ ಹೋಗುತ್ತವೆ. ಬಲಬದಿಯಲ್ಲಿ ಒಟ್ಟು 22 ಎಂಟ್ರಿಗಳನ್ನು ಹೊಂದಿರುವ ಕಂಡಿಷನಲ್ ಪ್ರೊಬಬಿಲಿಟಿ ಡಿಸ್ಟ್ರಿಬ್ಯೂಷನ್‌ಗಳ ಪಟ್ಟಿಯಿದೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ಒಬ್ಬರಿಗೊಬ್ಬರು ಮತ್ತು ಯಾವ ದಿಕ್ಕಿನಲ್ಲಿ. ಆದ್ದರಿಂದ, ಈ DAG ಗಳಲ್ಲಿ ಇದನ್ನು ಪ್ರತಿನಿಧಿಸಲಾಗಿದೆ. ಆದ್ದರಿಂದ, ಇದು DAG ಆಗಲು ಕಾರಣವೇನೆಂದರೆ ಅದು ನಿರ್ದೇಶಿಸಲ್ಪಟ್ಟಿದೆ, ಅಂದರೆ ಬಾಣವು ಎರಡೂ ಕಡೆ ಹೋಗುವುದಿಲ್ಲ. ಆದ್ದರಿಂದ, ಋತುವು ಸ್ಪ್ರಿಂಕ್ಲರ್ ಅನ್ನು ಉಂಟುಮಾಡುತ್ತದೆ, ಆದರೆ ಸ್ಪ್ರಿಂಕ್ಲರ್ ಋತುವನ್ನು ಉಂಟುಮಾಡುವುದಿಲ್ಲ. ಇದು ಅಸಿಕ್ಲಿಕಲ್ ಆಗಿದೆ, ಅಂದರೆ ಅದು ಹಿಂದಕ್ಕೆ ಹೋಗುವುದಿಲ್ಲ. ಆದ್ದರಿಂದ, ಋತುವಿಗೆ ಮರಳಿ ತರುವಂತಹ ದೀರ್ಘ ಲೂಪ್ ಅನ್ನು ನಾವು ಹೊಂದಲು ಸಾಧ್ಯವಿಲ್ಲ, ಇಲ್ಲದಿದ್ದರೆ ಅದು ಕಾರಣ ಮತ್ತು ಪರಿಣಾಮದ ಸಂಬಂಧಗಳನ್ನು ಮತ್ತೆ ಸಂಕೀರ್ಣಗೊಳಿಸುತ್ತದೆ. ಮತ್ತು ಇದು G ಗಾಗಿ ಒಂದು ಗ್ರಾಫ್ ಆಗಿದೆ. ಆದ್ದರಿಂದ ಇದು ಕೇವಲ ಒಂದು ಮಾರ್ಗ, ನಿಜವಾಗಿಯೂ ಗ್ರಾಫಿಕಲ್ ರೂಪದಲ್ಲಿ ಪ್ರತಿನಿಧಿಸುವ ಒಂದು ಮಾರ್ಗ, ನೀವು ಯಾವ ಸಂಬಂಧವನ್ನು ಹೊರಗಿಡಲು ಹೊರಟಿದ್ದೀರಿ. ವೇರಿಯೇಬಲ್‌ಗಳ ನಡುವೆ ಮತ್ತು ನೀವು ಯಾವ ಸಂಬಂಧವನ್ನು ಉಳಿಸಿಕೊಳ್ಳಲು ಬಯಸುತ್ತೀರಿ. ಆದ್ದರಿಂದ ಇಲ್ಲಿ, ಅದು ಈ ಜಗತ್ತಿನಲ್ಲಿ ಏನು ನಡೆಯುತ್ತಿದೆ ಎಂಬುದರ ಅವನ ಪ್ರಾತಿನಿಧ್ಯ. ಇದು ಶುಷ್ಕ ಋತು ಅಥವಾ ಇದು ಆರ್ದ್ರ ಋತು.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಈ DAG ನಲ್ಲಿ ವೆಟ್ ನೋಡ್‌ಗೆ ಸ್ಪ್ರಿಂಕ್ಲರ್ ಮತ್ತು ರೈನ್ ಎರಡರಿಂದಲೂ ಬಾಣಗಳು ಬರುವುದರಿಂದ, ಅದರ ಒಳಬರುವ ಬಾಣಗಳ ಸಂಖ್ಯೆಯು ಸೀಸನ್ ನೋಡ್‌ನ ಒಳಬರುವ ಬಾಣಗಳ ಸಂಖ್ಯೆಗಿಂತ ಹೆಚ್ಚೇ ಅಥವಾ ಕಡಿಮೆಯೇ?",
+      "answer": "ವೆಟ್ ನೋಡ್‌ಗೆ ಸ್ಪ್ರಿಂಕ್ಲರ್ ಮತ್ತು ರೈನ್ ಎಂಬ ಎರಡು ನೋಡ್‌ಗಳಿಂದ ಬಾಣಗಳು ಬರುತ್ತವೆ, ಆದರೆ ಸೀಸನ್ ನೋಡ್‌ಗೆ ಯಾವುದೇ ಬಾಣಗಳು ಬರುವುದಿಲ್ಲ.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

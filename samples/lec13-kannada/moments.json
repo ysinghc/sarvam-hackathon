@@ -1,0 +1,55 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 1.44,
+    "decider": "clef",
+    "probability": 0.9674102552339746,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "And mean 0, okay? Because under the null, the mean is equal to 0. And then this is the distribution of the test statistic under the alternative. So it looks exactly the same, but it's shifted over 1. It has mean 1. Okay? So this is an important point. Is everyone on board with these two different distributions and where they came from? Okay. So I've drawn the distribution of the test statistic under the null and under the alternative. So the probability, so we set some k here, okay, and we accept the null for values of our test statistic less than k. And so this red shaded part here is the probability of accepting a false null. How did we get that? This means this is how the test statistic is distributed if the null is false. Okay? And so this is the probability that our test statistic is less than k under that presumption. Okay? What's the probability that we reject a true null? Well, the true null means that our test statistic is distributed this way.",
+    "checked": [
+      {
+        "text": "ಇದು ಪಠ್ಯದೊಂದಿಗೆ ಇರುವ ಒಂದು ಸಾಂಖ್ಯಿಕ ಗ್ರಾಫ್.",
+        "probability": 0.812
+      },
+      {
+        "text": "ಅಡ್ಡ ಅಕ್ಷದಲ್ಲಿ ಬೀಟಾ, 0, k, 1 ಮತ್ತು ಆಲ್ಫಾ ಎಂಬ ಲೇಬಲ್‌ಗಳಿವೆ.",
+        "probability": 0.893
+      },
+      {
+        "text": "ಇಲ್ಲಿ f_X under H0 ಮತ್ತು f_X under HA ಎಂದು ಹೆಸರಿಸಲಾದ ಎರಡು ಬೆಲ್ ಕರ್ವ್‌ಗಳಿವೆ.",
+        "probability": 0.833
+      },
+      {
+        "text": "k ಗೆ ಎಡಭಾಗದಲ್ಲಿರುವ H_A ಕರ್ವ್ ಅಡಿಯಲ್ಲಿನ ಪ್ರದೇಶವು ಕೆಂಪು ಬಣ್ಣದಲ್ಲಿ ಮತ್ತು k ಗೆ ಬಲಭಾಗದಲ್ಲಿರುವ H_0 ಕರ್ವ್ ಅಡಿಯಲ್ಲಿನ ಪ್ರದೇಶವು ನೀಲಿ ಬಣ್ಣದಲ್ಲಿ ನೆರಳು ಮಾಡಲಾಗಿದೆ.",
+        "probability": 0.463
+      }
+    ],
+    "kind": "statistical graph with text",
+    "facts": [
+      "Title: Statistics---example",
+      "Text: So we'll base our testing procedure on the test statistic T = X-bar and reject for 'large' values.",
+      "Text: In other words, critical region C will take the form X-bar > k for some k yet to be determined.",
+      "Text: How do we choose k? Trade off two types of error.",
+      "Two bell curves are labeled f_X under H0 and f_X under HA.",
+      "The horizontal axis is labeled with beta, 0, k, 1, and alpha from left to right.",
+      "A vertical line is drawn at k.",
+      "The area under the f_X under HA curve to the left of k is shaded red.",
+      "The area under the f_X under H0 curve to the right of k is shaded blue."
+    ],
+    "narration": "ಇದು ಪಠ್ಯದೊಂದಿಗೆ ಇರುವ ಒಂದು ಸಾಂಖ್ಯಿಕ ಗ್ರಾಫ್. ಅಡ್ಡ ಅಕ್ಷದಲ್ಲಿ ಬೀಟಾ, 0, k, 1 ಮತ್ತು ಆಲ್ಫಾ ಎಂಬ ಲೇಬಲ್‌ಗಳಿವೆ. ಇಲ್ಲಿ f_X under H0 ಮತ್ತು f_X under HA ಎಂದು ಹೆಸರಿಸಲಾದ ಎರಡು ಬೆಲ್ ಕರ್ವ್‌ಗಳಿವೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ಮತ್ತು ಸರಾಸರಿ 0, ಸರಿ? ಏಕೆಂದರೆ ಶೂನ್ಯದ ಅಡಿಯಲ್ಲಿ, ಸರಾಸರಿ 0 ಕ್ಕೆ ಸಮಾನವಾಗಿರುತ್ತದೆ. ಮತ್ತು ನಂತರ ಇದು ಪರ್ಯಾಯದ ಅಡಿಯಲ್ಲಿ ಪರೀಕ್ಷಾ ಅಂಕಿಅಂಶದ ವಿತರಣೆಯಾಗಿದೆ. ಆದ್ದರಿಂದ ಇದು ನಿಖರವಾಗಿ ಒಂದೇ ರೀತಿ ಕಾಣುತ್ತದೆ, ಆದರೆ ಇದು 1 ರ ಮೇಲೆ ಬದಲಾಗಿದೆ. ಇದು ಸರಾಸರಿ 1 ಅನ್ನು ಹೊಂದಿದೆ. ಸರಿ? ಆದ್ದರಿಂದ ಇದು ಒಂದು ಪ್ರಮುಖ ಅಂಶ. ಈ ಎರಡು ವಿಭಿನ್ನ ವಿತರಣೆಗಳೊಂದಿಗೆ ಮತ್ತು ಅವು ಎಲ್ಲಿಂದ ಬಂದವು ಎಂಬುದರೊಂದಿಗೆ ಎಲ್ಲರೂ ಒಪ್ಪುತ್ತಾರೆಯೇ? ಸರಿ. ಆದ್ದರಿಂದ ನಾನು ಶೂನ್ಯದ ಅಡಿಯಲ್ಲಿ ಮತ್ತು ಪರ್ಯಾಯದ ಅಡಿಯಲ್ಲಿ ಪರೀಕ್ಷಾ ಅಂಕಿಅಂಶದ ವಿತರಣೆಯನ್ನು ಚಿತ್ರಿಸಿದ್ದೇನೆ. ಆದ್ದರಿಂದ ಸಂಭವನೀಯತೆ, ಆದ್ದರಿಂದ ನಾವು ಇಲ್ಲಿ ಕೆಲವು k ಅನ್ನು ಹೊಂದಿಸುತ್ತೇವೆ, ಸರಿ, ಮತ್ತು ನಮ್ಮ ಪರೀಕ್ಷಾ ಅಂಕಿಅಂಶದ ಮೌಲ್ಯಗಳು k ಗಿಂತ ಕಡಿಮೆಯಿದ್ದರೆ ನಾವು ಶೂನ್ಯವನ್ನು ಸ್ವೀಕರಿಸುತ್ತೇವೆ. ಮತ್ತು ಆದ್ದರಿಂದ ಇಲ್ಲಿ ಕೆಂಪು ಬಣ್ಣದ ನೆರಳಿನ ಭಾಗವು ತಪ್ಪು ಶೂನ್ಯವನ್ನು ಸ್ವೀಕರಿಸುವ ಸಂಭವನೀಯತೆಯಾಗಿದೆ. ನಾವು ಅದನ್ನು ಹೇಗೆ ಪಡೆದುಕೊಂಡೆವು? ಇದರರ್ಥ ಶೂನ್ಯವು ತಪ್ಪಾಗಿದ್ದರೆ ಪರೀಕ್ಷಾ ಅಂಕಿಅಂಶವನ್ನು ಹೇಗೆ ವಿತರಿಸಲಾಗುತ್ತದೆ. ಸರಿ? ಮತ್ತು ಆದ್ದರಿಂದ ಆ ಊಹೆಯ ಅಡಿಯಲ್ಲಿ ನಮ್ಮ ಪರೀಕ್ಷಾ ಅಂಕಿಅಂಶವು k ಗಿಂತ ಕಡಿಮೆಯಿರುವ ಸಂಭವನೀಯತೆ ಇದು. ಸರಿ? ನಾವು ನಿಜವಾದ ಶೂನ್ಯವನ್ನು ತಿರಸ್ಕರಿಸುವ ಸಂಭವನೀಯತೆ ಏನು?",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಗೆಳೆಯ, ಗ್ರಾಫ್‌ನಲ್ಲಿ 0 ಮತ್ತು 1 ನಡುವೆ ಯಾವ ಲೇಬಲ್ ಬರುತ್ತದೆ?",
+      "answer": "k ಎಂಬ ಲೇಬಲ್ ಬರುತ್ತದೆ.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

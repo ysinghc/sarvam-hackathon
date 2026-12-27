@@ -23,6 +23,135 @@ let recorder = null;
 let size = Number(localStorage.getItem("drishya-size") ?? 1);
 
 const say = (text) => ($("page-status").textContent = text);
+const toast = (message, tone = "error") => window.showToast?.(message, tone);
+
+let qHudTimer = null;
+let qHudRaf = 0;
+let qHudAudio = null;
+let qHudStart = 0;
+let callTimer = null;
+let callStart = 0;
+
+function stopQuestionMeter() {
+  if (qHudTimer) {
+    clearInterval(qHudTimer);
+    qHudTimer = null;
+  }
+  if (qHudRaf) {
+    cancelAnimationFrame(qHudRaf);
+    qHudRaf = 0;
+  }
+  if (qHudAudio) {
+    try {
+      qHudAudio.close();
+    } catch {
+      qHudAudio = null;
+    }
+    qHudAudio = null;
+  }
+}
+
+function hideQuestionHud() {
+  stopQuestionMeter();
+  const hud = $("page-hud");
+  if (hud) hud.hidden = true;
+  for (const bar of $("page-hud-bars")?.children ?? []) bar.style.height = "30%";
+}
+
+function showQuestionThinking(text) {
+  stopQuestionMeter();
+  const hud = $("page-hud");
+  if (!hud) return;
+  hud.hidden = false;
+  hud.dataset.state = "thinking";
+  $("page-hud-label").textContent = text;
+  $("page-hud-time").textContent = "";
+}
+
+function showQuestionListening(stream) {
+  stopQuestionMeter();
+  const hud = $("page-hud");
+  hud.hidden = false;
+  hud.dataset.state = "listening";
+  $("page-hud-label").textContent = "Listening. Ask about this page, then press Q to send.";
+  $("page-hud-time").textContent = "0:00 / 0:25";
+  qHudStart = performance.now();
+  qHudTimer = setInterval(() => {
+    const elapsed = Math.min(25, (performance.now() - qHudStart) / 1000);
+    $("page-hud-time").textContent = `${Math.floor(elapsed / 60)}:${String(Math.floor(elapsed % 60)).padStart(2, "0")} / 0:25`;
+  }, 200);
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    qHudAudio = new Ctx();
+    const source = qHudAudio.createMediaStreamSource(stream);
+    const analyser = qHudAudio.createAnalyser();
+    analyser.fftSize = 128;
+    analyser.smoothingTimeConstant = 0.75;
+    source.connect(analyser);
+    const bins = new Uint8Array(analyser.frequencyBinCount);
+    const bars = [...$("page-hud-bars").children];
+    const step = () => {
+      if (!qHudAudio) return;
+      analyser.getByteFrequencyData(bins);
+      bars.forEach((bar, i) => {
+        const value = bins[Math.min(bins.length - 1, 2 + i * 3)] / 255;
+        bar.style.height = `${Math.round(Math.max(10, Math.min(100, 10 + value * 115)))}%`;
+      });
+      qHudRaf = requestAnimationFrame(step);
+    };
+    step();
+  } catch {
+    qHudRaf = 0;
+  }
+}
+
+function hideCallHud() {
+  if (callTimer) {
+    clearInterval(callTimer);
+    callTimer = null;
+  }
+  const hud = $("call-hud");
+  if (hud) hud.hidden = true;
+}
+
+function showCallHud(label) {
+  const hud = $("call-hud");
+  if (!hud) return;
+  hud.hidden = false;
+  $("call-label").textContent = label;
+  $("call-time").textContent = "0:00 / 3:00";
+  if (callTimer) clearInterval(callTimer);
+  callStart = performance.now();
+  callTimer = setInterval(() => {
+    const elapsed = Math.min(180, (performance.now() - callStart) / 1000);
+    $("call-time").textContent = `${Math.floor(elapsed / 60)}:${String(Math.floor(elapsed % 60)).padStart(2, "0")} / 3:00`;
+  }, 500);
+}
+
+function showUsage(info) {
+  const remaining = Math.max(0, Number(info.remaining ?? 0));
+  const limit = Number(info.limit ?? 0);
+  for (const id of ["usage-read", "usage-read-watch"]) {
+    const badge = $(id);
+    if (!badge) continue;
+    badge.dataset.empty = remaining <= 0 ? "true" : "false";
+    badge.textContent = remaining > 0 ? `${remaining} of ${limit} Sarvam credits left for the live demo` : "API usage limit set for abuse protection has been reached.";
+  }
+}
+
+async function warnIfLimit() {
+  try {
+    const info = await api("/api/credits");
+    showUsage(info);
+    if (Number(info.remaining ?? 1) <= 0) {
+      toast("API usage limit set for abuse protection has been reached. Please try again later.");
+      return true;
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
 
 function setMode(next) {
   mode = next;
@@ -50,7 +179,9 @@ function hush() {
 onTakeOver("page", () => {
   hush();
   if (recorder?.state === "recording") recorder.stop();
+  hideQuestionHud();
   hangUp?.();
+  if (mode === "talking") hideCallHud();
   if (mode === "reading" || mode === "talking") setMode("idle");
 });
 
@@ -140,6 +271,7 @@ async function open(making, note) {
     if (note) note.textContent = "";
   } catch (error) {
     if (note) note.textContent = error.message;
+    toast(error.message);
   }
 }
 
@@ -156,6 +288,7 @@ async function turnTo(number, play = true) {
     if (mine !== turn) return;
     setMode("idle");
     say(error.message);
+    toast(error.message);
     throw error;
   }
   if (mine !== turn) return;
@@ -196,6 +329,9 @@ function fill(part) {
 }
 
 function show() {
+  document.body.classList.add("reading-page");
+  hideQuestionHud();
+  hideCallHud();
   $("page").hidden = false;
   $("page-title").textContent = book.title;
   $("page-credit").textContent = book.credit ?? "";
@@ -290,6 +426,8 @@ async function read() {
       } catch (error) {
         if (mine !== turn) return;
         setMode("idle");
+        const limited = await warnIfLimit();
+        if (!limited) toast(error.message);
         return say(`${error.message} Press K to try again, or N to go on.`);
       }
       if (mine !== turn) return;
@@ -305,8 +443,9 @@ async function read() {
       const finished = await playSound(voice, part.pieces[at.piece].audio);
       if (mine !== turn) return;
       if (!finished) {
+        const limited = await warnIfLimit();
         setMode("idle");
-        return say("The sound stopped early. Press K to carry on.");
+        return say(limited ? "API usage limit set for abuse protection has been reached. Please try again." : "The sound stopped early. Press K to carry on.");
       }
       at.piece += 1;
     }
@@ -365,17 +504,24 @@ async function ask() {
   hush();
   const mine = turn;
   const about = page;
+  showQuestionThinking("Waiting for microphone…");
   setMode("asking");
   let stream;
   try {
     stream = await navigator.mediaDevices.getUserMedia({ audio: true });
   } catch {
+    hideQuestionHud();
     setMode("idle");
     return say("Drishya needs the microphone to hear you. Allow it in the browser and try again.");
   }
   const release = () => stream.getTracks().forEach((track) => track.stop());
-  if (mine !== turn) return release();
+  if (mine !== turn) {
+    release();
+    hideQuestionHud();
+    return;
+  }
   say("Listening. Ask in any Indian language, then press Q to send.");
+  showQuestionListening(stream);
   const sound = [];
   recorder = new MediaRecorder(stream);
   recorder.ondataavailable = (event) => sound.push(event.data);
@@ -383,8 +529,13 @@ async function ask() {
   recorder.onstop = async () => {
     clearTimeout(limit);
     release();
-    if (mine !== turn) return setMode("idle");
+    stopQuestionMeter();
+    if (mine !== turn) {
+      hideQuestionHud();
+      return setMode("idle");
+    }
     setMode("thinking");
+    showQuestionThinking("Finding the answer on the page…");
     say("Finding the answer on the page…");
     const part = about.parts[at.part];
     const form = new FormData();
@@ -396,21 +547,34 @@ async function ask() {
     form.append("before", JSON.stringify(about.asked.slice(-3)));
     try {
       const reply = await api("/api/pages/questions", { method: "POST", body: form });
+      hideQuestionHud();
       if (mine !== turn) return;
       about.asked.push(`Question: ${reply.question} Answer: ${reply.answer}`.slice(0, 700));
       write(part, reply);
       setMode("reading");
       say("");
+      let heardAll = true;
       for (const piece of reply.pieces) {
         const finished = await playSound(voice, piece.audio);
         if (mine !== turn) return;
-        if (!finished) break;
+        if (!finished) {
+          heardAll = false;
+          break;
+        }
       }
       setMode("idle");
+      if (!heardAll) {
+        const limited = await warnIfLimit();
+        if (limited) return say("API usage limit set for abuse protection has been reached. Please try again.");
+      }
+      warnIfLimit();
       say("Press K to carry on reading, or Q to ask again.");
     } catch (error) {
+      hideQuestionHud();
       if (mine !== turn) return;
       setMode("idle");
+      const limited = await warnIfLimit();
+      if (!limited) toast(error.message);
       say(error.message);
     }
   };
@@ -444,6 +608,7 @@ async function talk() {
   const part = about.parts[at.part];
   let line = null; // the line being written, because the words come in pieces
   setMode("thinking");
+  showCallHud("Calling Drishya…");
   say("Calling. Allow the microphone if the browser asks.");
   const words = {
     page: about.text,
@@ -454,6 +619,8 @@ async function talk() {
     onConnect() {
       if (mine !== turn || mode === "talking") return;
       setMode("talking");
+      $("call-label").textContent = "On a call — just talk";
+      callStart = performance.now();
       say("You are on a call. Just talk, and interrupt at any time. Press T to end it.");
     },
     onWords(student, text) {
@@ -463,14 +630,22 @@ async function talk() {
     },
     onEnd(problem) {
       hangUp = null;
+      hideCallHud();
       if (mine !== turn) return;
       setMode("idle");
       const busy = problem?.name === "RateLimitError" || /limit|busy/i.test(problem?.message ?? "");
       const why = busy ? "All the lines are busy, or today's calls are used up." : "The call could not start.";
+      if (problem) {
+        toast(why);
+        warnIfLimit();
+      }
       say(problem ? `${why} Press Q to ask a question instead.` : "The call has ended. Press K to carry on reading.");
     },
   });
-  if (mine !== turn) return end(); // something else began while it was connecting
+  if (mine !== turn) {
+    hideCallHud();
+    return end();
+  }
   if (mode === "talking" || mode === "thinking") hangUp = end;
   setMode(mode);
 }
@@ -502,6 +677,21 @@ document.addEventListener("keydown", (event) => {
     action();
   }
 });
+function closePage() {
+  hush();
+  if (recorder?.state === "recording") recorder.stop();
+  hangUp?.();
+  hideQuestionHud();
+  hideCallHud();
+  document.body.classList.remove("reading-page");
+  document.body.dataset.using = "";
+  $("page").hidden = true;
+  page = null;
+  book = null;
+  setMode("idle");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 $("page-play").onclick = toggle;
 $("page-next").onclick = keys.n;
 $("page-back").onclick = keys.b;
@@ -512,6 +702,11 @@ $("page-before").onclick = keys.j;
 $("page-after").onclick = keys.l;
 $("page-smaller").onclick = keys["-"];
 $("page-larger").onclick = keys["+"];
+$("page-close").onclick = closePage;
+$("call-end").onclick = () => hangUp?.();
+$("page-hud-send").onclick = () => {
+  if (recorder?.state === "recording") recorder.stop();
+};
 resize(0);
 
 $("open-page").onsubmit = async (event) => {

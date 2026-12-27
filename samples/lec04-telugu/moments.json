@@ -1,0 +1,99 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 35.0
+    },
+    "pause_at": 3.3659999999999997,
+    "decider": "clef",
+    "probability": 0.982889110788156,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "An example of a histogram that comes from data, that GIBAL data set, uh from an experiment we did on uh in Bihar. And this is uh female height. So you can see that we've decided we have a certain number of of of bins, and the number of bins tells us, in this case, uh the density, so the fraction of observation that fits into. This bin. The height of the, the height of each bar is a fraction of observation that fit into each bin. Okay? uh, so this was generated in R. uh,",
+    "checked": [
+      {
+        "text": "ఇది బీహార్‌లోని వయోజన మహిళల ఎత్తుకు సంబంధించిన హిస్టోగ్రామ్.",
+        "probability": 0.97
+      },
+      {
+        "text": "X-అక్షం 120 నుండి 200 వరకు Height in cm అని, Y-అక్షం 0.00 నుండి 0.07 వరకు Density అని ఉంది.",
+        "probability": 0.974
+      },
+      {
+        "text": "బార్‌లు 150 మరియు 160 సెంటీమీటర్ల మధ్య గరిష్ట స్థాయికి చేరుకుని, ఆ తర్వాత తగ్గుతున్నాయి.",
+        "probability": 0.929
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Example: Women's height in Bihar",
+      "Subtitle: Adult female height in Bihar",
+      "Source: Double Fortified Salt Baseline Data",
+      "Y-axis label: Density",
+      "Y-axis range: 0.00 to 0.07",
+      "X-axis label: Height in cm",
+      "X-axis range: 120 to 200",
+      "Trend: The bars form a bell shape, peaking between 150 and 160 cm"
+    ],
+    "narration": "ఇది బీహార్‌లోని వయోజన మహిళల ఎత్తుకు సంబంధించిన హిస్టోగ్రామ్. X-అక్షం 120 నుండి 200 వరకు Height in cm అని, Y-అక్షం 0.00 నుండి 0.07 వరకు Density అని ఉంది. బార్‌లు 150 మరియు 160 సెంటీమీటర్ల మధ్య గరిష్ట స్థాయికి చేరుకుని, ఆ తర్వాత తగ్గుతున్నాయి.",
+    "readings": [],
+    "teacher": {
+      "text": "డేటా నుండి వచ్చిన హిస్టోగ్రామ్ యొక్క ఉదాహరణ, ఆ GIBAL డేటా సెట్, బీహార్‌లో మేము చేసిన ఒక ప్రయోగం నుండి వచ్చింది. ఇది స్త్రీల ఎత్తు. కాబట్టి మేము కొన్ని బిన్‌లను కలిగి ఉన్నామని మీరు చూడవచ్చు, మరియు బిన్‌ల సంఖ్య ఈ సందర్భంలో సాంద్రతను తెలియజేస్తుంది, కాబట్టి పరిశీలనలో కొంత భాగం ఈ బిన్‌కు సరిపోతుంది. ప్రతి బార్ యొక్క ఎత్తు, ప్రతి బిన్‌కు సరిపోయే పరిశీలనలో కొంత భాగం. సరేనా? ఇది Rలో రూపొందించబడింది.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ఈ హిస్టోగ్రామ్‌లో 150 నుండి 160 సెంటీమీటర్ల మధ్య డెన్సిటీ గరిష్ట స్థాయికి చేరుకున్న తర్వాత, ఎత్తు పెరుగుతున్న కొద్దీ డెన్సిటీ ఏ దిశగా మారుతుంది?",
+      "answer": "ఎత్తు పెరుగుతున్న కొద్దీ డెన్సిటీ తగ్గుతుంది.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 62.5,
+      "end": 72.0
+    },
+    "pause_at": 64.728,
+    "decider": "clef",
+    "probability": 0.9825575152637948,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "be this PDF file and then we want to plot a histogram. And if we do that, well it's not that nice. It's kind of really ugly even. By default you're not going to have the number of bins that you like, the color is ugly, etc.",
+    "checked": [
+      {
+        "text": "ఇది ఒక హిస్టోగ్రామ్.",
+        "probability": 0.963
+      },
+      {
+        "text": "X-అక్షం 0 నుండి 200 వరకు bihar_adult_females$height_cm అని, Y-అక్షం 0 నుండి 5000 వరకు Frequency అని ఉంది.",
+        "probability": 0.965
+      },
+      {
+        "text": "చాలా బార్‌లు చాలా తక్కువగా ఉన్నాయి, కానీ 150 వద్ద ఒక పెద్ద శిఖరంలా ఉంది.",
+        "probability": 0.926
+      },
+      {
+        "text": "అత్యధిక బార్ దాదాపు 5000 వరకు చేరుకుంది.",
+        "probability": 0.96
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Mmmmm..Not too pretty",
+      "Subtitle: Histogram of bihar_adult_females$height_cm",
+      "X-axis: bihar_adult_females$height_cm, range 0 to 200",
+      "Y-axis: Frequency, range 0 to 5000",
+      "Trend: Most bars are near zero, with a sharp peak around 150 reaching nearly 5000"
+    ],
+    "narration": "ఇది ఒక హిస్టోగ్రామ్. X-అక్షం 0 నుండి 200 వరకు bihar_adult_females$height_cm అని, Y-అక్షం 0 నుండి 5000 వరకు Frequency అని ఉంది. చాలా బార్‌లు చాలా తక్కువగా ఉన్నాయి, కానీ 150 వద్ద ఒక పెద్ద శిఖరంలా ఉంది. అత్యధిక బార్ దాదాపు 5000 వరకు చేరుకుంది.",
+    "readings": [],
+    "teacher": {
+      "text": "ఇది PDF ఫైల్ అయి ఉంటే, మనం హిస్టోగ్రామ్ ప్లాట్ చేయాలనుకుంటున్నాము. అలా చేస్తే, అది అంత బాగా ఉండదు. ఇది నిజంగా చాలా అసహ్యంగా కూడా ఉంటుంది. డిఫాల్ట్‌గా మీకు నచ్చిన బిన్‌ల సంఖ్య ఉండదు, రంగు అసహ్యంగా ఉంటుంది, మొదలైనవి.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ఈ హిస్టోగ్రామ్‌లో చాలా బార్‌లు చాలా తక్కువగా ఉన్నప్పటికీ, 150 వద్ద ఉన్న బార్ ఇతర బార్‌లతో పోలిస్తే ఎలా ఉంటుంది?",
+      "answer": "ఇది ఇతర బార్‌ల కంటే చాలా ఎక్కువగా ఉండి దాదాపు 5000 వరకు చేరుకుంటుంది.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

@@ -1,0 +1,95 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 35.0
+    },
+    "pause_at": 3.3659999999999997,
+    "decider": "clef",
+    "probability": 0.982889110788156,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "An example of a histogram that comes from data, that GIBAL data set, uh from an experiment we did on uh in Bihar. And this is uh female height. So you can see that we've decided we have a certain number of of of bins, and the number of bins tells us, in this case, uh the density, so the fraction of observation that fits into. This bin. The height of the, the height of each bar is a fraction of observation that fit into each bin. Okay? uh, so this was generated in R. uh,",
+    "checked": [
+      {
+        "text": "ಇದು ಬಿಹಾರದ ವಯಸ್ಕ ಮಹಿಳೆಯರ ಎತ್ತರದ histogram ಆಗಿದೆ.",
+        "probability": 0.952
+      },
+      {
+        "text": "X-ಅಕ್ಷವು 120 ರಿಂದ 200 ರವರೆಗೆ Height in cm ಅನ್ನು ಮತ್ತು Y-ಅಕ್ಷವು 0.00 ರಿಂದ 0.07 ರವರೆಗೆ Density ಅನ್ನು ತೋರಿಸುತ್ತದೆ.",
+        "probability": 0.967
+      },
+      {
+        "text": "ಬಾರ್‌ಗಳು 150 ಮತ್ತು 160 cm ನಡುವೆ ಗರಿಷ್ಠ ಮಟ್ಟವನ್ನು ತಲುಪಿ ನಂತರ ಇಳಿಯುತ್ತವೆ.",
+        "probability": 0.855
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Example: Women's height in Bihar",
+      "Subtitle: Adult female height in Bihar",
+      "Source: Double Fortified Salt Baseline Data",
+      "Y-axis label: Density",
+      "Y-axis range: 0.00 to 0.07",
+      "X-axis label: Height in cm",
+      "X-axis range: 120 to 200",
+      "Trend: The bars form a bell shape, peaking between 150 and 160 cm"
+    ],
+    "narration": "ಇದು ಬಿಹಾರದ ವಯಸ್ಕ ಮಹಿಳೆಯರ ಎತ್ತರದ histogram ಆಗಿದೆ. X-ಅಕ್ಷವು 120 ರಿಂದ 200 ರವರೆಗೆ Height in cm ಅನ್ನು ಮತ್ತು Y-ಅಕ್ಷವು 0.00 ರಿಂದ 0.07 ರವರೆಗೆ Density ಅನ್ನು ತೋರಿಸುತ್ತದೆ. ಬಾರ್‌ಗಳು 150 ಮತ್ತು 160 cm ನಡುವೆ ಗರಿಷ್ಠ ಮಟ್ಟವನ್ನು ತಲುಪಿ ನಂತರ ಇಳಿಯುತ್ತವೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ಒಂದು ದತ್ತಾಂಶದಿಂದ ಬಂದ ಹಿಸ್ಟೋಗ್ರಾಮ್‌ನ ಉದಾಹರಣೆ, ಆ GIBAL ದತ್ತಾಂಶ ಸಮೂಹ, ಬಿಹಾರದಲ್ಲಿ ನಾವು ಮಾಡಿದ ಪ್ರಯೋಗದಿಂದ. ಮತ್ತು ಇದು ಮಹಿಳೆಯರ ಎತ್ತರ. ಆದ್ದರಿಂದ ನಾವು ನಿರ್ದಿಷ್ಟ ಸಂಖ್ಯೆಯ ಬಿನ್‌ಗಳನ್ನು ಹೊಂದಿದ್ದೇವೆ ಎಂದು ನೀವು ನೋಡಬಹುದು, ಮತ್ತು ಬಿನ್‌ಗಳ ಸಂಖ್ಯೆ ನಮಗೆ ಹೇಳುತ್ತದೆ, ಈ ಸಂದರ್ಭದಲ್ಲಿ, ಸಾಂದ್ರತೆ, ಆದ್ದರಿಂದ ವೀಕ್ಷಣೆಯ ಭಾಗವು ಹೊಂದಿಕೊಳ್ಳುತ್ತದೆ. ಈ ಬಿನ್. ಪ್ರತಿ ಬಾರ್‌ನ ಎತ್ತರವು ಪ್ರತಿ ಬಿನ್‌ಗೆ ಹೊಂದಿಕೊಳ್ಳುವ ವೀಕ್ಷಣೆಯ ಭಾಗವಾಗಿದೆ. ಸರಿ? ಇದು R ನಲ್ಲಿ ಉತ್ಪತ್ತಿಯಾಯಿತು.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "150 ಮತ್ತು 160 ಸೆಂ.ಮೀ. ನಡುವೆ ಗರಿಷ್ಠ ಮಟ್ಟವನ್ನು ತಲುಪಿದ ನಂತರ, ಎತ್ತರ ಹೆಚ್ಚಾದಂತೆ ಸಾಂದ್ರತೆ ಹೇಗೆ ಬದಲಾಗುತ್ತದೆ?",
+      "answer": "ಎತ್ತರ ಹೆಚ್ಚಾದಂತೆ ಸಾಂದ್ರತೆ ಕಡಿಮೆಯಾಗುತ್ತದೆ.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 62.5,
+      "end": 72.0
+    },
+    "pause_at": 64.728,
+    "decider": "clef",
+    "probability": 0.9825575152637948,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "be this PDF file and then we want to plot a histogram. And if we do that, well it's not that nice. It's kind of really ugly even. By default you're not going to have the number of bins that you like, the color is ugly, etc.",
+    "checked": [
+      {
+        "text": "ಇದು ಒಂದು histogram.",
+        "probability": 0.964
+      },
+      {
+        "text": "X-ಅಕ್ಷವು 0 ರಿಂದ 200 ರವರೆಗೆ bihar_adult_females$height_cm ಅನ್ನು ಮತ್ತು Y-ಅಕ್ಷವು 0 ರಿಂದ 5000 ರವರೆಗೆ Frequency ಅನ್ನು ತೋರಿಸುತ್ತದೆ.",
+        "probability": 0.964
+      },
+      {
+        "text": "ಹೆಚ್ಚಿನ ಬಾರ್‌ಗಳು ತುಂಬಾ ಕಡಿಮೆ ಇವೆ, ಆದರೆ 150 ರ ಹತ್ತಿರ ಒಂದು ತೀಕ್ಷ್ಣವಾದ ಶಿಖರವಿದೆ.",
+        "probability": 0.925
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Mmmmm..Not too pretty",
+      "Subtitle: Histogram of bihar_adult_females$height_cm",
+      "X-axis: bihar_adult_females$height_cm, range 0 to 200",
+      "Y-axis: Frequency, range 0 to 5000",
+      "Trend: Most bars are near zero, with a sharp peak around 150"
+    ],
+    "narration": "ಇದು ಒಂದು histogram. X-ಅಕ್ಷವು 0 ರಿಂದ 200 ರವರೆಗೆ bihar_adult_females$height_cm ಅನ್ನು ಮತ್ತು Y-ಅಕ್ಷವು 0 ರಿಂದ 5000 ರವರೆಗೆ Frequency ಅನ್ನು ತೋರಿಸುತ್ತದೆ. ಹೆಚ್ಚಿನ ಬಾರ್‌ಗಳು ತುಂಬಾ ಕಡಿಮೆ ಇವೆ, ಆದರೆ 150 ರ ಹತ್ತಿರ ಒಂದು ತೀಕ್ಷ್ಣವಾದ ಶಿಖರವಿದೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ಇದು PDF ಫೈಲ್ ಆಗಿರಲಿ ಮತ್ತು ನಂತರ ನಾವು ಹಿಸ್ಟೋಗ್ರಾಮ್ ಅನ್ನು ಪ್ಲಾಟ್ ಮಾಡಲು ಬಯಸುತ್ತೇವೆ. ಹಾಗೆ ಮಾಡಿದರೆ, ಅದು ಅಷ್ಟೊಂದು ಚೆನ್ನಾಗಿರುವುದಿಲ್ಲ. ಅದು ನಿಜಕ್ಕೂ ಕೆಟ್ಟದಾಗಿ ಕಾಣುತ್ತದೆ. ಪೂರ್ವನಿಯೋಜಿತವಾಗಿ ನಿಮಗೆ ಬೇಕಾದ ಬಿನ್‌ಗಳ ಸಂಖ್ಯೆ ಇರುವುದಿಲ್ಲ, ಬಣ್ಣವು ಕೆಟ್ಟದಾಗಿರುತ್ತದೆ, ಇತ್ಯಾದಿ.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಈ histogram ನಲ್ಲಿ bihar_adult_females$height_cm ನ ಹೆಚ್ಚಿನ ವ್ಯಾಪ್ತಿಯಲ್ಲಿ ಬಾರ್‌ಗಳು ತುಂಬಾ ಕಡಿಮೆ ಎತ್ತರದಲ್ಲಿದ್ದು, 150 ರ ಹತ್ತಿರ ಮಾತ್ರ ತೀಕ್ಷ್ಣವಾದ ಶಿಖರ ಇರುವುದರಿಂದ ಅಲ್ಲಿ Frequency ಹೇಗೆ ಇದೆ?",
+      "answer": "150 ರ ಹತ್ತಿರ Frequency ಒಂದು ತೀಕ್ಷ್ಣವಾದ ಶಿಖರವಿದೆ.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

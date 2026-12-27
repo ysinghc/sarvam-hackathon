@@ -1,0 +1,201 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 12.0
+    },
+    "pause_at": 5.49,
+    "decider": "clef",
+    "probability": 0.9722043774187549,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "So, uh whatever, uh whatever point is the point at which the integral below is equal to 1/2 and above is equal to 1/2 is the median of the distribution.",
+    "checked": [
+      {
+        "text": "তিনটি PDF গ্রাফ দেখানো হয়েছে।",
+        "probability": 0.932
+      },
+      {
+        "text": "প্রতিটি গ্রাফে একটি উলম্ব y-অক্ষ এবং একটি আনুভূমিক x-অক্ষ আছে।",
+        "probability": 0.943
+      },
+      {
+        "text": "Top panel-এ কালো রেখাটি y-অক্ষ থেকে শুরু হয়ে নিচের দিকে নেমে x-অক্ষের কাছাকাছি পৌঁছায়।",
+        "probability": 0.942
+      },
+      {
+        "text": "Bottom left panel-এ রেখাটি মূলবিন্দু থেকে উঠে একটি চূড়ায় পৌঁছায় এবং তারপর ধীরে ধীরে নেমে যায়।",
+        "probability": 0.93
+      },
+      {
+        "text": "Bottom right panel-এ রেখাটি একটি চূড়ায় উঠে আবার নিচে নেমে আসে।",
+        "probability": 0.928
+      },
+      {
+        "text": "Top panel-এর রেখাটি ক্রমাগত হ্রাস পায়, কিন্তু বাকি দুটির রেখা প্রথমে বৃদ্ধি পায় এবং তারপর হ্রাস পায়।",
+        "probability": 0.933
+      }
+    ],
+    "kind": "Probability Density Function (PDF) graphs",
+    "facts": [
+      "Title: Probability---moments of a distribution",
+      "Text: The median is the point above and below which the integral of the PDF is equal to 1/2.",
+      "Three panels each with a vertical y-axis and a horizontal x-axis.",
+      "Top panel: a black curve falls from the y-axis and asymptotically approaches the x-axis.",
+      "Bottom left panel: a black curve rises from the origin to a peak, then falls gradually.",
+      "Bottom right panel: a black curve rises to a peak and then falls.",
+      "Red lines point to the median on each curve."
+    ],
+    "narration": "তিনটি PDF গ্রাফ দেখানো হয়েছে। প্রতিটি গ্রাফে একটি উলম্ব y-অক্ষ এবং একটি আনুভূমিক x-অক্ষ আছে। Top panel-এ কালো রেখাটি y-অক্ষ থেকে শুরু হয়ে নিচের দিকে নেমে x-অক্ষের কাছাকাছি পৌঁছায়। Bottom left panel-এ রেখাটি মূলবিন্দু থেকে উঠে একটি চূড়ায় পৌঁছায় এবং তারপর ধীরে ধীরে নেমে যায়। Bottom right panel-এ রেখাটি একটি চূড়ায় উঠে আবার নিচে নেমে আসে। Top panel-এর রেখাটি ক্রমাগত হ্রাস পায়, কিন্তু বাকি দুটির রেখা প্রথমে বৃদ্ধি পায় এবং তারপর হ্রাস পায়।",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "black curve",
+            "values": {},
+            "trend": "falls from the y-axis and asymptotically approaches the x-axis"
+          },
+          {
+            "style": "red straight line",
+            "values": {},
+            "trend": "falls from left to right, crossing the x-axis"
+          },
+          {
+            "style": "red arrow",
+            "values": {},
+            "trend": "points from the left towards the black curve"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "black line",
+            "values": {},
+            "trend": "rises from the origin to a peak, then falls gradually"
+          }
+        ]
+      },
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "hand-drawn black line",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "সুতরাং, যে বিন্দুতে নিচের ইন্টিগ্রালটি 1/2 এর সমান এবং উপরেরটি 1/2 এর সমান, সেটি হলো ডিস্ট্রিবিউশনের মধ্যমা।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "বন্ধু, শীর্ষ প্যানেলের রেখার প্রবণতা নিচের দুটি প্যানেলের রেখার তুলনায় কেমন?",
+      "answer": "শীর্ষ প্যানেলের রেখা ক্রমাগত হ্রাস পায়, কিন্তু বাকি দুটিতে প্রথমে বৃদ্ধি তারপর হ্রাস দেখা যায়।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 12.0,
+      "end": 39.5
+    },
+    "pause_at": 13.546000000000001,
+    "decider": "clef",
+    "probability": 0.9685006196975565,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "1/2 and above is equal to 1/2 is the median of the distribution. And then the mean, also known as the expectation or expected value, the distribution, is defined in this way. I'll give you a sort of a geometric interpretation of it in just a second. But, um, basically the way we define the mean of the distribution or the expectation is just the integral over the support of the distribution of uh X times the PDF of X. Okay.",
+    "checked": [
+      {
+        "text": "তিনটি PDF গ্রাফ দেখানো হয়েছে।",
+        "probability": 0.918
+      },
+      {
+        "text": "প্রতিটি গ্রাফে একটি উলম্ব y-অক্ষ এবং একটি আনুভূমিক x-অক্ষ আছে।",
+        "probability": 0.938
+      },
+      {
+        "text": "Top panel-এ কালো রেখাটি y-অক্ষ থেকে শুরু হয়ে নিচের দিকে নেমে x-অক্ষের কাছাকাছি পৌঁছায় এবং একটি লাল তীর চিহ্ন দিয়ে এর mean চিহ্নিত করা হয়েছে।",
+        "probability": 0.912
+      },
+      {
+        "text": "Bottom left panel-এ রেখাটি মূলবিন্দু থেকে উঠে একটি চূড়ায় পৌঁছায় এবং তারপর ধীরে ধীরে নেমে যায়, যেখানে চূড়ায় একটি লাল তীর চিহ্ন দিয়ে mean চিহ্নিত করা হয়েছে।",
+        "probability": 0.687
+      },
+      {
+        "text": "Bottom right panel-এ রেখাটি একটি চূড়ায় উঠে আবার নিচে নেমে আসে এবং এর চূড়ায় একটি লাল তীর চিহ্ন দিয়ে mean চিহ্নিত করা হয়েছে।",
+        "probability": 0.806
+      },
+      {
+        "text": "Top panel-এর রেখাটি ক্রমাগত হ্রাস পায়, কিন্তু বাকি দুটির রেখা প্রথমে বৃদ্ধি পায় এবং তারপর হ্রাস পায়।",
+        "probability": 0.931
+      }
+    ],
+    "kind": "PDF graphs",
+    "facts": [
+      "Title: Probability---moments of a distribution",
+      "Text: The mean, or expectation, or expected value, is defined as E(X) = ∫x f_X(x) dx",
+      "Three PDF graphs with vertical y-axis and horizontal x-axis",
+      "Top panel: Black curve falls from y-axis to x-axis; red arrow points to a point on the curve labeled 'mean'",
+      "Bottom left panel: Black curve rises to a peak and then falls; red arrow points to the peak labeled 'mean'",
+      "Bottom right panel: Black curve rises to a peak and then falls; red arrow points to the peak labeled 'mean'"
+    ],
+    "narration": "তিনটি PDF গ্রাফ দেখানো হয়েছে। প্রতিটি গ্রাফে একটি উলম্ব y-অক্ষ এবং একটি আনুভূমিক x-অক্ষ আছে। Top panel-এ কালো রেখাটি y-অক্ষ থেকে শুরু হয়ে নিচের দিকে নেমে x-অক্ষের কাছাকাছি পৌঁছায় এবং একটি লাল তীর চিহ্ন দিয়ে এর mean চিহ্নিত করা হয়েছে। Bottom left panel-এ রেখাটি মূলবিন্দু থেকে উঠে একটি চূড়ায় পৌঁছায় এবং তারপর ধীরে ধীরে নেমে যায়, যেখানে চূড়ায় একটি লাল তীর চিহ্ন দিয়ে mean চিহ্নিত করা হয়েছে। Bottom right panel-এ রেখাটি একটি চূড়ায় উঠে আবার নিচে নেমে আসে এবং এর চূড়ায় একটি লাল তীর চিহ্ন দিয়ে mean চিহ্নিত করা হয়েছে। Top panel-এর রেখাটি ক্রমাগত হ্রাস পায়, কিন্তু বাকি দুটির রেখা প্রথমে বৃদ্ধি পায় এবং তারপর হ্রাস পায়।",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "black curved line",
+            "values": {},
+            "trend": "falls"
+          },
+          {
+            "style": "upper red straight line",
+            "values": {},
+            "trend": "falls"
+          },
+          {
+            "style": "lower red straight line",
+            "values": {},
+            "trend": "falls"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "black curve",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "hand-drawn black line",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "1/2 এবং তার উপরে, 1/2 এর সমান, যা বিন্যাসের মধ্যমা। এবং তারপর গড়, যাকে প্রত্যাশা বা প্রত্যাশিত মানও বলা হয়, বিন্যাসটিকে এভাবে সংজ্ঞায়িত করা হয়। আমি তোমাকে এর একটি জ্যামিতিক ব্যাখ্যা দিচ্ছি, একটু পরেই। কিন্তু, মূলত আমরা যেভাবে বিন্যাসের গড় বা প্রত্যাশা সংজ্ঞায়িত করি, তা হলো X এর পিডিএফ-এর সাথে X এর বিন্যাসের সাপোর্টের উপর একটি ইন্টিগ্রাল। ঠিক আছে।",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "উপরের প্যানেলের রেখাটি কীভাবে বাকি দুটি প্যানেলের রেখার চেয়ে ভিন্ন আচরণ করে?",
+      "answer": "উপরের প্যানেলের রেখাটি ক্রমাগত হ্রাস পায়, কিন্তু বাকি দুটির রেখা প্রথমে বৃদ্ধি পায় এবং তারপর হ্রাস পায়।",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

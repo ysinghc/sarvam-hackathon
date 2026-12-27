@@ -1,0 +1,54 @@
+[
+  {
+    "shot": {
+      "start": 1.5,
+      "end": 72.0
+    },
+    "pause_at": 7.119,
+    "decider": "clef",
+    "probability": 0.9828232909876817,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "is zoom in. So we could zoom in geographically, but I'm now going to represent different visualization of the data where I'm zooming in in the 2 dimensional plane of data where I'm looking at the the green north of the Huai River boundary. So negative means it's in the south, and then positive is in the north. And we are going closer and closer and closer to the river. And we are drawing just simple, each of these bubble is simple and it's it's a simple average of the data around different points of the degree with the the size of the circle in proportion to the population in those in each of these locations. So again, there is a lot in that in a graph. uh, there's a lot of data represented very nicely in that graph. We have the river, which is the vertical line. We have the the average concentration at each point, which is each of the bubbles. And then they also draw a nice line on each side. You can see that they're not trying to impose any particular",
+    "checked": [
+      {
+        "text": "આ એક સ્કેટર પ્લોટ છે.",
+        "probability": 0.834
+      },
+      {
+        "text": "X-axis Huai River Boundary ની ઉત્તર દિશામાં ડિગ્રી દર્શાવે છે જે -20 થી 20 સુધી છે, અને Y-axis PM10 (µg/m³) દર્શાવે છે જે 40 થી 160 સુધી છે.",
+        "probability": 0.954
+      },
+      {
+        "text": "દક્ષિણ માટેની Local Linear Regression લાઇન 0 ની નજીક જતાં ઉપર જાય છે.",
+        "probability": 0.946
+      },
+      {
+        "text": "ઉત્તર માટેની Local Linear Regression લાઇન 0 પરથી વધુ ઊંચી શરૂ થાય છે અને પછી ધીમે ધીમે નીચે જાય છે.",
+        "probability": 0.947
+      }
+    ],
+    "kind": "scatter plot with regression lines",
+    "facts": [
+      "Title: Figure 2 Particulate Matter Levels (PM10) South and North of the Huai River Boundary",
+      "Y-axis: PM10 (µg/m³), with printed values from 40 to 160",
+      "X-axis: Degrees North of the Huai River Boundary, with printed values from -20 to 20",
+      "Legend: Blue circles represent PM10 in South, green circles represent PM10 in North, and a grey line represents Local Linear Regression",
+      "A vertical line is positioned at 0 on the x-axis",
+      "The Local Linear Regression line for the south rises as it approaches 0",
+      "The Local Linear Regression line for the north starts higher at 0 and generally falls as it moves toward 20",
+      "An annotation box states: The estimated change in PM10 (and height of the brace) just north of the Huai River is 41.6 µg/m³ and is statistically significant (95% CI: 11.6, 71.6)"
+    ],
+    "narration": "આ એક સ્કેટર પ્લોટ છે. X-axis Huai River Boundary ની ઉત્તર દિશામાં ડિગ્રી દર્શાવે છે જે -20 થી 20 સુધી છે, અને Y-axis PM10 (µg/m³) દર્શાવે છે જે 40 થી 160 સુધી છે. દક્ષિણ માટેની Local Linear Regression લાઇન 0 ની નજીક જતાં ઉપર જાય છે. ઉત્તર માટેની Local Linear Regression લાઇન 0 પરથી વધુ ઊંચી શરૂ થાય છે અને પછી ધીમે ધીમે નીચે જાય છે.",
+    "readings": [],
+    "teacher": {
+      "text": "ઝૂમ ઇન છે. જેથી આપણે ભૌગોલિક રીતે ઝૂમ ઇન કરી શકીએ, પરંતુ હવે હું ડેટાના જુદા જુદા વિઝ્યુલાઇઝેશન રજૂ કરવા જઈ રહી છું જ્યાં હું ડેટાના 2 પરિમાણીય સમતલમાં ઝૂમ ઇન કરી રહી છું જ્યાં હું હુઆઇ નદીની સરહદની ઉત્તરે લીલો રંગ જોઈ રહી છું. તેથી નેગેટિવ એટલે તે દક્ષિણમાં છે, અને પછી પોઝિટિવ એટલે તે ઉત્તરમાં છે. અને આપણે નદીની નજીક અને નજીક અને નજીક જઈ રહ્યા છીએ. અને આપણે ફક્ત સરળ દોરી રહ્યા છીએ, આ દરેક બબલ સરળ છે અને તે દરેક સ્થાનોમાં વસ્તીના પ્રમાણમાં વર્તુળના કદ સાથે ડિગ્રીના જુદા જુદા બિંદુઓની આસપાસના ડેટાની સરળ સરેરાશ છે. તેથી ફરીથી, ગ્રાફમાં ઘણું બધું છે. અહ, તે ગ્રાફમાં ખૂબ જ સરસ રીતે રજૂ કરાયેલ ડેટા છે. આપણી પાસે નદી છે, જે ઊભી રેખા છે. આપણી પાસે દરેક બિંદુ પર સરેરાશ સાંદ્રતા છે, જે દરેક બબલ છે.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "દક્ષિણ અને ઉત્તર બંને માટેની Local Linear Regression લાઇનો 0 ની આસપાસ હોય ત્યારે તેમના વલણમાં શું તફાવત છે?",
+      "answer": "દક્ષિણની લાઇન 0 ની નજીક જતાં ઉપર જાય છે જ્યારે ઉત્તરની લાઇન 0 થી વધુ ઊંચી શરૂ થઈને ધીમે ધીમે નીચે જાય છે.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

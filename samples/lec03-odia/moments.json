@@ -1,0 +1,51 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 34.5
+    },
+    "pause_at": 2.903,
+    "decider": "clef",
+    "probability": 0.9772842436755209,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "The probabilities with which a continuous random variable is in various regions, okay? And that function is called a density. um, so all of you have seen lots of examples of densities. The there over on the left is a normal density. This is a triangular density. These are examples of log beta densities. So, you've all seen examples of them, and we will sort of see many. Additional examples and sort of learn how to manipulate them in various ways. um,",
+    "checked": [
+      {
+        "text": "ଏହା ଏକ ସ୍ଲାଇଡ୍ ଯେଉଁଥିରେ ଲେଖା ଏବଂ ଗ୍ରାଫ୍ ଅଛି।",
+        "probability": 0.961
+      },
+      {
+        "text": "ବାମ ପଟର ଗ୍ରାଫ୍‌ର x-axis -4 ରୁ 4 ଏବଂ density axis 0.0 ରୁ 0.4 ପର୍ଯ୍ୟନ୍ତ ଅଛି, ଯାହା x=0 ଠାରେ ସର୍ବୋଚ୍ଚ ଏକ ବକ୍ରରେଖା ଦେଖାଉଛି।",
+        "probability": 0.948
+      },
+      {
+        "text": "ମଝିରେ ଥିବା ଗ୍ରାଫ୍‌ର x-axis 0 ରୁ 3 ଏବଂ p-axis 0 ରୁ 1 ପର୍ଯ୍ୟନ୍ତ ଅଛି, ଯାହା x=1 ଠାରେ ଏକ ତ୍ରିଭୁଜ ଆକୃତି ଗଠନ କରୁଛି।",
+        "probability": 0.936
+      },
+      {
+        "text": "ଡାହାଣ ପଟେ ଚାରୋଟି ଛୋଟ ଗ୍ରାଫ୍ ଅଛି, ଯେଉଁଥିରୁ ଦୁଇଟି ଘଣ୍ଟି ଆକୃତିର, ଗୋଟିଏ ତଳକୁ ଓହ୍ଲାଇଲା ଏବଂ ଗୋଟିଏ ଉପରକୁ ଉଠୁଥିବା ବକ୍ରରେଖା ଦେଖାଉଛି।",
+        "probability": 0.809
+      }
+    ],
+    "kind": "slide",
+    "facts": [
+      "Title: Probability---random variables",
+      "Text: For continuous random variables, we rarely start with a verbal description that we use to calculate probabilities. Instead, we are typically given a function, called a density, that describes the probability that the random variable is in various regions. You've seen these.",
+      "Left graph: Standard Normal density function, x-axis from -4 to 4, y-axis labeled 'density' from 0.0 to 0.4, bell-shaped curve peaking at x=0",
+      "Middle graph: x-axis from 0 to 3, y-axis labeled 'p' from 0 to 1, triangular shape peaking at x=1",
+      "Right graphs: Log Beta Probability Density Functions, containing four small plots: two bell-shaped, one decreasing, and one increasing"
+    ],
+    "narration": "ଏହା ଏକ ସ୍ଲାଇଡ୍ ଯେଉଁଥିରେ ଲେଖା ଏବଂ ଗ୍ରାଫ୍ ଅଛି। ବାମ ପଟର ଗ୍ରାଫ୍‌ର x-axis -4 ରୁ 4 ଏବଂ density axis 0.0 ରୁ 0.4 ପର୍ଯ୍ୟନ୍ତ ଅଛି, ଯାହା x=0 ଠାରେ ସର୍ବୋଚ୍ଚ ଏକ ବକ୍ରରେଖା ଦେଖାଉଛି। ମଝିରେ ଥିବା ଗ୍ରାଫ୍‌ର x-axis 0 ରୁ 3 ଏବଂ p-axis 0 ରୁ 1 ପର୍ଯ୍ୟନ୍ତ ଅଛି, ଯାହା x=1 ଠାରେ ଏକ ତ୍ରିଭୁଜ ଆକୃତି ଗଠନ କରୁଛି। ଡାହାଣ ପଟେ ଚାରୋଟି ଛୋଟ ଗ୍ରାଫ୍ ଅଛି, ଯେଉଁଥିରୁ ଦୁଇଟି ଘଣ୍ଟି ଆକୃତିର, ଗୋଟିଏ ତଳକୁ ଓହ୍ଲାଇଲା ଏବଂ ଗୋଟିଏ ଉପରକୁ ଉଠୁଥିବା ବକ୍ରରେଖା ଦେଖାଉଛି।",
+    "readings": [],
+    "teacher": {
+      "text": "ଏକ କ୍ରମାଗତ ରାଣ୍ଡମ୍ ଭେରିଏବଲ୍ ବିଭିନ୍ନ ଅଞ୍ଚଳରେ ଥିବାର ସମ୍ଭାବନା, ଠିକ୍ ଅଛି? ଏବଂ ସେହି ଫଙ୍କସନ୍‌କୁ ଡେନ୍ସିଟି କୁହାଯାଏ। ଉମ୍, ତେଣୁ ଆପଣମାନେ ସମସ୍ତେ ଡେନ୍ସିଟିର ଅନେକ ଉଦାହରଣ ଦେଖିଥିବେ। ବାମ ପାର୍ଶ୍ୱରେ ଥିବା ସେଠାରେ ଏକ ସାଧାରଣ ଡେନ୍ସିଟି ଅଛି। ଏହା ଏକ ତ୍ରିକୋଣୀୟ ଡେନ୍ସିଟି। ଏଗୁଡ଼ିକ ଲଗ୍ ବିଟା ଡେନ୍ସିଟିର ଉଦାହରଣ। ତେଣୁ, ଆପଣମାନେ ସମସ୍ତେ ଏଗୁଡ଼ିକର ଉଦାହରଣ ଦେଖିଛନ୍ତି, ଏବଂ ଆମେ ଅନେକ ଦେଖିବା। ଅତିରିକ୍ତ ଉଦାହରଣ ଏବଂ ବିଭିନ୍ନ ଉପାୟରେ ସେଗୁଡ଼ିକୁ କିପରି ପରିଚାଳନା କରିବାକୁ ହେବ ତାହା ଶିଖିବା। ଉମ୍,",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ଏବେ କୁହ, ବାମ ପଟର ବକ୍ରରେଖା ଏବଂ ମଝି ପଟର ତ୍ରିଭୁଜ ଆକୃତି ମଧ୍ୟରୁ କେଉଁଟିର ସର୍ବୋଚ୍ଚ ବିନ୍ଦୁ ଶୂନ୍ୟରେ ରହିଛି?",
+      "answer": "ବାମ ପଟର ବକ୍ରରେଖାର ସର୍ବୋଚ୍ଚ ବିନ୍ଦୁ ଶୂନ୍ୟରେ ରହିଛି।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

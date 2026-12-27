@@ -1,7 +1,1147 @@
 {
   "title": "What makes a good chart",
-  "credit": "Lecture clip: MIT OpenCourseWare 14.310x, Data Analysis for Social Scientists, Lecture 23 (CC BY-NC-SA 4.0). The descriptions are written and spoken by AI. So are the practice questions and translations. In the dubbed version, the teacher's speech is an AI translation in a stock voice.",
+  "credit": "Lecture clip: MIT OpenCourseWare 14.310x, Data Analysis for Social Scientists (CC BY-NC-SA 4.0). The descriptions are written and spoken by AI. So are the practice questions and translations. In the dubbed version, the teacher's speech is an AI translation in a stock voice.",
   "lectures": [
+    {
+      "id": "lec01-hindi",
+      "language": "hi-IN",
+      "video": "lecture-01.mp4",
+      "title": "Introduction to 14.310x Data Analysis for Social Scientists"
+    },
+    {
+      "id": "lec01-bengali",
+      "language": "bn-IN",
+      "video": "lecture-01.mp4",
+      "title": "Introduction to 14.310x Data Analysis for Social Scientists"
+    },
+    {
+      "id": "lec01-gujarati",
+      "language": "gu-IN",
+      "video": "lecture-01.mp4",
+      "title": "Introduction to 14.310x Data Analysis for Social Scientists"
+    },
+    {
+      "id": "lec01-kannada",
+      "language": "kn-IN",
+      "video": "lecture-01.mp4",
+      "title": "Introduction to 14.310x Data Analysis for Social Scientists"
+    },
+    {
+      "id": "lec01-malayalam",
+      "language": "ml-IN",
+      "video": "lecture-01.mp4",
+      "title": "Introduction to 14.310x Data Analysis for Social Scientists"
+    },
+    {
+      "id": "lec01-marathi",
+      "language": "mr-IN",
+      "video": "lecture-01.mp4",
+      "title": "Introduction to 14.310x Data Analysis for Social Scientists"
+    },
+    {
+      "id": "lec01-odia",
+      "language": "od-IN",
+      "video": "lecture-01.mp4",
+      "title": "Introduction to 14.310x Data Analysis for Social Scientists"
+    },
+    {
+      "id": "lec01-punjabi",
+      "language": "pa-IN",
+      "video": "lecture-01.mp4",
+      "title": "Introduction to 14.310x Data Analysis for Social Scientists"
+    },
+    {
+      "id": "lec01-tamil",
+      "language": "ta-IN",
+      "video": "lecture-01.mp4",
+      "title": "Introduction to 14.310x Data Analysis for Social Scientists"
+    },
+    {
+      "id": "lec01-telugu",
+      "language": "te-IN",
+      "video": "lecture-01.mp4",
+      "title": "Introduction to 14.310x Data Analysis for Social Scientists"
+    },
+    {
+      "id": "lec02-hindi",
+      "language": "hi-IN",
+      "video": "lecture-02.mp4",
+      "title": "Fundamentals of Probability"
+    },
+    {
+      "id": "lec02-bengali",
+      "language": "bn-IN",
+      "video": "lecture-02.mp4",
+      "title": "Fundamentals of Probability"
+    },
+    {
+      "id": "lec02-gujarati",
+      "language": "gu-IN",
+      "video": "lecture-02.mp4",
+      "title": "Fundamentals of Probability"
+    },
+    {
+      "id": "lec02-kannada",
+      "language": "kn-IN",
+      "video": "lecture-02.mp4",
+      "title": "Fundamentals of Probability"
+    },
+    {
+      "id": "lec02-malayalam",
+      "language": "ml-IN",
+      "video": "lecture-02.mp4",
+      "title": "Fundamentals of Probability"
+    },
+    {
+      "id": "lec02-marathi",
+      "language": "mr-IN",
+      "video": "lecture-02.mp4",
+      "title": "Fundamentals of Probability"
+    },
+    {
+      "id": "lec02-odia",
+      "language": "od-IN",
+      "video": "lecture-02.mp4",
+      "title": "Fundamentals of Probability"
+    },
+    {
+      "id": "lec02-punjabi",
+      "language": "pa-IN",
+      "video": "lecture-02.mp4",
+      "title": "Fundamentals of Probability"
+    },
+    {
+      "id": "lec02-tamil",
+      "language": "ta-IN",
+      "video": "lecture-02.mp4",
+      "title": "Fundamentals of Probability"
+    },
+    {
+      "id": "lec02-telugu",
+      "language": "te-IN",
+      "video": "lecture-02.mp4",
+      "title": "Fundamentals of Probability"
+    },
+    {
+      "id": "lec03-hindi",
+      "language": "hi-IN",
+      "video": "lecture-03.mp4",
+      "title": "Random Variables, Distributions, and Joint Distributions"
+    },
+    {
+      "id": "lec03-bengali",
+      "language": "bn-IN",
+      "video": "lecture-03.mp4",
+      "title": "Random Variables, Distributions, and Joint Distributions"
+    },
+    {
+      "id": "lec03-gujarati",
+      "language": "gu-IN",
+      "video": "lecture-03.mp4",
+      "title": "Random Variables, Distributions, and Joint Distributions"
+    },
+    {
+      "id": "lec03-kannada",
+      "language": "kn-IN",
+      "video": "lecture-03.mp4",
+      "title": "Random Variables, Distributions, and Joint Distributions"
+    },
+    {
+      "id": "lec03-malayalam",
+      "language": "ml-IN",
+      "video": "lecture-03.mp4",
+      "title": "Random Variables, Distributions, and Joint Distributions"
+    },
+    {
+      "id": "lec03-marathi",
+      "language": "mr-IN",
+      "video": "lecture-03.mp4",
+      "title": "Random Variables, Distributions, and Joint Distributions"
+    },
+    {
+      "id": "lec03-odia",
+      "language": "od-IN",
+      "video": "lecture-03.mp4",
+      "title": "Random Variables, Distributions, and Joint Distributions"
+    },
+    {
+      "id": "lec03-punjabi",
+      "language": "pa-IN",
+      "video": "lecture-03.mp4",
+      "title": "Random Variables, Distributions, and Joint Distributions"
+    },
+    {
+      "id": "lec03-tamil",
+      "language": "ta-IN",
+      "video": "lecture-03.mp4",
+      "title": "Random Variables, Distributions, and Joint Distributions"
+    },
+    {
+      "id": "lec03-telugu",
+      "language": "te-IN",
+      "video": "lecture-03.mp4",
+      "title": "Random Variables, Distributions, and Joint Distributions"
+    },
+    {
+      "id": "lec04-hindi",
+      "language": "hi-IN",
+      "video": "lecture-04.mp4",
+      "title": "Gathering and Collecting Data"
+    },
+    {
+      "id": "lec04-bengali",
+      "language": "bn-IN",
+      "video": "lecture-04.mp4",
+      "title": "Gathering and Collecting Data"
+    },
+    {
+      "id": "lec04-gujarati",
+      "language": "gu-IN",
+      "video": "lecture-04.mp4",
+      "title": "Gathering and Collecting Data"
+    },
+    {
+      "id": "lec04-kannada",
+      "language": "kn-IN",
+      "video": "lecture-04.mp4",
+      "title": "Gathering and Collecting Data"
+    },
+    {
+      "id": "lec04-malayalam",
+      "language": "ml-IN",
+      "video": "lecture-04.mp4",
+      "title": "Gathering and Collecting Data"
+    },
+    {
+      "id": "lec04-marathi",
+      "language": "mr-IN",
+      "video": "lecture-04.mp4",
+      "title": "Gathering and Collecting Data"
+    },
+    {
+      "id": "lec04-odia",
+      "language": "od-IN",
+      "video": "lecture-04.mp4",
+      "title": "Gathering and Collecting Data"
+    },
+    {
+      "id": "lec04-punjabi",
+      "language": "pa-IN",
+      "video": "lecture-04.mp4",
+      "title": "Gathering and Collecting Data"
+    },
+    {
+      "id": "lec04-tamil",
+      "language": "ta-IN",
+      "video": "lecture-04.mp4",
+      "title": "Gathering and Collecting Data"
+    },
+    {
+      "id": "lec04-telugu",
+      "language": "te-IN",
+      "video": "lecture-04.mp4",
+      "title": "Gathering and Collecting Data"
+    },
+    {
+      "id": "lec05-hindi",
+      "language": "hi-IN",
+      "video": "lecture-05.mp4",
+      "title": "Summarizing and Describing Data"
+    },
+    {
+      "id": "lec05-bengali",
+      "language": "bn-IN",
+      "video": "lecture-05.mp4",
+      "title": "Summarizing and Describing Data"
+    },
+    {
+      "id": "lec05-gujarati",
+      "language": "gu-IN",
+      "video": "lecture-05.mp4",
+      "title": "Summarizing and Describing Data"
+    },
+    {
+      "id": "lec05-kannada",
+      "language": "kn-IN",
+      "video": "lecture-05.mp4",
+      "title": "Summarizing and Describing Data"
+    },
+    {
+      "id": "lec05-malayalam",
+      "language": "ml-IN",
+      "video": "lecture-05.mp4",
+      "title": "Summarizing and Describing Data"
+    },
+    {
+      "id": "lec05-marathi",
+      "language": "mr-IN",
+      "video": "lecture-05.mp4",
+      "title": "Summarizing and Describing Data"
+    },
+    {
+      "id": "lec05-odia",
+      "language": "od-IN",
+      "video": "lecture-05.mp4",
+      "title": "Summarizing and Describing Data"
+    },
+    {
+      "id": "lec05-punjabi",
+      "language": "pa-IN",
+      "video": "lecture-05.mp4",
+      "title": "Summarizing and Describing Data"
+    },
+    {
+      "id": "lec05-tamil",
+      "language": "ta-IN",
+      "video": "lecture-05.mp4",
+      "title": "Summarizing and Describing Data"
+    },
+    {
+      "id": "lec05-telugu",
+      "language": "te-IN",
+      "video": "lecture-05.mp4",
+      "title": "Summarizing and Describing Data"
+    },
+    {
+      "id": "lec06-hindi",
+      "language": "hi-IN",
+      "video": "lecture-06.mp4",
+      "title": "Joint, Marginal, and Conditional Distributions"
+    },
+    {
+      "id": "lec06-bengali",
+      "language": "bn-IN",
+      "video": "lecture-06.mp4",
+      "title": "Joint, Marginal, and Conditional Distributions"
+    },
+    {
+      "id": "lec06-gujarati",
+      "language": "gu-IN",
+      "video": "lecture-06.mp4",
+      "title": "Joint, Marginal, and Conditional Distributions"
+    },
+    {
+      "id": "lec06-kannada",
+      "language": "kn-IN",
+      "video": "lecture-06.mp4",
+      "title": "Joint, Marginal, and Conditional Distributions"
+    },
+    {
+      "id": "lec06-malayalam",
+      "language": "ml-IN",
+      "video": "lecture-06.mp4",
+      "title": "Joint, Marginal, and Conditional Distributions"
+    },
+    {
+      "id": "lec06-marathi",
+      "language": "mr-IN",
+      "video": "lecture-06.mp4",
+      "title": "Joint, Marginal, and Conditional Distributions"
+    },
+    {
+      "id": "lec06-odia",
+      "language": "od-IN",
+      "video": "lecture-06.mp4",
+      "title": "Joint, Marginal, and Conditional Distributions"
+    },
+    {
+      "id": "lec06-punjabi",
+      "language": "pa-IN",
+      "video": "lecture-06.mp4",
+      "title": "Joint, Marginal, and Conditional Distributions"
+    },
+    {
+      "id": "lec06-tamil",
+      "language": "ta-IN",
+      "video": "lecture-06.mp4",
+      "title": "Joint, Marginal, and Conditional Distributions"
+    },
+    {
+      "id": "lec06-telugu",
+      "language": "te-IN",
+      "video": "lecture-06.mp4",
+      "title": "Joint, Marginal, and Conditional Distributions"
+    },
+    {
+      "id": "lec07-hindi",
+      "language": "hi-IN",
+      "video": "lecture-07.mp4",
+      "title": "Functions of Random Variables"
+    },
+    {
+      "id": "lec07-bengali",
+      "language": "bn-IN",
+      "video": "lecture-07.mp4",
+      "title": "Functions of Random Variables"
+    },
+    {
+      "id": "lec07-gujarati",
+      "language": "gu-IN",
+      "video": "lecture-07.mp4",
+      "title": "Functions of Random Variables"
+    },
+    {
+      "id": "lec07-kannada",
+      "language": "kn-IN",
+      "video": "lecture-07.mp4",
+      "title": "Functions of Random Variables"
+    },
+    {
+      "id": "lec07-malayalam",
+      "language": "ml-IN",
+      "video": "lecture-07.mp4",
+      "title": "Functions of Random Variables"
+    },
+    {
+      "id": "lec07-marathi",
+      "language": "mr-IN",
+      "video": "lecture-07.mp4",
+      "title": "Functions of Random Variables"
+    },
+    {
+      "id": "lec07-odia",
+      "language": "od-IN",
+      "video": "lecture-07.mp4",
+      "title": "Functions of Random Variables"
+    },
+    {
+      "id": "lec07-punjabi",
+      "language": "pa-IN",
+      "video": "lecture-07.mp4",
+      "title": "Functions of Random Variables"
+    },
+    {
+      "id": "lec07-tamil",
+      "language": "ta-IN",
+      "video": "lecture-07.mp4",
+      "title": "Functions of Random Variables"
+    },
+    {
+      "id": "lec07-telugu",
+      "language": "te-IN",
+      "video": "lecture-07.mp4",
+      "title": "Functions of Random Variables"
+    },
+    {
+      "id": "lec08-hindi",
+      "language": "hi-IN",
+      "video": "lecture-08.mp4",
+      "title": "Moments of Distribution"
+    },
+    {
+      "id": "lec08-bengali",
+      "language": "bn-IN",
+      "video": "lecture-08.mp4",
+      "title": "Moments of Distribution"
+    },
+    {
+      "id": "lec08-gujarati",
+      "language": "gu-IN",
+      "video": "lecture-08.mp4",
+      "title": "Moments of Distribution"
+    },
+    {
+      "id": "lec08-kannada",
+      "language": "kn-IN",
+      "video": "lecture-08.mp4",
+      "title": "Moments of Distribution"
+    },
+    {
+      "id": "lec08-malayalam",
+      "language": "ml-IN",
+      "video": "lecture-08.mp4",
+      "title": "Moments of Distribution"
+    },
+    {
+      "id": "lec08-marathi",
+      "language": "mr-IN",
+      "video": "lecture-08.mp4",
+      "title": "Moments of Distribution"
+    },
+    {
+      "id": "lec08-odia",
+      "language": "od-IN",
+      "video": "lecture-08.mp4",
+      "title": "Moments of Distribution"
+    },
+    {
+      "id": "lec08-punjabi",
+      "language": "pa-IN",
+      "video": "lecture-08.mp4",
+      "title": "Moments of Distribution"
+    },
+    {
+      "id": "lec08-tamil",
+      "language": "ta-IN",
+      "video": "lecture-08.mp4",
+      "title": "Moments of Distribution"
+    },
+    {
+      "id": "lec08-telugu",
+      "language": "te-IN",
+      "video": "lecture-08.mp4",
+      "title": "Moments of Distribution"
+    },
+    {
+      "id": "lec09-hindi",
+      "language": "hi-IN",
+      "video": "lecture-09.mp4",
+      "title": "Expectation, Variance, and Introduction to Regression"
+    },
+    {
+      "id": "lec09-bengali",
+      "language": "bn-IN",
+      "video": "lecture-09.mp4",
+      "title": "Expectation, Variance, and Introduction to Regression"
+    },
+    {
+      "id": "lec09-gujarati",
+      "language": "gu-IN",
+      "video": "lecture-09.mp4",
+      "title": "Expectation, Variance, and Introduction to Regression"
+    },
+    {
+      "id": "lec09-kannada",
+      "language": "kn-IN",
+      "video": "lecture-09.mp4",
+      "title": "Expectation, Variance, and Introduction to Regression"
+    },
+    {
+      "id": "lec09-malayalam",
+      "language": "ml-IN",
+      "video": "lecture-09.mp4",
+      "title": "Expectation, Variance, and Introduction to Regression"
+    },
+    {
+      "id": "lec09-marathi",
+      "language": "mr-IN",
+      "video": "lecture-09.mp4",
+      "title": "Expectation, Variance, and Introduction to Regression"
+    },
+    {
+      "id": "lec09-odia",
+      "language": "od-IN",
+      "video": "lecture-09.mp4",
+      "title": "Expectation, Variance, and Introduction to Regression"
+    },
+    {
+      "id": "lec09-punjabi",
+      "language": "pa-IN",
+      "video": "lecture-09.mp4",
+      "title": "Expectation, Variance, and Introduction to Regression"
+    },
+    {
+      "id": "lec09-tamil",
+      "language": "ta-IN",
+      "video": "lecture-09.mp4",
+      "title": "Expectation, Variance, and Introduction to Regression"
+    },
+    {
+      "id": "lec09-telugu",
+      "language": "te-IN",
+      "video": "lecture-09.mp4",
+      "title": "Expectation, Variance, and Introduction to Regression"
+    },
+    {
+      "id": "lec10-hindi",
+      "language": "hi-IN",
+      "video": "lecture-10.mp4",
+      "title": "Special Distributions"
+    },
+    {
+      "id": "lec10-bengali",
+      "language": "bn-IN",
+      "video": "lecture-10.mp4",
+      "title": "Special Distributions"
+    },
+    {
+      "id": "lec10-gujarati",
+      "language": "gu-IN",
+      "video": "lecture-10.mp4",
+      "title": "Special Distributions"
+    },
+    {
+      "id": "lec10-kannada",
+      "language": "kn-IN",
+      "video": "lecture-10.mp4",
+      "title": "Special Distributions"
+    },
+    {
+      "id": "lec10-malayalam",
+      "language": "ml-IN",
+      "video": "lecture-10.mp4",
+      "title": "Special Distributions"
+    },
+    {
+      "id": "lec10-marathi",
+      "language": "mr-IN",
+      "video": "lecture-10.mp4",
+      "title": "Special Distributions"
+    },
+    {
+      "id": "lec10-odia",
+      "language": "od-IN",
+      "video": "lecture-10.mp4",
+      "title": "Special Distributions"
+    },
+    {
+      "id": "lec10-punjabi",
+      "language": "pa-IN",
+      "video": "lecture-10.mp4",
+      "title": "Special Distributions"
+    },
+    {
+      "id": "lec10-tamil",
+      "language": "ta-IN",
+      "video": "lecture-10.mp4",
+      "title": "Special Distributions"
+    },
+    {
+      "id": "lec10-telugu",
+      "language": "te-IN",
+      "video": "lecture-10.mp4",
+      "title": "Special Distributions"
+    },
+    {
+      "id": "lec11-hindi",
+      "language": "hi-IN",
+      "video": "lecture-11.mp4",
+      "title": "Special Distributions, continued. The Sample Mean, Central Limit Theorem, and Estimation"
+    },
+    {
+      "id": "lec11-bengali",
+      "language": "bn-IN",
+      "video": "lecture-11.mp4",
+      "title": "Special Distributions, continued. The Sample Mean, Central Limit Theorem, and Estimation"
+    },
+    {
+      "id": "lec11-gujarati",
+      "language": "gu-IN",
+      "video": "lecture-11.mp4",
+      "title": "Special Distributions, continued. The Sample Mean, Central Limit Theorem, and Estimation"
+    },
+    {
+      "id": "lec11-kannada",
+      "language": "kn-IN",
+      "video": "lecture-11.mp4",
+      "title": "Special Distributions, continued. The Sample Mean, Central Limit Theorem, and Estimation"
+    },
+    {
+      "id": "lec11-malayalam",
+      "language": "ml-IN",
+      "video": "lecture-11.mp4",
+      "title": "Special Distributions, continued. The Sample Mean, Central Limit Theorem, and Estimation"
+    },
+    {
+      "id": "lec11-marathi",
+      "language": "mr-IN",
+      "video": "lecture-11.mp4",
+      "title": "Special Distributions, continued. The Sample Mean, Central Limit Theorem, and Estimation"
+    },
+    {
+      "id": "lec11-odia",
+      "language": "od-IN",
+      "video": "lecture-11.mp4",
+      "title": "Special Distributions, continued. The Sample Mean, Central Limit Theorem, and Estimation"
+    },
+    {
+      "id": "lec11-punjabi",
+      "language": "pa-IN",
+      "video": "lecture-11.mp4",
+      "title": "Special Distributions, continued. The Sample Mean, Central Limit Theorem, and Estimation"
+    },
+    {
+      "id": "lec11-tamil",
+      "language": "ta-IN",
+      "video": "lecture-11.mp4",
+      "title": "Special Distributions, continued. The Sample Mean, Central Limit Theorem, and Estimation"
+    },
+    {
+      "id": "lec11-telugu",
+      "language": "te-IN",
+      "video": "lecture-11.mp4",
+      "title": "Special Distributions, continued. The Sample Mean, Central Limit Theorem, and Estimation"
+    },
+    {
+      "id": "lec12-hindi",
+      "language": "hi-IN",
+      "video": "lecture-12.mp4",
+      "title": "Assessing and Deriving Estimators"
+    },
+    {
+      "id": "lec12-bengali",
+      "language": "bn-IN",
+      "video": "lecture-12.mp4",
+      "title": "Assessing and Deriving Estimators"
+    },
+    {
+      "id": "lec12-gujarati",
+      "language": "gu-IN",
+      "video": "lecture-12.mp4",
+      "title": "Assessing and Deriving Estimators"
+    },
+    {
+      "id": "lec12-kannada",
+      "language": "kn-IN",
+      "video": "lecture-12.mp4",
+      "title": "Assessing and Deriving Estimators"
+    },
+    {
+      "id": "lec12-malayalam",
+      "language": "ml-IN",
+      "video": "lecture-12.mp4",
+      "title": "Assessing and Deriving Estimators"
+    },
+    {
+      "id": "lec12-marathi",
+      "language": "mr-IN",
+      "video": "lecture-12.mp4",
+      "title": "Assessing and Deriving Estimators"
+    },
+    {
+      "id": "lec12-odia",
+      "language": "od-IN",
+      "video": "lecture-12.mp4",
+      "title": "Assessing and Deriving Estimators"
+    },
+    {
+      "id": "lec12-punjabi",
+      "language": "pa-IN",
+      "video": "lecture-12.mp4",
+      "title": "Assessing and Deriving Estimators"
+    },
+    {
+      "id": "lec12-tamil",
+      "language": "ta-IN",
+      "video": "lecture-12.mp4",
+      "title": "Assessing and Deriving Estimators"
+    },
+    {
+      "id": "lec12-telugu",
+      "language": "te-IN",
+      "video": "lecture-12.mp4",
+      "title": "Assessing and Deriving Estimators"
+    },
+    {
+      "id": "lec13-hindi",
+      "language": "hi-IN",
+      "video": "lecture-13.mp4",
+      "title": "Confidence Intervals, Hypothesis Testing, and Power Calculations"
+    },
+    {
+      "id": "lec13-bengali",
+      "language": "bn-IN",
+      "video": "lecture-13.mp4",
+      "title": "Confidence Intervals, Hypothesis Testing, and Power Calculations"
+    },
+    {
+      "id": "lec13-gujarati",
+      "language": "gu-IN",
+      "video": "lecture-13.mp4",
+      "title": "Confidence Intervals, Hypothesis Testing, and Power Calculations"
+    },
+    {
+      "id": "lec13-kannada",
+      "language": "kn-IN",
+      "video": "lecture-13.mp4",
+      "title": "Confidence Intervals, Hypothesis Testing, and Power Calculations"
+    },
+    {
+      "id": "lec13-malayalam",
+      "language": "ml-IN",
+      "video": "lecture-13.mp4",
+      "title": "Confidence Intervals, Hypothesis Testing, and Power Calculations"
+    },
+    {
+      "id": "lec13-marathi",
+      "language": "mr-IN",
+      "video": "lecture-13.mp4",
+      "title": "Confidence Intervals, Hypothesis Testing, and Power Calculations"
+    },
+    {
+      "id": "lec13-odia",
+      "language": "od-IN",
+      "video": "lecture-13.mp4",
+      "title": "Confidence Intervals, Hypothesis Testing, and Power Calculations"
+    },
+    {
+      "id": "lec13-punjabi",
+      "language": "pa-IN",
+      "video": "lecture-13.mp4",
+      "title": "Confidence Intervals, Hypothesis Testing, and Power Calculations"
+    },
+    {
+      "id": "lec13-tamil",
+      "language": "ta-IN",
+      "video": "lecture-13.mp4",
+      "title": "Confidence Intervals, Hypothesis Testing, and Power Calculations"
+    },
+    {
+      "id": "lec13-telugu",
+      "language": "te-IN",
+      "video": "lecture-13.mp4",
+      "title": "Confidence Intervals, Hypothesis Testing, and Power Calculations"
+    },
+    {
+      "id": "lec14-hindi",
+      "language": "hi-IN",
+      "video": "lecture-14.mp4",
+      "title": "Causality"
+    },
+    {
+      "id": "lec14-bengali",
+      "language": "bn-IN",
+      "video": "lecture-14.mp4",
+      "title": "Causality"
+    },
+    {
+      "id": "lec14-gujarati",
+      "language": "gu-IN",
+      "video": "lecture-14.mp4",
+      "title": "Causality"
+    },
+    {
+      "id": "lec14-kannada",
+      "language": "kn-IN",
+      "video": "lecture-14.mp4",
+      "title": "Causality"
+    },
+    {
+      "id": "lec14-malayalam",
+      "language": "ml-IN",
+      "video": "lecture-14.mp4",
+      "title": "Causality"
+    },
+    {
+      "id": "lec14-marathi",
+      "language": "mr-IN",
+      "video": "lecture-14.mp4",
+      "title": "Causality"
+    },
+    {
+      "id": "lec14-odia",
+      "language": "od-IN",
+      "video": "lecture-14.mp4",
+      "title": "Causality"
+    },
+    {
+      "id": "lec14-punjabi",
+      "language": "pa-IN",
+      "video": "lecture-14.mp4",
+      "title": "Causality"
+    },
+    {
+      "id": "lec14-tamil",
+      "language": "ta-IN",
+      "video": "lecture-14.mp4",
+      "title": "Causality"
+    },
+    {
+      "id": "lec14-telugu",
+      "language": "te-IN",
+      "video": "lecture-14.mp4",
+      "title": "Causality"
+    },
+    {
+      "id": "lec15-hindi",
+      "language": "hi-IN",
+      "video": "lecture-15.mp4",
+      "title": "Analyzing Randomized Experiments"
+    },
+    {
+      "id": "lec15-bengali",
+      "language": "bn-IN",
+      "video": "lecture-15.mp4",
+      "title": "Analyzing Randomized Experiments"
+    },
+    {
+      "id": "lec15-gujarati",
+      "language": "gu-IN",
+      "video": "lecture-15.mp4",
+      "title": "Analyzing Randomized Experiments"
+    },
+    {
+      "id": "lec15-kannada",
+      "language": "kn-IN",
+      "video": "lecture-15.mp4",
+      "title": "Analyzing Randomized Experiments"
+    },
+    {
+      "id": "lec15-malayalam",
+      "language": "ml-IN",
+      "video": "lecture-15.mp4",
+      "title": "Analyzing Randomized Experiments"
+    },
+    {
+      "id": "lec15-marathi",
+      "language": "mr-IN",
+      "video": "lecture-15.mp4",
+      "title": "Analyzing Randomized Experiments"
+    },
+    {
+      "id": "lec15-odia",
+      "language": "od-IN",
+      "video": "lecture-15.mp4",
+      "title": "Analyzing Randomized Experiments"
+    },
+    {
+      "id": "lec15-punjabi",
+      "language": "pa-IN",
+      "video": "lecture-15.mp4",
+      "title": "Analyzing Randomized Experiments"
+    },
+    {
+      "id": "lec15-tamil",
+      "language": "ta-IN",
+      "video": "lecture-15.mp4",
+      "title": "Analyzing Randomized Experiments"
+    },
+    {
+      "id": "lec15-telugu",
+      "language": "te-IN",
+      "video": "lecture-15.mp4",
+      "title": "Analyzing Randomized Experiments"
+    },
+    {
+      "id": "lec16-hindi",
+      "language": "hi-IN",
+      "video": "lecture-16.mp4",
+      "title": "(More) Explanatory Data Analysis: Nonparametric Comparisons and Regressions"
+    },
+    {
+      "id": "lec16-bengali",
+      "language": "bn-IN",
+      "video": "lecture-16.mp4",
+      "title": "(More) Explanatory Data Analysis: Nonparametric Comparisons and Regressions"
+    },
+    {
+      "id": "lec16-gujarati",
+      "language": "gu-IN",
+      "video": "lecture-16.mp4",
+      "title": "(More) Explanatory Data Analysis: Nonparametric Comparisons and Regressions"
+    },
+    {
+      "id": "lec16-kannada",
+      "language": "kn-IN",
+      "video": "lecture-16.mp4",
+      "title": "(More) Explanatory Data Analysis: Nonparametric Comparisons and Regressions"
+    },
+    {
+      "id": "lec16-malayalam",
+      "language": "ml-IN",
+      "video": "lecture-16.mp4",
+      "title": "(More) Explanatory Data Analysis: Nonparametric Comparisons and Regressions"
+    },
+    {
+      "id": "lec16-marathi",
+      "language": "mr-IN",
+      "video": "lecture-16.mp4",
+      "title": "(More) Explanatory Data Analysis: Nonparametric Comparisons and Regressions"
+    },
+    {
+      "id": "lec16-odia",
+      "language": "od-IN",
+      "video": "lecture-16.mp4",
+      "title": "(More) Explanatory Data Analysis: Nonparametric Comparisons and Regressions"
+    },
+    {
+      "id": "lec16-punjabi",
+      "language": "pa-IN",
+      "video": "lecture-16.mp4",
+      "title": "(More) Explanatory Data Analysis: Nonparametric Comparisons and Regressions"
+    },
+    {
+      "id": "lec16-tamil",
+      "language": "ta-IN",
+      "video": "lecture-16.mp4",
+      "title": "(More) Explanatory Data Analysis: Nonparametric Comparisons and Regressions"
+    },
+    {
+      "id": "lec16-telugu",
+      "language": "te-IN",
+      "video": "lecture-16.mp4",
+      "title": "(More) Explanatory Data Analysis: Nonparametric Comparisons and Regressions"
+    },
+    {
+      "id": "lec17-hindi",
+      "language": "hi-IN",
+      "video": "lecture-17.mp4",
+      "title": "The Linear Model"
+    },
+    {
+      "id": "lec17-bengali",
+      "language": "bn-IN",
+      "video": "lecture-17.mp4",
+      "title": "The Linear Model"
+    },
+    {
+      "id": "lec17-gujarati",
+      "language": "gu-IN",
+      "video": "lecture-17.mp4",
+      "title": "The Linear Model"
+    },
+    {
+      "id": "lec17-kannada",
+      "language": "kn-IN",
+      "video": "lecture-17.mp4",
+      "title": "The Linear Model"
+    },
+    {
+      "id": "lec17-malayalam",
+      "language": "ml-IN",
+      "video": "lecture-17.mp4",
+      "title": "The Linear Model"
+    },
+    {
+      "id": "lec17-marathi",
+      "language": "mr-IN",
+      "video": "lecture-17.mp4",
+      "title": "The Linear Model"
+    },
+    {
+      "id": "lec17-odia",
+      "language": "od-IN",
+      "video": "lecture-17.mp4",
+      "title": "The Linear Model"
+    },
+    {
+      "id": "lec17-punjabi",
+      "language": "pa-IN",
+      "video": "lecture-17.mp4",
+      "title": "The Linear Model"
+    },
+    {
+      "id": "lec17-tamil",
+      "language": "ta-IN",
+      "video": "lecture-17.mp4",
+      "title": "The Linear Model"
+    },
+    {
+      "id": "lec17-telugu",
+      "language": "te-IN",
+      "video": "lecture-17.mp4",
+      "title": "The Linear Model"
+    },
+    {
+      "id": "lec20-hindi",
+      "language": "hi-IN",
+      "video": "lecture-20.mp4",
+      "title": "Omitted Variable Bias"
+    },
+    {
+      "id": "lec20-bengali",
+      "language": "bn-IN",
+      "video": "lecture-20.mp4",
+      "title": "Omitted Variable Bias"
+    },
+    {
+      "id": "lec20-gujarati",
+      "language": "gu-IN",
+      "video": "lecture-20.mp4",
+      "title": "Omitted Variable Bias"
+    },
+    {
+      "id": "lec20-kannada",
+      "language": "kn-IN",
+      "video": "lecture-20.mp4",
+      "title": "Omitted Variable Bias"
+    },
+    {
+      "id": "lec20-malayalam",
+      "language": "ml-IN",
+      "video": "lecture-20.mp4",
+      "title": "Omitted Variable Bias"
+    },
+    {
+      "id": "lec20-marathi",
+      "language": "mr-IN",
+      "video": "lecture-20.mp4",
+      "title": "Omitted Variable Bias"
+    },
+    {
+      "id": "lec20-odia",
+      "language": "od-IN",
+      "video": "lecture-20.mp4",
+      "title": "Omitted Variable Bias"
+    },
+    {
+      "id": "lec20-punjabi",
+      "language": "pa-IN",
+      "video": "lecture-20.mp4",
+      "title": "Omitted Variable Bias"
+    },
+    {
+      "id": "lec20-tamil",
+      "language": "ta-IN",
+      "video": "lecture-20.mp4",
+      "title": "Omitted Variable Bias"
+    },
+    {
+      "id": "lec20-telugu",
+      "language": "te-IN",
+      "video": "lecture-20.mp4",
+      "title": "Omitted Variable Bias"
+    },
+    {
+      "id": "lec22-hindi",
+      "language": "hi-IN",
+      "video": "lecture-22.mp4",
+      "title": "Experimental Design"
+    },
+    {
+      "id": "lec22-bengali",
+      "language": "bn-IN",
+      "video": "lecture-22.mp4",
+      "title": "Experimental Design"
+    },
+    {
+      "id": "lec22-gujarati",
+      "language": "gu-IN",
+      "video": "lecture-22.mp4",
+      "title": "Experimental Design"
+    },
+    {
+      "id": "lec22-kannada",
+      "language": "kn-IN",
+      "video": "lecture-22.mp4",
+      "title": "Experimental Design"
+    },
+    {
+      "id": "lec22-malayalam",
+      "language": "ml-IN",
+      "video": "lecture-22.mp4",
+      "title": "Experimental Design"
+    },
+    {
+      "id": "lec22-marathi",
+      "language": "mr-IN",
+      "video": "lecture-22.mp4",
+      "title": "Experimental Design"
+    },
+    {
+      "id": "lec22-odia",
+      "language": "od-IN",
+      "video": "lecture-22.mp4",
+      "title": "Experimental Design"
+    },
+    {
+      "id": "lec22-punjabi",
+      "language": "pa-IN",
+      "video": "lecture-22.mp4",
+      "title": "Experimental Design"
+    },
+    {
+      "id": "lec22-tamil",
+      "language": "ta-IN",
+      "video": "lecture-22.mp4",
+      "title": "Experimental Design"
+    },
+    {
+      "id": "lec22-telugu",
+      "language": "te-IN",
+      "video": "lecture-22.mp4",
+      "title": "Experimental Design"
+    },
     {
       "id": "charts-hindi",
       "language": "hi-IN",

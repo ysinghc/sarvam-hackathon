@@ -1,0 +1,131 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 31.0
+    },
+    "pause_at": 2.6119999999999997,
+    "decider": "clef",
+    "probability": 0.9815244057904553,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Skewing to the left maybe, uh but then when I move to a few more bins that starts going away and then even more bins that start going away and then with the most uh bins it starts looking quite symmetrical and not skewed and kind of bell bell bell shaping, bell shapedy. So it seems that we would gain. In our understanding of the distribution of the underlying random variable, if we had a smoother, more continuous way of describing it. And that's",
+    "checked": [
+      {
+        "text": "ಇಲ್ಲಿ ನಾಲ್ಕು ಹಿಸ್ಟೋಗ್ರಾಂಗಳಿವೆ.",
+        "probability": 0.948
+      },
+      {
+        "text": "X-ಅಕ್ಷವು 120 ರಿಂದ 200 ರವರೆಗೆ ಎತ್ತರವನ್ನು ಸೆಂಟಿಮೀಟರ್‌ಗಳಲ್ಲಿ ಮತ್ತು Y-ಅಕ್ಷವು 0 ರಿಂದ 0.06 ರವರೆಗೆ ಡೆನ್ಸಿಟಿಯನ್ನು ತೋರಿಸುತ್ತದೆ.",
+        "probability": 0.895
+      },
+      {
+        "text": "Adult female height in Bihar, 10 cm bins ನು 130 ರಿಂದ ಏರಿ, 140 ಮತ್ತು 150 ರ ನಡುವೆ ಸುಮಾರು 0.05 ರಷ್ಟು ಶಿಖರವನ್ನು ತಲುಪಿ, 180 ರ ವೇಳೆಗೆ 0 ಕ್ಕೆ ಇಳಿಯುತ್ತದೆ.",
+        "probability": 0.896
+      },
+      {
+        "text": "Adult female height in Bihar, 5 cm bins ನು 130 ರಿಂದ ಏರಿ, 145 ಮತ್ತು 150 ರ ನಡುವೆ ಸುಮಾರು 0.06 ರಷ್ಟು ಶಿಖರವನ್ನು ತಲುಪಿ, 170 ರವರೆಗೆ ಇಳಿಯುತ್ತದೆ.",
+        "probability": 0.876
+      },
+      {
+        "text": "Adult female height in Bihar, 2 cm bins ನು 130 ರಿಂದ ಏರಿ, 150 ರ ಬಳಿ ಸುಮಾರು 0.06 ರಷ್ಟು ಶಿಖರವನ್ನು ತಲುಪಿ, 170 ರವರೆಗೆ ಇಳಿಯುತ್ತದೆ.",
+        "probability": 0.872
+      },
+      {
+        "text": "Adult female height in Bihar, 0.5 cm bins ನು 130 ರಿಂದ ಏರಿ, 150 ರ ಬಳಿ ಸುಮಾರು 0.07 ರಷ್ಟು ಶಿಖರವನ್ನು ತಲುಪಿ, 170 ರವರೆಗೆ ಇಳಿಯುತ್ತದೆ.",
+        "probability": 0.825
+      },
+      {
+        "text": "0.5 cm ಬಿನ್ ಚಾರ್ಟ್, 10 cm ಬಿನ್ ಚಾರ್ಟ್‌ಗಿಂತ ಹೆಚ್ಚು ನಯವಾಗಿ ಮತ್ತು ಸಮಮಿತಿಯಾಗಿರುತ್ತದೆ.",
+        "probability": 0.907
+      }
+    ],
+    "kind": "histograms",
+    "facts": [
+      "Title: Playing with the bins",
+      "Four panels showing Adult female height in Bihar with different bin sizes: 10 cm, 5 cm, 2 cm, and 0.5 cm.",
+      "X-axis: Height in cm, ranging from 120 to 200.",
+      "Y-axis: Density, ranging from 0 to 0.06.",
+      "Adult female height in Bihar, 10 cm bins: Density is 0 at 120, rises to a peak of approximately 0.05 between 140 and 150, and falls to 0 by 180.",
+      "Adult female height in Bihar, 5 cm bins: Density rises from 130, peaks at approximately 0.06 between 145 and 150, and falls to 0 by 170.",
+      "Adult female height in Bihar, 2 cm bins: Density rises from 130, peaks at approximately 0.06 around 150, and falls to 0 by 170.",
+      "Adult female height in Bihar, 0.5 cm bins: Density rises from 130, peaks at approximately 0.07 at 150, and falls to 0 by 170."
+    ],
+    "narration": "ಇಲ್ಲಿ ನಾಲ್ಕು ಹಿಸ್ಟೋಗ್ರಾಂಗಳಿವೆ. X-ಅಕ್ಷವು 120 ರಿಂದ 200 ರವರೆಗೆ ಎತ್ತರವನ್ನು ಸೆಂಟಿಮೀಟರ್‌ಗಳಲ್ಲಿ ಮತ್ತು Y-ಅಕ್ಷವು 0 ರಿಂದ 0.06 ರವರೆಗೆ ಡೆನ್ಸಿಟಿಯನ್ನು ತೋರಿಸುತ್ತದೆ. Adult female height in Bihar, 10 cm bins ನು 130 ರಿಂದ ಏರಿ, 140 ಮತ್ತು 150 ರ ನಡುವೆ ಸುಮಾರು 0.05 ರಷ್ಟು ಶಿಖರವನ್ನು ತಲುಪಿ, 180 ರ ವೇಳೆಗೆ 0 ಕ್ಕೆ ಇಳಿಯುತ್ತದೆ. Adult female height in Bihar, 5 cm bins ನು 130 ರಿಂದ ಏರಿ, 145 ಮತ್ತು 150 ರ ನಡುವೆ ಸುಮಾರು 0.06 ರಷ್ಟು ಶಿಖರವನ್ನು ತಲುಪಿ, 170 ರವರೆಗೆ ಇಳಿಯುತ್ತದೆ. Adult female height in Bihar, 2 cm bins ನು 130 ರಿಂದ ಏರಿ, 150 ರ ಬಳಿ ಸುಮಾರು 0.06 ರಷ್ಟು ಶಿಖರವನ್ನು ತಲುಪಿ, 170 ರವರೆಗೆ ಇಳಿಯುತ್ತದೆ. Adult female height in Bihar, 0.5 cm bins ನು 130 ರಿಂದ ಏರಿ, 150 ರ ಬಳಿ ಸುಮಾರು 0.07 ರಷ್ಟು ಶಿಖರವನ್ನು ತಲುಪಿ, 170 ರವರೆಗೆ ಇಳಿಯುತ್ತದೆ. 0.5 cm ಬಿನ್ ಚಾರ್ಟ್, 10 cm ಬಿನ್ ಚಾರ್ಟ್‌ಗಿಂತ ಹೆಚ್ಚು ನಯವಾಗಿ ಮತ್ತು ಸಮಮಿತಿಯಾಗಿರುತ್ತದೆ.",
+    "readings": [
+      {
+        "title": "Adult female height in Bihar, 10 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0",
+              "140": "0.05",
+              "160": "0.003",
+              "180": "0",
+              "200": "0"
+            },
+            "trend": "The density is 0 at 120, rises to approximately 0.005 between 130 and 140, peaks at 0.05 between 140 and 150, falls to approximately 0.043 between 150 and 160, falls to approximately 0.003 between 160 and 170, and returns to 0 by 180."
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 5 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.01 to 0.035",
+              "160": "0.025 to 0.005",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 130, peaks between 145 and 150, and falls until 170"
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 2 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.01",
+              "160": "0.02",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 120 to a peak around 150, then falls to 200"
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 0.5 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.02",
+              "160": "0.01",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 130 to a peak at 150, then falls to 170"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "ಬಹುಶಃ ಎಡಕ್ಕೆ ವಾಲುತ್ತಿರಬಹುದು, ಆದರೆ ನಾನು ಇನ್ನೂ ಕೆಲವು ಬಿನ್‌ಗಳಿಗೆ ಹೋದಾಗ ಅದು ದೂರವಾಗಲು ಪ್ರಾರಂಭಿಸುತ್ತದೆ ಮತ್ತು ನಂತರ ಇನ್ನೂ ಹೆಚ್ಚಿನ ಬಿನ್‌ಗಳು ದೂರವಾಗಲು ಪ್ರಾರಂಭಿಸುತ್ತವೆ ಮತ್ತು ನಂತರ ಹೆಚ್ಚಿನ ಬಿನ್‌ಗಳೊಂದಿಗೆ ಅದು ಸಾಕಷ್ಟು ಸಮ್ಮಿತೀಯವಾಗಿ ಕಾಣಲು ಪ್ರಾರಂಭಿಸುತ್ತದೆ ಮತ್ತು ವಾಲುವುದಿಲ್ಲ ಮತ್ತು ಗಂಟೆಯ ಆಕಾರದಂತೆ ಕಾಣುತ್ತದೆ. ಆದ್ದರಿಂದ ನಾವು ಪಡೆಯುತ್ತೇವೆ ಎಂದು ತೋರುತ್ತದೆ. ಆಧಾರವಾಗಿರುವ ಯಾದೃಚ್ಛಿಕ ವೇರಿಯೇಬಲ್‌ನ ವಿತರಣೆಯ ಬಗ್ಗೆ ನಮ್ಮ ತಿಳುವಳಿಕೆಯಲ್ಲಿ, ನಾವು ಅದನ್ನು ವಿವರಿಸಲು ಸುಗಮವಾದ, ಹೆಚ್ಚು ನಿರಂತರ ಮಾರ್ಗವನ್ನು ಹೊಂದಿದ್ದರೆ. ಮತ್ತು ಅದು",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "10 ಸೆಂಟಿಮೀಟರ್ ಬಿನ್ ಮತ್ತು 0.5 ಸೆಂಟಿಮೀಟರ್ ಬಿನ್ ಇರುವ ಹಿಸ್ಟೋಗ್ರಾಂಗಳ ಶಿಖರ ಡೆನ್ಸಿಟಿ ಮೌಲ್ಯಗಳನ್ನು ಹೋಲಿಸಿದಾಗ, ಬಿನ್ ಗಾತ್ರ ಕಡಿಮೆಯಾದಂತೆ ಡೆನ್ಸಿಟಿಯಲ್ಲಿ ಯಾವ ಬದಲಾವಣೆ ಉಂಟಾಗುತ್ತದೆ?",
+      "answer": "ಬಿನ್ ಗಾತ್ರ ಕಡಿಮೆಯಾದಂತೆ ಶಿಖರ ಡೆನ್ಸಿಟಿ 0.05 ರಿಂದ 0.07 ಕ್ಕೆ ಏರುತ್ತದೆ.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

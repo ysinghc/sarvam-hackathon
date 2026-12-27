@@ -1,0 +1,51 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 34.5
+    },
+    "pause_at": 2.903,
+    "decider": "clef",
+    "probability": 0.9772842436755209,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "The probabilities with which a continuous random variable is in various regions, okay? And that function is called a density. um, so all of you have seen lots of examples of densities. The there over on the left is a normal density. This is a triangular density. These are examples of log beta densities. So, you've all seen examples of them, and we will sort of see many. Additional examples and sort of learn how to manipulate them in various ways. um,",
+    "checked": [
+      {
+        "text": "ഇതൊരു സ്ലൈഡാണ്, ഇതിൽ പലതരം ഗ്രാഫുകൾ ഉണ്ട്.",
+        "probability": 0.961
+      },
+      {
+        "text": "ആദ്യത്തെ ഗ്രാഫ് ഒരു Standard Normal density function ആണ്, ഇതിന്റെ x-axis -4 മുതൽ 4 വരെയും density axis 0.0 മുതൽ 0.4 വരെയും ആണ്, ഇത് 0-ൽ ഏറ്റവും ഉയർന്ന ഒരു ബെൽ ആകൃതിയിലാണ്.",
+        "probability": 0.96
+      },
+      {
+        "text": "രണ്ടാമത്തെ ഗ്രാഫ് ഒരു triangular density ആണ്, ഇതിന്റെ x-axis 0 മുതൽ 3 വരെയും p-axis 0 മുതൽ 1 വരെയും ആണ്, ഇത് x=1-ൽ ഏറ്റവും ഉയരത്തിൽ എത്തുന്നു.",
+        "probability": 0.93
+      },
+      {
+        "text": "വലതുവശത്ത് വ്യത്യസ്ത ആകൃതിയിലുള്ള നാല് ചെറിയ log beta density ഗ്രാഫുകൾ ഉണ്ട്.",
+        "probability": 0.845
+      }
+    ],
+    "kind": "Slide with plots",
+    "facts": [
+      "Title: Probability---random variables",
+      "Text: For continuous random variables, we rarely start with a verbal description that we use to calculate probabilities. Instead, we are typically given a function, called a density, that describes the probability that the random variable is in various regions. You've seen these.",
+      "Plot 1: Standard Normal density function, y-axis labeled density from 0.0 to 0.4, x-axis labeled x from -4 to 4, bell-shaped curve peaking at x=0.",
+      "Plot 2: y-axis labeled p from 0 to 1, x-axis labeled x from 0 to 3, triangular density peaking at x=1.",
+      "Plot 3: Four small plots of log beta densities: two bell-shaped, one decreasing, and one increasing."
+    ],
+    "narration": "ഇതൊരു സ്ലൈഡാണ്, ഇതിൽ പലതരം ഗ്രാഫുകൾ ഉണ്ട്. ആദ്യത്തെ ഗ്രാഫ് ഒരു Standard Normal density function ആണ്, ഇതിന്റെ x-axis -4 മുതൽ 4 വരെയും density axis 0.0 മുതൽ 0.4 വരെയും ആണ്, ഇത് 0-ൽ ഏറ്റവും ഉയർന്ന ഒരു ബെൽ ആകൃതിയിലാണ്. രണ്ടാമത്തെ ഗ്രാഫ് ഒരു triangular density ആണ്, ഇതിന്റെ x-axis 0 മുതൽ 3 വരെയും p-axis 0 മുതൽ 1 വരെയും ആണ്, ഇത് x=1-ൽ ഏറ്റവും ഉയരത്തിൽ എത്തുന്നു. വലതുവശത്ത് വ്യത്യസ്ത ആകൃതിയിലുള്ള നാല് ചെറിയ log beta density ഗ്രാഫുകൾ ഉണ്ട്.",
+    "readings": [],
+    "teacher": {
+      "text": "ഒരു തുടർച്ചയായ റാൻഡം വേരിയബിളിന് വിവിധ മേഖലകളിൽ ഉണ്ടാകാവുന്ന സാധ്യതകൾ, ശരിയല്ലേ? ആ ഫംഗ്ഷനെ ഡെൻസിറ്റി എന്ന് വിളിക്കുന്നു. നിങ്ങൾക്കെല്ലാവർക്കും ഡെൻസിറ്റിയുടെ ധാരാളം ഉദാഹരണങ്ങൾ കണ്ടിട്ടുണ്ടാകും. അവിടെ ഇടത് വശത്ത് ഒരു നോർമൽ ഡെൻസിറ്റി ഉണ്ട്. ഇത് ഒരു ത്രികോണാകൃതിയിലുള്ള ഡെൻസിറ്റിയാണ്. ഇവ ലോഗ് ബീറ്റ ഡെൻസിറ്റികളുടെ ഉദാഹരണങ്ങളാണ്. അതിനാൽ, നിങ്ങൾക്കെല്ലാവർക്കും ഇതിന്റെ ഉദാഹരണങ്ങൾ കണ്ടിട്ടുണ്ട്, നമ്മൾ ധാരാളം കാണും. കൂടുതൽ ഉദാഹരണങ്ങൾ കാണുകയും അവയെ വിവിധ രീതികളിൽ എങ്ങനെ കൈകാര്യം ചെയ്യാമെന്ന് പഠിക്കുകയും ചെയ്യും.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "Standard Normal density function-ൽ സാന്ദ്രത ഏറ്റവും കൂടുതലുള്ള സ്ഥാനവും triangular density-യിൽ സാന്ദ്രത ഏറ്റവും കൂടുതലുള്ള സ്ഥാനവും തമ്മിലുള്ള വ്യത്യാസം എന്താണ്?",
+      "answer": "Standard Normal density function-ന്റെ സാന്ദ്രത 0-ൽ ഏറ്റവും കൂടുതലും triangular density-യുടെ സാന്ദ്രത x=1-ൽ ഏറ്റവും കൂടുതലുമാണ്.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

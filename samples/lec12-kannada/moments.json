@@ -1,0 +1,228 @@
+[
+  {
+    "shot": {
+      "start": 3.5,
+      "end": 10.0
+    },
+    "pause_at": 7.268,
+    "decider": "clef",
+    "probability": 0.8860265358862826,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "In to the function for the estimator, then basically what we're doing is we're getting some realization from this distribution. So, it's it depending",
+    "checked": [
+      {
+        "text": "ಇದು ಕಪ್ಪು ಹಲಗೆಯ ಮೇಲೆ ಎರಡು ಬೆಲ್ ಆಕಾರದ ರೇಖೆಗಳಿರುವ ಚಿತ್ರವಾಗಿದೆ.",
+        "probability": 0.837
+      },
+      {
+        "text": "X-ಅಕ್ಷವನ್ನು ಮ್ಯೂ ಚಿಹ್ನೆಯೊಂದಿಗೆ ಗುರುತಿಸಲಾಗಿದೆ.",
+        "probability": 0.125
+      },
+      {
+        "text": "ಒಂದು ರೇಖೆಯು ಎತ್ತರ ಮತ್ತು ಕಿರಿದಾಗಿದೆ, ಇನ್ನೊಂದು ರೇಖೆಯು ಕುಳ್ಳಗೆ ಮತ್ತು ಅಗಲವಾಗಿದೆ.",
+        "probability": 0.908
+      },
+      {
+        "text": "ಎತ್ತರದ ರೇಖೆಯ ತಳಭಾಗದ ಸುತ್ತ ಒಂದು ಆಯತವನ್ನು ಬಿಡಿಸಲಾಗಿದೆ.",
+        "probability": 0.405
+      }
+    ],
+    "kind": "diagram",
+    "facts": [
+      "X-axis label: μ",
+      "Two bell-shaped curves",
+      "One curve is taller and narrower",
+      "One curve is shorter and wider",
+      "A rectangle is drawn around the center of the curves"
+    ],
+    "narration": "ಇದು ಕಪ್ಪು ಹಲಗೆಯ ಮೇಲೆ ಎರಡು ಬೆಲ್ ಆಕಾರದ ರೇಖೆಗಳಿರುವ ಚಿತ್ರವಾಗಿದೆ. ಒಂದು ರೇಖೆಯು ಎತ್ತರ ಮತ್ತು ಕಿರಿದಾಗಿದೆ, ಇನ್ನೊಂದು ರೇಖೆಯು ಕುಳ್ಳಗೆ ಮತ್ತು ಅಗಲವಾಗಿದೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ಅಂದಾಜು ಮಾಡುವವರ ಕಾರ್ಯಕ್ಕೆ, ಮೂಲಭೂತವಾಗಿ ನಾವು ಏನು ಮಾಡುತ್ತಿದ್ದೇವೆಂದರೆ ಈ ವಿತರಣೆಯಿಂದ ನಮಗೆ ಸ್ವಲ್ಪ ಅರಿವು ಸಿಗುತ್ತಿದೆ. ಆದ್ದರಿಂದ, ಇದು ಅವಲಂಬಿಸಿರುತ್ತದೆ.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಈ ಎರಡು ಬೆಲ್ ಆಕಾರದ ರೇಖೆಗಳಲ್ಲಿ ಒಂದು ಎತ್ತರ ಮತ್ತು ಕಿರಿದಾಗಿದೆ, ಮತ್ತೊಂದನ್ನು ಹೇಗೆ ವಿವರಿಸಬಹುದು?",
+      "answer": "ಇನ್ನೊಂದು ರೇಖೆಯು ಕುಳ್ಳಗೆ ಮತ್ತು ಅಗಲವಾಗಿದೆ.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 10.0,
+      "end": 19.5
+    },
+    "pause_at": 19.0,
+    "decider": "clef",
+    "probability": 0.8860265358862826,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "some realization from this distribution. So, it's it depending on how tightly distributed it is around the the the population mean, it could be, you know, it could be very close to this with high probability.",
+    "checked": [
+      {
+        "text": "ಈಗ ಅಗಲವಾದ ಬೆಲ್ ರೇಖೆಯ ಮೇಲೆ ಒಂದು ಸಮತಲ ರೇಖೆಯನ್ನು ಎಳೆದಲಾಗಿದೆ.",
+        "probability": 0.525
+      },
+      {
+        "text": "ರೇಖೆಗಳ ಕೆಳಭಾಗದ ಮಧ್ಯದಲ್ಲಿ ಒಂದು ಸಣ್ಣ ಲಂಬ ಗುರುತಿದೆ.",
+        "probability": 0.521
+      },
+      {
+        "text": "ಶಿಕ್ಷಕರು ಆ ಗುರುತನ್ನು ತೋರಿಸುತ್ತಿದ್ದಾರೆ.",
+        "probability": 0.55
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Two bell curves",
+      "Horizontal line segment across the wider curve",
+      "Vertical tick mark at the bottom center"
+    ],
+    "narration": "ಈಗ ಅಗಲವಾದ ಬೆಲ್ ರೇಖೆಯ ಮೇಲೆ ಒಂದು ಸಮತಲ ರೇಖೆಯನ್ನು ಎಳೆದಲಾಗಿದೆ. ರೇಖೆಗಳ ಕೆಳಭಾಗದ ಮಧ್ಯದಲ್ಲಿ ಒಂದು ಸಣ್ಣ ಲಂಬ ಗುರುತಿದೆ. ಶಿಕ್ಷಕರು ಆ ಗುರುತನ್ನು ತೋರಿಸುತ್ತಿದ್ದಾರೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ಈ ವಿತರಣೆಯಿಂದ ಸ್ವಲ್ಪ ಅರಿವು. ಆದ್ದರಿಂದ, ಇದು ಜನಸಂಖ್ಯೆಯ ಸರಾಸರಿಯ ಸುತ್ತ ಎಷ್ಟು ಬಿಗಿಯಾಗಿ ಹಂಚಿಕೆಯಾಗಿದೆ ಎಂಬುದರ ಮೇಲೆ ಅವಲಂಬಿತವಾಗಿರುತ್ತದೆ, ಅದು, ನಿಮಗೆ ತಿಳಿದಿರುವಂತೆ, ಹೆಚ್ಚಿನ ಸಂಭವನೀಯತೆಯೊಂದಿಗೆ ಇದಕ್ಕೆ ಬಹಳ ಹತ್ತಿರವಾಗಿರಬಹುದು.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಬೆಲ್ ರೇಖೆಯ ಮೇಲೆ ಎಳೆದ ಸಮತಲ ರೇಖೆಗಿಂತ ಲಂಬ ಗುರುತು ಯಾವ ಕಡೆ ಇದೆ?",
+      "answer": "ರೇಖೆಗಳ ಕೆಳಭಾಗದ ಮಧ್ಯದಲ್ಲಿ ಒಂದು ಸಣ್ಣ ಲಂಬ ಗುರುತು ಇದೆ.",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 32.0,
+      "end": 35.0
+    },
+    "pause_at": 33.241,
+    "decider": "clef",
+    "probability": 0.7405498035298201,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "So these are just 2 sort of useful facts that we'll refer to uh in the future.",
+    "checked": [
+      {
+        "text": "ಶಿಕ್ಷಕರು ಈಗ ಗುರುತನ್ನು ತೋರಿಸುತ್ತಿಲ್ಲ.",
+        "probability": 0.704
+      },
+      {
+        "text": "ಕಪ್ಪು ಹಲಗೆಯ ಮೇಲೆ ಅದೇ ಗ್ರಾಫ್ ಇದೆ.",
+        "probability": 0.821
+      },
+      {
+        "text": "ಇದರಲ್ಲಿ ಎರಡು ಬೇರೆ ಬೇರೆ ಅಗಲದ ಬೆಲ್ ಆಕಾರದ ರೇಖೆಗಳಿವೆ.",
+        "probability": 0.78
+      },
+      {
+        "text": "ಒಂದು ಸಮತಲ ರೇಖೆಯು ಈ ಎರಡೂ ರೇಖೆಗಳನ್ನು ಕತ್ತರಿಸುತ್ತದೆ ಮತ್ತು ಕೆಳಭಾಗದ ಮಧ್ಯದಲ್ಲಿ μ ಎಂದು ಬರೆಯಲಾಗಿದೆ.",
+        "probability": 0.853
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Two bell-shaped curves",
+      "One curve is narrower and taller",
+      "One curve is wider and shorter",
+      "A horizontal line intersects both curves",
+      "The symbol μ is written below the center"
+    ],
+    "narration": "ಶಿಕ್ಷಕರು ಈಗ ಗುರುತನ್ನು ತೋರಿಸುತ್ತಿಲ್ಲ. ಕಪ್ಪು ಹಲಗೆಯ ಮೇಲೆ ಅದೇ ಗ್ರಾಫ್ ಇದೆ. ಇದರಲ್ಲಿ ಎರಡು ಬೇರೆ ಬೇರೆ ಅಗಲದ ಬೆಲ್ ಆಕಾರದ ರೇಖೆಗಳಿವೆ. ಒಂದು ಸಮತಲ ರೇಖೆಯು ಈ ಎರಡೂ ರೇಖೆಗಳನ್ನು ಕತ್ತರಿಸುತ್ತದೆ ಮತ್ತು ಕೆಳಭಾಗದ ಮಧ್ಯದಲ್ಲಿ μ ಎಂದು ಬರೆಯಲಾಗಿದೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ಹಾಗಾಗಿ ಇವು ಕೇವಲ 2 ರೀತಿಯ ಉಪಯುಕ್ತ ಸಂಗತಿಗಳಾಗಿವೆ, ಅವುಗಳನ್ನು ನಾವು ಭವಿಷ್ಯದಲ್ಲಿ ಉಲ್ಲೇಖಿಸುತ್ತೇವೆ.",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಈ ಗ್ರಾಫ್‌ನಲ್ಲಿರುವ ಎರಡು ಬೆಲ್ ಆಕಾರದ ರೇಖೆಗಳ ಅಗಲವನ್ನು ಹೋಲಿಸಿ, ಅವುಗಳ ನಡುವೆ ಏನು ವ್ಯತ್ಯಾಸ ಇದೆ?",
+      "answer": "ಅವು ಬೇರೆ ಬೇರೆ ಅಗಲದಲ್ಲಿವೆ.",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 63.0,
+      "end": 69.5
+    },
+    "pause_at": 69.0,
+    "decider": "clef",
+    "probability": 0.6548947290421275,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "estimator that has a very diffuse distribution, and that estimator, even if its expectation is is the the um parameter that we're trying to estimate, even if that's its expectation, in",
+    "checked": [
+      {
+        "text": "ಶಿಕ್ಷಕರು ಈಗ ಫ್ರೇಮ್‌ನಲ್ಲಿ ಕಾಣಿಸುತ್ತಿದ್ದಾರೆ ಮತ್ತು ಕೈಗಳಿಂದ ಸನ್ನೆ ಮಾಡುತ್ತಿದ್ದಾರೆ.",
+        "probability": 0.915
+      },
+      {
+        "text": "ಕಪ್ಪು ಹಲಗೆಯ ಮೇಲಿರುವ ಗ್ರಾಫ್ ಮೊದಲಿನಂತೆಯೇ ಇದೆ.",
+        "probability": 0.837
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Horizontal axis labeled with μ in the center",
+      "Two bell-shaped curves: one narrow and tall, one wide and short"
+    ],
+    "narration": "ಶಿಕ್ಷಕರು ಈಗ ಫ್ರೇಮ್‌ನಲ್ಲಿ ಕಾಣಿಸುತ್ತಿದ್ದಾರೆ ಮತ್ತು ಕೈಗಳಿಂದ ಸನ್ನೆ ಮಾಡುತ್ತಿದ್ದಾರೆ. ಕಪ್ಪು ಹಲಗೆಯ ಮೇಲಿರುವ ಗ್ರಾಫ್ ಮೊದಲಿನಂತೆಯೇ ಇದೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ತುಂಬಾ ಹರಡಿರುವ ವಿತರಣೆಯನ್ನು ಹೊಂದಿರುವ ಅಂದಾಜು ಮಾಡುವವಳು, ಮತ್ತು ಆ ಅಂದಾಜು ಮಾಡುವವಳು, ಅದರ ನಿರೀಕ್ಷೆಯು ನಾವು ಅಂದಾಜು ಮಾಡಲು ಪ್ರಯತ್ನಿಸುತ್ತಿರುವ um ಪ್ಯಾರಾಮೀಟರ್ ಆಗಿದ್ದರೂ ಸಹ, ಅದು ಅದರ ನಿರೀಕ್ಷೆಯಾಗಿದ್ದರೂ ಸಹ,",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಈಗ ಕಪ್ಪು ಹಲಗೆಯ ಮೇಲಿರುವ ಗ್ರಾಫ್ ಮೊದಲಿನ ಗ್ರಾಫ್‌ಗೆ ಹೋಲಿಸಿದರೆ ಹೇಗೆ ಇದೆ?",
+      "answer": "ಗ್ರಾಫ್ ಮೊದಲಿನಂತೆಯೇ ಇದೆ.",
+      "audio": "03-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 69.5,
+      "end": 72.0
+    },
+    "pause_at": 71.149,
+    "decider": "clef",
+    "probability": 0.6495786194168923,
+    "audio": "04.mp3",
+    "frame": "04.jpg",
+    "said": "is is the the um parameter that we're trying to estimate, even if that's its expectation, in other words, even if it's unbiased, might not",
+    "checked": [
+      {
+        "text": "ಶಿಕ್ಷಕರು ಇನ್ನೂ ಕೈಗಳಿಂದ ಸನ್ನೆ ಮಾಡುತ್ತಿದ್ದಾರೆ.",
+        "probability": 0.875
+      },
+      {
+        "text": "ಕಪ್ಪು ಹಲಗೆಯ ಮೇಲಿರುವ ಬೆಲ್ ಕರ್ವ್ ಗ್ರಾಫ್ ಮೊದಲಿನಂತೆಯೇ ಇದೆ.",
+        "probability": 0.889
+      },
+      {
+        "text": "ಇದರ x-ಅಕ್ಷದ ಮೇಲೆ μ ಎಂದು ಬರೆಯಲಾಗಿದೆ.",
+        "probability": 0.883
+      },
+      {
+        "text": "ಈ ಗ್ರಾಫ್ ಸಮತೋಲಿತವಾದ ಬೆಲ್ ಆಕಾರದಲ್ಲಿದೆ.",
+        "probability": 0.776
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Bell curve graph",
+      "x-axis label: μ",
+      "Symmetrical shape"
+    ],
+    "narration": "ಶಿಕ್ಷಕರು ಇನ್ನೂ ಕೈಗಳಿಂದ ಸನ್ನೆ ಮಾಡುತ್ತಿದ್ದಾರೆ. ಕಪ್ಪು ಹಲಗೆಯ ಮೇಲಿರುವ ಬೆಲ್ ಕರ್ವ್ ಗ್ರಾಫ್ ಮೊದಲಿನಂತೆಯೇ ಇದೆ. ಇದರ x-ಅಕ್ಷದ ಮೇಲೆ μ ಎಂದು ಬರೆಯಲಾಗಿದೆ. ಈ ಗ್ರಾಫ್ ಸಮತೋಲಿತವಾದ ಬೆಲ್ ಆಕಾರದಲ್ಲಿದೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ನಾವು ಅಂದಾಜು ಮಾಡಲು ಪ್ರಯತ್ನಿಸುತ್ತಿರುವ ಉಮ್ ಪ್ಯಾರಾಮೀಟರ್ ಆಗಿದೆ, ಅದು ನಿರೀಕ್ಷಿತವಾಗಿದ್ದರೂ ಸಹ, ಬೇರೆ ರೀತಿಯಲ್ಲಿ ಹೇಳುವುದಾದರೆ, ಅದು ಪಕ್ಷಪಾತವಿಲ್ಲದಿದ್ದರೂ ಸಹ, ಆಗದೇ ಇರಬಹುದು.",
+      "audio": "04-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಗೆಳೆಯ, ಈ ಬೆಲ್ ಕರ್ವ್ ಗ್ರಾಫ್ ಹಿಂದಿನ ಗ್ರಾಫ್‌ಗೆ ಹೇಗೆ ಹೋಲುತ್ತದೆ?",
+      "answer": "ಇದು ಮೊದಲಿನಂತೆಯೇ ಇದೆ.",
+      "audio": "04-practice.mp3"
+    }
+  }
+]

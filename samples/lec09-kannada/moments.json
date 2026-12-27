@@ -1,0 +1,91 @@
+[
+  {
+    "shot": {
+      "start": 11.5,
+      "end": 66.0
+    },
+    "pause_at": 12.905000000000001,
+    "decider": "clef",
+    "probability": 0.9502265513945876,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "on both tails of the distribution. And I'll I have pictures for that as well. Okay. So, it's putting bounds on both tails of the distribution and those bounds are a function of the variance. Okay. So basically if you have a uh, if you have a um a random variable with an expectation and you know whose expectation and variance exists, basically if you look more than t away from the expectation on in both tails, and you sort of add up that probability that's more than t away from the expectation in both tails, that probability is going to be bounded above by the variance of x over t squared. We use 2 Markov inequalities to sort of define like an asymmetric Chebyshev. uh, I believe that is true. So the Chebyshev inequality can be derived from the Markov inequality. So",
+    "checked": [
+      {
+        "text": "ಎರಡು ಸಂಭವನೀಯತೆ ವಿತರಣಾ ಪ್ಲಾಟ್‌ಗಳಿವೆ.",
+        "probability": 0.802
+      },
+      {
+        "text": "x-ಅಕ್ಷವು E(x) ಮತ್ತು ಎರಡೂ ಬದಿಗಳಲ್ಲಿ t ದೂರವನ್ನು ಹೊಂದಿದೆ, ಮತ್ತು y-ಅಕ್ಷವು Var(x)/t² ಅನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತದೆ.",
+        "probability": 0.218
+      },
+      {
+        "text": "ಮೊದಲ ಪ್ಲಾಟ್‌ನಲ್ಲಿ ಒಂದು ಘನ ವಕ್ರರೇಖೆಯು ಎಡದಿಂದ ಮೇಲಕ್ಕೆ ಏರುತ್ತದೆ ಮತ್ತು ನಂತರ ಲಂಬವಾಗಿ ಕೆಳಗೆ ಬೀಳುತ್ತದೆ.",
+        "probability": 0.437
+      },
+      {
+        "text": "ಕೈಯಿಂದ ಬಿಡಿಸಿದ ವಿತರಣಾ ಪ್ಲಾಟ್ E(x) ನಲ್ಲಿ ಶಿಖರವನ್ನು ಹೊಂದಿರುವ ಬೆಲ್-ಆಕಾರದ ವಕ್ರರೇಖೆಯನ್ನು ಮತ್ತು ಎಡದಿಂದ ಬಲಕ್ಕೆ ಏರುತ್ತಿರುವ ಒಂದು ಘನ ರೇಖೆಯನ್ನು ತೋರಿಸುತ್ತದೆ.",
+        "probability": 0.073
+      },
+      {
+        "text": "ಮೊದಲ ಪ್ಲಾಟ್ ಆಯತಗಳನ್ನು ಬಳಸಿದರೆ, ಎರಡನೆಯದು ಬೆಲ್ ವಕ್ರರೇಖೆಯನ್ನು ಬಳಸುತ್ತದೆ.",
+        "probability": 0.913
+      }
+    ],
+    "kind": "probability distribution plots",
+    "facts": [
+      "Title: Probability---inequalities, Chebyshev Inequality",
+      "Formula: P(|X-E(X)| >= t) <= Var(X)/t²",
+      "X-axis: labeled E(x) in the center, with distance t marked on both sides",
+      "Y-axis: associated with the label Var(x)/t²",
+      "Panel 1: contains four adjacent rectangles where the leftmost and rightmost are hatched; a solid curved line rises from the left and then drops vertically",
+      "Panel 2: titled Hand-drawn distribution plot; contains a bell-shaped curve peaking at E(x) and a solid line rising from left to right"
+    ],
+    "narration": "ಎರಡು ಸಂಭವನೀಯತೆ ವಿತರಣಾ ಪ್ಲಾಟ್‌ಗಳಿವೆ. ಮೊದಲ ಪ್ಲಾಟ್ ಆಯತಗಳನ್ನು ಬಳಸಿದರೆ, ಎರಡನೆಯದು ಬೆಲ್ ವಕ್ರರೇಖೆಯನ್ನು ಬಳಸುತ್ತದೆ.",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "solid curved line",
+            "values": {},
+            "trend": "rises from left to right, then drops vertically"
+          },
+          {
+            "style": "four adjacent rectangles, with the leftmost and rightmost being hatched",
+            "values": {},
+            "trend": "constant height"
+          }
+        ]
+      },
+      {
+        "title": "Hand-drawn distribution plot",
+        "data": [
+          {
+            "style": "bell-shaped curve",
+            "values": {
+              "E(x)": "peak"
+            },
+            "trend": "rises to a peak at E(x) and then falls"
+          },
+          {
+            "style": "solid line",
+            "values": {
+              "E(x)": "intermediate value"
+            },
+            "trend": "rises from left to right"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "ವಿತರಣೆಯ ಎರಡೂ ಬಾಲಗಳ ಮೇಲೆ. ಮತ್ತು ನನಗೂ ಅದಕ್ಕೆ ಚಿತ್ರಗಳಿವೆ. ಸರಿ. ಆದ್ದರಿಂದ, ಇದು ವಿತರಣೆಯ ಎರಡೂ ಬಾಲಗಳ ಮೇಲೆ ಮಿತಿಗಳನ್ನು ಹಾಕುತ್ತದೆ ಮತ್ತು ಆ ಮಿತಿಗಳು ವ್ಯತ್ಯಾಸದ ಕಾರ್ಯವಾಗಿದೆ. ಸರಿ. ಆದ್ದರಿಂದ ಮೂಲಭೂತವಾಗಿ ನೀವು ಒಂದು, ಒಂದು ಯಾದೃಚ್ಛಿಕ ವೇರಿಯೇಬಲ್ ಅನ್ನು ಹೊಂದಿದ್ದರೆ, ನಿರೀಕ್ಷೆಯೊಂದಿಗೆ ಮತ್ತು ಯಾರ ನಿರೀಕ್ಷೆ ಮತ್ತು ವ್ಯತ್ಯಾಸ ಅಸ್ತಿತ್ವದಲ್ಲಿದೆ ಎಂದು ನಿಮಗೆ ತಿಳಿದಿದೆ, ಮೂಲಭೂತವಾಗಿ ನೀವು ಎರಡೂ ಬಾಲಗಳಲ್ಲಿ ನಿರೀಕ್ಷೆಯಿಂದ t ಗಿಂತ ಹೆಚ್ಚು ದೂರ ನೋಡಿದರೆ ಮತ್ತು ನೀವು ಆ ಸಂಭವನೀಯತೆಯನ್ನು ಸೇರಿಸಿದರೆ ಅದು ಎರಡೂ ಬಾಲಗಳಲ್ಲಿ ನಿರೀಕ್ಷೆಯಿಂದ t ಗಿಂತ ಹೆಚ್ಚು ದೂರವಿದೆ, ಆ ಸಂಭವನೀಯತೆಯು x ನ ವ್ಯತ್ಯಾಸದಿಂದ ಮೇಲ್ಭಾಗದಲ್ಲಿ ಸೀಮಿತವಾಗಿರುತ್ತದೆ t ಸ್ಕ್ವೇರ್ಡ್. ನಾವು ಅಸಮಪಾರ್ಶ್ವದ ಚೆಬಿಶೇವ್‌ನಂತೆ ವ್ಯಾಖ್ಯಾನಿಸಲು 2 ಮಾರ್ಕೊವ್ ಅಸಮಾನತೆಗಳನ್ನು ಬಳಸುತ್ತೇವೆ. ಆಹ್, ಅದು ನಿಜವೆಂದು ನಾನು ನಂಬುತ್ತೇನೆ. ಆದ್ದರಿಂದ ಚೆಬಿಶೇವ್ ಅಸಮಾನತೆಯನ್ನು ಮಾರ್ಕೊವ್ ಅಸಮಾನತೆಯಿಂದ ಪಡೆಯಬಹುದು. ಆದ್ದರಿಂದ",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಈ ವಿವರಣೆಯಲ್ಲಿ ಎರಡು ಸಂಭವನೀಯತೆ ವಿತರಣಾ ಪ್ಲಾಟ್‌ಗಳ ಆಕಾರಗಳ ನಡುವೆ ಏನು ವ್ಯತ್ಯಾಸವಿದೆ?",
+      "answer": "ಮೊದಲ ಪ್ಲಾಟ್ ಆಯತಗಳನ್ನು ಬಳಸಿದರೆ ಎರಡನೆಯದು ಬೆಲ್ ವಕ್ರರೇಖೆಯನ್ನು ಬಳಸುತ್ತದೆ.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

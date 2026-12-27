@@ -1,0 +1,63 @@
+[
+  {
+    "shot": {
+      "start": 5.0,
+      "end": 72.0
+    },
+    "pause_at": 8.368,
+    "decider": "clef",
+    "probability": 0.9665370653480092,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "each other and in what direction. So, this is what's represented in these DAGs. So, what makes it the DAG is that it's directed, which means that the arrow don't go both ways. So, the season causes the sprinkler, but the sprinkler doesn't cause the season. It's acyclical, which means it doesn't go back. So, we can't have like a long loop that brings back to season, otherwise that's again would complicate relationships of cause and effect. And it's it's a graph, that's for the G. So this is just a way, really a way to represent in in a graphical form, which which relationship are you going to rule out. between variables and which relationship you want to keep. So here, that's that's his representation of what's going on in this world. It's a dry season or it's a wet season. If it's a that affects whether or not I turn the sprinkler because in dry season I'm more likely to put them off on. This could be a basically, by the way, could be a probabilistic statement or a certain.",
+    "checked": [
+      {
+        "text": "આ એક DAG રિપ્રેઝન્ટેશન છે.",
+        "probability": 0.946
+      },
+      {
+        "text": "તેમાં Season, Sprinkler, Rain, Wet અને Slippery નામના નોડ્સ છે.",
+        "probability": 0.961
+      },
+      {
+        "text": "Season માંથી Sprinkler અને Rain તરફ એરો જાય છે.",
+        "probability": 0.958
+      },
+      {
+        "text": "Sprinkler અને Rain બંનેમાંથી Wet તરફ, અને Wet માંથી Slippery તરફ એરો જાય છે.",
+        "probability": 0.963
+      },
+      {
+        "text": "જમણી બાજુએ Conditional Probability Distributions ની યાદી છે, જેમાં કુલ 22 ટેબલ એન્ટ્રીઝ છે.",
+        "probability": 0.96
+      }
+    ],
+    "kind": "Directed Acyclic Graph (DAG)",
+    "facts": [
+      "Title: DAG",
+      "Nodes: X1 (SEASON), X2 (SPRINKLER), X3 (RAIN), X4 (WET), X5 (SLIPPERY)",
+      "Edges: X1 to X2, X1 to X3, X2 to X4, X3 to X4, X4 to X5",
+      "Text: Conditional Probability Distributions",
+      "P(X1) : 2",
+      "P(X3|X1) : 4",
+      "P(X2|X1) : 4",
+      "P(X4|X2, X3) : 8",
+      "P(X5|X4) : 4",
+      "Total # of Table Entries = 22",
+      "Figure: DAG Representation",
+      "reference: Pearl, 2000, 2009 Causality",
+      "Page: 10/1"
+    ],
+    "narration": "આ એક DAG રિપ્રેઝન્ટેશન છે. તેમાં Season, Sprinkler, Rain, Wet અને Slippery નામના નોડ્સ છે. Season માંથી Sprinkler અને Rain તરફ એરો જાય છે. Sprinkler અને Rain બંનેમાંથી Wet તરફ, અને Wet માંથી Slippery તરફ એરો જાય છે. જમણી બાજુએ Conditional Probability Distributions ની યાદી છે, જેમાં કુલ 22 ટેબલ એન્ટ્રીઝ છે.",
+    "readings": [],
+    "teacher": {
+      "text": "એકબીજાને અને કઈ દિશામાં. તો, આ DAGs માં આ રીતે રજૂ થાય છે. તો, આને DAG શું બનાવે છે તે એ છે કે તે નિર્દેશિત છે, જેનો અર્થ છે કે તીર બંને દિશામાં જતા નથી. તો, ઋતુ સ્પ્રિંકલરનું કારણ બને છે, પરંતુ સ્પ્રિંકલર ઋતુનું કારણ નથી. તે એસાયક્લિકલ છે, જેનો અર્થ છે કે તે પાછું જતું નથી. તેથી, આપણી પાસે લાંબો લૂપ ન હોઈ શકે જે ઋતુમાં પાછું લાવે, નહીંતર તે ફરીથી કારણ અને અસરના સંબંધોને જટિલ બનાવશે. અને તે એક ગ્રાફ છે, જે G માટે છે. તો આ માત્ર એક રીત છે, ખરેખર ગ્રાફિકલ સ્વરૂપમાં રજૂ કરવાની એક રીત છે, જેમાં તમે કયા સંબંધને બાકાત રાખવા જઈ રહ્યા છો. ચલો વચ્ચે અને તમે કયો સંબંધ રાખવા માંગો છો. તો અહીં, તે આ દુનિયામાં શું ચાલી રહ્યું છે તેનું તેનું પ્રતિનિધિત્વ છે. તે સૂકી ઋતુ છે અથવા તે ભીની ઋતુ છે.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ચાલો, આ DAG માં Season નોડમાંથી Sprinkler અને Rain બંને તરફ એરો જાય છે, જ્યારે Wet નોડમાંથી ફક્ત Slippery તરફ જ એરો જાય છે. Season અને Wet માંથી નીકળતા એરોની સંખ્યા વચ્ચે શું સરખામણી છે?",
+      "answer": "Season નોડમાંથી 2 એરો નીકળે છે અને Wet નોડમાંથી 1 એરો નીકળે છે.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

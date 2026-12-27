@@ -1,0 +1,52 @@
+[
+  {
+    "shot": {
+      "start": 6.5,
+      "end": 22.5
+    },
+    "pause_at": 7.864,
+    "decider": "clef",
+    "probability": 0.9718859428738872,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Yeah. The uniform random variable, right? So let me draw a picture to convince you of that, right? So, does everyone recognize this as the CDF of a uniform 0 1 random variable? So remember the PDF of a uniform",
+    "checked": [
+      {
+        "text": "এটি একটি হাতে আঁকা গ্রাফ।",
+        "probability": 0.955
+      },
+      {
+        "text": "উলম্ব অক্ষটি হলো Fy এবং আনুভূমিক অক্ষটি হলো y।",
+        "probability": 0.964
+      },
+      {
+        "text": "y-অক্ষটি ০ থেকে শুরু হয়েছে এবং ১ এ একটি চিহ্ন আছে।",
+        "probability": 0.95
+      },
+      {
+        "text": "রেখাটি ০ থেকে শুরু হয়ে y=1 পর্যন্ত রৈখিকভাবে বৃদ্ধি পায় এবং তারপর একটি আনুভূমিক রেখায় পরিণত হয়।",
+        "probability": 0.923
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Title: Probability---probability integral transformatn",
+      "Vertical axis: Fy",
+      "Horizontal axis: y",
+      "Origin is labeled 0",
+      "A value 1 is marked on the y-axis",
+      "The line increases linearly from 0 to y=1 and then remains constant"
+    ],
+    "narration": "এটি একটি হাতে আঁকা গ্রাফ। উলম্ব অক্ষটি হলো Fy এবং আনুভূমিক অক্ষটি হলো y। y-অক্ষটি ০ থেকে শুরু হয়েছে এবং ১ এ একটি চিহ্ন আছে। রেখাটি ০ থেকে শুরু হয়ে y=1 পর্যন্ত রৈখিকভাবে বৃদ্ধি পায় এবং তারপর একটি আনুভূমিক রেখায় পরিণত হয়।",
+    "readings": [],
+    "teacher": {
+      "text": "হ্যাঁ। ইউনিফর্ম র্যান্ডম ভেরিয়েবল, তাই তো? তাহলে একটা ছবি এঁকে তোমাকে বোঝাই, কেমন? তাহলে, সবাই কি এটাকে ইউনিফর্ম 0 1 র্যান্ডম ভেরিয়েবলের CDF হিসেবে চেনে? তাহলে ইউনিফর্মের PDF মনে আছে তো?",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "y=1 এর আগে রেখাটির বৃদ্ধি এবং y=1 এর পরে রেখাটির অনুভূমিক অবস্থার মধ্যে মূল পার্থক্য কী?",
+      "answer": "y=1 এর আগে রেখাটি রৈখিকভাবে বৃদ্ধি পায় এবং y=1 এর পরে এটি অনুভূমিক রেখায় পরিণত হয়।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

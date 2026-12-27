@@ -1,0 +1,131 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 31.0
+    },
+    "pause_at": 2.6119999999999997,
+    "decider": "clef",
+    "probability": 0.9815244057904553,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Skewing to the left maybe, uh but then when I move to a few more bins that starts going away and then even more bins that start going away and then with the most uh bins it starts looking quite symmetrical and not skewed and kind of bell bell bell shaping, bell shapedy. So it seems that we would gain. In our understanding of the distribution of the underlying random variable, if we had a smoother, more continuous way of describing it. And that's",
+    "checked": [
+      {
+        "text": "நான்கு ஹிஸ்டோகிராம்கள் உள்ளன.",
+        "probability": 0.953
+      },
+      {
+        "text": "X-அச்சு 120 முதல் 200 செமீ வரையிலான உயரத்தையும், Y-அச்சு அடர்த்தியையும் குறிக்கிறது.",
+        "probability": 0.962
+      },
+      {
+        "text": "10 cm bins வரைபடத்தில், அடர்த்தி 130-லிருந்து உயர்ந்து 140 மற்றும் 150-க்கு இடையில் சுமார் 0.05-ல் உச்சமடைந்து 180-க்குள் 0-க்கு குறைகிறது.",
+        "probability": 0.935
+      },
+      {
+        "text": "5 cm bins வரைபடத்தில், அடர்த்தி 130-லிருந்து உயர்ந்து 145 மற்றும் 150-க்கு இடையில் சுமார் 0.06-ல் உச்சமடைந்து 170-க்குள் 0-க்கு குறைகிறது.",
+        "probability": 0.932
+      },
+      {
+        "text": "2 cm bins வரைபடத்தில், அடர்த்தி 130-லிருந்து உயர்ந்து 150-ல் சுமார் 0.06-ல் உச்சமடைந்து 170-க்குள் 0-க்கு குறைகிறது.",
+        "probability": 0.86
+      },
+      {
+        "text": "0.5 cm bins வரைபடத்தில், அடர்த்தி 130-லிருந்து உயர்ந்து 150-ல் சுமார் 0.07-ல் உச்சமடைந்து 170-க்குள் 0-க்கு குறைகிறது.",
+        "probability": 0.853
+      },
+      {
+        "text": "Bin அளவு குறையும் போது, தூண்கள் மெலிதாகி உச்சம் கூர்மையாகிறது.",
+        "probability": 0.885
+      }
+    ],
+    "kind": "histograms",
+    "facts": [
+      "Title: Playing with the bins",
+      "Four panels: Adult female height in Bihar with 10 cm, 5 cm, 2 cm, and 0.5 cm bins",
+      "X-axis: Height in cm, from 120 to 200",
+      "Y-axis: Density",
+      "10 cm bins: Density rises from 130, peaks at approximately 0.05 between 140 and 150, and falls to 0 by 180",
+      "5 cm bins: Density rises from 130, peaks at approximately 0.06 between 145 and 150, and falls to 0 by 170",
+      "2 cm bins: Density rises from 130, peaks at approximately 0.06 around 150, and falls to 0 by 170",
+      "0.5 cm bins: Density rises from 130, peaks at approximately 0.07 around 150, and falls to 0 by 170"
+    ],
+    "narration": "நான்கு ஹிஸ்டோகிராம்கள் உள்ளன. X-அச்சு 120 முதல் 200 செமீ வரையிலான உயரத்தையும், Y-அச்சு அடர்த்தியையும் குறிக்கிறது. 10 cm bins வரைபடத்தில், அடர்த்தி 130-லிருந்து உயர்ந்து 140 மற்றும் 150-க்கு இடையில் சுமார் 0.05-ல் உச்சமடைந்து 180-க்குள் 0-க்கு குறைகிறது. 5 cm bins வரைபடத்தில், அடர்த்தி 130-லிருந்து உயர்ந்து 145 மற்றும் 150-க்கு இடையில் சுமார் 0.06-ல் உச்சமடைந்து 170-க்குள் 0-க்கு குறைகிறது. 2 cm bins வரைபடத்தில், அடர்த்தி 130-லிருந்து உயர்ந்து 150-ல் சுமார் 0.06-ல் உச்சமடைந்து 170-க்குள் 0-க்கு குறைகிறது. 0.5 cm bins வரைபடத்தில், அடர்த்தி 130-லிருந்து உயர்ந்து 150-ல் சுமார் 0.07-ல் உச்சமடைந்து 170-க்குள் 0-க்கு குறைகிறது. Bin அளவு குறையும் போது, தூண்கள் மெலிதாகி உச்சம் கூர்மையாகிறது.",
+    "readings": [
+      {
+        "title": "Adult female height in Bihar, 10 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0",
+              "140": "0.05",
+              "160": "0.003",
+              "180": "0",
+              "200": "0"
+            },
+            "trend": "The density is 0 at 120, rises to approximately 0.005 between 130 and 140, peaks at 0.05 between 140 and 150, falls to approximately 0.043 between 150 and 160, falls to approximately 0.003 between 160 and 170, and returns to 0 by 180."
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 5 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.01 to 0.035",
+              "160": "0.025 to 0.005",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 130, peaks between 145 and 150, and falls until 170"
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 2 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.01",
+              "160": "0.02",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 120 to a peak around 150, then falls to 200"
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 0.5 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.02",
+              "160": "0.01",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 130 to a peak at 150, then falls to 170"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "ஒருவேளை இடது பக்கம் சாய்ந்திருக்கலாம், ஆனால் நான் இன்னும் சில பெட்டிகளுக்கு நகரும்போது அது போகத் தொடங்குகிறது, இன்னும் அதிகமான பெட்டிகள் போகத் தொடங்குகின்றன, பின்னர் பெரும்பாலான பெட்டிகளுடன் அது மிகவும் சமச்சீராகவும், சாய்வாகவும் இல்லாமல், மணி மணி மணி வடிவில், மணி வடிவில் இருக்கத் தொடங்குகிறது. எனவே, நாம் அதைப் பெறலாம் என்று தெரிகிறது. அடிப்படை சீரற்ற மாறியின் பரவலைப் பற்றிய நமது புரிதலில், அதை விவரிக்க ஒரு மென்மையான, தொடர்ச்சியான வழி இருந்தால் நன்றாக இருக்கும். அதுதான்",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "அன்பே, 10 cm bins-லிருந்து 0.5 cm bins-ஆக பின்னி அளவு குறையும்போது, உச்ச அடர்த்தியின் மதிப்பு எந்த திசையில் மாறுகிறது?",
+      "answer": "உச்ச அடர்த்தி 0.05-லிருந்து 0.07-ஆக உயர்கிறது.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

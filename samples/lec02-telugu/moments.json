@@ -1,0 +1,86 @@
+[
+  {
+    "shot": {
+      "start": 18.5,
+      "end": 20.5
+    },
+    "pause_at": 20.0,
+    "decider": "clef",
+    "probability": 0.9571177628369031,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "and we know that B occurred. Okay, so basically we're going to be conditioning on B.",
+    "checked": [
+      {
+        "text": "ఇది బ్లాక్‌బోర్డ్‌పై ఉన్న ఒక వెన్ డయాగ్రామ్.",
+        "probability": 0.967
+      },
+      {
+        "text": "యూనివర్సల్ సెట్‌ను సూచించే ఒక దీర్ఘచతురస్రం ఉంది, దీనికి పైన కుడి వైపున S అని లేబుల్ ఉంది.",
+        "probability": 0.967
+      },
+      {
+        "text": "దీర్ఘచతురస్రం లోపల రెండు ఒకదానితో ఒకటి ఓవర్‌ల్యాప్ అయిన వృత్తాలు ఉన్నాయి.",
+        "probability": 0.976
+      },
+      {
+        "text": "ఎడమ వైపు వృత్తానికి A అని, కుడి వైపు వృత్తానికి B అని లేబుల్ చేయబడ్డాయి.",
+        "probability": 0.96
+      }
+    ],
+    "kind": "Venn diagram",
+    "facts": [
+      "Rectangle labeled S in the top right corner",
+      "Two overlapping circles inside the rectangle",
+      "Left circle labeled A",
+      "Right circle labeled B"
+    ],
+    "narration": "ఇది బ్లాక్‌బోర్డ్‌పై ఉన్న ఒక వెన్ డయాగ్రామ్. యూనివర్సల్ సెట్‌ను సూచించే ఒక దీర్ఘచతురస్రం ఉంది, దీనికి పైన కుడి వైపున S అని లేబుల్ ఉంది. దీర్ఘచతురస్రం లోపల రెండు ఒకదానితో ఒకటి ఓవర్‌ల్యాప్ అయిన వృత్తాలు ఉన్నాయి. ఎడమ వైపు వృత్తానికి A అని, కుడి వైపు వృత్తానికి B అని లేబుల్ చేయబడ్డాయి.",
+    "readings": [],
+    "teacher": {
+      "text": "మరియు B జరిగిందని మనకు తెలుసు. సరే, ప్రాథమికంగా మనం B పై కండిషనింగ్ చేయబోతున్నాము.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "దీర్ఘచతురస్రం లోపల ఎడమ వైపు వృత్తం లేబుల్ ఏది, కుడి వైపు వృత్తం లేబుల్ ఏది?",
+      "answer": "ఎడమ వైపు వృత్తానికి A అని, కుడి వైపు వృత్తానికి B అని లేబుల్ చేయబడింది.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 34.0,
+      "end": 36.0
+    },
+    "pause_at": 35.5,
+    "decider": "clef",
+    "probability": 0.969670743015721,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "The intersection. Actually, I could have drawn that bit, colored that in better. Okay. That's the only part of A that's relevant. The",
+    "checked": [
+      {
+        "text": "ఇప్పుడు, వృత్తాలు A మరియు B ఒకదానితో ఒకటి ఓవర్‌ల్యాప్ అయిన intersection ప్రాంతం గీతలతో షేడ్ చేయబడింది.",
+        "probability": 0.985
+      }
+    ],
+    "kind": "Venn diagram",
+    "facts": [
+      "Universal set S",
+      "Set A",
+      "Set B",
+      "Intersection of A and B is shaded"
+    ],
+    "narration": "ఇప్పుడు, వృత్తాలు A మరియు B ఒకదానితో ఒకటి ఓవర్‌ల్యాప్ అయిన intersection ప్రాంతం గీతలతో షేడ్ చేయబడింది.",
+    "readings": [],
+    "teacher": {
+      "text": "కూడలి. నిజానికి, నేను ఆ భాగాన్ని గీయగలిగేదాన్ని, దానికి రంగులు బాగా వేయగలిగేదాన్ని. సరే. A లో సంబంధితమైనది అదొక్కటే.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "మిత్రమా, వృత్తాలు A మరియు B ఒకదానితో ఒకటి ఓవర్‌ల్యాప్ అయిన intersection ప్రాంతంలో షేడింగ్, వాటి విడివిడి భాగాల కంటే ఎలా భిన్నంగా ఉంది?",
+      "answer": "ఆ intersection ప్రాంతంలో గీతలతో షేడ్ చేయబడింది.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

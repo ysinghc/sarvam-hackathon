@@ -1,0 +1,271 @@
+[
+  {
+    "shot": {
+      "start": 8.0,
+      "end": 10.0
+    },
+    "pause_at": 9.5,
+    "decider": "clef",
+    "probability": 0.9702399060540357,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "kernel regression is taking a weighted, a weighted mean, but there is nothing to the right, so",
+    "checked": [
+      {
+        "text": "यह ब्लैकबोर्ड पर एक ग्राफ है।",
+        "probability": 0.942
+      },
+      {
+        "text": "x-axis पर x0 और x1 लिखा है।",
+        "probability": 0.949
+      },
+      {
+        "text": "इसमें वर्टिकल बार्स हैं जिनके ऊपर एक लाइन है।",
+        "probability": 0.901
+      },
+      {
+        "text": "यह लाइन बाईं से दाईं ओर स्टेप्स में ऊपर की ओर बढ़ रही है।",
+        "probability": 0.828
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "y-axis: unlabeled",
+      "trend: step-like increase from left to right",
+      "visual elements: vertical bars with a connecting line on top"
+    ],
+    "narration": "यह ब्लैकबोर्ड पर एक ग्राफ है। x-axis पर x0 और x1 लिखा है। इसमें वर्टिकल बार्स हैं जिनके ऊपर एक लाइन है। यह लाइन बाईं से दाईं ओर स्टेप्स में ऊपर की ओर बढ़ रही है।",
+    "readings": [],
+    "teacher": {
+      "text": "कर्नेल रिग्रेशन एक भारित, एक भारित माध्य ले रहा है, लेकिन दाईं ओर कुछ भी नहीं है, इसलिए",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "वर्टिकल बार्स के ऊपर बनी लाइन जब बाईं से दाईं ओर बढ़ती है, तो उसकी दिशा में क्या तुलनात्मक बदलाव हो रहा है?",
+      "answer": "यह लाइन बाईं से दाईं ओर स्टेप्स में ऊपर की ओर बढ़ रही है।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 13.5,
+      "end": 15.5
+    },
+    "pause_at": 15.0,
+    "decider": "clef",
+    "probability": 0.9585377272885904,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "nothing to the right, so it only takes the left, and therefore it has a lot of bias at the boundaries.",
+    "checked": [
+      {
+        "text": "यह वही ग्राफ है।",
+        "probability": 0.657
+      },
+      {
+        "text": "टीचर अब इसके सामने खड़ी हैं और हाथों से इशारा कर रही हैं।",
+        "probability": 0.845
+      },
+      {
+        "text": "उनके सामने मेज़ पर एक डेल लैपटॉप रखा है।",
+        "probability": 0.922
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "X-axis labels: x0, x1",
+      "Y-axis: unlabeled",
+      "Trend: step function increasing from left to right",
+      "Teacher gesturing in front of the graph",
+      "Dell laptop on the desk"
+    ],
+    "narration": "यह वही ग्राफ है। टीचर अब इसके सामने खड़ी हैं और हाथों से इशारा कर रही हैं। उनके सामने मेज़ पर एक डेल लैपटॉप रखा है।",
+    "readings": [],
+    "teacher": {
+      "text": "दाईं ओर कुछ नहीं है, इसलिए यह केवल बाईं ओर लेता है, और इसलिए सीमाओं पर इसमें बहुत पूर्वाग्रह है।",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "अच्छा, अब बताओ कि टीचर ग्राफ के सामने खड़ी हैं और उनके सामने मेज़ पर डेल लैपटॉप रखा है — यह लैपटॉप किसके सामने है, ग्राफ के या टीचर के?",
+      "answer": "यह लैपटॉप टीचर के सामने है।",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 20.5,
+      "end": 22.5
+    },
+    "pause_at": 21.830000000000002,
+    "decider": "clef",
+    "probability": 0.9618217257384336,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "So, the regression doesn't have that problem because it's extrapolating. So it is not biased at",
+    "checked": [
+      {
+        "text": "टीचर अब दोनों हाथों से हवा में इशारा कर रही हैं।",
+        "probability": 0.722
+      },
+      {
+        "text": "वे कुछ समझा रही हैं।",
+        "probability": 0.871
+      },
+      {
+        "text": "ग्राफ में कोई बदलाव नहीं हुआ है।",
+        "probability": 0.347
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "trend: a line that rises in steps from left to right"
+    ],
+    "narration": "टीचर अब दोनों हाथों से हवा में इशारा कर रही हैं। वे कुछ समझा रही हैं।",
+    "readings": [],
+    "teacher": {
+      "text": "तो, प्रतिगमन में वह समस्या नहीं है क्योंकि यह बहिर्वेशन कर रहा है। इसलिए यह पक्षपाती नहीं है।",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "सुनो, ग्राफ़ के विवरण में टीचर के इशारे में किस क्षण बदलाव आया?",
+      "answer": "टीचर अब दोनों हाथों से हवा में इशारा कर रही हैं।",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 44.0,
+      "end": 46.0
+    },
+    "pause_at": 45.5,
+    "decider": "clef",
+    "probability": 0.96036116089903,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "fine. But one specific example where it's going to matter a lot is one we are going to see in a minute, which is.",
+    "checked": [
+      {
+        "text": "ब्लैकबोर्ड पर एक ग्राफ है।",
+        "probability": 0.953
+      },
+      {
+        "text": "X-अक्ष पर X0 और X1 लिखा है और Y-अक्ष बिना लेबल के है।",
+        "probability": 0.922
+      },
+      {
+        "text": "ग्राफ की रेखा सीढ़ियों की तरह ऊपर की ओर बढ़ रही है, जो बीच-बीच में स्थिर होकर फिर ऊपर जाती है।",
+        "probability": 0.871
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "X-axis labels: X0, X1",
+      "Y-axis: unlabeled",
+      "Trend: step-like upward trend"
+    ],
+    "narration": "ब्लैकबोर्ड पर एक ग्राफ है। X-अक्ष पर X0 और X1 लिखा है और Y-अक्ष बिना लेबल के है। ग्राफ की रेखा सीढ़ियों की तरह ऊपर की ओर बढ़ रही है, जो बीच-बीच में स्थिर होकर फिर ऊपर जाती है।",
+    "readings": [],
+    "teacher": {
+      "text": "ठीक है। लेकिन एक विशिष्ट उदाहरण जहाँ यह बहुत मायने रखने वाला है, वह है जिसे हम एक मिनट में देखने जा रहे हैं।",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "इस ग्राफ में रेखा सीढ़ियों की तरह ऊपर की ओर बढ़ रही है, तो बीच-बीच में स्थिर रहने के बाद वह किस दिशा में आगे बढ़ती है?",
+      "answer": "स्थिर रहने के बाद रेखा फिर ऊपर की ओर बढ़ती है।",
+      "audio": "03-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 67.5,
+      "end": 70.0
+    },
+    "pause_at": 69.5,
+    "decider": "clef",
+    "probability": 0.9319595797274409,
+    "audio": "04.mp3",
+    "frame": "04.jpg",
+    "said": "Latin, strictly depends on a score at an exam. So your probability to be admitted to the school goes from",
+    "checked": [
+      {
+        "text": "यह वही ग्राफ है।",
+        "probability": 0.583
+      },
+      {
+        "text": "टीचर ब्लैकबोर्ड के सामने खड़ी हैं।",
+        "probability": 0.91
+      },
+      {
+        "text": "वह अब X-अक्ष की ओर इशारा कर रही हैं।",
+        "probability": 0.857
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "X-axis labels: x0, x1",
+      "Y-axis: unlabeled",
+      "Trend: step function increasing",
+      "Teacher pointing to the x-axis"
+    ],
+    "narration": "यह वही ग्राफ है। टीचर ब्लैकबोर्ड के सामने खड़ी हैं। वह अब X-अक्ष की ओर इशारा कर रही हैं।",
+    "readings": [],
+    "teacher": {
+      "text": "लैटिन, सख़्ती से एक परीक्षा में प्राप्त अंकों पर निर्भर करता है। इसलिए आपके स्कूल में प्रवेश पाने की संभावना इस प्रकार है:",
+      "audio": "04-teacher.mp3"
+    },
+    "practice": {
+      "question": "अच्छा, बताओ कि टीचर ब्लैकबोर्ड के सामने खड़ी हैं या ब्लैकबोर्ड के पीछे?",
+      "answer": "टीचर ब्लैकबोर्ड के सामने खड़ी हैं और X-अक्ष की ओर इशारा कर रही हैं।",
+      "audio": "04-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 70.0,
+      "end": 72.0
+    },
+    "pause_at": 71.5,
+    "decider": "clef",
+    "probability": 0.9543079676184154,
+    "audio": "05.mp3",
+    "frame": "05.jpg",
+    "said": "score at an exam. So your probability to be admitted to the school goes from 0 to uh something positive.",
+    "checked": [
+      {
+        "text": "यह वही ग्राफ है।",
+        "probability": 0.523
+      },
+      {
+        "text": "अब टीचर ने एक खड़ी रेखा खींची है जो ऊपर की ओर बढ़ते हुए कर्व को काटती है।",
+        "probability": 0.714
+      },
+      {
+        "text": "वह उस बिंदु पर इशारा कर रही हैं जहाँ यह रेखा और कर्व मिलते हैं।",
+        "probability": 0.756
+      },
+      {
+        "text": "X-अक्ष पर x0 और x1 लिखा है।",
+        "probability": 0.936
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "X-axis labels: x0, x1",
+      "A curve rises from left to right",
+      "A vertical line intersects the curve"
+    ],
+    "narration": "यह वही ग्राफ है। अब टीचर ने एक खड़ी रेखा खींची है जो ऊपर की ओर बढ़ते हुए कर्व को काटती है। वह उस बिंदु पर इशारा कर रही हैं जहाँ यह रेखा और कर्व मिलते हैं। X-अक्ष पर x0 और x1 लिखा है।",
+    "readings": [],
+    "teacher": {
+      "text": "परीक्षा में अंक प्राप्त करें। तो स्कूल में प्रवेश पाने की आपकी संभावना 0 से बढ़कर कुछ सकारात्मक हो जाती है।",
+      "audio": "05-teacher.mp3"
+    },
+    "practice": {
+      "question": "सुनो, x0 और x1 के बीच कर्व की प्रवृत्ति क्या है?",
+      "answer": "कर्व ऊपर की ओर बढ़ रहा है।",
+      "audio": "05-practice.mp3"
+    }
+  }
+]

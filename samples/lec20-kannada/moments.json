@@ -1,0 +1,265 @@
+[
+  {
+    "shot": {
+      "start": 8.0,
+      "end": 10.0
+    },
+    "pause_at": 9.5,
+    "decider": "clef",
+    "probability": 0.9702399060540357,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "kernel regression is taking a weighted, a weighted mean, but there is nothing to the right, so",
+    "checked": [
+      {
+        "text": "ಇದು ಕಪ್ಪು ಹಲಗೆಯ ಮೇಲಿರುವ ಒಂದು ಗ್ರಾಫ್.",
+        "probability": 0.91
+      },
+      {
+        "text": "X-ಅಕ್ಷದ ಮೇಲೆ x0 ಮತ್ತು x1 ಎಂಬ ಲೇಬಲ್‌ಗಳಿವೆ.",
+        "probability": 0.943
+      },
+      {
+        "text": "ರೇಖೆಯು x0 ನಿಂದ ಪ್ರಾರಂಭವಾಗಿ ಹಂತ ಹಂತವಾಗಿ ಮೇಲಕ್ಕೆ ಹೋಗುತ್ತದೆ.",
+        "probability": 0.789
+      },
+      {
+        "text": "ಇದರಲ್ಲಿ ಕೆಲವು ಸಮತಟ್ಟಾದ ಭಾಗಗಳು ಮತ್ತು ಕೆಲವು ಏರುತ್ತಿರುವ ಭಾಗಗಳಿವೆ.",
+        "probability": 0.891
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "X-axis labels: x0, x1",
+      "Y-axis: no labels",
+      "Trend: piecewise linear increasing line starting from x0"
+    ],
+    "narration": "ಇದು ಕಪ್ಪು ಹಲಗೆಯ ಮೇಲಿರುವ ಒಂದು ಗ್ರಾಫ್. X-ಅಕ್ಷದ ಮೇಲೆ x0 ಮತ್ತು x1 ಎಂಬ ಲೇಬಲ್‌ಗಳಿವೆ. ರೇಖೆಯು x0 ನಿಂದ ಪ್ರಾರಂಭವಾಗಿ ಹಂತ ಹಂತವಾಗಿ ಮೇಲಕ್ಕೆ ಹೋಗುತ್ತದೆ. ಇದರಲ್ಲಿ ಕೆಲವು ಸಮತಟ್ಟಾದ ಭಾಗಗಳು ಮತ್ತು ಕೆಲವು ಏರುತ್ತಿರುವ ಭಾಗಗಳಿವೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ಕರ್ನಲ್ ರಿಗ್ರೆಷನ್ ತೂಕವನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತಿದೆ, ತೂಕದ ಸರಾಸರಿಯನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತಿದೆ, ಆದರೆ ಬಲಭಾಗದಲ್ಲಿ ಏನೂ ಇಲ್ಲ, ಆದ್ದರಿಂದ",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಈ ಗ್ರಾಫ್‌ನಲ್ಲಿ ರೇಖೆಯು x0 ನಿಂದ ಪ್ರಾರಂಭವಾಗಿ ಹಂತ ಹಂತವಾಗಿ ಮೇಲಕ್ಕೆ ಹೋಗುತ್ತಾ, ಸಮತಟ್ಟಾದ ಭಾಗಗಳನ್ನೂ ಒಳಗೊಂಡಿರುವುದರಿಂದ ಒಟ್ಟಾರೆ ದಿಕ್ಕು ಯಾವ ರೀತಿಯಲ್ಲಿದೆ?",
+      "answer": "ಒಟ್ಟಾರೆ ದಿಕ್ಕು ಮೇಲಕ್ಕೆ ಇದೆ, ಆದರೆ ಕೆಲವು ಭಾಗಗಳು ಸಮತಟ್ಟಾಗಿವೆ.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 13.5,
+      "end": 15.5
+    },
+    "pause_at": 15.0,
+    "decider": "clef",
+    "probability": 0.9585377272885904,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "nothing to the right, so it only takes the left, and therefore it has a lot of bias at the boundaries.",
+    "checked": [
+      {
+        "text": "ಶಿಕ್ಷಕರು ಈಗ ಅದೇ ಗ್ರಾಫ್ ಮುಂದೆ ನಿಂತು, ಕೈಗಳಿಂದ ಸನ್ನೆ ಮಾಡುತ್ತಾ ವಿವರಿಸುತ್ತಿದ್ದಾರೆ.",
+        "probability": 0.96
+      }
+    ],
+    "kind": "graph and person",
+    "facts": [
+      "Graph on blackboard",
+      "X-axis labels x0 and x1",
+      "Step function increasing from left to right",
+      "Teacher standing in front of the graph gesturing"
+    ],
+    "narration": "ಶಿಕ್ಷಕರು ಈಗ ಅದೇ ಗ್ರಾಫ್ ಮುಂದೆ ನಿಂತು, ಕೈಗಳಿಂದ ಸನ್ನೆ ಮಾಡುತ್ತಾ ವಿವರಿಸುತ್ತಿದ್ದಾರೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ಬಲಕ್ಕೆ ಏನೂ ಇಲ್ಲ, ಆದ್ದರಿಂದ ಇದು ಎಡವನ್ನು ಮಾತ್ರ ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ, ಆದ್ದರಿಂದ ಇದು ಗಡಿಗಳಲ್ಲಿ ಬಹಳಷ್ಟು ಪಕ್ಷಪಾತವನ್ನು ಹೊಂದಿದೆ.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಗೆಳೆಯಾ, ಗ್ರಾಫ್ ವಿವರಣೆಯಲ್ಲಿ ಶಿಕ್ಷಕರ ನಿಲುವು ಮತ್ತು ಕೈಗಳ ಚಲನೆ ಯಾವ ಕ್ರಮದಲ್ಲಿ ಒಟ್ಟಿಗೆ ನಡೆಯುತ್ತವೆ?",
+      "answer": "ಶಿಕ್ಷಕರು ಈಗ ಅದೇ ಗ್ರಾಫ್ ಮುಂದೆ ನಿಂತು ಕೈಗಳಿಂದ ಸನ್ನೆ ಮಾಡುತ್ತಾ ವಿವರಿಸುತ್ತಿದ್ದಾರೆ.",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 20.5,
+      "end": 22.5
+    },
+    "pause_at": 21.830000000000002,
+    "decider": "clef",
+    "probability": 0.9618217257384336,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "So, the regression doesn't have that problem because it's extrapolating. So it is not biased at",
+    "checked": [
+      {
+        "text": "ಇದು ಒಂದು ಗ್ರಾಫ್.",
+        "probability": 0.886
+      },
+      {
+        "text": "X-ಅಕ್ಷದ ಮೇಲೆ x0 ಮತ್ತು x1 ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ.",
+        "probability": 0.925
+      },
+      {
+        "text": "ಇಲ್ಲಿ ಹಂತ-ಹಂತವಾಗಿ ಮೇಲಕ್ಕೆ ಹೋಗುವ ಒಂದು ಸ್ಟೆಪ್ ಫಂಕ್ಷನ್ ಇದೆ.",
+        "probability": 0.855
+      },
+      {
+        "text": "ಇದರ ಮೂಲಕ ಓರೆಯಾಗಿ ಮೇಲಕ್ಕೆ ಹೋಗುವ ಒಂದು ಸರಳ ರಿಗ್ರೆಷನ್ ಲೈನ್ ಇದೆ.",
+        "probability": 0.537
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "y-axis: unlabeled",
+      "step function with horizontal segments jumping upwards",
+      "straight diagonal line moving upwards from the origin"
+    ],
+    "narration": "ಇದು ಒಂದು ಗ್ರಾಫ್. X-ಅಕ್ಷದ ಮೇಲೆ x0 ಮತ್ತು x1 ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ. ಇಲ್ಲಿ ಹಂತ-ಹಂತವಾಗಿ ಮೇಲಕ್ಕೆ ಹೋಗುವ ಒಂದು ಸ್ಟೆಪ್ ಫಂಕ್ಷನ್ ಇದೆ. ಇದರ ಮೂಲಕ ಓರೆಯಾಗಿ ಮೇಲಕ್ಕೆ ಹೋಗುವ ಒಂದು ಸರಳ ರಿಗ್ರೆಷನ್ ಲೈನ್ ಇದೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ಆದ್ದರಿಂದ, ಹಿಂಜರಿತವು ಆ ಸಮಸ್ಯೆಯನ್ನು ಹೊಂದಿಲ್ಲ ಏಕೆಂದರೆ ಅದು ಬಹಿರ್ವ್ಯಾಪನಗೊಳ್ಳುತ್ತಿದೆ. ಆದ್ದರಿಂದ ಅದು ಪಕ್ಷಪಾತವಾಗಿಲ್ಲ.",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಸ್ನೇಹಿತಾ, ಸ್ಟೆಪ್ ಫಂಕ್ಷನ್ ಮತ್ತು ಸರಳ ರಿಗ್ರೆಷನ್ ಲೈನ್ ಎರಡೂ ಯಾವ ದಿಕ್ಕಿನಲ್ಲಿ ಚಲಿಸುತ್ತವೆ?",
+      "answer": "ಎರಡೂ ಮೇಲಕ್ಕೆ ಹೋಗುತ್ತಿವೆ.",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 44.0,
+      "end": 46.0
+    },
+    "pause_at": 45.5,
+    "decider": "clef",
+    "probability": 0.96036116089903,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "fine. But one specific example where it's going to matter a lot is one we are going to see in a minute, which is.",
+    "checked": [
+      {
+        "text": "ಶಿಕ್ಷಕರು ಈಗ ಈ ಗ್ರಾಫ್ ಮುಂದೆ ನಿಂತು ಕೈ ಸನ್ನೆಯೊಂದಿಗೆ ವಿವರಿಸುತ್ತಿದ್ದಾರೆ.",
+        "probability": 0.933
+      },
+      {
+        "text": "ಗ್ರಾಫ್‌ನಲ್ಲಿ ಯಾವುದೇ ಬದಲಾವಣೆಗಳಿಲ್ಲ.",
+        "probability": 0.407
+      }
+    ],
+    "kind": "lecture scene",
+    "facts": [
+      "Graph on blackboard",
+      "X-axis labels x0 and x1",
+      "Step function increasing",
+      "Linear regression line increasing",
+      "Woman gesturing in front of the board",
+      "Dell laptop on desk"
+    ],
+    "narration": "ಶಿಕ್ಷಕರು ಈಗ ಈ ಗ್ರಾಫ್ ಮುಂದೆ ನಿಂತು ಕೈ ಸನ್ನೆಯೊಂದಿಗೆ ವಿವರಿಸುತ್ತಿದ್ದಾರೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ಸರಿ. ಆದರೆ ಇದು ಬಹಳ ಮುಖ್ಯವಾಗುವ ಒಂದು ನಿರ್ದಿಷ್ಟ ಉದಾಹರಣೆಯೆಂದರೆ ನಾವು ಒಂದು ನಿಮಿಷದಲ್ಲಿ ನೋಡಲಿರುವ ಒಂದು, ಅದು.",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಹಲೋ, ಈ ಗ್ರಾಫ್ ವಿವರಣೆಯಲ್ಲಿ ಶಿಕ್ಷಕರು ಯಾವ ಎರಡು ವಿಧಾನಗಳನ್ನು ಒಟ್ಟಿಗೆ ಬಳಸುತ್ತಿದ್ದಾರೆ?",
+      "answer": "ಶಿಕ್ಷಕರು ಈಗ ಈ ಗ್ರಾಫ್ ಮುಂದೆ ನಿಂತು ಕೈ ಸನ್ನೆಯೊಂದಿಗೆ ವಿವರಿಸುತ್ತಿದ್ದಾರೆ.",
+      "audio": "03-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 67.5,
+      "end": 70.0
+    },
+    "pause_at": 69.5,
+    "decider": "clef",
+    "probability": 0.9319595797274409,
+    "audio": "04.mp3",
+    "frame": "04.jpg",
+    "said": "Latin, strictly depends on a score at an exam. So your probability to be admitted to the school goes from",
+    "checked": [
+      {
+        "text": "ಕಪ್ಪು ಹಲಗೆಯ ಮೇಲೆ ಒಂದು ಗ್ರಾಫ್ ಇದೆ.",
+        "probability": 0.939
+      },
+      {
+        "text": "x-ಅಕ್ಷದ ಮೇಲೆ x0 ಮತ್ತು x1 ಎಂಬ ಗುರುತುಗಳಿವೆ.",
+        "probability": 0.954
+      },
+      {
+        "text": "x1 ಇರುವ ಜಾಗದಲ್ಲಿ ಒಂದು ಲಂಬ ರೇಖೆಯಿದೆ.",
+        "probability": 0.853
+      },
+      {
+        "text": "ಶಿಕ್ಷಕರು x-ಅಕ್ಷದ ಕಡೆಗೆ ಬೆರಳು ತೋರಿಸುತ್ತಿದ್ದಾರೆ.",
+        "probability": 0.902
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labeled with x0 and x1",
+      "y-axis is unlabeled",
+      "vertical line at x1"
+    ],
+    "narration": "ಕಪ್ಪು ಹಲಗೆಯ ಮೇಲೆ ಒಂದು ಗ್ರಾಫ್ ಇದೆ. x-ಅಕ್ಷದ ಮೇಲೆ x0 ಮತ್ತು x1 ಎಂಬ ಗುರುತುಗಳಿವೆ. x1 ಇರುವ ಜಾಗದಲ್ಲಿ ಒಂದು ಲಂಬ ರೇಖೆಯಿದೆ. ಶಿಕ್ಷಕರು x-ಅಕ್ಷದ ಕಡೆಗೆ ಬೆರಳು ತೋರಿಸುತ್ತಿದ್ದಾರೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ಲ್ಯಾಟಿನ್, ಕಟ್ಟುನಿಟ್ಟಾಗಿ ಪರೀಕ್ಷೆಯಲ್ಲಿನ ಅಂಕವನ್ನು ಅವಲಂಬಿಸಿರುತ್ತದೆ. ಆದ್ದರಿಂದ ಶಾಲೆಯಲ್ಲಿ ಪ್ರವೇಶ ಪಡೆಯುವ ನಿಮ್ಮ ಸಂಭವನೀಯತೆಯು ಇಂತಿಷ್ಟಾಗುತ್ತದೆ.",
+      "audio": "04-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಗೆಳೆಯ, x0 ಮತ್ತು x1 ಎಂಬ ಗುರುತುಗಳ ನಡುವೆ ಲಂಬ ರೇಖೆ ಯಾವ ಗುರುತಿನ ಸ್ಥಳದಲ್ಲಿ ಇದೆ?",
+      "answer": "x1 ಇರುವ ಜಾಗದಲ್ಲಿ ಒಂದು ಲಂಬ ರೇಖೆಯಿದೆ.",
+      "audio": "04-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 70.0,
+      "end": 72.0
+    },
+    "pause_at": 71.5,
+    "decider": "clef",
+    "probability": 0.9543079676184154,
+    "audio": "05.mp3",
+    "frame": "05.jpg",
+    "said": "score at an exam. So your probability to be admitted to the school goes from 0 to uh something positive.",
+    "checked": [
+      {
+        "text": "ಈಗ ಗ್ರಾಫ್‌ನಲ್ಲಿ ಒಂದು ರೇಖೆಯನ್ನು ಬಿಡಿಸಲಾಗಿದೆ.",
+        "probability": 1.0
+      },
+      {
+        "text": "ಈ ರೇಖೆಯು ಎಡಭಾಗದಿಂದ ಆರಂಭವಾಗಿ ಬಲಭಾಗಕ್ಕೆ ಹೋಗುತ್ತಾ ಮೇಲಕ್ಕೆ ಏರುತ್ತಿದೆ.",
+        "probability": 1.0
+      },
+      {
+        "text": "ಇದು x1 ಇರುವ ಲಂಬ ರೇಖೆಯನ್ನು ದಾಟಿ ಮೇಲಕ್ಕೆ ಹೋಗುತ್ತಿದೆ.",
+        "probability": 1.0
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "y-axis present",
+      "a line starts from the left and rises as it moves right, curving upwards after x1"
+    ],
+    "narration": "ಈಗ ಗ್ರಾಫ್‌ನಲ್ಲಿ ಒಂದು ರೇಖೆಯನ್ನು ಬಿಡಿಸಲಾಗಿದೆ. ಈ ರೇಖೆಯು ಎಡಭಾಗದಿಂದ ಆರಂಭವಾಗಿ ಬಲಭಾಗಕ್ಕೆ ಹೋಗುತ್ತಾ ಮೇಲಕ್ಕೆ ಏರುತ್ತಿದೆ. ಇದು x1 ಇರುವ ಲಂಬ ರೇಖೆಯನ್ನು ದಾಟಿ ಮೇಲಕ್ಕೆ ಹೋಗುತ್ತಿದೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ಪರೀಕ್ಷೆಯಲ್ಲಿ ಅಂಕ ಗಳಿಸಿ. ಹಾಗಾಗಿ ಶಾಲೆಗೆ ಪ್ರವೇಶ ಪಡೆಯುವ ನಿಮ್ಮ ಸಂಭವನೀಯತೆ 0 ಇಂದ ಸಕಾರಾತ್ಮಕ ಸಂಖ್ಯೆಯವರೆಗೆ ಇರುತ್ತದೆ.",
+      "audio": "05-teacher.mp3"
+    },
+    "practice": {
+      "question": "x1 ಇರುವ ಲಂಬ ರೇಖೆಯನ್ನು ದಾಟಿದ ನಂತರ, ಎಡಭಾಗದಿಂದ ಬಲಭಾಗದ ಕಡೆಗೆ ಹೋಗುತ್ತಿರುವ ಈ ರೇಖೆಯ ಪ್ರವೃತ್ತಿ ಏನು?",
+      "answer": "ಅದು ಮೇಲಕ್ಕೆ ಏರುತ್ತಿದೆ.",
+      "audio": "05-practice.mp3"
+    }
+  }
+]

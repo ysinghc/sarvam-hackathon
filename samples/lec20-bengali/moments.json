@@ -1,0 +1,259 @@
+[
+  {
+    "shot": {
+      "start": 8.0,
+      "end": 10.0
+    },
+    "pause_at": 9.5,
+    "decider": "clef",
+    "probability": 0.9702399060540357,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "kernel regression is taking a weighted, a weighted mean, but there is nothing to the right, so",
+    "checked": [
+      {
+        "text": "এটি ব্ল্যাকবোর্ডে আঁকা একটি গ্রাফ।",
+        "probability": 0.928
+      },
+      {
+        "text": "x-অক্ষে x0 এবং x1 লেখা আছে।",
+        "probability": 0.947
+      },
+      {
+        "text": "গ্রাফটিতে বাম থেকে ডানে উচ্চতা বৃদ্ধি পাওয়া কতগুলো আয়তক্ষেত্র দেখানো হয়েছে।",
+        "probability": 0.912
+      },
+      {
+        "text": "একটি রেখা এই আয়তক্ষেত্রগুলোর উপরের অংশকে যুক্ত করে উপরের দিকে গিয়েছে।",
+        "probability": 0.784
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "y-axis: no labels",
+      "trend: a series of rectangles with increasing height from left to right",
+      "a line connects the tops of the rectangles, trending upwards"
+    ],
+    "narration": "এটি ব্ল্যাকবোর্ডে আঁকা একটি গ্রাফ। x-অক্ষে x0 এবং x1 লেখা আছে। গ্রাফটিতে বাম থেকে ডানে উচ্চতা বৃদ্ধি পাওয়া কতগুলো আয়তক্ষেত্র দেখানো হয়েছে। একটি রেখা এই আয়তক্ষেত্রগুলোর উপরের অংশকে যুক্ত করে উপরের দিকে গিয়েছে।",
+    "readings": [],
+    "teacher": {
+      "text": "কার্নেল রিগ্রেশন একটি ওয়েটেড, একটি ওয়েটেড গড় নিচ্ছে, কিন্তু ডানদিকে কিছুই নেই, তাই",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "আয়তক্ষেত্রগুলোর উচ্চতা বাম থেকে ডান দিকে কীভাবে পরিবর্তিত হয়েছে?",
+      "answer": "বাম থেকে ডান দিকে আয়তক্ষেত্রগুলোর উচ্চতা বৃদ্ধি পেয়েছে।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 13.5,
+      "end": 15.5
+    },
+    "pause_at": 15.0,
+    "decider": "clef",
+    "probability": 0.9585377272885904,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "nothing to the right, so it only takes the left, and therefore it has a lot of bias at the boundaries.",
+    "checked": [
+      {
+        "text": "ব্ল্যাকবোর্ডে আগের গ্রাফটিই রয়েছে।",
+        "probability": 0.723
+      },
+      {
+        "text": "শিক্ষিকা এখন তার হাত দিয়ে গ্রাফটির ডানদিকের অংশ নির্দেশ করছেন।",
+        "probability": 0.615
+      }
+    ],
+    "kind": "lecture scene",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "graph: step function with increasing height from left to right",
+      "teacher gesturing with hands"
+    ],
+    "narration": "ব্ল্যাকবোর্ডে আগের গ্রাফটিই রয়েছে। শিক্ষিকা এখন তার হাত দিয়ে গ্রাফটির ডানদিকের অংশ নির্দেশ করছেন।",
+    "readings": [],
+    "teacher": {
+      "text": "ডানদিকে কিছুই নেই, তাই এটি কেবল বাম দিকটিই নেয়, এবং তাই সীমানায় এটির অনেক পক্ষপাতিত্ব রয়েছে।",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "গ্রাফের কোন দিকে এখন শিক্ষিকা তার হাত দিয়ে নির্দেশ দিচ্ছেন, বামদিকে নাকি ডানদিকে?",
+      "answer": "শিক্ষিকা ডানদিকে নির্দেশ করছেন।",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 20.5,
+      "end": 22.5
+    },
+    "pause_at": 21.830000000000002,
+    "decider": "clef",
+    "probability": 0.9618217257384336,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "So, the regression doesn't have that problem because it's extrapolating. So it is not biased at",
+    "checked": [
+      {
+        "text": "ব্ল্যাকবোর্ডে আগের গ্রাফটিই রয়েছে।",
+        "probability": 0.715
+      },
+      {
+        "text": "এর x-অক্ষে x0 এবং x1 লেখা আছে এবং রেখাটি ধাপে ধাপে উপরের দিকে উঠে গেছে।",
+        "probability": 0.929
+      },
+      {
+        "text": "শিক্ষিকা এখন গ্রাফের দিকে নির্দেশ না করে তার দুই হাত দিয়ে অঙ্গভঙ্গি করছেন।",
+        "probability": 0.806
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "The graph shows a step-like increasing trend."
+    ],
+    "narration": "ব্ল্যাকবোর্ডে আগের গ্রাফটিই রয়েছে। এর x-অক্ষে x0 এবং x1 লেখা আছে এবং রেখাটি ধাপে ধাপে উপরের দিকে উঠে গেছে। শিক্ষিকা এখন গ্রাফের দিকে নির্দেশ না করে তার দুই হাত দিয়ে অঙ্গভঙ্গি করছেন।",
+    "readings": [],
+    "teacher": {
+      "text": "সুতরাং, রিগ্রেশনের সেই সমস্যাটি নেই কারণ এটি এক্সট্রাপোলেট করছে। তাই এটি পক্ষপাতদুষ্ট নয়।",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "x0 থেকে x1 পর্যন্ত রেখাটি কীভাবে এগিয়েছে, তা বলো।",
+      "answer": "ধাপে ধাপে উপরের দিকে উঠে গেছে।",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 44.0,
+      "end": 46.0
+    },
+    "pause_at": 45.5,
+    "decider": "clef",
+    "probability": 0.96036116089903,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "fine. But one specific example where it's going to matter a lot is one we are going to see in a minute, which is.",
+    "checked": [
+      {
+        "text": "ব্ল্যাকবোর্ডে আগের গ্রাফটিই রয়েছে।",
+        "probability": 0.706
+      },
+      {
+        "text": "শিক্ষিকা কথা বলতে বলতে হাত দিয়ে অঙ্গভঙ্গি করছেন।",
+        "probability": 0.939
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "trend: step function increasing from left to right"
+    ],
+    "narration": "ব্ল্যাকবোর্ডে আগের গ্রাফটিই রয়েছে। শিক্ষিকা কথা বলতে বলতে হাত দিয়ে অঙ্গভঙ্গি করছেন।",
+    "readings": [],
+    "teacher": {
+      "text": "ঠিক আছে। তবে একটি নির্দিষ্ট উদাহরণ যেখানে এটি অনেক গুরুত্বপূর্ণ হবে তা আমরা একটু পরেই দেখতে যাচ্ছি, যা হল।",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "তুমি কি বলতে পারো, ব্ল্যাকবোর্ডে যে গ্রাফটি রয়েছে সেটি কি এই লেকচারের নতুন গ্রাফ, নাকি আগেরটির মতোই?",
+      "answer": "ব্ল্যাকবোর্ডে আগের গ্রাফটিই রয়েছে।",
+      "audio": "03-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 67.5,
+      "end": 70.0
+    },
+    "pause_at": 69.5,
+    "decider": "clef",
+    "probability": 0.9319595797274409,
+    "audio": "04.mp3",
+    "frame": "04.jpg",
+    "said": "Latin, strictly depends on a score at an exam. So your probability to be admitted to the school goes from",
+    "checked": [
+      {
+        "text": "এটি একটি গ্রাফ।",
+        "probability": 0.85
+      },
+      {
+        "text": "এর x-অক্ষে x0 এবং x1 লেখা আছে।",
+        "probability": 0.937
+      },
+      {
+        "text": "একটি রেখা মূলবিন্দু থেকে ডানদিকে উপরের দিকে উঠে গেছে।",
+        "probability": 0.488
+      },
+      {
+        "text": "শিক্ষিকা এখন x-অক্ষের দিকে নির্দেশ করছেন।",
+        "probability": 0.878
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "trend: a line rises from the origin to the right"
+    ],
+    "narration": "এটি একটি গ্রাফ। এর x-অক্ষে x0 এবং x1 লেখা আছে। শিক্ষিকা এখন x-অক্ষের দিকে নির্দেশ করছেন।",
+    "readings": [],
+    "teacher": {
+      "text": "ল্যাটিন, কঠোরভাবে একটি পরীক্ষায় স্কোরের উপর নির্ভর করে। তাই স্কুলে ভর্তির জন্য তোমার সম্ভাবনা নির্ভর করে",
+      "audio": "04-teacher.mp3"
+    },
+    "practice": {
+      "question": "শোনো, x0 এবং x1-এর মধ্যে কোন দুটি বিন্দু x-অক্ষে লেখা আছে?",
+      "answer": "x0 এবং x1 x-অক্ষে লেখা আছে।",
+      "audio": "04-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 70.0,
+      "end": 72.0
+    },
+    "pause_at": 71.5,
+    "decider": "clef",
+    "probability": 0.9543079676184154,
+    "audio": "05.mp3",
+    "frame": "05.jpg",
+    "said": "score at an exam. So your probability to be admitted to the school goes from 0 to uh something positive.",
+    "checked": [
+      {
+        "text": "গ্রাফটিতে এখন একটি বক্ররেখা দেখা যাচ্ছে যা বাম থেকে ডানে উপরের দিকে উঠছে।",
+        "probability": 0.246
+      },
+      {
+        "text": "একটি উল্লম্ব রেখা এই বক্ররেখাকে ছেদ করেছে।",
+        "probability": 0.535
+      },
+      {
+        "text": "শিক্ষিকা এখন বক্ররেখার একটি বিন্দুর দিকে নির্দেশ করছেন।",
+        "probability": 0.466
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "y-axis: vertical axis",
+      "trend: a curve rises from left to right",
+      "a vertical line intersects the curve"
+    ],
+    "narration": "একটি উল্লম্ব রেখা এই বক্ররেখাকে ছেদ করেছে।",
+    "readings": [],
+    "teacher": {
+      "text": "পরীক্ষায় নম্বর পেলে। তাহলে স্কুলে ভর্তির সম্ভাবনা 0 থেকে বেড়ে কিছু ইতিবাচক হবে।",
+      "audio": "05-teacher.mp3"
+    },
+    "practice": {
+      "question": "বক্ররেখার সঙ্গে যে রেখাটি ছেদ করেছে, সেটি কি সমান্তরাল নাকি ছেদকারী?",
+      "answer": "উল্লম্ব রেখাটি বক্ররেখাকে ছেদ করেছে।",
+      "audio": "05-practice.mp3"
+    }
+  }
+]

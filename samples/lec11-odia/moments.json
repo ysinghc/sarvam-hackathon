@@ -1,0 +1,53 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 7.906,
+    "decider": "clef",
+    "probability": 0.9815951096107584,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "uh, that uh, that's the probability that we we are say below uh below minus 2 or above 2. um, and uh, this there is no closed form formula for the integral of the of the PDF, but a number of people have worked very hard on approximating it for us. So that's that's rough, that's roughly how it looks like, which is uh the you have about 68% of the of of the area under the curve is between minus 1 and 1. uh, 95% in between minus 2 and 2. Something we make a lot of use of uh in uh in what follows. And then uh 97.7% is uh sorry, did I did I miss I missed I missed you. Yeah yeah yeah. Start again. I think this is mislabeled a little bit. Yeah, it's it's just too high, no? No. No no no. So 95 toy. Yeah, it's mislabeled. Yeah, my bad.",
+    "checked": [
+      {
+        "text": "ଏହା ଏକ ବେଲ୍ କର୍ଭ ଗ୍ରାଫ୍ ।",
+        "probability": 0.92
+      },
+      {
+        "text": "ଏକ୍ସ-ଅକ୍ସରେ -୩ ରୁ ୩ ପର୍ଯ୍ୟନ୍ତ Standard deviations ଏବଂ واي-ଅକ୍ସରେ Frequency ରହିଛି ।",
+        "probability": 0.946
+      },
+      {
+        "text": "କର୍ଭଟି ୦ ଠାରେ ସବୁଠାରୁ ଉଚ୍ଚ ଅଛି ଏବଂ ଉଭୟ ପାର୍ଶ୍ୱକୁ ସମାନ ଭାବରେ କମିବାରେ ଅଛି ।",
+        "probability": 0.945
+      },
+      {
+        "text": "-୧ ରୁ ୧ ମଧ୍ୟରେ ୬୮.୨% ଏବଂ -୨ ରୁ ୨ ମଧ୍ୟରେ ୯୫% ଅଂଶ ଦର୍ଶାଯାଇଛି ।",
+        "probability": 0.827
+      }
+    ],
+    "kind": "bell curve graph",
+    "facts": [
+      "X-axis is labeled Standard deviations and ranges from -3 to 3",
+      "Y-axis is labeled Frequency",
+      "The graph shows a symmetrical bell-shaped curve peaking at 0",
+      "The area between -1 and 1 is labeled 68.2%",
+      "The area between -2 and 2 is labeled 95%",
+      "The area between -3 and 3 is labeled 99.7%",
+      "The segments from left to right are labeled 2.1%, 13.6%, 34.1%, 34.1%, 13.6%, and 2.1%"
+    ],
+    "narration": "ଏହା ଏକ ବେଲ୍ କର୍ଭ ଗ୍ରାଫ୍ । କର୍ଭଟି ୦ ଠାରେ ସବୁଠାରୁ ଉଚ୍ଚ ଅଛି ଏବଂ ଉଭୟ ପାର୍ଶ୍ୱକୁ ସମାନ ଭାବରେ କମିବାରେ ଅଛି । -୧ ରୁ ୧ ମଧ୍ୟରେ ୬୮.୨% ଏବଂ -୨ ରୁ ୨ ମଧ୍ୟରେ ୯୫% ଅଂଶ ଦର୍ଶାଯାଇଛି ।",
+    "readings": [],
+    "teacher": {
+      "text": "ଉହ, ସେଇଟା ହେଉଛି ସମ୍ଭାବନା ଯେ ଆମେ କହିବା ତଳେ ମାଇନସ୍ 2 କିମ୍ବା 2 ଉପରେ ଅଛୁ। ଉମ, ଏବଂ ଉହ, PDF ର ସମାକଳ ପାଇଁ କୌଣସି ବନ୍ଦ ଫର୍ମୁଲା ନାହିଁ, କିନ୍ତୁ ଅନେକ ଲୋକ ଏହାକୁ ଆମ ପାଇଁ ଆନୁମାନିକ କରିବା ପାଇଁ ବହୁତ ପରିଶ୍ରମ କରିଛନ୍ତି। ତେଣୁ ତାହା ହେଉଛି ତାହା ହେଉଛି ମୋଟାମୋଟି, ତାହା ପ୍ରାୟ ଏହିପରି ଦେଖାଯାଏ, ଯାହା ହେଉଛି ତୁମ ପାଖରେ କର୍ଭ ଅଧୀନରେ ଥିବା ପ୍ରାୟ 68% ଅଞ୍ଚଳ ମାଇନସ୍ 1 ଏବଂ 1 ମଧ୍ୟରେ ଅଛି। ଉହ, 95% ମାଇନସ୍ 2 ଏବଂ 2 ମଧ୍ୟରେ ଅଛି। ଆମେ ଏହାକୁ ଅନେକ ଥର ବ୍ୟବହାର କରୁ। ଏବଂ ତା’ପରେ ଉହ 97.7% ହେଉଛି ଉହ ଦୁଃଖିତ, ମୁଁ କ’ଣ ମୁଁ ତୁମକୁ ହରାଇଲି? ହଁ ହଁ ହଁ। ପୁଣି ଆରମ୍ଭ କର। ମୋତେ ଲାଗୁଛି ଏହା ଟିକେ ଭୁଲ୍ ଭାବରେ ଲେବଲ୍ ହୋଇଛି। ହଁ, ଏହା ବହୁତ ଅଧିକ, ନୁହେଁ କି? ନାହିଁ। ନାହିଁ ନାହିଁ ନାହିଁ। ତେଣୁ 95 ଖେଳନା। ହଁ, ଏହା ଭୁଲ୍ ଭାବରେ ଲେବଲ୍ ହୋଇଛି। ହଁ, ମୋର ଭୁଲ୍।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ବେଲ୍ କର୍ଭଟି ୦ ରୁ ଉଭୟ ପାର୍ଶ୍ୱକୁ ଗଲେ ଏହାର ଉଚ୍ଚତା କିପରି ବଦଳୁଛି?",
+      "answer": "ଏହା ସମାନ ଭାବରେ କମିବାରେ ଅଛି ।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

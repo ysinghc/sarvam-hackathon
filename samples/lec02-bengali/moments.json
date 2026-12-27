@@ -1,0 +1,95 @@
+[
+  {
+    "shot": {
+      "start": 18.5,
+      "end": 20.5
+    },
+    "pause_at": 20.0,
+    "decider": "clef",
+    "probability": 0.9571177628369031,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "and we know that B occurred. Okay, so basically we're going to be conditioning on B.",
+    "checked": [
+      {
+        "text": "এটি একটি ভেন ডায়াগ্রাম।",
+        "probability": 0.959
+      },
+      {
+        "text": "একটি আয়তক্ষেত্র ইউনিভার্সাল সেট S-কে নির্দেশ করছে।",
+        "probability": 0.962
+      },
+      {
+        "text": "আয়তক্ষেত্রটির ভেতরে A এবং B লেবেলযুক্ত দুটি পরস্পর ওভারল্যাপ করা বৃত্ত রয়েছে।",
+        "probability": 0.976
+      },
+      {
+        "text": "বৃত্ত A বাম দিকে এবং বৃত্ত B ডান দিকে অবস্থিত।",
+        "probability": 0.973
+      }
+    ],
+    "kind": "Venn diagram",
+    "facts": [
+      "Universal set labeled S",
+      "Set A represented by a circle",
+      "Set B represented by a circle",
+      "Circles A and B overlap",
+      "All elements are inside a rectangle"
+    ],
+    "narration": "এটি একটি ভেন ডায়াগ্রাম। একটি আয়তক্ষেত্র ইউনিভার্সাল সেট S-কে নির্দেশ করছে। আয়তক্ষেত্রটির ভেতরে A এবং B লেবেলযুক্ত দুটি পরস্পর ওভারল্যাপ করা বৃত্ত রয়েছে। বৃত্ত A বাম দিকে এবং বৃত্ত B ডান দিকে অবস্থিত।",
+    "readings": [],
+    "teacher": {
+      "text": "এবং আমরা জানি যে B ঘটেছে। আচ্ছা, তাহলে মূলত আমরা B-এর উপর কন্ডিশনিং করতে যাচ্ছি।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "বন্ধু, এই ভেন ডায়াগ্রামে বৃত্ত A এবং বৃত্ত B-এর অবস্থান তুলনা করলে কোনটি বামে এবং কোনটি ডানে রয়েছে?",
+      "answer": "বৃত্ত A বাম দিকে এবং বৃত্ত B ডান দিকে অবস্থিত।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 34.0,
+      "end": 36.0
+    },
+    "pause_at": 35.5,
+    "decider": "clef",
+    "probability": 0.969670743015721,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "The intersection. Actually, I could have drawn that bit, colored that in better. Okay. That's the only part of A that's relevant. The",
+    "checked": [
+      {
+        "text": "এটি আগের সেই ভেন ডায়াগ্রাম।",
+        "probability": 0.766
+      },
+      {
+        "text": "এখন বৃত্ত A এবং B-এর ওভারল্যাপ করা ইন্টারসেকশন অংশটি শেড করা হয়েছে।",
+        "probability": 0.947
+      },
+      {
+        "text": "এই শেড করা অংশটিই এখন হাইলাইট করা হয়েছে।",
+        "probability": 0.892
+      }
+    ],
+    "kind": "Venn diagram",
+    "facts": [
+      "Universal set S",
+      "Set A",
+      "Set B",
+      "Shaded intersection area"
+    ],
+    "narration": "এটি আগের সেই ভেন ডায়াগ্রাম। এখন বৃত্ত A এবং B-এর ওভারল্যাপ করা ইন্টারসেকশন অংশটি শেড করা হয়েছে। এই শেড করা অংশটিই এখন হাইলাইট করা হয়েছে।",
+    "readings": [],
+    "teacher": {
+      "text": "চারপাশটা। আসলে, ঐ অংশটা আমি আঁকতে পারতাম, আরও ভালোভাবে রঙ করতে পারতাম। আচ্ছা। A-এর ওই অংশটাই শুধু প্রাসঙ্গিক।",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "বন্ধু, ভেন ডায়াগ্রামটিতে বৃত্ত A এবং বৃত্ত B-এর ওভারল্যাপ করা ইন্টারসেকশন অংশটি বৃত্ত দুটির বাকি অংশের তুলনায় কীভাবে চিহ্নিত করা হয়েছে?",
+      "answer": "বৃত্ত A এবং B-এর ওভারল্যাপ করা ইন্টারসেকশন অংশটি শেড করা হয়েছে এবং এটি হাইলাইট করা হয়েছে।",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

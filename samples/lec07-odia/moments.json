@@ -1,0 +1,51 @@
+[
+  {
+    "shot": {
+      "start": 6.5,
+      "end": 22.5
+    },
+    "pause_at": 7.864,
+    "decider": "clef",
+    "probability": 0.9718859428738872,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Yeah. The uniform random variable, right? So let me draw a picture to convince you of that, right? So, does everyone recognize this as the CDF of a uniform 0 1 random variable? So remember the PDF of a uniform",
+    "checked": [
+      {
+        "text": "ଏହା ଏକ ହାତରେ ଆଙ୍କିବା ଗ୍ରାଫ୍ ।",
+        "probability": 0.931
+      },
+      {
+        "text": "ଏହାର উলମ୍ବ ଅକ୍ଷ Fy ଏବଂ କ୍ଷିତିଜ ଅକ୍ଷ y ।",
+        "probability": 0.956
+      },
+      {
+        "text": "କ୍ଷିତିଜ ଅକ୍ଷ 0 ରୁ ଆରମ୍ଭ ହୋଇଛି ଏବଂ ଏଥିରେ 1 ଚିହ୍ନିତ ଅଛି ।",
+        "probability": 0.915
+      },
+      {
+        "text": "ଏକ ରେଖା 0 ରୁ ଆରମ୍ଭ ହୋଇ ସରଳରେଖାରେ ବଢୁଛି ଏବଂ ପରେ ଏହା ଏକ ସମତଳ ରେଖା ହୋଇଯାଉଛି ।",
+        "probability": 0.939
+      }
+    ],
+    "kind": "hand-drawn graph",
+    "facts": [
+      "Title: Probability---probability integral transformatn",
+      "Vertical axis label: Fy",
+      "Horizontal axis label: y",
+      "Horizontal axis values: 0 at the origin, 1 further along",
+      "Trend: A line starts at 0, increases linearly, and then becomes a horizontal line"
+    ],
+    "narration": "ଏହା ଏକ ହାତରେ ଆଙ୍କିବା ଗ୍ରାଫ୍ । କ୍ଷିତିଜ ଅକ୍ଷ 0 ରୁ ଆରମ୍ଭ ହୋଇଛି ଏବଂ ଏଥିରେ 1 ଚିହ୍ନିତ ଅଛି । ଏକ ରେଖା 0 ରୁ ଆରମ୍ଭ ହୋଇ ସରଳରେଖାରେ ବଢୁଛି ଏବଂ ପରେ ଏହା ଏକ ସମତଳ ରେଖା ହୋଇଯାଉଛି ।",
+    "readings": [],
+    "teacher": {
+      "text": "ହଁ। ୟୁନିଫର୍ମ ରେଣ୍ଡମ୍ ଭେରିଏବଲ୍, ଠିକ୍? ତେଣୁ ମୁଁ ତୁମକୁ ବୁଝାଇବା ପାଇଁ ଏକ ଚିତ୍ର ଆଙ୍କୁଛି, ଠିକ୍? ତେଣୁ, ସମସ୍ତେ ଏହାକୁ ଏକ ୟୁନିଫର୍ମ 0 1 ରେଣ୍ଡମ୍ ଭେରିଏବଲ୍ ର CDF ଭାବରେ ଚିହ୍ନିଛନ୍ତି କି? ତେଣୁ ଏକ ୟୁନିଫର୍ମର PDF ମନେ ରଖନ୍ତୁ।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ଏହି ଗ୍ରାଫ୍‌ରେ ରେଖାଟି ପ୍ରଥମେ କିପରି ବଢୁଛି ଏବଂ ପରେ କିପରି ହେଉଛି?",
+      "answer": "ରେଖାଟି 0 ରୁ ଆରମ୍ଭ ହୋଇ ସରଳରେଖାରେ ବଢୁଛି ଏବଂ ପରେ ସମତଳ ହୋଇଯାଉଛି।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

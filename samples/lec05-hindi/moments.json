@@ -1,0 +1,131 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 31.0
+    },
+    "pause_at": 2.6119999999999997,
+    "decider": "clef",
+    "probability": 0.9815244057904553,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Skewing to the left maybe, uh but then when I move to a few more bins that starts going away and then even more bins that start going away and then with the most uh bins it starts looking quite symmetrical and not skewed and kind of bell bell bell shaping, bell shapedy. So it seems that we would gain. In our understanding of the distribution of the underlying random variable, if we had a smoother, more continuous way of describing it. And that's",
+    "checked": [
+      {
+        "text": "यहाँ 4 हिस्टोग्राम हैं।",
+        "probability": 0.956
+      },
+      {
+        "text": "X-अक्ष 120 से 200 तक Height in cm है और Y-अक्ष Density है।",
+        "probability": 0.962
+      },
+      {
+        "text": "Adult female height in Bihar, 10 cm bins 130 से बढ़कर 140 और 150 के बीच लगभग 0.05 पर peak करता है और 180 तक 0 हो जाता है।",
+        "probability": 0.843
+      },
+      {
+        "text": "Adult female height in Bihar, 5 cm bins 130 से बढ़कर 145 और 150 के बीच peak करता है और 170 तक गिरता है।",
+        "probability": 0.888
+      },
+      {
+        "text": "Adult female height in Bihar, 2 cm bins 120 से बढ़कर 150 के आसपास peak करता है और 200 तक गिरता है।",
+        "probability": 0.676
+      },
+      {
+        "text": "Adult female height in Bihar, 0.5 cm bins 130 से बढ़कर 150 पर peak करता है और 170 तक गिरता है।",
+        "probability": 0.853
+      },
+      {
+        "text": "सबसे बड़ा अंतर यह है कि कम bin size के साथ distribution अधिक symmetrical और bell-shaped हो जाता है।",
+        "probability": 0.883
+      }
+    ],
+    "kind": "histograms",
+    "facts": [
+      "Title: Playing with the bins",
+      "There are 4 panels showing histograms of adult female height in Bihar with different bin sizes: 10 cm, 5 cm, 2 cm, and 0.5 cm.",
+      "X-axis: Height in cm, ranging from 120 to 200.",
+      "Y-axis: Density.",
+      "Panel 'Adult female height in Bihar, 10 cm bins': Density is 0 at 120, peaks at approximately 0.05 between 140 and 150, and returns to 0 by 180.",
+      "Panel 'Adult female height in Bihar, 5 cm bins': Density rises from 130, peaks between 145 and 150, and falls until 170.",
+      "Panel 'Adult female height in Bihar, 2 cm bins': Density rises from 120 to a peak around 150, then falls to 200.",
+      "Panel 'Adult female height in Bihar, 0.5 cm bins': Density rises from 130 to a peak at 150, then falls to 170."
+    ],
+    "narration": "यहाँ 4 हिस्टोग्राम हैं। X-अक्ष 120 से 200 तक Height in cm है और Y-अक्ष Density है। Adult female height in Bihar, 10 cm bins 130 से बढ़कर 140 और 150 के बीच लगभग 0.05 पर peak करता है और 180 तक 0 हो जाता है। Adult female height in Bihar, 5 cm bins 130 से बढ़कर 145 और 150 के बीच peak करता है और 170 तक गिरता है। Adult female height in Bihar, 2 cm bins 120 से बढ़कर 150 के आसपास peak करता है और 200 तक गिरता है। Adult female height in Bihar, 0.5 cm bins 130 से बढ़कर 150 पर peak करता है और 170 तक गिरता है। सबसे बड़ा अंतर यह है कि कम bin size के साथ distribution अधिक symmetrical और bell-shaped हो जाता है।",
+    "readings": [
+      {
+        "title": "Adult female height in Bihar, 10 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0",
+              "140": "0.05",
+              "160": "0.003",
+              "180": "0",
+              "200": "0"
+            },
+            "trend": "The density is 0 at 120, rises to approximately 0.005 between 130 and 140, peaks at 0.05 between 140 and 150, falls to approximately 0.043 between 150 and 160, falls to approximately 0.003 between 160 and 170, and returns to 0 by 180."
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 5 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.01 to 0.035",
+              "160": "0.025 to 0.005",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 130, peaks between 145 and 150, and falls until 170"
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 2 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.01",
+              "160": "0.02",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 120 to a peak around 150, then falls to 200"
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 0.5 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.02",
+              "160": "0.01",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 130 to a peak at 150, then falls to 170"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "शायद बाईं ओर झुकना, लेकिन फिर जब मैं कुछ और डिब्बों की ओर जाती हूँ तो वह गायब होने लगता है और फिर और भी डिब्बे गायब होने लगते हैं और फिर सबसे ज़्यादा डिब्बों के साथ यह काफी सममित दिखने लगता है और तिरछा नहीं और घंटी के आकार का, घंटी जैसा आकार का। तो ऐसा लगता है कि हमें लाभ होगा। अंतर्निहित यादृच्छिक चर के वितरण की हमारी समझ में, अगर हमारे पास इसका वर्णन करने का एक चिकना, अधिक निरंतर तरीका होता। और वह है",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "जैसे-जैसे bin size कम होता है, histogram की distribution के आकार में क्या बदलाव आता है?",
+      "answer": "कम bin size के साथ distribution अधिक symmetrical और bell-shaped हो जाता है।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

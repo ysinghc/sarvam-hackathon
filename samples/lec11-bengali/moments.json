@@ -1,0 +1,52 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 7.906,
+    "decider": "clef",
+    "probability": 0.9815951096107584,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "uh, that uh, that's the probability that we we are say below uh below minus 2 or above 2. um, and uh, this there is no closed form formula for the integral of the of the PDF, but a number of people have worked very hard on approximating it for us. So that's that's rough, that's roughly how it looks like, which is uh the you have about 68% of the of of the area under the curve is between minus 1 and 1. uh, 95% in between minus 2 and 2. Something we make a lot of use of uh in uh in what follows. And then uh 97.7% is uh sorry, did I did I miss I missed I missed you. Yeah yeah yeah. Start again. I think this is mislabeled a little bit. Yeah, it's it's just too high, no? No. No no no. So 95 toy. Yeah, it's mislabeled. Yeah, my bad.",
+    "checked": [
+      {
+        "text": "এটি একটি বেল কার্ভ গ্রাফ।",
+        "probability": 0.961
+      },
+      {
+        "text": "এক্স-অক্ষটি -৩ থেকে ৩ পর্যন্ত Standard deviations এবং ওয়াই-অক্ষটি Frequency নির্দেশ করে।",
+        "probability": 0.976
+      },
+      {
+        "text": "কার্ভটি ০-তে সর্বোচ্চ এবং দুই পাশে সমানভাবে নেমে গেছে।",
+        "probability": 0.962
+      },
+      {
+        "text": "গ্রাফের বিভিন্ন অংশে ৬৮.২%, ৯৫% এবং ৯৯.৭% এর মতো শতাংশ লেখা আছে।",
+        "probability": 0.971
+      }
+    ],
+    "kind": "bell curve graph",
+    "facts": [
+      "The x-axis is labeled Standard deviations and ranges from -3 to 3.",
+      "The y-axis is labeled Frequency.",
+      "The graph shows a symmetrical bell-shaped curve peaking at 0.",
+      "Values printed under the curve from left to right are 2.1%, 13.6%, 34.1%, 34.1%, 13.6%, and 2.1%.",
+      "Values printed above the curve are 68.2%, 95%, and 99.7%.",
+      "Footer text reads (courtesy: John Canning for he tikzpicture code!)"
+    ],
+    "narration": "এটি একটি বেল কার্ভ গ্রাফ। এক্স-অক্ষটি -৩ থেকে ৩ পর্যন্ত Standard deviations এবং ওয়াই-অক্ষটি Frequency নির্দেশ করে। কার্ভটি ০-তে সর্বোচ্চ এবং দুই পাশে সমানভাবে নেমে গেছে। গ্রাফের বিভিন্ন অংশে ৬৮.২%, ৯৫% এবং ৯৯.৭% এর মতো শতাংশ লেখা আছে।",
+    "readings": [],
+    "teacher": {
+      "text": "উহ, ঐ, ঐটা হলো সম্ভাবনা যে আমরা, আমরা বলছি, মাইনাস 2-এর নিচে অথবা 2-এর উপরে আছি। উম, এবং, ঐ, পিডিএফ-এর ইন্টিগ্রালের জন্য কোনো বদ্ধ সূত্র নেই, কিন্তু অনেকে আমাদের জন্য এটা আনুমানিক করার জন্য খুব কঠোর পরিশ্রম করেছেন। তাই এটা মোটামুটি, মোটামুটি দেখতে এইরকম, যে কার্ভের নিচের প্রায় 68% এলাকা মাইনাস 1 এবং 1-এর মধ্যে। উম, 95% মাইনাস 2 এবং 2-এর মধ্যে। আমরা এটা অনেক ব্যবহার করি, যা নিচে দেওয়া আছে। এবং তারপর, উম, 97.7% হলো, দুঃখিত, আমি কি মিস করেছি? আমি মিস করেছি? হ্যাঁ হ্যাঁ হ্যাঁ। আবার শুরু করুন। আমার মনে হয় এটা একটু ভুল লেবেল করা হয়েছে। হ্যাঁ, এটা অনেক বেশি, তাই না? না। না না না। তাই 95 খেলনা। হ্যাঁ, এটা ভুল লেবেল করা হয়েছে। হ্যাঁ, আমার ভুল।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "আচ্ছা, বেল কার্ভে ০-তে সর্বোচ্চ হওয়ার পর স্ট্যান্ডার্ড ডেভিয়েশন বাড়লে ফ্রিকোয়েন্সি কোন দিকে যায়?",
+      "answer": "ফ্রিকোয়েন্সি সমানভাবে কমে যায়।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "shot": {
+      "start": 1.5,
+      "end": 72.0
+    },
+    "pause_at": 7.119,
+    "decider": "clef",
+    "probability": 0.9828232909876817,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "is zoom in. So we could zoom in geographically, but I'm now going to represent different visualization of the data where I'm zooming in in the 2 dimensional plane of data where I'm looking at the the green north of the Huai River boundary. So negative means it's in the south, and then positive is in the north. And we are going closer and closer and closer to the river. And we are drawing just simple, each of these bubble is simple and it's it's a simple average of the data around different points of the degree with the the size of the circle in proportion to the population in those in each of these locations. So again, there is a lot in that in a graph. uh, there's a lot of data represented very nicely in that graph. We have the river, which is the vertical line. We have the the average concentration at each point, which is each of the bubbles. And then they also draw a nice line on each side. You can see that they're not trying to impose any particular",
+    "checked": [
+      {
+        "text": "हा एक स्कॅटर प्लॉट आहे.",
+        "probability": 0.857
+      },
+      {
+        "text": "X-अक्ष -२० ते २० पर्यंत Degrees North of the Huai River Boundary दर्शवतो आणि Y-अक्ष ४० ते १६० पर्यंत PM10 (µg/m³) दर्शवतो.",
+        "probability": 0.957
+      },
+      {
+        "text": "Local Linear Regression लाईन दक्षिण भागातून सीमेकडे वाढते आणि नंतर उत्तर भागात किंचित खाली येते.",
+        "probability": 0.91
+      },
+      {
+        "text": "निळे वर्तुळ दक्षिण भागात आणि हिरवे वर्तुळ उत्तर भागात आहेत.",
+        "probability": 0.962
+      }
+    ],
+    "kind": "scatter plot with regression lines",
+    "facts": [
+      "Title: Figure 2 Particulate Matter Levels (PM10) South and North of the Huai River Boundary",
+      "Y-axis: PM10 (µg/m³), ranging from 40 to 160",
+      "X-axis: Degrees North of the Huai River Boundary, ranging from -20 to 20",
+      "Legend: Blue circles represent PM10 in South, green circles represent PM10 in North, and a grey line represents Local Linear Regression",
+      "A vertical line is positioned at 0 on the x-axis",
+      "The Local Linear Regression line rises from the south towards the boundary and then slightly declines in the north",
+      "A red box states: The estimated change in PM10 (and height of the brace) just north of the Huai River is 41.6 µg/m³ and is statistically significant (95% CI: 11.6, 71.6)"
+    ],
+    "narration": "हा एक स्कॅटर प्लॉट आहे. X-अक्ष -२० ते २० पर्यंत Degrees North of the Huai River Boundary दर्शवतो आणि Y-अक्ष ४० ते १६० पर्यंत PM10 (µg/m³) दर्शवतो. Local Linear Regression लाईन दक्षिण भागातून सीमेकडे वाढते आणि नंतर उत्तर भागात किंचित खाली येते. निळे वर्तुळ दक्षिण भागात आणि हिरवे वर्तुळ उत्तर भागात आहेत.",
+    "readings": [],
+    "teacher": {
+      "text": "झूम इन आहे. त्यामुळे आपण भौगोलिकदृष्ट्या झूम इन करू शकलो, पण आता मी डेटाचे वेगवेगळे व्हिज्युअलायझेशन दर्शवणार आहे, जिथे मी डेटाच्या द्विमितीय प्रतलात झूम इन करत आहे, जिथे मी हुआई नदीच्या सीमेच्या उत्तरेकडील हिरवा भाग पाहत आहे. नकारात्मक म्हणजे ते दक्षिणेला आहे, आणि सकारात्मक म्हणजे ते उत्तरेला आहे. आणि आपण नदीच्या अधिकाधिक जवळ जात आहोत. आणि आपण फक्त साधे आकृती काढत आहोत, यातील प्रत्येक बबल साधे आहे आणि ते डेटाच्या वेगवेगळ्या बिंदूंभोवतीचे साधे सरासरी आकडेवारी आहे, ज्यामध्ये प्रत्येक स्थानावरील लोकसंख्येच्या प्रमाणात वर्तुळाचा आकार आहे. तर पुन्हा, आलेखामध्ये खूप काही आहे. त्या आलेखामध्ये खूप चांगल्या प्रकारे डेटा दर्शविला आहे. आपल्याकडे नदी आहे, जी एक उभी रेषा आहे. आपल्याकडे प्रत्येक बिंदूवर सरासरी एकाग्रता आहे, जी प्रत्येक बबल आहे.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "Local Linear Regression लाईनच्या आधारे, दक्षिण भागातून सीमेकडे आणि नंतर उत्तर भागात PM10 मूल्यांमध्ये कोणता कल आहे?",
+      "answer": "Local Linear Regression लाईन दक्षिण भागातून सीमेकडे वाढते आणि नंतर उत्तर भागात किंचित खाली येते.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

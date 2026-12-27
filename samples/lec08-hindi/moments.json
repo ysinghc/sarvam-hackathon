@@ -1,0 +1,201 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 12.0
+    },
+    "pause_at": 5.49,
+    "decider": "clef",
+    "probability": 0.9722043774187549,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "So, uh whatever, uh whatever point is the point at which the integral below is equal to 1/2 and above is equal to 1/2 is the median of the distribution.",
+    "checked": [
+      {
+        "text": "यहाँ तीन PDF ग्राफ हैं।",
+        "probability": 0.918
+      },
+      {
+        "text": "सभी में एक वर्टिकल y-axis और एक हॉरिजॉन्टल x-axis है।",
+        "probability": 0.925
+      },
+      {
+        "text": "ऊपर वाले ग्राफ में काली रेखा y-axis से गिरकर x-axis की ओर जाती है।",
+        "probability": 0.935
+      },
+      {
+        "text": "नीचे बाईं ओर के ग्राफ में काली रेखा origin से उठकर एक peak तक जाती है और फिर धीरे-धीरे गिरती है।",
+        "probability": 0.924
+      },
+      {
+        "text": "नीचे दाईं ओर के ग्राफ में काली रेखा एक peak तक उठती है और फिर गिरती है।",
+        "probability": 0.93
+      },
+      {
+        "text": "ऊपर वाले ग्राफ में रेखा लगातार गिरती है, जबकि अन्य दो में यह पहले उठती है और फिर गिरती है।",
+        "probability": 0.932
+      }
+    ],
+    "kind": "Probability distribution function graphs",
+    "facts": [
+      "Title: Probability---moments of a distribution",
+      "Text: The median is the point above and below which the integral of the PDF is equal to 1/2.",
+      "Top graph: black curve falls from the y-axis and asymptotically approaches the x-axis",
+      "Bottom-left graph: black curve rises from the origin to a peak, then falls gradually",
+      "Bottom-right graph: black curve rises to a peak and then falls",
+      "All graphs have red arrows pointing to the x-axis labeled median"
+    ],
+    "narration": "यहाँ तीन PDF ग्राफ हैं। सभी में एक वर्टिकल y-axis और एक हॉरिजॉन्टल x-axis है। ऊपर वाले ग्राफ में काली रेखा y-axis से गिरकर x-axis की ओर जाती है। नीचे बाईं ओर के ग्राफ में काली रेखा origin से उठकर एक peak तक जाती है और फिर धीरे-धीरे गिरती है। नीचे दाईं ओर के ग्राफ में काली रेखा एक peak तक उठती है और फिर गिरती है। ऊपर वाले ग्राफ में रेखा लगातार गिरती है, जबकि अन्य दो में यह पहले उठती है और फिर गिरती है।",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "black curve",
+            "values": {},
+            "trend": "falls from the y-axis and asymptotically approaches the x-axis"
+          },
+          {
+            "style": "red straight line",
+            "values": {},
+            "trend": "falls from left to right, crossing the x-axis"
+          },
+          {
+            "style": "red arrow",
+            "values": {},
+            "trend": "points from the left towards the black curve"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "black line",
+            "values": {},
+            "trend": "rises from the origin to a peak, then falls gradually"
+          }
+        ]
+      },
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "hand-drawn black line",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "तो, जो भी हो, जो भी बिंदु वह बिंदु है जिस पर नीचे का समाकल 1/2 के बराबर है और ऊपर का 1/2 के बराबर है, वितरण का माध्यिका है।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ऊपर वाले ग्राफ में रेखा का व्यवहार नीचे के दोनों ग्राफों की रेखा के व्यवहार से कैसे अलग है?",
+      "answer": "ऊपर वाले ग्राफ में रेखा लगातार गिरती है, जबकि नीचे के दोनों ग्राफों में रेखा पहले उठती है और फिर गिरती है।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 12.0,
+      "end": 39.5
+    },
+    "pause_at": 13.546000000000001,
+    "decider": "clef",
+    "probability": 0.9685006196975565,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "1/2 and above is equal to 1/2 is the median of the distribution. And then the mean, also known as the expectation or expected value, the distribution, is defined in this way. I'll give you a sort of a geometric interpretation of it in just a second. But, um, basically the way we define the mean of the distribution or the expectation is just the integral over the support of the distribution of uh X times the PDF of X. Okay.",
+    "checked": [
+      {
+        "text": "यहाँ तीन PDF ग्राफ हैं।",
+        "probability": 0.907
+      },
+      {
+        "text": "सभी में एक वर्टिकल y-axis और एक हॉरिजॉन्टल x-axis है।",
+        "probability": 0.934
+      },
+      {
+        "text": "ऊपर वाले ग्राफ में काली रेखा y-axis से गिरकर x-axis की ओर जाती है और एक लाल तीर mean को दर्शाता है।",
+        "probability": 0.889
+      },
+      {
+        "text": "नीचे बाईं ओर के ग्राफ में काली रेखा origin से उठकर एक peak तक जाती है और फिर गिरती है, जहाँ एक लाल तीर mean को दर्शाता है।",
+        "probability": 0.882
+      },
+      {
+        "text": "नीचे दाईं ओर के ग्राफ में काली रेखा origin से उठकर एक peak तक जाती है और फिर गिरती है, जहाँ लाल तीर peak पर mean को दर्शाता है।",
+        "probability": 0.902
+      },
+      {
+        "text": "ऊपर वाले ग्राफ में mean ढलान पर है, जबकि अन्य दो में यह peak के पास है।",
+        "probability": 0.857
+      }
+    ],
+    "kind": "PDF graphs",
+    "facts": [
+      "Title: Probability---moments of a distribution",
+      "Text: The mean, or expectation, or expected value, is defined as E(X) = ∫x f_X(x) dx",
+      "3 graphs with vertical y-axis and horizontal x-axis",
+      "Top graph: black curve falls from y-axis towards x-axis; red arrow points to a point on the curve from the word mean",
+      "Bottom-left graph: black curve rises from origin to a peak and then falls; red arrow points to a point on the curve from the word mean",
+      "Bottom-right graph: black curve rises from origin to a peak and then falls; red arrow points to the peak from the word mean",
+      "Label mean is written in red"
+    ],
+    "narration": "यहाँ तीन PDF ग्राफ हैं। सभी में एक वर्टिकल y-axis और एक हॉरिजॉन्टल x-axis है। ऊपर वाले ग्राफ में काली रेखा y-axis से गिरकर x-axis की ओर जाती है और एक लाल तीर mean को दर्शाता है। नीचे बाईं ओर के ग्राफ में काली रेखा origin से उठकर एक peak तक जाती है और फिर गिरती है, जहाँ एक लाल तीर mean को दर्शाता है। नीचे दाईं ओर के ग्राफ में काली रेखा origin से उठकर एक peak तक जाती है और फिर गिरती है, जहाँ लाल तीर peak पर mean को दर्शाता है। ऊपर वाले ग्राफ में mean ढलान पर है, जबकि अन्य दो में यह peak के पास है।",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "black curved line",
+            "values": {},
+            "trend": "falls"
+          },
+          {
+            "style": "upper red straight line",
+            "values": {},
+            "trend": "falls"
+          },
+          {
+            "style": "lower red straight line",
+            "values": {},
+            "trend": "falls"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "black curve",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "hand-drawn black line",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "1/2 और उससे ऊपर, वितरण के माध्यिका के बराबर है। और फिर माध्य, जिसे प्रत्याशा या अपेक्षित मान के रूप में भी जाना जाता है, वितरण को इस प्रकार परिभाषित किया गया है। मैं आपको एक सेकंड में इसकी एक प्रकार की ज्यामितीय व्याख्या दूँगी। लेकिन, मूल रूप से जिस तरह से हम वितरण के माध्य या प्रत्याशा को परिभाषित करते हैं, वह वितरण के समर्थन पर X के PDF का X गुना है। ठीक है।",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ऊपर वाले ग्राफ में mean किस ढलान पर है और नीचे वाले दोनों ग्राफों में यह किस स्थान के पास है?",
+      "answer": "ऊपर वाले ग्राफ में mean ढलान पर है, जबकि अन्य दोनों ग्राफों में यह peak के पास है।",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

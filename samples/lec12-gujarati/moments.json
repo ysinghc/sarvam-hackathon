@@ -1,0 +1,222 @@
+[
+  {
+    "shot": {
+      "start": 3.5,
+      "end": 10.0
+    },
+    "pause_at": 7.268,
+    "decider": "clef",
+    "probability": 0.8860265358862826,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "In to the function for the estimator, then basically what we're doing is we're getting some realization from this distribution. So, it's it depending",
+    "checked": [
+      {
+        "text": "આ બે નોર્મલ ડિસ્ટ્રિબ્યુશન કર્વ્સની ડાયગ્રામ છે.",
+        "probability": 0.774
+      },
+      {
+        "text": "x-axis પર મ્યુ (μ) ચિહ્ન લખેલું છે.",
+        "probability": 0.208
+      },
+      {
+        "text": "એક કર્વ ઊંચો અને સાંકડો છે, જ્યારે બીજો કર્વ નીચો અને પહોળો છે.",
+        "probability": 0.929
+      },
+      {
+        "text": "પહોળા કર્વની ઉપર એક લંબચોરસ દોરેલો છે.",
+        "probability": 0.758
+      }
+    ],
+    "kind": "statistical diagram",
+    "facts": [
+      "x-axis labeled with μ",
+      "two bell-shaped curves",
+      "one curve is taller and narrower",
+      "one curve is shorter and wider",
+      "a rectangle is drawn over the wider curve"
+    ],
+    "narration": "આ બે નોર્મલ ડિસ્ટ્રિબ્યુશન કર્વ્સની ડાયગ્રામ છે. એક કર્વ ઊંચો અને સાંકડો છે, જ્યારે બીજો કર્વ નીચો અને પહોળો છે. પહોળા કર્વની ઉપર એક લંબચોરસ દોરેલો છે.",
+    "readings": [],
+    "teacher": {
+      "text": "એસ્ટિમેટર માટેના ફંક્શનમાં, તો મૂળભૂત રીતે આપણે જે કરી રહ્યા છીએ તે એ છે કે આપણે આ વિતરણમાંથી કેટલીક અનુભૂતિ મેળવી રહ્યા છીએ. તેથી, તે તેના પર આધાર રાખે છે.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "આ ડાયગ્રામમાં બે નોર્મલ ડિસ્ટ્રિબ્યુશન કર્વ વચ્ચે ઊંચાઈ અને પહોળાઈની શું સરખામણી છે?",
+      "answer": "એક કર્વ ઊંચો અને સાંકડો છે, જ્યારે બીજો કર્વ નીચો અને પહોળો છે.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 10.0,
+      "end": 19.5
+    },
+    "pause_at": 19.0,
+    "decider": "clef",
+    "probability": 0.8860265358862826,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "some realization from this distribution. So, it's it depending on how tightly distributed it is around the the the population mean, it could be, you know, it could be very close to this with high probability.",
+    "checked": [
+      {
+        "text": "આ એ જ ગ્રાફ છે.",
+        "probability": 1.0
+      },
+      {
+        "text": "હવે બંને કર્વની વચ્ચે નીચેની તરફ μ લખેલું દેખાય છે.",
+        "probability": 1.0
+      },
+      {
+        "text": "શિક્ષક આ μ તરફ ઈશારો કરી રહ્યા છે.",
+        "probability": 1.0
+      }
+    ],
+    "kind": "diagram",
+    "facts": [
+      "Two normal distribution curves",
+      "One tall and narrow",
+      "One short and wide",
+      "Rectangle over the wide curve",
+      "Label μ at the center of the x-axis"
+    ],
+    "narration": "આ એ જ ગ્રાફ છે. હવે બંને કર્વની વચ્ચે નીચેની તરફ μ લખેલું દેખાય છે. શિક્ષક આ μ તરફ ઈશારો કરી રહ્યા છે.",
+    "readings": [],
+    "teacher": {
+      "text": "આ વિતરણમાંથી કેટલીક સમજણ મળે છે. તેથી, તે વસ્તીના સરેરાશની આસપાસ કેટલી ચુસ્ત રીતે વિતરિત થયેલ છે તેના પર આધાર રાખે છે, તે હોઈ શકે છે, તમને ખબર છે, તે ઉચ્ચ સંભાવના સાથે આની ખૂબ નજીક હોઈ શકે છે.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "બંને કર્વની વચ્ચે લખેલા μ ની દિશા કઈ છે?",
+      "answer": "μ નીચેની તરફ લખેલું છે.",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 32.0,
+      "end": 35.0
+    },
+    "pause_at": 33.241,
+    "decider": "clef",
+    "probability": 0.7405498035298201,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "So these are just 2 sort of useful facts that we'll refer to uh in the future.",
+    "checked": [
+      {
+        "text": "ગ્રાફ એ જ છે.",
+        "probability": 0.532
+      },
+      {
+        "text": "હવે શિક્ષક μ તરફ ઈશારો નથી કરી રહ્યા, પરંતુ લેપટોપ તરફ જોઈ રહ્યા છે.",
+        "probability": 0.847
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Two bell-shaped curves on a blackboard",
+      "One curve is taller and narrower",
+      "One curve is shorter and wider",
+      "Both curves are centered at μ on the horizontal axis"
+    ],
+    "narration": "ગ્રાફ એ જ છે. હવે શિક્ષક μ તરફ ઈશારો નથી કરી રહ્યા, પરંતુ લેપટોપ તરફ જોઈ રહ્યા છે.",
+    "readings": [],
+    "teacher": {
+      "text": "તો આ માત્ર 2 પ્રકારની ઉપયોગી હકીકતો છે જેનો આપણે ભવિષ્યમાં ઉલ્લેખ કરીશું.",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "અગાઉના સમયે શિક્ષક μ તરફ ઈશારો કરતા હતા, પરંતુ હવે તેમનું ધ્યાન ક્યાં ગયું છે?",
+      "answer": "હવે શિક્ષક લેપટોપ તરફ જોઈ રહ્યા છે.",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 63.0,
+      "end": 69.5
+    },
+    "pause_at": 69.0,
+    "decider": "clef",
+    "probability": 0.6548947290421275,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "estimator that has a very diffuse distribution, and that estimator, even if its expectation is is the the um parameter that we're trying to estimate, even if that's its expectation, in",
+    "checked": [
+      {
+        "text": "ગ્રાફ એ જ છે.",
+        "probability": 0.57
+      },
+      {
+        "text": "હવે શિક્ષક તેમના હાથ છાતી સામે જોડીને ઈશારો કરી રહ્યા છે.",
+        "probability": 0.871
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Bell curve graph",
+      "Horizontal axis labeled with μ",
+      "Symmetrical curve peaking at μ"
+    ],
+    "narration": "ગ્રાફ એ જ છે. હવે શિક્ષક તેમના હાથ છાતી સામે જોડીને ઈશારો કરી રહ્યા છે.",
+    "readings": [],
+    "teacher": {
+      "text": "એક એવો અંદાજકાર જેનું વિતરણ ખૂબ જ વિખરાયેલું છે, અને તે અંદાજકાર, ભલે તેની અપેક્ષા એ um પરિમાણ હોય જેનો આપણે અંદાજ કાઢવાનો પ્રયાસ કરી રહ્યા છીએ, ભલે તે તેની અપેક્ષા હોય, તો પણ.",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "ચાલો, ગ્રાફમાં બે બિંદુઓ પરની કિંમતો સરખી છે કે અલગ છે તે જણાવો.",
+      "answer": "ગ્રાફમાં બે બિંદુઓ પરની કિંમતો સરખી છે.",
+      "audio": "03-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 69.5,
+      "end": 72.0
+    },
+    "pause_at": 71.149,
+    "decider": "clef",
+    "probability": 0.6495786194168923,
+    "audio": "04.mp3",
+    "frame": "04.jpg",
+    "said": "is is the the um parameter that we're trying to estimate, even if that's its expectation, in other words, even if it's unbiased, might not",
+    "checked": [
+      {
+        "text": "ગ્રાફ એ જ છે.",
+        "probability": 0.628
+      },
+      {
+        "text": "આ એક બેલ કર્વ છે.",
+        "probability": 0.869
+      },
+      {
+        "text": "x-axis પર μ લખેલું છે.",
+        "probability": 0.889
+      },
+      {
+        "text": "આ વળાંક વચ્ચેથી સૌથી ઊંચો છે અને બંને બાજુ નીચે ઉતરે છે.",
+        "probability": 0.946
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Bell curve graph",
+      "x-axis labeled with Greek letter mu (μ)",
+      "Symmetric curve peaking in the center"
+    ],
+    "narration": "ગ્રાફ એ જ છે. આ એક બેલ કર્વ છે. x-axis પર μ લખેલું છે. આ વળાંક વચ્ચેથી સૌથી ઊંચો છે અને બંને બાજુ નીચે ઉતરે છે.",
+    "readings": [],
+    "teacher": {
+      "text": "is એ um પરિમાણ છે જેનો આપણે અંદાજ કાઢવાનો પ્રયાસ કરી રહ્યા છીએ, ભલે તે તેની અપેક્ષા હોય, બીજા શબ્દોમાં કહીએ તો, ભલે તે નિષ્પક્ષ હોય, કદાચ ન પણ હોય.",
+      "audio": "04-teacher.mp3"
+    },
+    "practice": {
+      "question": "બેલ કર્વમાં વચ્ચેથી બંને બાજુ જતાં વળાંકની ઊંચાઈ કેવી રીતે બદલાય છે?",
+      "answer": "વચ્ચેથી બંને બાજુ જતાં વળાંક નીચે ઉતરે છે.",
+      "audio": "04-practice.mp3"
+    }
+  }
+]

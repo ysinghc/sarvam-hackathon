@@ -1,0 +1,90 @@
+[
+  {
+    "shot": {
+      "start": 11.5,
+      "end": 66.0
+    },
+    "pause_at": 12.905000000000001,
+    "decider": "clef",
+    "probability": 0.9502265513945876,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "on both tails of the distribution. And I'll I have pictures for that as well. Okay. So, it's putting bounds on both tails of the distribution and those bounds are a function of the variance. Okay. So basically if you have a uh, if you have a um a random variable with an expectation and you know whose expectation and variance exists, basically if you look more than t away from the expectation on in both tails, and you sort of add up that probability that's more than t away from the expectation in both tails, that probability is going to be bounded above by the variance of x over t squared. We use 2 Markov inequalities to sort of define like an asymmetric Chebyshev. uh, I believe that is true. So the Chebyshev inequality can be derived from the Markov inequality. So",
+    "checked": [
+      {
+        "text": "ਇੱਥੇ ਦੋ probability distribution plots ਹਨ।",
+        "probability": 0.868
+      },
+      {
+        "text": "ਦੋਵਾਂ ਲਈ x-axis ਦੇ ਕੇਂਦਰ ਵਿੱਚ E(x) ਹੈ, ਜਿਸ ਤੋਂ ਦੋਵੇਂ ਪਾਸੇ t ਦੂਰੀ ਦਰਸਾਈ ਗਈ ਹੈ।",
+        "probability": 0.921
+      },
+      {
+        "text": "ਪਹਿਲੇ ਪਲੋਟ ਵਿੱਚ, ਇੱਕ ਠੋਸ ਵਕਰ ਰੇਖਾ ਖੱਬੇ ਤੋਂ ਸੱਜੇ ਵੱਲ ਵਧਦੀ ਹੈ ਅਤੇ ਫਿਰ ਸਿੱਧੀ ਹੇਠਾਂ ਡਿੱਗਦੀ ਹੈ।",
+        "probability": 0.109
+      },
+      {
+        "text": "ਦੂਜੇ ਪਲੋਟ ਵਿੱਚ, ਇੱਕ bell-shaped curve E(x) 'ਤੇ ਆਪਣੇ ਸਿਖਰ ਤੱਕ ਪਹੁੰਚਦਾ ਹੈ ਅਤੇ ਫਿਰ ਹੇਠਾਂ ਡਿੱਗਦਾ ਹੈ।",
+        "probability": 0.943
+      },
+      {
+        "text": "ਸਭ ਤੋਂ ਵੱਡਾ ਅੰਤਰ ਇਹ ਹੈ ਕਿ ਪਹਿਲਾ ਪਲੋਟ ਅਸਮਿਤ ਹੈ ਜਦੋਂ ਕਿ ਦੂਜਾ ਇੱਕ symmetric bell curve ਹੈ।",
+        "probability": 0.312
+      }
+    ],
+    "kind": "probability distribution plots",
+    "facts": [
+      "Title: Probability---inequalities, Chebyshev Inequality",
+      "Formula: P(|X-E(X)| >= t) <= Var(X)/t^2",
+      "X-axis: center labeled E(x), with distance t marked on both sides",
+      "Panel 1: solid curved line rises from left to right and drops vertically; four rectangles below, outer two are hatched",
+      "Panel 2: bell-shaped curve rises to a peak at E(x) and falls; tails outside distance t are hatched"
+    ],
+    "narration": "ਇੱਥੇ ਦੋ probability distribution plots ਹਨ। ਦੋਵਾਂ ਲਈ x-axis ਦੇ ਕੇਂਦਰ ਵਿੱਚ E(x) ਹੈ, ਜਿਸ ਤੋਂ ਦੋਵੇਂ ਪਾਸੇ t ਦੂਰੀ ਦਰਸਾਈ ਗਈ ਹੈ। ਦੂਜੇ ਪਲੋਟ ਵਿੱਚ, ਇੱਕ bell-shaped curve E(x) 'ਤੇ ਆਪਣੇ ਸਿਖਰ ਤੱਕ ਪਹੁੰਚਦਾ ਹੈ ਅਤੇ ਫਿਰ ਹੇਠਾਂ ਡਿੱਗਦਾ ਹੈ।",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "solid curved line",
+            "values": {},
+            "trend": "rises from left to right, then drops vertically"
+          },
+          {
+            "style": "four adjacent rectangles, with the leftmost and rightmost being hatched",
+            "values": {},
+            "trend": "constant height"
+          }
+        ]
+      },
+      {
+        "title": "Hand-drawn distribution plot",
+        "data": [
+          {
+            "style": "bell-shaped curve",
+            "values": {
+              "E(x)": "peak"
+            },
+            "trend": "rises to a peak at E(x) and then falls"
+          },
+          {
+            "style": "solid line",
+            "values": {
+              "E(x)": "intermediate value"
+            },
+            "trend": "rises from left to right"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "ਵੰਡ ਦੀਆਂ ਦੋਵੇਂ ਪੂਛਾਂ 'ਤੇ। ਅਤੇ ਮੇਰੇ ਕੋਲ ਉਸਦੇ ਲਈ ਵੀ ਤਸਵੀਰਾਂ ਹੋਣਗੀਆਂ। ਠੀਕ ਹੈ। ਇਸ ਲਈ, ਇਹ ਵੰਡ ਦੀਆਂ ਦੋਵੇਂ ਪੂਛਾਂ 'ਤੇ ਸੀਮਾਵਾਂ ਲਗਾ ਰਿਹਾ ਹੈ ਅਤੇ ਉਹ ਸੀਮਾਵਾਂ ਪਰਿਵਰਤਨ ਦਾ ਇੱਕ ਫੰਕਸ਼ਨ ਹਨ। ਠੀਕ ਹੈ। ਇਸ ਲਈ ਅਸਲ ਵਿੱਚ ਜੇਕਰ ਤੁਹਾਡੇ ਕੋਲ ਇੱਕ, ਜੇਕਰ ਤੁਹਾਡੇ ਕੋਲ ਇੱਕ, ਇੱਕ ਰੈਂਡਮ ਵੇਰੀਏਬਲ ਹੈ ਜਿਸਦੀ ਇੱਕ ਉਮੀਦ ਹੈ ਅਤੇ ਤੁਸੀਂ ਜਾਣਦੇ ਹੋ ਕਿ ਕਿਸਦੀ ਉਮੀਦ ਅਤੇ ਪਰਿਵਰਤਨ ਮੌਜੂਦ ਹੈ, ਅਸਲ ਵਿੱਚ ਜੇਕਰ ਤੁਸੀਂ ਦੋਵਾਂ ਪੂਛਾਂ 'ਤੇ ਉਮੀਦ ਤੋਂ t ਤੋਂ ਵੱਧ ਦੂਰ ਦੇਖਦੇ ਹੋ, ਅਤੇ ਤੁਸੀਂ ਉਸ ਸੰਭਾਵਨਾ ਨੂੰ ਜੋੜਦੇ ਹੋ ਜੋ ਦੋਵਾਂ ਪੂਛਾਂ ਵਿੱਚ ਉਮੀਦ ਤੋਂ t ਤੋਂ ਵੱਧ ਦੂਰ ਹੈ, ਤਾਂ ਉਹ ਸੰਭਾਵਨਾ x ਦੇ ਪਰਿਵਰਤਨ ਦੁਆਰਾ ਉੱਪਰ ਵੱਲ ਸੀਮਤ ਹੋਵੇਗੀ। ਅਸੀਂ ਇੱਕ ਅਸਮਿਤ ਚੇਬੀਸ਼ੇਵ ਵਾਂਗ ਪਰਿਭਾਸ਼ਿਤ ਕਰਨ ਲਈ 2 ਮਾਰਕੋਵ ਅਸਮਾਨਤਾਵਾਂ ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਹਾਂ। ਮੈਨੂੰ ਲੱਗਦਾ ਹੈ ਕਿ ਇਹ ਸੱਚ ਹੈ। ਇਸ ਲਈ ਚੇਬੀਸ਼ੇਵ ਅਸਮਾਨਤਾ ਨੂੰ ਮਾਰਕੋਵ ਅਸਮਾਨਤਾ ਤੋਂ ਪ੍ਰਾਪਤ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ। ਇਸ ਲਈ",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਤੁਸੀਂ ਦੱਸ ਸਕਦੇ ਹੋ ਕਿ ਦੋਵਾਂ probability distribution ਪਲੋਟਾਂ ਵਿੱਚ E(x) ਕਿੱਥੇ ਸਥਿਤ ਹੈ?",
+      "answer": "ਦੋਵਾਂ ਪਲੋਟਾਂ ਵਿੱਚ E(x) ਕੇਂਦਰ ਵਿੱਚ ਸਥਿਤ ਹੈ।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

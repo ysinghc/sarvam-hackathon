@@ -1,0 +1,204 @@
+[
+  {
+    "shot": {
+      "start": 1.5,
+      "end": 5.0
+    },
+    "pause_at": 3.044,
+    "decider": "clef",
+    "probability": 0.9808759632491112,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "We'll come back to that in a minute. So, Steph Curry, uh, do they follow? So, this",
+    "checked": [
+      {
+        "text": "हा एक हिस्टोग्राम आहे.",
+        "probability": 0.926
+      },
+      {
+        "text": "y-अक्ष 'Count' दर्शवतो जो 0 ते 8 पर्यंत आहे आणि x-अक्ष 0 ते 20 पर्यंत आहे.",
+        "probability": 0.596
+      },
+      {
+        "text": "बारची उंची वाढत जाते आणि 10 च्या आसपास सर्वोच्च बिंदूवर पोहोचते.",
+        "probability": 0.667
+      },
+      {
+        "text": "त्यानंतर, बारची उंची पुन्हा कमी होते.",
+        "probability": 0.9
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Does the number of Steph Curry's successful shot follows a binomial distribution?",
+      "Subtitle: Shots made in first 20 attempts (over 56 games)",
+      "Y-axis label: Count",
+      "Y-axis range: 0 to 8",
+      "X-axis range: 0 to 20",
+      "The bars increase in height, peak around 10, and then decrease."
+    ],
+    "narration": "हा एक हिस्टोग्राम आहे. y-अक्ष 'Count' दर्शवतो जो 0 ते 8 पर्यंत आहे आणि x-अक्ष 0 ते 20 पर्यंत आहे. बारची उंची वाढत जाते आणि 10 च्या आसपास सर्वोच्च बिंदूवर पोहोचते. त्यानंतर, बारची उंची पुन्हा कमी होते.",
+    "readings": [],
+    "teacher": {
+      "text": "आम्ही एका मिनिटात त्याकडे परत येऊ. तर, स्टेफ करी, अं, त्या फॉलो करतात का? तर, हे.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "या हिस्टोग्राममधील बारची उंची 10 च्या आसपास सर्वोच्च बिंदूवर पोहोचण्यापूर्वी कशी वाढत जाते आणि त्यानंतर कशी कमी होते?",
+      "answer": "10 पूर्वी बारची उंची वाढत जाते आणि 10 नंतर ती कमी होते.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 5.0,
+      "end": 7.0
+    },
+    "pause_at": 6.5,
+    "decider": "clef",
+    "probability": 0.983596967483837,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "We'll come back to that in a minute. So, Steph Curry, uh, do they follow? So, this is how binomial looks like. So, and this",
+    "checked": [
+      {
+        "text": "हा एक Binomial हिस्टोग्राम आहे.",
+        "probability": 0.954
+      },
+      {
+        "text": "x-अक्ष 0 ते 40 पर्यंत आहे आणि y-अक्ष 0.0 ते 0.2 पर्यंत आहे.",
+        "probability": 0.941
+      },
+      {
+        "text": "यात p = 0.2 साठी निळे बार आणि p = 0.5 साठी नारंगी बार आहेत.",
+        "probability": 0.958
+      },
+      {
+        "text": "निळे बार 8 ते 10 च्या दरम्यान सर्वोच्च आहेत, तर नारंगी बार 20 च्या आसपास सर्वोच्च आहेत.",
+        "probability": 0.928
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Binomial",
+      "x-axis: 0 to 40",
+      "y-axis: 0.0 to 0.2",
+      "Legend: p = 0.2 (blue bars), p = 0.5 (orange bars)",
+      "Blue bars peak around 8 to 10",
+      "Orange bars peak around 20"
+    ],
+    "narration": "हा एक Binomial हिस्टोग्राम आहे. x-अक्ष 0 ते 40 पर्यंत आहे आणि y-अक्ष 0.0 ते 0.2 पर्यंत आहे. यात p = 0.2 साठी निळे बार आणि p = 0.5 साठी नारंगी बार आहेत. निळे बार 8 ते 10 च्या दरम्यान सर्वोच्च आहेत, तर नारंगी बार 20 च्या आसपास सर्वोच्च आहेत.",
+    "readings": [],
+    "teacher": {
+      "text": "आम्ही एका मिनिटात त्याकडे परत येऊ. तर, स्टेफ करी, अं, त्या फॉलो करतात का? तर, द्विपद असा दिसतो. तर, आणि हे.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "या Binomial हिस्टोग्राममध्ये p = 0.2 आणि p = 0.5 या मूल्यांसाठी बार कोणत्या संख्यांच्या आसपास सर्वोच्च उंचीवर पोहोचतात?",
+      "answer": "p = 0.2 साठी 8 ते 10 आणि p = 0.5 साठी 20 च्या आसपास",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 50.0,
+      "end": 68.0
+    },
+    "pause_at": 58.57299999999999,
+    "decider": "clef",
+    "probability": 0.983342959990771,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "Bernoulli, or of course a sum of sum of binomial as long as they have the same p. But the success is made of the success of the 3-point shots and the success of the 3-point shots. And this is how the 3-point shot looks like. A success on the 3-point shot looks like, and it's definitely quite skewed.",
+    "checked": [
+      {
+        "text": "हा एक हिस्टोग्राम आहे.",
+        "probability": 0.936
+      },
+      {
+        "text": "x-अक्ष 0 ते 10 पर्यंत Number of shots made आहे आणि y-अक्ष 0 ते 15 पर्यंत Count आहे.",
+        "probability": 0.933
+      },
+      {
+        "text": "यात लाल रंगाचे बार आहेत, जे 2 आणि 3 च्या दरम्यान सर्वोच्च आहेत.",
+        "probability": 0.893
+      },
+      {
+        "text": "हा डेटा उजव्या बाजूला skewed आहे.",
+        "probability": 0.703
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: But it is not likely–3pt success",
+      "Subtitle: Three-point shots made in first 10 attempts (over 56 games)",
+      "X-axis: Number of shots made, from 0 to 10",
+      "Y-axis: Count, from 0 to 15",
+      "Bars: Red",
+      "The highest bar is between 2 and 3 on the x-axis",
+      "The distribution is skewed to the right"
+    ],
+    "narration": "हा एक हिस्टोग्राम आहे. x-अक्ष 0 ते 10 पर्यंत Number of shots made आहे आणि y-अक्ष 0 ते 15 पर्यंत Count आहे. यात लाल रंगाचे बार आहेत, जे 2 आणि 3 च्या दरम्यान सर्वोच्च आहेत. हा डेटा उजव्या बाजूला skewed आहे.",
+    "readings": [],
+    "teacher": {
+      "text": "बर्नोली, किंवा अर्थातच द्विपदी राशींची बेरीज, जोपर्यंत त्यांचा p सारखाच आहे. पण यश हे 3-पॉइंट शॉट्सच्या यशातून आणि 3-पॉइंट शॉट्सच्या यशातून मिळवले जाते. आणि 3-पॉइंट शॉट असा दिसतो. 3-पॉइंट शॉटवरील यश असे दिसते, आणि ते निश्चितपणे खूप तिरके आहे.",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "मित्रा, 2 आणि 3 च्या दरम्यान shots made असताना Count इतर भागांच्या तुलनेत कसा आहे?",
+      "answer": "Count इतर भागांपेक्षा जास्त आहे.",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 68.0,
+      "end": 72.0
+    },
+    "pause_at": 71.12599999999999,
+    "decider": "clef",
+    "probability": 0.9843363512883317,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "success on the 3-point shot looks like, and it's definitely quite skewed. And this is a 2-point which is skewed the other way. So this is",
+    "checked": [
+      {
+        "text": "हा एक हिस्टोग्राम आहे.",
+        "probability": 0.927
+      },
+      {
+        "text": "x-अक्ष 0 ते 10 पर्यंत Number of shots made आहे आणि y-अक्ष 0 ते 14 पर्यंत Count आहे.",
+        "probability": 0.949
+      },
+      {
+        "text": "यात निळ्या रंगाचे बार आहेत, ज्यातील सर्वात उंच बार 4 आणि 5 च्या दरम्यान आहे.",
+        "probability": 0.907
+      },
+      {
+        "text": "हा डेटा डाव्या बाजूला skewed आहे.",
+        "probability": 0.459
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: But it is not likely-2pt success",
+      "Subtitle: Two-point shots made in first 10 attempts (over 56 games)",
+      "x-axis: Number of shots made, range 0 to 10",
+      "y-axis: Count, range 0 to 14",
+      "The bars are blue",
+      "The highest bar is between 4 and 5",
+      "The data is skewed to the left"
+    ],
+    "narration": "हा एक हिस्टोग्राम आहे. x-अक्ष 0 ते 10 पर्यंत Number of shots made आहे आणि y-अक्ष 0 ते 14 पर्यंत Count आहे. यात निळ्या रंगाचे बार आहेत, ज्यातील सर्वात उंच बार 4 आणि 5 च्या दरम्यान आहे.",
+    "readings": [],
+    "teacher": {
+      "text": "3-पॉइंट शॉटवर यश मिळवणारी खेळाडू कशी दिसते, आणि ती नक्कीच तिरकी आहे. आणि हा 2-पॉइंट आहे जो विरुद्ध दिशेने तिरका आहे. तर हे आहे.",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "मित्रा, या हिस्टोग्राममध्ये 4 आणि 5 च्या दरम्यानचा बार सर्वात उंच असल्यामुळे, या श्रेणीतील गटाची Count इतर गटांच्या तुलनेत कशी आहे?",
+      "answer": "4 आणि 5 च्या दरम्यानच्या श्रेणीतील गटाची Count इतर गटांपेक्षा सर्वाधिक आहे.",
+      "audio": "03-practice.mp3"
+    }
+  }
+]

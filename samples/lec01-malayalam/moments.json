@@ -1,0 +1,54 @@
+[
+  {
+    "shot": {
+      "start": 1.5,
+      "end": 72.0
+    },
+    "pause_at": 7.119,
+    "decider": "clef",
+    "probability": 0.9828232909876817,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "is zoom in. So we could zoom in geographically, but I'm now going to represent different visualization of the data where I'm zooming in in the 2 dimensional plane of data where I'm looking at the the green north of the Huai River boundary. So negative means it's in the south, and then positive is in the north. And we are going closer and closer and closer to the river. And we are drawing just simple, each of these bubble is simple and it's it's a simple average of the data around different points of the degree with the the size of the circle in proportion to the population in those in each of these locations. So again, there is a lot in that in a graph. uh, there's a lot of data represented very nicely in that graph. We have the river, which is the vertical line. We have the the average concentration at each point, which is each of the bubbles. And then they also draw a nice line on each side. You can see that they're not trying to impose any particular",
+    "checked": [
+      {
+        "text": "ഇതൊരു സ്കാറ്റർ പ്ലോട്ടാണ്.",
+        "probability": 0.873
+      },
+      {
+        "text": "X-അക്ഷം -20 മുതൽ 20 വരെയുള്ള Degrees North of the Huai River Boundary-യും, Y-അക്ഷം 40 മുതൽ 160 വരെയുള്ള PM10 (µg/m³)-ഉം ആണ്.",
+        "probability": 0.958
+      },
+      {
+        "text": "തെക്ക് ഭാഗത്തെ Local Linear Regression ലൈൻ മധ്യഭാഗത്തേക്ക് ഉയരുന്നു.",
+        "probability": 0.935
+      },
+      {
+        "text": "വടക്ക് ഭാഗത്തെ ലൈൻ കൂടുതൽ ഉയരത്തിൽ തുടങ്ങി, ഒരു കൊടുമുടിയിലെത്തിയ ശേഷം താഴുന്നു.",
+        "probability": 0.74
+      }
+    ],
+    "kind": "scatter plot with regression lines",
+    "facts": [
+      "Title: Figure 2 Particulate Matter Levels (PM10) South and North of the Huai River Boundary",
+      "Y-axis: PM10 (µg/m³), ranging from 40 to 160",
+      "X-axis: Degrees North of the Huai River Boundary, ranging from -20 to 20",
+      "Legend: Blue circles represent PM10 in South, green circles represent PM10 in North, and a grey line represents Local Linear Regression",
+      "A vertical line is positioned at 0 on the x-axis",
+      "The Local Linear Regression line for the south rises as it approaches 0",
+      "The Local Linear Regression line for the north starts higher than the south line, peaks, and then falls",
+      "A red box states: The estimated change in PM10 (and height of the brace) just north of the Huai River is 41.6 µg/m³ and is statistically significant (95% CI: 11.6, 71.6)"
+    ],
+    "narration": "ഇതൊരു സ്കാറ്റർ പ്ലോട്ടാണ്. X-അക്ഷം -20 മുതൽ 20 വരെയുള്ള Degrees North of the Huai River Boundary-യും, Y-അക്ഷം 40 മുതൽ 160 വരെയുള്ള PM10 (µg/m³)-ഉം ആണ്. തെക്ക് ഭാഗത്തെ Local Linear Regression ലൈൻ മധ്യഭാഗത്തേക്ക് ഉയരുന്നു. വടക്ക് ഭാഗത്തെ ലൈൻ കൂടുതൽ ഉയരത്തിൽ തുടങ്ങി, ഒരു കൊടുമുടിയിലെത്തിയ ശേഷം താഴുന്നു.",
+    "readings": [],
+    "teacher": {
+      "text": "സൂം ഇൻ ആണ്. അതിനാൽ നമുക്ക് ഭൂമിശാസ്ത്രപരമായി സൂം ഇൻ ചെയ്യാൻ കഴിയും, പക്ഷേ ഞാൻ ഇപ്പോൾ ഡാറ്റയുടെ വ്യത്യസ്ത ദൃശ്യവൽക്കരണം പ്രതിനിധീകരിക്കാൻ പോകുന്നു, അവിടെ ഞാൻ ഹുവായ് നദിയുടെ അതിർത്തിയുടെ വടക്കുള്ള പച്ച നിറത്തിലുള്ള ഡാറ്റയുടെ 2 ഡൈമൻഷണൽ തലത്തിൽ സൂം ചെയ്യുന്നു. അതിനാൽ നെഗറ്റീവ് എന്നാൽ അത് തെക്ക് ഭാഗത്താണ്, പോസിറ്റീവ് എന്നാൽ അത് വടക്ക് ഭാഗത്താണ്. ഞങ്ങൾ നദിയിലേക്ക് കൂടുതൽ കൂടുതൽ അടുക്കുന്നു. ഞങ്ങൾ ലളിതമായി വരയ്ക്കുന്നു, ഈ കുമിളകളെല്ലാം ലളിതമാണ്, ഇത് ഓരോ സ്ഥാനങ്ങളിലെയും ജനസംഖ്യ അനുപാതത്തിൽ വൃത്തത്തിന്റെ വലുപ്പത്തിനനുസരിച്ച് ഡിഗ്രിയുടെ വിവിധ പോയിന്റുകളിലെ ഡാറ്റയുടെ ലളിതമായ ശരാശരിയാണ്. വീണ്ടും, ഒരു ഗ്രാഫിൽ ധാരാളം കാര്യങ്ങളുണ്ട്. ആ ഗ്രാഫിൽ വളരെ മനോഹരമായി ഡാറ്റയെ പ്രതിനിധീകരിക്കുന്നു. നമുക്ക് നദിയുണ്ട്, അത് ലംബമായ രേഖയാണ്. ഓരോ പോയിന്റിലുമുള്ള ശരാശരി സാന്ദ്രത നമുക്കുണ്ട്, അത് ഓരോ കുമിളകളുമാണ്.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "തെക്ക് ഭാഗത്തെ ലോക്കൽ ലീനിയർ റിഗ്രഷൻ ലൈൻ മധ്യഭാഗത്തേക്ക് ഉയരുന്നതിനെ അപേക്ഷിച്ച്, വടക്ക് ഭാഗത്തെ ലൈൻ ഒരു കൊടുമുടിയിലെത്തിയ ശേഷം ഏത് പ്രവണതയാണ് കാണിക്കുന്നത്?",
+      "answer": "വടക്ക് ഭാഗത്തെ ലൈൻ കൊടുമുടിയിലെത്തിയ ശേഷം താഴേക്ക് നീങ്ങുന്നു.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

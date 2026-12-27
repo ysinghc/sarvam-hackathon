@@ -1,0 +1,104 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 31.0
+    },
+    "pause_at": 4.8839999999999995,
+    "decider": "clef",
+    "probability": 0.927099726575378,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Up at the top. But all that means is that we're ruling out a case where all of our observations on X are on a particular value X naught. Okay? And the reason we rule out this case is because this doesn't give us any variation in X that we need to identify the mean of Y as a function of X. Okay? If we're trying to fit a, you know, sort of a regression line, we just have a bunch of observations on a particular point and we can't do it. Okay.",
+    "checked": [
+      {
+        "text": "ଏହା ଏକ ଗ୍ରାଫ୍ ଏବଂ କିଛି ଲେଖା ଅଛି।",
+        "probability": 0.927
+      },
+      {
+        "text": "ଉଭା ଅକ୍ଷକୁ y ଏବଂ ସମାନ୍ତରାଳ ଅକ୍ଷକୁ x ବୋଲି ଲେଖାଯାଇଛି।",
+        "probability": 0.838
+      },
+      {
+        "text": "x-ଅକ୍ଷ ଉପରେ ଏକ ବିନ୍ଦୁ x₀ ଅଛି।",
+        "probability": 0.927
+      },
+      {
+        "text": "x₀ ଉପରେ ଏକ ଲମ୍ବ ଭାବରେ କିଛି ବିନ୍ଦୁ ରହିଛି।",
+        "probability": 0.883
+      }
+    ],
+    "kind": "graph with text",
+    "facts": [
+      "Title: Statistics---the linear model",
+      "Formula: ii) identification---(1/n)Σ(Xᵢ-X̄)² > 0",
+      "Y-axis labeled y",
+      "X-axis labeled x",
+      "Point x₀ on the x-axis",
+      "A vertical column of dots above x₀",
+      "Text at bottom: We rule out a case like this because it doesn't give us the variation in X that we need to identify the mean of Y conditional on X."
+    ],
+    "narration": "ଏହା ଏକ ଗ୍ରାଫ୍ ଏବଂ କିଛି ଲେଖା ଅଛି। ଉଭା ଅକ୍ଷକୁ y ଏବଂ ସମାନ୍ତରାଳ ଅକ୍ଷକୁ x ବୋଲି ଲେଖାଯାଇଛି। x-ଅକ୍ଷ ଉପରେ ଏକ ବିନ୍ଦୁ x₀ ଅଛି। x₀ ଉପରେ ଏକ ଲମ୍ବ ଭାବରେ କିଛି ବିନ୍ଦୁ ରହିଛି।",
+    "readings": [],
+    "teacher": {
+      "text": "ଉପରେ ଶୀର୍ଷରେ। କିନ୍ତୁ ସେ ସବୁର ଅର୍ଥ ହେଉଛି ଯେ ଆମେ ଏକ ମାମଲାକୁ ବାଦ୍ ଦେଉଛୁ ଯେଉଁଠାରେ X ଉପରେ ଆମର ସମସ୍ତ ଅବଲୋକନ ଏକ ନିର୍ଦ୍ଦିଷ୍ଟ ମୂଲ୍ୟ X ନଟ୍ ଉପରେ ଅଛି। ଠିକ୍ ଅଛି? ଏବଂ ଆମେ ଏହି ମାମଲାକୁ ବାଦ୍ ଦେବାର କାରଣ ହେଉଛି ଏହା ଆମକୁ X ରେ କୌଣସି ପରିବର୍ତ୍ତନ ଦେଉନାହିଁ ଯାହା ଆମକୁ Y ର ମାଧ୍ୟମକୁ X ର ଏକ ଫଙ୍କସନ୍ ଭାବରେ ଚିହ୍ନଟ କରିବାକୁ ପଡିବ। ଠିକ୍ ଅଛି? ଯଦି ଆମେ ଏକ, ତୁମେ ଜାଣିଛ, ଏକ ପ୍ରକାର ରେଗ୍ରେସନ୍ ଲାଇନ୍ ଫିଟ୍ କରିବାକୁ ଚେଷ୍ଟା କରୁଛୁ, ତେବେ ଆମ ପାଖରେ ଏକ ନିର୍ଦ୍ଦିଷ୍ଟ ବିନ୍ଦୁ ଉପରେ ଅନେକ ଅବଲୋକନ ଅଛି ଏବଂ ଆମେ ଏହା କରିପାରିବୁ ନାହିଁ। ଠିକ୍ ଅଛି।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "x₀ ସହିତ ତୁଳନା କଲେ, ତା ଉପରର ବିନ୍ଦୁଗୁଡ଼ିକ କେଉଁ ଦିଗରେ ସଜାଡ଼ି ହୋଇଛନ୍ତି?",
+      "answer": "ସେଗୁଡ଼ିକ ଲମ୍ବ ଦିଗରେ ସଜାଡ଼ି ହୋଇଛନ୍ତି।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 31.0,
+      "end": 72.0
+    },
+    "pause_at": 35.666,
+    "decider": "clef",
+    "probability": 0.9665370653480092,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "observations on a particular point and we can't do it. Okay. uh the the 3rd um assumption is that the error has a 0 mean. Well, so basically what we rule out, so here I've drawn a picture of an error having a positive mean, okay? And we just rule this out because we don't have any information that would help us separately. You know, sort out whether our error just had a a 0 mean and the uh the regression line was shifted up, or whether the 0 uh whether the error had a positive mean and our regression line was shifted down. Okay.",
+    "checked": [
+      {
+        "text": "ଏହା ଏକ ସ୍କାଟର ପ୍ଲଟ୍ ଅଟେ।",
+        "probability": 0.896
+      },
+      {
+        "text": "ସମାନ୍ତରାଳ ଅକ୍ଷଟି x ଏବଂ ଲମ୍ବ ଅକ୍ଷଟି y ଅଟେ।",
+        "probability": 0.952
+      },
+      {
+        "text": "ଏକ ସିଧା ରେଗ୍ରେସନ ଲାଇନ୍ ବାମରୁ ଡାହାଣକୁ ଉପରକୁ ଯାଉଛି।",
+        "probability": 0.952
+      },
+      {
+        "text": "ସବୁ ଡାଟା ପଏଣ୍ଟଗୁଡ଼ିକ ଏହି ଲାଇନର ଉପରେ ଅଛି ଏବଂ ସେଗୁଡ଼ିକ ମଧ୍ୟ ଉପରକୁ ଯାଉଛନ୍ତି।",
+        "probability": 0.77
+      }
+    ],
+    "kind": "scatter plot",
+    "facts": [
+      "Title: Statistics---the linear model",
+      "Subtitle: iii) zero mean---E(εᵢ) = 0",
+      "X-axis: x",
+      "Y-axis: y",
+      "A straight line with a positive slope",
+      "Data points are all above the line and trend upwards",
+      "Bottom text: We rule out something like this, but we don't have any information that would help us figure out whether the mean was non-zero and the intercept was just different."
+    ],
+    "narration": "ଏହା ଏକ ସ୍କାଟର ପ୍ଲଟ୍ ଅଟେ। ସମାନ୍ତରାଳ ଅକ୍ଷଟି x ଏବଂ ଲମ୍ବ ଅକ୍ଷଟି y ଅଟେ। ଏକ ସିଧା ରେଗ୍ରେସନ ଲାଇନ୍ ବାମରୁ ଡାହାଣକୁ ଉପରକୁ ଯାଉଛି। ସବୁ ଡାଟା ପଏଣ୍ଟଗୁଡ଼ିକ ଏହି ଲାଇନର ଉପରେ ଅଛି ଏବଂ ସେଗୁଡ଼ିକ ମଧ୍ୟ ଉପରକୁ ଯାଉଛନ୍ତି।",
+    "readings": [],
+    "teacher": {
+      "text": "ଏକ ନିର୍ଦ୍ଦିଷ୍ଟ ବିନ୍ଦୁ ଉପରେ ପର୍ଯ୍ୟବେକ୍ଷଣ ଏବଂ ଆମେ ଏହା କରିପାରିବୁ ନାହିଁ | ଠିକ୍ ଅଛି | ଉହ ତୃତୀୟ ଅନୁମାନ ହେଉଛି ଯେ ତ୍ରୁଟିର ହାରାହାରି 0 ଅଛି | ଠିକ୍ ଅଛି | ତେଣୁ ମୂଳତଃ ଆମେ ଯାହାକୁ ବାଦ୍ ଦେଉଛୁ, ତେଣୁ ଏଠାରେ ମୁଁ ଏକ ଧନାତ୍ମକ ହାରାହାରି ଥିବା ଏକ ତ୍ରୁଟିର ଚିତ୍ର ଆଙ୍କିଛି, ଠିକ୍ ଅଛି? ଏବଂ ଆମେ ଏହାକୁ ବାଦ୍ ଦେଉଛୁ କାରଣ ଆମ ପାଖରେ କୌଣସି ସୂଚନା ନାହିଁ ଯାହା ଆମକୁ ପୃଥକ ଭାବରେ ସାହାଯ୍ୟ କରିବ | ତୁମେ ଜାଣ, ଆମର ତ୍ରୁଟିର ହାରାହାରି କେବଳ 0 ଥିଲା କି ଏବଂ ରିଗ୍ରେସନ୍ ଲାଇନ୍ ଉପରକୁ ସ୍ଥାନାନ୍ତରିତ ହୋଇଥିଲା, କିମ୍ବା 0 ତ୍ରୁଟିର ହାରାହାରି ଧନାତ୍ମକ ଥିଲା ଏବଂ ଆମର ରିଗ୍ରେସନ୍ ଲାଇନ୍ ତଳକୁ ସ୍ଥାନାନ୍ତରିତ ହୋଇଥିଲା | ଠିକ୍ ଅଛି |",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ଏହି ସ୍କାଟର ପ୍ଲଟ୍‌ରେ ଡାଟା ପଏଣ୍ଟଗୁଡ଼ିକ ସିଧା ରେଗ୍ରେସନ ଲାଇନ୍ ତୁଳନାରେ କେଉଁଠାରେ ଅଛନ୍ତି ଏବଂ ସେମାନଙ୍କର ଗତି କିପରି?",
+      "answer": "ସେଗୁଡ଼ିକ ଲାଇନ୍‌ର ଉପରେ ଅଛନ୍ତି ଏବଂ ଉପରକୁ ଯାଉଛନ୍ତି।",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

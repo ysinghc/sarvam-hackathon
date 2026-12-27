@@ -1,0 +1,89 @@
+[
+  {
+    "shot": {
+      "start": 11.5,
+      "end": 66.0
+    },
+    "pause_at": 12.905000000000001,
+    "decider": "clef",
+    "probability": 0.9502265513945876,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "on both tails of the distribution. And I'll I have pictures for that as well. Okay. So, it's putting bounds on both tails of the distribution and those bounds are a function of the variance. Okay. So basically if you have a uh, if you have a um a random variable with an expectation and you know whose expectation and variance exists, basically if you look more than t away from the expectation on in both tails, and you sort of add up that probability that's more than t away from the expectation in both tails, that probability is going to be bounded above by the variance of x over t squared. We use 2 Markov inequalities to sort of define like an asymmetric Chebyshev. uh, I believe that is true. So the Chebyshev inequality can be derived from the Markov inequality. So",
+    "checked": [
+      {
+        "text": "यहाँ दो distribution plots हैं।",
+        "probability": 0.772
+      },
+      {
+        "text": "दोनों में x और y axes हैं।",
+        "probability": 0.105
+      },
+      {
+        "text": "बाएं plot में एक curved line है जो बाएं से दाएं ऊपर उठती है और फिर नीचे गिरती है।",
+        "probability": 0.078
+      },
+      {
+        "text": "दाएं plot में एक bell-shaped curve है जो E(X) पर peak तक बढ़ता है और फिर गिरता है।",
+        "probability": 0.946
+      },
+      {
+        "text": "सबसे बड़ा अंतर यह है कि एक में rectangular bar है और दूसरे में bell curve।",
+        "probability": 0.806
+      }
+    ],
+    "kind": "distribution plots",
+    "facts": [
+      "Title: Probability---inequalities, Chebyshev Inequality",
+      "Text: X is a random variable for which Var(X) exists. Then for any t>0, P(|X-E(X)| >= t) <= Var(X)/t^2",
+      "Left panel: x-axis, y-axis, E(X) at center, t labels, shaded outer rectangles, curved line above, label <= Var(X)/t^2",
+      "Right panel: x-axis, y-axis, E(X) at center, t labels, shaded tails of a bell curve, label <= Var(X)/t^2"
+    ],
+    "narration": "यहाँ दो distribution plots हैं। दाएं plot में एक bell-shaped curve है जो E(X) पर peak तक बढ़ता है और फिर गिरता है। सबसे बड़ा अंतर यह है कि एक में rectangular bar है और दूसरे में bell curve।",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "solid curved line",
+            "values": {},
+            "trend": "rises from left to right, then drops vertically"
+          },
+          {
+            "style": "four adjacent rectangles, with the leftmost and rightmost being hatched",
+            "values": {},
+            "trend": "constant height"
+          }
+        ]
+      },
+      {
+        "title": "Hand-drawn distribution plot",
+        "data": [
+          {
+            "style": "bell-shaped curve",
+            "values": {
+              "E(x)": "peak"
+            },
+            "trend": "rises to a peak at E(x) and then falls"
+          },
+          {
+            "style": "solid line",
+            "values": {
+              "E(x)": "intermediate value"
+            },
+            "trend": "rises from left to right"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "वितरण के दोनों सिरों पर। और मेरे पास उसके लिए तस्वीरें भी होंगी। ठीक है। तो, यह वितरण के दोनों सिरों पर सीमाएँ लगा रहा है और वे सीमाएँ विचरण का एक फलन हैं। ठीक है। तो मूल रूप से यदि आपके पास एक, यदि आपके पास एक, एक यादृच्छिक चर है जिसकी अपेक्षा है और आप जानते हैं कि किसकी अपेक्षा और विचरण मौजूद है, मूल रूप से यदि आप दोनों सिरों पर अपेक्षा से t से अधिक दूर देखते हैं, और आप उस संभावना को जोड़ते हैं जो दोनों सिरों पर अपेक्षा से t से अधिक दूर है, तो वह संभावना x के विचरण द्वारा ऊपर से बंधी होगी, t वर्ग। हम एक असममित चेबीशेव की तरह परिभाषित करने के लिए 2 मार्कोव असमानताओं का उपयोग करते हैं। उह, मेरा मानना है कि यह सच है। तो चेबीशेव असमानता को मार्कोव असमानता से प्राप्त किया जा सकता है। तो",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "बताइए, इन दोनों distribution plots में सबसे बड़ा अंतर क्या है?",
+      "answer": "एक में rectangular bar है और दूसरे में bell curve है।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

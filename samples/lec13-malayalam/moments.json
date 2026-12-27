@@ -1,0 +1,55 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 1.44,
+    "decider": "clef",
+    "probability": 0.9674102552339746,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "And mean 0, okay? Because under the null, the mean is equal to 0. And then this is the distribution of the test statistic under the alternative. So it looks exactly the same, but it's shifted over 1. It has mean 1. Okay? So this is an important point. Is everyone on board with these two different distributions and where they came from? Okay. So I've drawn the distribution of the test statistic under the null and under the alternative. So the probability, so we set some k here, okay, and we accept the null for values of our test statistic less than k. And so this red shaded part here is the probability of accepting a false null. How did we get that? This means this is how the test statistic is distributed if the null is false. Okay? And so this is the probability that our test statistic is less than k under that presumption. Okay? What's the probability that we reject a true null? Well, the true null means that our test statistic is distributed this way.",
+    "checked": [
+      {
+        "text": "ഇതൊരു സ്റ്റാറ്റിസ്റ്റിക്കൽ ഗ്രാഫും അതിനോടൊപ്പമുള്ള ടെക്സ്റ്റും ആണ്.",
+        "probability": 0.936
+      },
+      {
+        "text": "ഹൊറിസോണ്ടൽ ആക്സിസിൽ β, 0, k, 1, α എന്നീ ലേബലുകൾ കാണാം.",
+        "probability": 0.9
+      },
+      {
+        "text": "0-ൽ കേന്ദ്രീകരിച്ച f_X-bar under H_0 എന്നും 1-ൽ കേന്ദ്രീകരിച്ച f_X-bar under H_A എന്നും ലേബൽ ചെയ്ത രണ്ട് ബെൽ കർവുകൾ ഉണ്ട്.",
+        "probability": 0.763
+      },
+      {
+        "text": "k-ൽ ഒരു വെർട്ടിക്കൽ ലൈൻ ഉണ്ട്, അതിന് വലതുവശത്ത് H_0 കർവിനടിയിൽ ചുവന്ന ഷേഡിംഗും ഇടതുവശത്ത് H_A കർവിനടിയിൽ നീല ഷേഡിംഗും ഉണ്ട്.",
+        "probability": 0.159
+      }
+    ],
+    "kind": "statistical graph with text",
+    "facts": [
+      "Title: Statistics---example",
+      "Text: So we'll base our testing procedure on the test statistic T = X-bar and reject for 'large' values. In other words, critical region C will take the form X-bar > k for some k yet to be determined. How do we choose k? Trade off two types of error.",
+      "Horizontal axis labels from left to right: β, 0, k, 1, α",
+      "Two bell-shaped curves are present.",
+      "The left curve is labeled f_X-bar under H_0 and is centered at 0.",
+      "The right curve is labeled f_X-bar under H_A and is centered at 1.",
+      "A vertical line is drawn at the point k on the horizontal axis.",
+      "The area under the H_0 curve to the right of k is shaded with red diagonal lines.",
+      "The area under the H_A curve to the left of k is shaded with blue diagonal lines."
+    ],
+    "narration": "ഇതൊരു സ്റ്റാറ്റിസ്റ്റിക്കൽ ഗ്രാഫും അതിനോടൊപ്പമുള്ള ടെക്സ്റ്റും ആണ്. ഹൊറിസോണ്ടൽ ആക്സിസിൽ β, 0, k, 1, α എന്നീ ലേബലുകൾ കാണാം. 0-ൽ കേന്ദ്രീകരിച്ച f_X-bar under H_0 എന്നും 1-ൽ കേന്ദ്രീകരിച്ച f_X-bar under H_A എന്നും ലേബൽ ചെയ്ത രണ്ട് ബെൽ കർവുകൾ ഉണ്ട്.",
+    "readings": [],
+    "teacher": {
+      "text": "ശരാശരി 0 ആണെന്ന് അർത്ഥം, മനസ്സിലായോ? കാരണം, നളിന് കീഴിൽ ശരാശരി 0 ന് തുല്യമാണ്. തുടർന്ന് ഇത് ബദലിന് കീഴിലുള്ള ടെസ്റ്റ് സ്ഥിതിവിവരക്കണക്കുകളുടെ വിതരണമാണ്. അതിനാൽ ഇത് കൃത്യമായി ഒരേപോലെ കാണപ്പെടുന്നു, പക്ഷേ ഇത് 1 ലേക്ക് മാറ്റപ്പെട്ടിരിക്കുന്നു. ഇതിന് ശരാശരി 1 ആണ്. മനസ്സിലായോ? അതിനാൽ ഇത് ഒരു പ്രധാന പോയിന്റാണ്. ഈ രണ്ട് വ്യത്യസ്ത വിതരണങ്ങളിലും അവ എവിടെ നിന്ന് വന്നുവെന്നതിലും എല്ലാവർക്കും യോജിപ്പുണ്ടോ? മനസ്സിലായി. അതിനാൽ ഞാൻ നളിന് കീഴിലും ബദലിന് കീഴിലുമുള്ള ടെസ്റ്റ് സ്ഥിതിവിവരക്കണക്കുകളുടെ വിതരണം വരച്ചു. അതിനാൽ സംഭാവ്യത, അതിനാൽ നമ്മൾ ഇവിടെ കുറച്ച് k സജ്ജീകരിക്കുന്നു, മനസ്സിലായി, നമ്മുടെ ടെസ്റ്റ് സ്ഥിതിവിവരക്കണക്കുകളുടെ k-യെക്കാൾ കുറഞ്ഞ മൂല്യങ്ങൾക്ക് നമ്മൾ നളിനെ സ്വീകരിക്കുന്നു. അതിനാൽ ഇവിടെയുള്ള ഈ ചുവപ്പ് നിറമുള്ള ഭാഗം തെറ്റായ നൾ സ്വീകരിക്കുന്നതിനുള്ള സാധ്യതയാണ്. അത് നമുക്ക് എങ്ങനെ ലഭിച്ചു? ഇതിനർത്ഥം നൾ തെറ്റാണെങ്കിൽ ടെസ്റ്റ് സ്ഥിതിവിവരക്കണക്ക് വിതരണം ചെയ്യുന്നത് ഇങ്ങനെയാണ്. മനസ്സിലായോ? അതിനാൽ ആ അനുമാനത്തിന് കീഴിൽ നമ്മുടെ ടെസ്റ്റ് സ്ഥിതിവിവരക്കണക്ക് k-യെക്കാൾ കുറവായിരിക്കാനുള്ള സാധ്യതയാണിത്. മനസ്സിലായോ? ഒരു യഥാർത്ഥ നൾ നിരസിക്കാനുള്ള സാധ്യത എന്താണ്?",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "f_X-bar under H_0, f_X-bar under H_A എന്നീ രണ്ട് ബെൽ കർവുകളുടെയും കേന്ദ്ര ബിന്ദുക്കൾ തമ്മിൽ എന്ത് വ്യത്യാസമാണുള്ളത്?",
+      "answer": "f_X-bar under H_0-ന്റെ കേന്ദ്രം 0-ലും f_X-bar under H_A-ന്റെ കേന്ദ്രം 1-ലുമാണ്.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

@@ -1,0 +1,103 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 51.5
+    },
+    "pause_at": 1.2850000000000001,
+    "decider": "clef",
+    "probability": 0.9713473306904065,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Draw the line for x equals y. So this is the line here, x equals y. This is part of the support of the joint PDF. I didn't draw the entire support. I could have continued and drawn the whole thing, but the rest of it was irrelevant for this probability question. So I only drew part of the support. And basically, The um what I want to do is integrate over this slice because this slice is the part, it's the sort of intersection between the values where x is greater than y. So all the values sort of southeast of this line are values such that x is greater than y. And it's the intersection between those and the support. Okay? So is that clear? Okay, so once I",
+    "checked": [
+      {
+        "text": "এটি একটি গাণিতিক গ্রাফ এবং সমীকরণের ছবি।",
+        "probability": 0.946
+      },
+      {
+        "text": "এখানে x এবং y অক্ষের একটি গ্রাফ আছে।",
+        "probability": 0.954
+      },
+      {
+        "text": "গ্রাফটিতে y=x এবং y=x^2 রেখা দুটি (1,1) বিন্দুতে মিলিত হয়েছে।",
+        "probability": 0.958
+      },
+      {
+        "text": "এই দুটি রেখার মধ্যবর্তী অংশটি শেড করা হয়েছে।",
+        "probability": 0.931
+      }
+    ],
+    "kind": "mathematical graph and equations",
+    "facts": [
+      "Title: Probability---example",
+      "Equation: f_XY(x,y) = (21/4)x^2y for x^2 <= y <= 1, and 0 otherwise",
+      "Question: What is P(X>Y)?",
+      "Graph with x and y axes",
+      "Curve labeled y=x^2",
+      "Line labeled y=x",
+      "Shaded region between y=x and y=x^2",
+      "Intersection point labeled (1,1)"
+    ],
+    "narration": "এটি একটি গাণিতিক গ্রাফ এবং সমীকরণের ছবি। এখানে x এবং y অক্ষের একটি গ্রাফ আছে। গ্রাফটিতে y=x এবং y=x^2 রেখা দুটি (1,1) বিন্দুতে মিলিত হয়েছে। এই দুটি রেখার মধ্যবর্তী অংশটি শেড করা হয়েছে।",
+    "readings": [],
+    "teacher": {
+      "text": "x সমান y এর জন্য রেখা আঁকো। তাহলে এটা এখানে রেখা, x সমান y। এটা জয়েন্ট পিডিএফ-এর সাপোর্টের অংশ। আমি পুরো সাপোর্ট আঁকিনি। আমি চালিয়ে গিয়ে পুরোটা আঁকতে পারতাম, কিন্তু বাকিটা এই সম্ভাবনার প্রশ্নের জন্য অপ্রাসঙ্গিক ছিল। তাই আমি সাপোর্টের শুধু অংশটুকু এঁকেছি। এবং মূলত, আমি যা করতে চাইছি তা হল এই স্লাইসের উপর ইন্টিগ্রেট করা, কারণ এই স্লাইসটি হল সেই অংশ, এটি সেই ধরনের ইন্টারসেকশন যেখানে x, y-এর চেয়ে বড়। তাই এই রেখার দক্ষিণ-পূর্বের সমস্ত মান হল এমন মান যেখানে x, y-এর চেয়ে বড়। এবং এটি সেইগুলো এবং সাপোর্টের মধ্যে ইন্টারসেকশন। ঠিক আছে? তাহলে এটা কি পরিষ্কার? আচ্ছা, তাহলে একবার আমি...",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "এই গ্রাফে y=x এবং y=x^2 রেখা দুটি কোন বিন্দুতে মিলিত হয়েছে?",
+      "answer": "(1,1) বিন্দুতে মিলিত হয়েছে।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 51.5,
+      "end": 72.0
+    },
+    "pause_at": 54.885,
+    "decider": "clef",
+    "probability": 0.9740426428022031,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "Okay? So is that clear? Okay, so once I know, once I've sort of identified what region we need to integrate over, then all we have to do is just remember our multivariable calculus and and figure out how to set the limits of integration, do the integral, and we're all done. Okay.",
+    "checked": [
+      {
+        "text": "গ্রাফটির উপরে Probability---example শিরোনাম এবং একটি joint PDF সমীকরণ লেখা আছে।",
+        "probability": 0.97
+      },
+      {
+        "text": "সমীকরণ অনুযায়ী f_XY(x,y) এর মান (21/4)x^2y যখন x^2 <= y <= 1, অন্যথায় ০।",
+        "probability": 0.978
+      },
+      {
+        "text": "এর নিচে প্রশ্ন করা হয়েছে, What is P(X>Y)?",
+        "probability": 0.969
+      },
+      {
+        "text": "গ্রাফের নিচে লেখা আছে যে, এই শেড করা অংশটি joint PDF এর support এবং x > y হাফ-প্লেনের ইন্টারসেকশন।",
+        "probability": 0.973
+      }
+    ],
+    "kind": "mathematical problem with graph",
+    "facts": [
+      "Title: Probability---example",
+      "Equation: f_XY(x,y) = (21/4)x^2y for x^2 <= y <= 1, and 0 otherwise",
+      "Question: What is P(X>Y)?",
+      "Graph: x and y axes, curves y=x and y=x^2 intersecting at (1,1), shaded region between them",
+      "Bottom text: This is the intersection between the support of the joint PDF and the half-plane where x > y."
+    ],
+    "narration": "গ্রাফটির উপরে Probability---example শিরোনাম এবং একটি joint PDF সমীকরণ লেখা আছে। সমীকরণ অনুযায়ী f_XY(x,y) এর মান (21/4)x^2y যখন x^2 <= y <= 1, অন্যথায় ০। এর নিচে প্রশ্ন করা হয়েছে, What is P(X>Y)? গ্রাফের নিচে লেখা আছে যে, এই শেড করা অংশটি joint PDF এর support এবং x > y হাফ-প্লেনের ইন্টারসেকশন।",
+    "readings": [],
+    "teacher": {
+      "text": "আচ্ছা? তাহলে কি এটা পরিষ্কার? আচ্ছা, একবার যখন আমি জানতে পারলাম, একবার যখন আমি মোটামুটিভাবে চিহ্নিত করতে পারলাম যে কোন অঞ্চলের উপর আমাদের ইন্টিগ্রেট করতে হবে, তখন আমাদের শুধু মাল্টিভেরিয়েবল ক্যালকুলাস মনে রাখতে হবে এবং ইন্টিগ্রেশনের সীমা কিভাবে সেট করতে হয়, তা বের করতে হবে, ইন্টিগ্রাল করতে হবে, এবং আমাদের সব কাজ শেষ। আচ্ছা।",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "বন্ধুরা, joint PDF এর support অনুযায়ী y এর মান x^2 থেকে 1 এর মধ্যে সীমাবদ্ধ, অন্যদিকে x > y half-plane এ y এর মান কোন সীমার নিচে সীমাবদ্ধ থাকে?",
+      "answer": "y এর মান x এর নিচে সীমাবদ্ধ থাকে।",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

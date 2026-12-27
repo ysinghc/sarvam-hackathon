@@ -1,0 +1,276 @@
+[
+  {
+    "shot": {
+      "start": 8.0,
+      "end": 10.0
+    },
+    "pause_at": 9.5,
+    "decider": "clef",
+    "probability": 0.9702399060540357,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "kernel regression is taking a weighted, a weighted mean, but there is nothing to the right, so",
+    "checked": [
+      {
+        "text": "బ్లాక్‌బోర్డ్‌పై ఒక గ్రాఫ్ ఉంది.",
+        "probability": 0.957
+      },
+      {
+        "text": "x-అక్షంపై x0 మరియు x1 అని గుర్తించబడ్డాయి.",
+        "probability": 0.952
+      },
+      {
+        "text": "ఎడమ నుండి కుడికి ఎత్తు పెరుగుతున్న నిలువు బార్‌లు ఉన్నాయి.",
+        "probability": 0.796
+      },
+      {
+        "text": "ఈ బార్‌ల పైభాగాలను కలుపుతూ ఒక లైన్ పైకి వెళ్తోంది.",
+        "probability": 0.891
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "y-axis: no labels",
+      "trend: vertical bars of increasing height from left to right with a line connecting their tops"
+    ],
+    "narration": "బ్లాక్‌బోర్డ్‌పై ఒక గ్రాఫ్ ఉంది. x-అక్షంపై x0 మరియు x1 అని గుర్తించబడ్డాయి. ఎడమ నుండి కుడికి ఎత్తు పెరుగుతున్న నిలువు బార్‌లు ఉన్నాయి. ఈ బార్‌ల పైభాగాలను కలుపుతూ ఒక లైన్ పైకి వెళ్తోంది.",
+    "readings": [],
+    "teacher": {
+      "text": "కెర్నల్ రిగ్రెషన్ అనేది వెయిటెడ్, వెయిటెడ్ మీన్ తీసుకోవడం, కానీ కుడివైపున ఏమీ లేదు, కాబట్టి",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "మనం విన్న గ్రాఫ్ వివరణ ప్రకారం, x0 వద్ద ఉన్న నిలువు బార్‌ల ఎత్తు x1 వద్ద ఉన్న నిలువు బార్‌ల ఎత్తుతో పోలిస్తే ఎలా ఉంది?",
+      "answer": "x0 వద్ద ఉన్న నిలువు బార్‌ల ఎత్తు x1 వద్ద ఉన్న నిలువు బార్‌ల ఎత్తు కంటే తక్కువగా ఉంది.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 13.5,
+      "end": 15.5
+    },
+    "pause_at": 15.0,
+    "decider": "clef",
+    "probability": 0.9585377272885904,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "nothing to the right, so it only takes the left, and therefore it has a lot of bias at the boundaries.",
+    "checked": [
+      {
+        "text": "గ్రాఫ్ అలాగే ఉంది.",
+        "probability": 0.802
+      },
+      {
+        "text": "టీచర్ గ్రాఫ్ ముందు నిలబడి, తన కుడి చేత్తో సైగ చేస్తూ వివరిస్తున్నారు.",
+        "probability": 0.614
+      },
+      {
+        "text": "ఆమె ముందు టేబుల్‌పై ఒక లాప్‌టాప్ ఉంది.",
+        "probability": 0.951
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels x0 and x1",
+      "y-axis is a vertical arrow",
+      "vertical bars increase in height from left to right",
+      "a line connects the tops of the bars in a step-like upward trend",
+      "teacher is gesturing with her right hand",
+      "laptop on the desk"
+    ],
+    "narration": "గ్రాఫ్ అలాగే ఉంది. టీచర్ గ్రాఫ్ ముందు నిలబడి, తన కుడి చేత్తో సైగ చేస్తూ వివరిస్తున్నారు. ఆమె ముందు టేబుల్‌పై ఒక లాప్‌టాప్ ఉంది.",
+    "readings": [],
+    "teacher": {
+      "text": "కుడివైపున ఏమీ లేదు, కాబట్టి ఇది ఎడమవైపు మాత్రమే తీసుకుంటుంది, అందువల్ల ఇది సరిహద్దులలో చాలా పక్షపాతాన్ని కలిగి ఉంటుంది.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "హలో! గ్రాఫ్ అలాగే ఉండటం వల్ల, కాలక్రమేణా దాని విలువలు మరియు సమయం మధ్య సంబంధం ఎలా ఉంది?",
+      "answer": "గ్రాఫ్ విలువలు కాలక్రమేణా స్థిరంగా ఉన్నాయి.",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 20.5,
+      "end": 22.5
+    },
+    "pause_at": 21.830000000000002,
+    "decider": "clef",
+    "probability": 0.9618217257384336,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "So, the regression doesn't have that problem because it's extrapolating. So it is not biased at",
+    "checked": [
+      {
+        "text": "గ్రాఫ్ అలాగే ఉంది.",
+        "probability": 0.795
+      },
+      {
+        "text": "టీచర్ ఇప్పుడు రెండు చేతులతో సైగ చేస్తూ వివరిస్తున్నారు.",
+        "probability": 0.894
+      },
+      {
+        "text": "ఆమె ముందు టేబుల్‌పై లాప్‌టాప్ అలాగే ఉంది.",
+        "probability": 0.913
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "X-axis labels: x0, x1",
+      "Step function increasing from left to right",
+      "A regression line increasing across the steps"
+    ],
+    "narration": "గ్రాఫ్ అలాగే ఉంది. టీచర్ ఇప్పుడు రెండు చేతులతో సైగ చేస్తూ వివరిస్తున్నారు. ఆమె ముందు టేబుల్‌పై లాప్‌టాప్ అలాగే ఉంది.",
+    "readings": [],
+    "teacher": {
+      "text": "కాబట్టి, రిగ్రెషన్ ఆ సమస్యను కలిగి ఉండదు ఎందుకంటే అది ఎక్స్‌ట్రాపోలేట్ అవుతోంది. కాబట్టి అది పక్షపాతంతో లేదు.",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "హలో, గ్రాఫ్ మరియు టేబుల్‌పై ఉన్న లాప్‌టాప్ ప్రస్తుత స్థితి మధ్య సంబంధం ఏమిటి?",
+      "answer": "గ్రాఫ్ మరియు లాప్‌టాప్ రెండూ అలాగే ఉన్నాయి.",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 44.0,
+      "end": 46.0
+    },
+    "pause_at": 45.5,
+    "decider": "clef",
+    "probability": 0.96036116089903,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "fine. But one specific example where it's going to matter a lot is one we are going to see in a minute, which is.",
+    "checked": [
+      {
+        "text": "ఇది అదే మెట్ల ఆకారపు గ్రాఫ్.",
+        "probability": 0.689
+      },
+      {
+        "text": "X-అక్షంపై x0 మరియు x1 గుర్తులు ఉన్నాయి.",
+        "probability": 0.925
+      },
+      {
+        "text": "టీచర్ తన చేతుల కదలికలతో వివరిస్తున్నారు.",
+        "probability": 0.916
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "trend: step-like increasing pattern"
+    ],
+    "narration": "ఇది అదే మెట్ల ఆకారపు గ్రాఫ్. X-అక్షంపై x0 మరియు x1 గుర్తులు ఉన్నాయి. టీచర్ తన చేతుల కదలికలతో వివరిస్తున్నారు.",
+    "readings": [],
+    "teacher": {
+      "text": "సరే. కానీ ఇది చాలా ముఖ్యమైన ఒక ప్రత్యేక ఉదాహరణను మనం కొద్దిసేపట్లో చూడబోతున్నాం, అదేమిటంటే.",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "గత గ్రాఫ్‌తో పోలిస్తే ఈ గ్రాఫ్ ఏ ఆకారంలో ఉంది?",
+      "answer": "అదే మెట్ల ఆకారంలో ఉంది.",
+      "audio": "03-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 67.5,
+      "end": 70.0
+    },
+    "pause_at": 69.5,
+    "decider": "clef",
+    "probability": 0.9319595797274409,
+    "audio": "04.mp3",
+    "frame": "04.jpg",
+    "said": "Latin, strictly depends on a score at an exam. So your probability to be admitted to the school goes from",
+    "checked": [
+      {
+        "text": "ఇది అదే మెట్ల ఆకారపు గ్రాఫ్.",
+        "probability": 0.175
+      },
+      {
+        "text": "X-అక్షంపై x0 మరియు x1 గుర్తులు ఉన్నాయి.",
+        "probability": 0.897
+      },
+      {
+        "text": "ఈ గ్రాఫ్ x0 మరియు x1 వద్ద మెట్లలా పైకి పెరుగుతోంది.",
+        "probability": 0.305
+      },
+      {
+        "text": "టీచర్ ఇప్పుడు చాక్‌తో గ్రాఫ్‌ను చూపిస్తున్నారు.",
+        "probability": 0.835
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "y-axis: vertical arrow",
+      "trend: step function that increases at x0 and x1"
+    ],
+    "narration": "X-అక్షంపై x0 మరియు x1 గుర్తులు ఉన్నాయి. టీచర్ ఇప్పుడు చాక్‌తో గ్రాఫ్‌ను చూపిస్తున్నారు.",
+    "readings": [],
+    "teacher": {
+      "text": "లాటిన్, ఖచ్చితంగా పరీక్షలో స్కోర్‌పై ఆధారపడి ఉంటుంది. కాబట్టి పాఠశాలలో ప్రవేశం పొందడానికి మీ సంభావ్యత ఇలా ఉంటుంది.",
+      "audio": "04-teacher.mp3"
+    },
+    "practice": {
+      "question": "అరే, గ్రాఫ్‌లో x0 గుర్తు తర్వాత ఏ గుర్తు ఉంది?",
+      "answer": "x1 గుర్తు ఉంది.",
+      "audio": "04-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 70.0,
+      "end": 72.0
+    },
+    "pause_at": 71.5,
+    "decider": "clef",
+    "probability": 0.9543079676184154,
+    "audio": "05.mp3",
+    "frame": "05.jpg",
+    "said": "score at an exam. So your probability to be admitted to the school goes from 0 to uh something positive.",
+    "checked": [
+      {
+        "text": "ఇది బ్లాక్‌బోర్డ్‌పై ఉన్న గ్రాఫ్.",
+        "probability": 0.908
+      },
+      {
+        "text": "X-అక్షంపై x0 మరియు x1 గుర్తులు ఉన్నాయి.",
+        "probability": 0.936
+      },
+      {
+        "text": "ఒక కర్వ్ మూలబిందువు నుండి కుడివైపుకు పెరుగుతూ ఉంది.",
+        "probability": 0.537
+      },
+      {
+        "text": "టీచర్ ఒక నిలువు గీతను గీశారు మరియు ఇప్పుడు దాని నుండి కర్వ్ వరకు ఒక అడ్డ గీతను గీస్తున్నారు.",
+        "probability": 0.49
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "X-axis labels: x0, x1",
+      "Y-axis: vertical",
+      "A curve rises from the origin to the right",
+      "A vertical line is drawn",
+      "A horizontal line segment connects the vertical line to the curve"
+    ],
+    "narration": "ఇది బ్లాక్‌బోర్డ్‌పై ఉన్న గ్రాఫ్. X-అక్షంపై x0 మరియు x1 గుర్తులు ఉన్నాయి. ఒక కర్వ్ మూలబిందువు నుండి కుడివైపుకు పెరుగుతూ ఉంది.",
+    "readings": [],
+    "teacher": {
+      "text": "పరీక్షలో స్కోర్ సాధిస్తే, పాఠశాలలో ప్రవేశం పొందే అవకాశం 0 నుండి ఏదో సానుకూల సంఖ్యకు వెళ్తుంది.",
+      "audio": "05-teacher.mp3"
+    },
+    "practice": {
+      "question": "x0 మరియు x1 గుర్తులు ఉన్న వైపు, మూలబిందువు నుండి కుడివైపుకు వెళ్లేకొద్దీ కర్వ్ ఎలా మారుతోందో చెప్పగలరా?",
+      "answer": "కర్వ్ పెరుగుతూ ఉంది.",
+      "audio": "05-practice.mp3"
+    }
+  }
+]

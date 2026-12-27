@@ -1,0 +1,201 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 12.0
+    },
+    "pause_at": 5.49,
+    "decider": "clef",
+    "probability": 0.9722043774187549,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "So, uh whatever, uh whatever point is the point at which the integral below is equal to 1/2 and above is equal to 1/2 is the median of the distribution.",
+    "checked": [
+      {
+        "text": "ଏଗୁଡ଼ିକ ୩ଟି PDF ଗ୍ରାଫ୍ ଅଟେ।",
+        "probability": 0.921
+      },
+      {
+        "text": "ପ୍ରତ୍ୟେକର ଏକ ଭର୍ଟିକାଲ y-axis ଏବଂ ଏକ ହୋରିଜୋଣ୍ଟାଲ x-axis ଅଛି।",
+        "probability": 0.94
+      },
+      {
+        "text": "Top panel-ରେ black curve y-axis ରୁ ତଳକୁ ଖସି x-axis ଆଡକୁ ଯାଏ।",
+        "probability": 0.934
+      },
+      {
+        "text": "Bottom left panel-ରେ black curve origin ରୁ ଉପରକୁ ଉଠି ଏକ peak କୁ ପହଞ୍ଚି ଧୀରେ ଧୀରେ ତଳକୁ ଖସେ।",
+        "probability": 0.936
+      },
+      {
+        "text": "Bottom right panel-ରେ black curve ଉପରକୁ ଉଠି ଏକ peak କୁ ପହଞ୍ଚି ପୁଣି ତଳକୁ ଖସେ।",
+        "probability": 0.938
+      },
+      {
+        "text": "Top panel-ର curve କେବଳ ଖସିଥାଏ, କିନ୍ତୁ ଅନ୍ୟ ଦୁଇଟିର curve ଉପରକୁ ଉଠି ପୁଣି ତଳକୁ ଖସେ।",
+        "probability": 0.938
+      }
+    ],
+    "kind": "Probability Density Function (PDF) graphs",
+    "facts": [
+      "Title: Probability---moments of a distribution",
+      "Text: The median is the point above and below which the integral of the PDF is equal to 1/2.",
+      "Three panels, each with a vertical y-axis and a horizontal x-axis.",
+      "Top panel: Black curve falls from the y-axis and asymptotically approaches the x-axis; a red line points to a point on the curve labeled median.",
+      "Bottom left panel: Black curve rises from the origin to a peak and then falls gradually; a red line points to a point on the curve labeled median.",
+      "Bottom right panel: Black curve rises to a peak and then falls; a red line points to the peak labeled median."
+    ],
+    "narration": "ଏଗୁଡ଼ିକ ୩ଟି PDF ଗ୍ରାଫ୍ ଅଟେ। ପ୍ରତ୍ୟେକର ଏକ ଭର୍ଟିକାଲ y-axis ଏବଂ ଏକ ହୋରିଜୋଣ୍ଟାଲ x-axis ଅଛି। Top panel-ରେ black curve y-axis ରୁ ତଳକୁ ଖସି x-axis ଆଡକୁ ଯାଏ। Bottom left panel-ରେ black curve origin ରୁ ଉପରକୁ ଉଠି ଏକ peak କୁ ପହଞ୍ଚି ଧୀରେ ଧୀରେ ତଳକୁ ଖସେ। Bottom right panel-ରେ black curve ଉପରକୁ ଉଠି ଏକ peak କୁ ପହଞ୍ଚି ପୁଣି ତଳକୁ ଖସେ। Top panel-ର curve କେବଳ ଖସିଥାଏ, କିନ୍ତୁ ଅନ୍ୟ ଦୁଇଟିର curve ଉପରକୁ ଉଠି ପୁଣି ତଳକୁ ଖସେ।",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "black curve",
+            "values": {},
+            "trend": "falls from the y-axis and asymptotically approaches the x-axis"
+          },
+          {
+            "style": "red straight line",
+            "values": {},
+            "trend": "falls from left to right, crossing the x-axis"
+          },
+          {
+            "style": "red arrow",
+            "values": {},
+            "trend": "points from the left towards the black curve"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "black line",
+            "values": {},
+            "trend": "rises from the origin to a peak, then falls gradually"
+          }
+        ]
+      },
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "hand-drawn black line",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "ତେଣୁ, ଯାହା ହେଉନା କାହିଁକି, ଯେଉଁ ବିନ୍ଦୁରେ ତଳେ ଥିବା ଇଣ୍ଟିଗ୍ରାଲ୍ 1/2 ସହିତ ସମାନ ହୁଏ ଏବଂ ଉପରେ ଥିବା 1/2 ସହିତ ସମାନ ହୁଏ, ତାହା ହେଉଛି ବିତରଣର ମଧ୍ୟମା।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ଏହି ତିନୋଟି panel-କୁ ତୁଳନା କଲେ, top panel-ର curve ଏବଂ ତଳ ଦୁଇ panel-ର curve ମଧ୍ୟରେ ଗତି-ର ମୁଖ୍ୟ ପାର୍ଥକ୍ୟ କ'ଣ?",
+      "answer": "top panel-ର curve କେବଳ ତଳକୁ ଖସୁଥିବା ବେଳେ, ତଳ ଦୁଇ panel-ର curve ଉପରକୁ ଉଠି peak କୁ ପହଞ୍ଚି ପୁଣି ତଳକୁ ଖସୁଛି।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 12.0,
+      "end": 39.5
+    },
+    "pause_at": 13.546000000000001,
+    "decider": "clef",
+    "probability": 0.9685006196975565,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "1/2 and above is equal to 1/2 is the median of the distribution. And then the mean, also known as the expectation or expected value, the distribution, is defined in this way. I'll give you a sort of a geometric interpretation of it in just a second. But, um, basically the way we define the mean of the distribution or the expectation is just the integral over the support of the distribution of uh X times the PDF of X. Okay.",
+    "checked": [
+      {
+        "text": "ଏଗୁଡ଼ିକ ୩ଟି PDF ଗ୍ରାଫ୍ ଅଟେ।",
+        "probability": 0.89
+      },
+      {
+        "text": "ପ୍ରତ୍ୟେକର ଏକ ଭର୍ଟିକାଲ y-axis ଏବଂ ଏକ ହୋରିଜୋଣ୍ଟାଲ x-axis ଅଛି।",
+        "probability": 0.928
+      },
+      {
+        "text": "Top panel-ରେ black curve y-axis ରୁ ତଳକୁ ଖସି x-axis ଆଡକୁ ଯାଏ ଏବଂ ଏକ ଲାଲ୍ arrow ଏହାର ଏକ ବିନ୍ଦୁକୁ mean ଭାବେ ଦର୍ଶାଉଛି।",
+        "probability": 0.872
+      },
+      {
+        "text": "Bottom left panel-ରେ black curve ଉପରକୁ ଉଠି ଏକ peak କୁ ପହଞ୍ଚି ଧୀରେ ଧୀରେ ତଳକୁ ଖସେ ଏବଂ ଏକ ଲାଲ୍ arrow ଏହି peak କୁ mean ଭାବେ ଦର୍ଶାଉଛି।",
+        "probability": 0.523
+      },
+      {
+        "text": "Bottom right panel-ରେ black curve ଉପରକୁ ଉଠି ଏକ peak କୁ ପହଞ୍ଚି ପୁଣି ତଳକୁ ଖସେ ଏବଂ ଏକ ଲାଲ୍ arrow ଏହି peak କୁ mean ଭାବେ ଦର୍ଶାଉଛି।",
+        "probability": 0.845
+      },
+      {
+        "text": "Top panel-ର curve କେବଳ ଖସିଥାଏ, କିନ୍ତୁ ଅନ୍ୟ ଦୁଇଟିର curve ଉପରକୁ ଉଠି ପୁଣି ତଳକୁ ଖସେ।",
+        "probability": 0.915
+      }
+    ],
+    "kind": "Probability distribution graphs",
+    "facts": [
+      "Title: Probability---moments of a distribution",
+      "Text: The mean, or expectation, or expected value, is defined as E(X) = ∫x f_X(x) dx",
+      "Label: 'mean' in red with arrows pointing to each graph",
+      "Top panel: Black curve falls from y-axis to x-axis; red arrow points to a point on the curve",
+      "Bottom left panel: Black curve rises to a peak and then falls; red arrow points to the peak",
+      "Bottom right panel: Black curve rises to a peak and then falls; red arrow points to the peak",
+      "Axes: Vertical y-axis and horizontal x-axis for each"
+    ],
+    "narration": "ଏଗୁଡ଼ିକ ୩ଟି PDF ଗ୍ରାଫ୍ ଅଟେ। ପ୍ରତ୍ୟେକର ଏକ ଭର୍ଟିକାଲ y-axis ଏବଂ ଏକ ହୋରିଜୋଣ୍ଟାଲ x-axis ଅଛି। Top panel-ରେ black curve y-axis ରୁ ତଳକୁ ଖସି x-axis ଆଡକୁ ଯାଏ ଏବଂ ଏକ ଲାଲ୍ arrow ଏହାର ଏକ ବିନ୍ଦୁକୁ mean ଭାବେ ଦର୍ଶାଉଛି। Bottom left panel-ରେ black curve ଉପରକୁ ଉଠି ଏକ peak କୁ ପହଞ୍ଚି ଧୀରେ ଧୀରେ ତଳକୁ ଖସେ ଏବଂ ଏକ ଲାଲ୍ arrow ଏହି peak କୁ mean ଭାବେ ଦର୍ଶାଉଛି। Bottom right panel-ରେ black curve ଉପରକୁ ଉଠି ଏକ peak କୁ ପହଞ୍ଚି ପୁଣି ତଳକୁ ଖସେ ଏବଂ ଏକ ଲାଲ୍ arrow ଏହି peak କୁ mean ଭାବେ ଦର୍ଶାଉଛି। Top panel-ର curve କେବଳ ଖସିଥାଏ, କିନ୍ତୁ ଅନ୍ୟ ଦୁଇଟିର curve ଉପରକୁ ଉଠି ପୁଣି ତଳକୁ ଖସେ।",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "black curved line",
+            "values": {},
+            "trend": "falls"
+          },
+          {
+            "style": "upper red straight line",
+            "values": {},
+            "trend": "falls"
+          },
+          {
+            "style": "lower red straight line",
+            "values": {},
+            "trend": "falls"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "black curve",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "hand-drawn black line",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "1/2 ଏବଂ ଉପର ସମାନ 1/2 ହେଉଛି ବିତରଣର ମଧ୍ୟମା। ଏବଂ ତା’ପରେ ମାଧ୍ୟମ, ଯାହାକୁ ଆଶା କରାଯାଏ କିମ୍ବା ଆଶା କରାଯାଉଥିବା ମୂଲ୍ୟ ଭାବରେ ମଧ୍ୟ ଜଣାଯାଏ, ବିତରଣକୁ ଏହି ଉପାୟରେ ପରିଭାଷିତ କରାଯାଇଛି। ମୁଁ ତୁମକୁ ଏହାର ଏକ ପ୍ରକାର ଜ୍ୟାମିତିକ ବ୍ୟାଖ୍ୟା ଦେବି। କିନ୍ତୁ, ମୂଳତଃ ଆମେ ଯେଉଁ ଉପାୟରେ ବିତରଣର ମାଧ୍ୟମ କିମ୍ବା ଆଶାକୁ ପରିଭାଷିତ କରୁ, ତାହା ହେଉଛି X ର PDF ର X ଗୁଣନ ସମର୍ଥନ ଉପରେ ସମାକଳ। ଠିକ୍ ଅଛି।",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ଏହି ତିନୋଟି panel ମଧ୍ୟରୁ top panelର curve କିପରି ଅନ୍ୟ ଦୁଇଟି panelର curve ଠାରୁ ଭିନ୍ନ?",
+      "answer": "Top panelର curve କେବଳ ତଳକୁ ଖସେ, କିନ୍ତୁ ଅନ୍ୟ ଦୁଇଟି curve ଉପରକୁ ଉଠି ଏକ peak କୁ ପହଞ୍ଚି ପରେ ତଳକୁ ଖସେ।",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

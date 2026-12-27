@@ -1,0 +1,52 @@
+[
+  {
+    "shot": {
+      "start": 6.5,
+      "end": 22.5
+    },
+    "pause_at": 7.864,
+    "decider": "clef",
+    "probability": 0.9718859428738872,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Yeah. The uniform random variable, right? So let me draw a picture to convince you of that, right? So, does everyone recognize this as the CDF of a uniform 0 1 random variable? So remember the PDF of a uniform",
+    "checked": [
+      {
+        "text": "ఇది ఒక చేతితో గీసిన గ్రాఫ్.",
+        "probability": 0.947
+      },
+      {
+        "text": "నిలువు అక్షం Fy మరియు అడ్డ అక్షం y.",
+        "probability": 0.96
+      },
+      {
+        "text": "అడ్డ అక్షం 0 తో ప్రారంభమై 1 వద్ద ఒక గుర్తు ఉంది.",
+        "probability": 0.952
+      },
+      {
+        "text": "లైన్ 0 నుండి ప్రారంభమై y=1 వరకు సరళంగా పెరుగుతుంది మరియు ఆ తర్వాత క్షితిజ సమాంతరంగా మారుతుంది.",
+        "probability": 0.929
+      }
+    ],
+    "kind": "hand-drawn graph",
+    "facts": [
+      "Title: Probability---probability integral transformatn",
+      "Vertical axis: Fy",
+      "Horizontal axis: y",
+      "Origin is labeled 0",
+      "A value 1 is marked on the y-axis",
+      "The line increases linearly from 0 to y=1 and then remains constant"
+    ],
+    "narration": "ఇది ఒక చేతితో గీసిన గ్రాఫ్. నిలువు అక్షం Fy మరియు అడ్డ అక్షం y. అడ్డ అక్షం 0 తో ప్రారంభమై 1 వద్ద ఒక గుర్తు ఉంది. లైన్ 0 నుండి ప్రారంభమై y=1 వరకు సరళంగా పెరుగుతుంది మరియు ఆ తర్వాత క్షితిజ సమాంతరంగా మారుతుంది.",
+    "readings": [],
+    "teacher": {
+      "text": "అవును. యూనిఫాం రాండమ్ వేరియబుల్, సరియైనదా? కాబట్టి అది నీకు నమ్మకం కలిగించడానికి నేను ఒక బొమ్మ గీస్తాను, సరేనా? కాబట్టి, ప్రతి ఒక్కరూ దీనిని యూనిఫాం 0 1 రాండమ్ వేరియబుల్ యొక్క CDFగా గుర్తిస్తారా? యూనిఫాం యొక్క PDFని గుర్తుంచుకోండి.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ఈ గ్రాఫ్‌లో y విలువ 1 వరకు Fy ఎలా పెరుగుతుంది, ఆ తర్వాత ఎలా ఉంటుంది?",
+      "answer": "y విలువ 1 వరకు సరళంగా పెరిగి, ఆ తర్వాత క్షితిజ సమాంతరంగా మారుతుంది.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

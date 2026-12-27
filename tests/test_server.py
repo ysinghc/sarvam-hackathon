@@ -1,7 +1,7 @@
 import base64
 
-import pytest
 import httpx
+import pytest
 from fastapi.testclient import TestClient
 
 from drishya import server
@@ -93,6 +93,19 @@ def test_practice_answer_is_marked_and_spoken(talk):
 def test_notes_come_back_as_text(talk):
     assert talk("notes").json() == {"note": "AO याद रखना है।"}
     assert server.used.total() == 2  # counted for the day and for the visitor
+
+
+def test_credit_limit_is_hard(monkeypatch):
+    monkeypatch.setattr(server, "CREDIT_LIMIT", 5)
+    monkeypatch.setattr(server, "credits", {"used": 0})
+    server.reserve_credits(3)
+    with pytest.raises(server.HTTPException) as error:
+        server.reserve_credits(3)
+    assert error.value.status_code == 402
+    assert "API usage limit set for abuse protection" in error.value.detail
+    assert server.credit_status()["remaining"] == 2
+    server.refund_credits(3)
+    assert server.credit_status() == {"limit": 5, "used": 0, "remaining": 5}
 
 
 def test_a_call_needs_our_own_agent(monkeypatch):

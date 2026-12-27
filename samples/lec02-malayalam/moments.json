@@ -1,0 +1,95 @@
+[
+  {
+    "shot": {
+      "start": 18.5,
+      "end": 20.5
+    },
+    "pause_at": 20.0,
+    "decider": "clef",
+    "probability": 0.9571177628369031,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "and we know that B occurred. Okay, so basically we're going to be conditioning on B.",
+    "checked": [
+      {
+        "text": "ഇതൊരു ബ്ലാക്ക്ബോർഡിലെ വെൻ ഡയഗ്രം ആണ്.",
+        "probability": 0.964
+      },
+      {
+        "text": "ഒരു ചതുരം യൂണിവേഴ്സൽ സെറ്റ് S-നെ സൂചിപ്പിക്കുന്നു.",
+        "probability": 0.935
+      },
+      {
+        "text": "ചതുരത്തിനുള്ളിൽ A, B എന്ന് അടയാളപ്പെടുത്തിയ പരസ്പരം ഓവർലാപ്പ് ചെയ്യുന്ന രണ്ട് വൃത്തങ്ങളുണ്ട്.",
+        "probability": 0.977
+      },
+      {
+        "text": "വൃത്തം A ഇടത് വശത്തും വൃത്തം B വലത് വശത്തുമാണ്.",
+        "probability": 0.976
+      }
+    ],
+    "kind": "Venn diagram",
+    "facts": [
+      "Universal set labeled S",
+      "Set A represented by a circle",
+      "Set B represented by a circle",
+      "Circles A and B overlap",
+      "All contained within a rectangle"
+    ],
+    "narration": "ഇതൊരു ബ്ലാക്ക്ബോർഡിലെ വെൻ ഡയഗ്രം ആണ്. ഒരു ചതുരം യൂണിവേഴ്സൽ സെറ്റ് S-നെ സൂചിപ്പിക്കുന്നു. ചതുരത്തിനുള്ളിൽ A, B എന്ന് അടയാളപ്പെടുത്തിയ പരസ്പരം ഓവർലാപ്പ് ചെയ്യുന്ന രണ്ട് വൃത്തങ്ങളുണ്ട്. വൃത്തം A ഇടത് വശത്തും വൃത്തം B വലത് വശത്തുമാണ്.",
+    "readings": [],
+    "teacher": {
+      "text": "B സംഭവിച്ചു എന്ന് നമുക്കറിയാം. ശരി, അടിസ്ഥാനപരമായി നമ്മൾ B-യെ ആശ്രയിച്ച് പ്രവർത്തിക്കാൻ പോകുന്നു.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ഈ വെൻ ഡയഗ്രമിൽ വൃത്തം A-യും വൃത്തം B-യും ഓവർലാപ്പ് ചെയ്യുമ്പോൾ, അവയുടെ പ്രധാന ഭാഗങ്ങൾ ഏത് വശങ്ങളിലാണ്?",
+      "answer": "വൃത്തം A ഇടത് വശത്തും വൃത്തം B വലത് വശത്തുമാണ്.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 34.0,
+      "end": 36.0
+    },
+    "pause_at": 35.5,
+    "decider": "clef",
+    "probability": 0.969670743015721,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "The intersection. Actually, I could have drawn that bit, colored that in better. Okay. That's the only part of A that's relevant. The",
+    "checked": [
+      {
+        "text": "ഇതേ വെൻ ഡയഗ്രാമിൽ ഒരു മാറ്റം വന്നിട്ടുണ്ട്.",
+        "probability": 0.66
+      },
+      {
+        "text": "വൃത്തങ്ങൾ A-യും B-യും ഓവർലാപ്പ് ചെയ്യുന്ന intersection ഭാഗം ഇപ്പോൾ ഷേഡ് ചെയ്തിരിക്കുന്നു.",
+        "probability": 0.945
+      },
+      {
+        "text": "ഈ ഷേഡിംഗ് വരികൾ ഉപയോഗിച്ചാണ് നൽകിയിരിക്കുന്നത്.",
+        "probability": 0.896
+      }
+    ],
+    "kind": "Venn diagram",
+    "facts": [
+      "Universal set S",
+      "Set A",
+      "Set B",
+      "Intersection of A and B is shaded"
+    ],
+    "narration": "ഇതേ വെൻ ഡയഗ്രാമിൽ ഒരു മാറ്റം വന്നിട്ടുണ്ട്. വൃത്തങ്ങൾ A-യും B-യും ഓവർലാപ്പ് ചെയ്യുന്ന intersection ഭാഗം ഇപ്പോൾ ഷേഡ് ചെയ്തിരിക്കുന്നു. ഈ ഷേഡിംഗ് വരികൾ ഉപയോഗിച്ചാണ് നൽകിയിരിക്കുന്നത്.",
+    "readings": [],
+    "teacher": {
+      "text": "ചേരുക. വാസ്തവത്തിൽ, എനിക്ക് ആ ഭാഗം വരയ്ക്കാമായിരുന്നു, അത് കൂടുതൽ നന്നായി കളർ ചെയ്യാമായിരുന്നു. ശരി. A യുടെ പ്രസക്തമായ ഒരേയൊരു ഭാഗം അതാണ്.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ഹലോ, ഇതേ വെൻ ഡയഗ്രാമിൽ മുമ്പുണ്ടായിരുന്നതിൽ നിന്ന് വ്യത്യസ്തമായി വൃത്തങ്ങൾ A-യും B-യും ഓവർലാപ്പ് ചെയ്യുന്ന intersection ഭാഗത്ത് ഇപ്പോൾ എന്ത് മാറ്റമാണ് വന്നിരിക്കുന്നത്?",
+      "answer": "ആ ഭാഗം ഷേഡ് ചെയ്തിരിക്കുന്നു, ഷേഡിംഗ് വരികൾ ഉപയോഗിച്ചാണ് നൽകിയിരിക്കുന്നത്.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

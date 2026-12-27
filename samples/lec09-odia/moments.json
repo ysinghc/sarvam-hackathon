@@ -1,0 +1,90 @@
+[
+  {
+    "shot": {
+      "start": 11.5,
+      "end": 66.0
+    },
+    "pause_at": 12.905000000000001,
+    "decider": "clef",
+    "probability": 0.9502265513945876,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "on both tails of the distribution. And I'll I have pictures for that as well. Okay. So, it's putting bounds on both tails of the distribution and those bounds are a function of the variance. Okay. So basically if you have a uh, if you have a um a random variable with an expectation and you know whose expectation and variance exists, basically if you look more than t away from the expectation on in both tails, and you sort of add up that probability that's more than t away from the expectation in both tails, that probability is going to be bounded above by the variance of x over t squared. We use 2 Markov inequalities to sort of define like an asymmetric Chebyshev. uh, I believe that is true. So the Chebyshev inequality can be derived from the Markov inequality. So",
+    "checked": [
+      {
+        "text": "ଦୁଇଟି probability distribution plots ଅଛି।",
+        "probability": 0.917
+      },
+      {
+        "text": "x-axis ରେ E(x) ଲେଖାଅଛି।",
+        "probability": 0.927
+      },
+      {
+        "text": "Left panel ରେ ଏକ solid curved line ବାମରୁ ଡାହାଣକୁ ଉଠୁଛି ଏବଂ ପରେ ସିଧା ତଳକୁ ଖସୁଛି।",
+        "probability": 0.407
+      },
+      {
+        "text": "Right panel ରେ ଏକ bell-shaped curve E(x) ଠାରେ peak ହୋଇ ତଳକୁ ଖସୁଛି।",
+        "probability": 0.948
+      },
+      {
+        "text": "Left panel ରେ rectangles ଅଛି, କିନ୍ତୁ right panel ରେ ଏକ bell curve ଅଛି।",
+        "probability": 0.943
+      }
+    ],
+    "kind": "probability distribution plots",
+    "facts": [
+      "Title: Probability---inequalities, Chebyshev Inequality",
+      "Text: X is a random variable for which Var(X) exists. Then for any t>0, P(|X-E(X)| >= t) <= Var(X)/t²",
+      "Left panel: x-axis labeled E(x), solid curved line rises from left to right and then drops vertically, four adjacent rectangles with the leftmost and rightmost hatched, label ≤ Var(x)/t² above the curve",
+      "Right panel: x-axis labeled E(x), bell-shaped curve peaks at E(x) and then falls, solid line rises from left to right, label ≤ Var(x)/t² pointing to the tails",
+      "Both panels: Brackets labeled 't' on both sides of E(x) on the x-axis"
+    ],
+    "narration": "ଦୁଇଟି probability distribution plots ଅଛି। x-axis ରେ E(x) ଲେଖାଅଛି। Right panel ରେ ଏକ bell-shaped curve E(x) ଠାରେ peak ହୋଇ ତଳକୁ ଖସୁଛି। Left panel ରେ rectangles ଅଛି, କିନ୍ତୁ right panel ରେ ଏକ bell curve ଅଛି।",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "solid curved line",
+            "values": {},
+            "trend": "rises from left to right, then drops vertically"
+          },
+          {
+            "style": "four adjacent rectangles, with the leftmost and rightmost being hatched",
+            "values": {},
+            "trend": "constant height"
+          }
+        ]
+      },
+      {
+        "title": "Hand-drawn distribution plot",
+        "data": [
+          {
+            "style": "bell-shaped curve",
+            "values": {
+              "E(x)": "peak"
+            },
+            "trend": "rises to a peak at E(x) and then falls"
+          },
+          {
+            "style": "solid line",
+            "values": {
+              "E(x)": "intermediate value"
+            },
+            "trend": "rises from left to right"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "ଉଭୟ ଟେଲ୍ସରେ ବିତରଣ ଉପରେ। ଏବଂ ମୋ ପାଖରେ ସେଥିପାଇଁ ମଧ୍ୟ ଫଟୋ ଅଛି। ଠିକ୍ ଅଛି। ତେଣୁ, ଏହା ବିତରଣର ଉଭୟ ଟେଲ୍ସ ଉପରେ ସୀମା ଲଗାଉଛି ଏବଂ ସେହି ସୀମାଗୁଡ଼ିକ ଭାରିଆନ୍ସର ଏକ ଫଙ୍କସନ୍ ଅଟେ। ଠିକ୍ ଅଛି। ତେଣୁ ମୂଳତଃ ଯଦି ଆପଣଙ୍କର ଏକ ୟୁମ୍, ଯଦି ଆପଣଙ୍କର ଏକ ୟୁମ୍ ଏକ ରେଣ୍ଡମ୍ ଭେରିଏବଲ୍ ଅଛି ଯାହାର ଏକ ଆଶା ଅଛି ଏବଂ ଆପଣ ଜାଣନ୍ତି କାହାର ଆଶା ଏବଂ ଭାରିଆନ୍ସ ଅଛି, ମୂଳତଃ ଯଦି ଆପଣ ଉଭୟ ଟେଲ୍ସରେ ଆଶାରୁ t ରୁ ଅଧିକ ଦୂରକୁ ଦେଖନ୍ତି, ଏବଂ ଆପଣ ସେହି ସମ୍ଭାବନାକୁ ଯୋଡି ଦିଅନ୍ତି ଯାହା ଉଭୟ ଟେଲ୍ସରେ ଆଶାରୁ t ରୁ ଅଧିକ ଦୂରରେ ଅଛି, ସେହି ସମ୍ଭାବନା x ର ଭାରିଆନ୍ସ ଦ୍ୱାରା ଉପରେ ସୀମିତ ହେବାକୁ ଯାଉଛି t ସ୍କୋୟାର୍ ଉପରେ। ଆମେ ଏକ ଅସମମିତି ଚେବିଶେଭ୍ ପରି ବ୍ୟାଖ୍ୟା କରିବା ପାଇଁ 2 ମାର୍କୋଭ୍ ଅସମାନତା ବ୍ୟବହାର କରୁ। ମୁଁ ବିଶ୍ୱାସ କରେ ଯେ ତାହା ସତ୍ୟ ଅଟେ। ତେଣୁ ଚେବିଶେଭ୍ ଅସମାନତା ମାର୍କୋଭ୍ ଅସମାନତାରୁ ଉତ୍ପନ୍ନ ହୋଇପାରେ। ତେଣୁ",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ଭାବ, ଏହି ଦୁଇଟି probability distribution plots ମଧ୍ୟରେ ମୁଖ୍ୟ ଗଠନମୂଳକ ପାର୍ଥକ୍ୟ କଣ?",
+      "answer": "ବାମ ପ୍ୟାନେଲରେ rectangles ଅଛି ଏବଂ ଡାହାଣ ପ୍ୟାନେଲରେ bell-shaped curve ଅଛି।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

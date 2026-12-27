@@ -1,0 +1,52 @@
+[
+  {
+    "shot": {
+      "start": 6.5,
+      "end": 22.5
+    },
+    "pause_at": 7.864,
+    "decider": "clef",
+    "probability": 0.9718859428738872,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Yeah. The uniform random variable, right? So let me draw a picture to convince you of that, right? So, does everyone recognize this as the CDF of a uniform 0 1 random variable? So remember the PDF of a uniform",
+    "checked": [
+      {
+        "text": "ഇതൊരു കൈകൊണ്ട് വരച്ച ഗ്രാഫാണ്.",
+        "probability": 0.954
+      },
+      {
+        "text": "കുത്തുള്ള അക്ഷം Fy എന്നും തിരശ്ചീന അക്ഷം 0-ൽ തുടങ്ങുന്ന y എന്നുമാണ് അടയാളപ്പെടുത്തിയിരിക്കുന്നത്.",
+        "probability": 0.956
+      },
+      {
+        "text": "വര 0-ൽ തുടങ്ങി y അക്ഷത്തിലെ 1 വരെ നേർരേഖയായി ഉയരുന്നു.",
+        "probability": 0.912
+      },
+      {
+        "text": "1-ന് ശേഷം വര ഒരു തിരശ്ചീന രേഖയായി മാറുന്നു.",
+        "probability": 0.938
+      }
+    ],
+    "kind": "hand-drawn graph",
+    "facts": [
+      "Title: Probability---probability integral transformatn",
+      "Vertical axis label: Fy",
+      "Horizontal axis label: y",
+      "The origin is marked as 0",
+      "The value 1 is marked on the horizontal axis",
+      "The line starts at 0, increases linearly until y equals 1, and then continues as a horizontal line"
+    ],
+    "narration": "ഇതൊരു കൈകൊണ്ട് വരച്ച ഗ്രാഫാണ്. കുത്തുള്ള അക്ഷം Fy എന്നും തിരശ്ചീന അക്ഷം 0-ൽ തുടങ്ങുന്ന y എന്നുമാണ് അടയാളപ്പെടുത്തിയിരിക്കുന്നത്. വര 0-ൽ തുടങ്ങി y അക്ഷത്തിലെ 1 വരെ നേർരേഖയായി ഉയരുന്നു. 1-ന് ശേഷം വര ഒരു തിരശ്ചീന രേഖയായി മാറുന്നു.",
+    "readings": [],
+    "teacher": {
+      "text": "ശരിയാണ്. യൂണിഫോം റാൻഡം വേരിയബിൾ, അല്ലേ? അത് നിങ്ങളെ ബോധ്യപ്പെടുത്താനായി ഞാൻ ഒരു ചിത്രം വരയ്ക്കാം, അല്ലേ? അപ്പോൾ, ഇത് ഒരു യൂണിഫോം 0 1 റാൻഡം വേരിയബിളിന്റെ സിഡിഎഫ് ആയി എല്ലാവർക്കും മനസ്സിലാകുന്നുണ്ടോ? ഒരു യൂണിഫോമിന്റെ പിഡിഎഫ് ഓർമ്മയില്ലേ?",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "y 0-ൽ നിന്ന് 1-ലേക്ക് വർദ്ധിക്കുമ്പോൾ Fy-യുടെ മൂല്യം എങ്ങനെ മാറുന്നു, 1-ന് ശേഷം അത് ഏത് ദിശയിലാണ് തുടരുന്നത്?",
+      "answer": "0-നും 1-നും ഇടയിൽ Fy നേർരേഖയായി ഉയരുന്നു, 1-ന് ശേഷം അത് തിരശ്ചീനമായി തുടരുന്നു.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

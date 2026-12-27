@@ -1,0 +1,56 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 1.44,
+    "decider": "clef",
+    "probability": 0.9674102552339746,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "And mean 0, okay? Because under the null, the mean is equal to 0. And then this is the distribution of the test statistic under the alternative. So it looks exactly the same, but it's shifted over 1. It has mean 1. Okay? So this is an important point. Is everyone on board with these two different distributions and where they came from? Okay. So I've drawn the distribution of the test statistic under the null and under the alternative. So the probability, so we set some k here, okay, and we accept the null for values of our test statistic less than k. And so this red shaded part here is the probability of accepting a false null. How did we get that? This means this is how the test statistic is distributed if the null is false. Okay? And so this is the probability that our test statistic is less than k under that presumption. Okay? What's the probability that we reject a true null? Well, the true null means that our test statistic is distributed this way.",
+    "checked": [
+      {
+        "text": "ଏହା ଏକ ସାଙ୍କ୍ୟିକ ଗ୍ରାଫ୍ ଏବଂ କିଛି ଲେଖା ।",
+        "probability": 0.88
+      },
+      {
+        "text": "କ୍ଷିତିଜ ଅକ୍ଷରେ beta, 0, k, 1, ଏବଂ alpha ଲେଖାଯାଇଛି ।",
+        "probability": 0.933
+      },
+      {
+        "text": "ଏଥିରେ f_X-bar under H_0 ଏବଂ f_X-bar under H_A ନାମକ ଦୁଇଟି ବେଲ୍ କର୍ଭ ଅଛି ।",
+        "probability": 0.949
+      },
+      {
+        "text": "k ଠାରେ ଏକ ଭର୍ଟିକାଲ୍ ଲାଇନ୍ ଅଛି, ଯାହାର ବାମ ପଟେ H_A ଅଧୀନରେ ଏକ ନାଲି ରଙ୍ଗର ଛାଇ ଏବଂ ଡାହାଣ ପଟେ H_0 ଅଧୀନରେ ଏକ ନୀଳ ରଙ୍ଗର ଛାଇ ଅଛି ।",
+        "probability": 0.319
+      }
+    ],
+    "kind": "statistical graph with text",
+    "facts": [
+      "Title: Statistics---example",
+      "Text: So we'll base our testing procedure on the test statistic T = X-bar and reject for 'large' values.",
+      "Text: In other words, critical region C will take the form X-bar > k for some k yet to be determined.",
+      "Text: How do we choose k? Trade off two types of error.",
+      "Graph labels: f_X-bar under H_0 and f_X-bar under H_A",
+      "Horizontal axis labels: beta, 0, k, 1, alpha",
+      "Two bell curves: one centered at 0 and one centered at 1",
+      "A vertical line at k",
+      "Red hatched area under the H_A curve to the left of k",
+      "Blue hatched area under the H_0 curve to the right of k"
+    ],
+    "narration": "ଏହା ଏକ ସାଙ୍କ୍ୟିକ ଗ୍ରାଫ୍ ଏବଂ କିଛି ଲେଖା । କ୍ଷିତିଜ ଅକ୍ଷରେ beta, 0, k, 1, ଏବଂ alpha ଲେଖାଯାଇଛି । ଏଥିରେ f_X-bar under H_0 ଏବଂ f_X-bar under H_A ନାମକ ଦୁଇଟି ବେଲ୍ କର୍ଭ ଅଛି ।",
+    "readings": [],
+    "teacher": {
+      "text": "ଓହୋ, ଏହାର ଅର୍ଥ 0, ଠିକ୍ ଅଛି? କାରଣ ନଲ୍ ଅଧୀନରେ, ମାଧ୍ୟମ 0 ସହିତ ସମାନ ଅଟେ | ଏବଂ ତା’ପରେ ଏହା ବିକଳ୍ପ ଅଧୀନରେ ପରୀକ୍ଷଣ ପରିସଂଖ୍ୟାନର ବଣ୍ଟନ ଅଟେ | ତେଣୁ ଏହା ସମ୍ପୂର୍ଣ୍ଣ ସମାନ ଦେଖାଯାଏ, କିନ୍ତୁ ଏହା 1 ଉପରେ ସ୍ଥାନାନ୍ତରିତ ହୋଇଛି | ଏହାର ମାଧ୍ୟମ 1 ଅଟେ | ଠିକ୍ ଅଛି? ତେଣୁ ଏହା ଏକ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ବିଷୟ | ଏହି ଦୁଇଟି ଭିନ୍ନ ବଣ୍ଟନ ଏବଂ ସେମାନେ କେଉଁଠାରୁ ଆସିଛନ୍ତି ସେ ବିଷୟରେ ସମସ୍ତେ ରାଜି ଅଛନ୍ତି କି? ଠିକ୍ ଅଛି | ତେଣୁ ମୁଁ ନଲ୍ ଏବଂ ବିକଳ୍ପ ଅଧୀନରେ ପରୀକ୍ଷଣ ପରିସଂଖ୍ୟାନର ବଣ୍ଟନ ଆଙ୍କିଛି | ତେଣୁ ସମ୍ଭାବନା, ତେଣୁ ଆମେ ଏଠାରେ କିଛି k ସେଟ୍ କରୁ, ଠିକ୍ ଅଛି, ଏବଂ ଆମେ ଆମର ପରୀକ୍ଷଣ ପରିସଂଖ୍ୟାନର k ରୁ କମ୍ ମୂଲ୍ୟ ପାଇଁ ନଲ୍ ଗ୍ରହଣ କରୁ | ଏବଂ ତେଣୁ ଏଠାରେ ଏହି ଲାଲ୍ ରଙ୍ଗର ଅଂଶଟି ହେଉଛି ଏକ ମିଥ୍ୟା ନଲ୍ ଗ୍ରହଣ କରିବାର ସମ୍ଭାବନା | ଆମେ ତାହା କିପରି ପାଇଲୁ? ଏହାର ଅର୍ଥ ହେଉଛି ଯଦି ନଲ୍ ମିଥ୍ୟା ହୁଏ ତେବେ ପରୀକ୍ଷଣ ପରିସଂଖ୍ୟାନ ଏହିପରି ବଣ୍ଟନ କରାଯାଏ | ଠିକ୍ ଅଛି? ତେଣୁ ଏହା ହେଉଛି ସମ୍ଭାବନା ଯେ ଆମର ପରୀକ୍ଷଣ ପରିସଂଖ୍ୟାନ ସେହି ଅନୁମାନ ଅନୁଯାୟୀ k ରୁ କମ୍ ଅଟେ | ଠିକ୍ ଅଛି? ଆମେ ଏକ ପ୍ରକୃତ ନଲ୍ ପ୍ରତ୍ୟାଖ୍ୟାନ କରିବାର ସମ୍ଭାବନା କ’ଣ?",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ଗ୍ରାଫ୍‌ରେ beta, 0, k, 1, ଏବଂ alpha ମଧ୍ୟରେ 0 ପରେ କେଉଁ ମୂଲ୍ୟ ଲେଖାଯାଇଛି?",
+      "answer": "0 ପରେ k ଲେଖାଯାଇଛି।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

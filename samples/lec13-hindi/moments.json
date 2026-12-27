@@ -1,0 +1,55 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 1.44,
+    "decider": "clef",
+    "probability": 0.9674102552339746,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "And mean 0, okay? Because under the null, the mean is equal to 0. And then this is the distribution of the test statistic under the alternative. So it looks exactly the same, but it's shifted over 1. It has mean 1. Okay? So this is an important point. Is everyone on board with these two different distributions and where they came from? Okay. So I've drawn the distribution of the test statistic under the null and under the alternative. So the probability, so we set some k here, okay, and we accept the null for values of our test statistic less than k. And so this red shaded part here is the probability of accepting a false null. How did we get that? This means this is how the test statistic is distributed if the null is false. Okay? And so this is the probability that our test statistic is less than k under that presumption. Okay? What's the probability that we reject a true null? Well, the true null means that our test statistic is distributed this way.",
+    "checked": [
+      {
+        "text": "यह एक ग्राफ है जिसके साथ कुछ टेक्स्ट लिखा है।",
+        "probability": 0.912
+      },
+      {
+        "text": "x-axis पर beta, 0, k, 1 और alpha लेबल दिए गए हैं।",
+        "probability": 0.925
+      },
+      {
+        "text": "यहाँ दो bell curves हैं, जिन्हें f_X under H_0 और f_X under H_A कहा गया है।",
+        "probability": 0.885
+      },
+      {
+        "text": "k के दाईं ओर H_0 curve के नीचे का हिस्सा लाल और k के बाईं ओर H_A curve के नीचे का हिस्सा नीला शेडेड है।",
+        "probability": 0.117
+      }
+    ],
+    "kind": "graph with text",
+    "facts": [
+      "Title: Statistics---example",
+      "Text: So we'll base our testing procedure on the test statistic T = X-bar and reject for 'large' values.",
+      "Text: In other words, critical region C will take the form X-bar > k for some k yet to be determined.",
+      "Text: How do we choose k? Trade off two types of error.",
+      "X-axis labels: beta, 0, k, 1, alpha",
+      "Left curve label: f_X under H_0",
+      "Right curve label: f_X under H_A",
+      "Red shaded area: under f_X under H_0 to the right of k",
+      "Blue shaded area: under f_X under H_A to the left of k"
+    ],
+    "narration": "यह एक ग्राफ है जिसके साथ कुछ टेक्स्ट लिखा है। x-axis पर beta, 0, k, 1 और alpha लेबल दिए गए हैं। यहाँ दो bell curves हैं, जिन्हें f_X under H_0 और f_X under H_A कहा गया है।",
+    "readings": [],
+    "teacher": {
+      "text": "और मतलब 0, ठीक है? क्योंकि शून्य के तहत, माध्य 0 के बराबर है। और फिर यह विकल्प के तहत परीक्षण सांख्यिकी का वितरण है। तो यह बिल्कुल समान दिखता है, लेकिन यह 1 से ऊपर खिसक गया है। इसका माध्य 1 है। ठीक है? तो यह एक महत्वपूर्ण बिंदु है। क्या हर कोई इन दो अलग-अलग वितरणों और वे कहाँ से आए हैं, इससे सहमत है? ठीक है। तो मैंने शून्य और विकल्प के तहत परीक्षण सांख्यिकी का वितरण खींचा है। तो प्रायिकता, तो हमने यहाँ कुछ k सेट किया, ठीक है, और हम अपने परीक्षण सांख्यिकी के k से कम मानों के लिए शून्य को स्वीकार करते हैं। और इसलिए यहाँ यह लाल छायांकित भाग एक झूठे शून्य को स्वीकार करने की प्रायिकता है। हमें यह कैसे मिला? इसका मतलब है कि यदि शून्य गलत है तो परीक्षण सांख्यिकी इस प्रकार वितरित किया जाता है। ठीक है? और इसलिए यह वह प्रायिकता है कि हमारा परीक्षण सांख्यिकी उस अनुमान के तहत k से कम है। ठीक है? एक सच्चे शून्य को अस्वीकार करने की प्रायिकता क्या है?",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "f_X under H_0 और f_X under H_A में क्या समानता है?",
+      "answer": "दोनों bell curves हैं।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

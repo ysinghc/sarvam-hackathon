@@ -1,0 +1,131 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 31.0
+    },
+    "pause_at": 2.6119999999999997,
+    "decider": "clef",
+    "probability": 0.9815244057904553,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Skewing to the left maybe, uh but then when I move to a few more bins that starts going away and then even more bins that start going away and then with the most uh bins it starts looking quite symmetrical and not skewed and kind of bell bell bell shaping, bell shapedy. So it seems that we would gain. In our understanding of the distribution of the underlying random variable, if we had a smoother, more continuous way of describing it. And that's",
+    "checked": [
+      {
+        "text": "અહીં 4 હિસ્ટોગ્રામ્સ છે.",
+        "probability": 0.941
+      },
+      {
+        "text": "X-અક્ષ 120 થી 200 સુધીની ઊંચાઈ સેમીમાં દર્શાવે છે અને Y-અક્ષ ડેન્સિટી દર્શાવે છે.",
+        "probability": 0.155
+      },
+      {
+        "text": "Adult female height in Bihar, 10 cm bins 130 થી વધે છે, અંદાજે 0.05 પર ટોચ પર પહોંચે છે અને 180 સુધી ઘટે છે.",
+        "probability": 0.877
+      },
+      {
+        "text": "Adult female height in Bihar, 5 cm bins 130 થી વધે છે, અંદાજે 0.06 પર ટોચ પર પહોંચે છે અને 170 સુધી ઘટે છે.",
+        "probability": 0.839
+      },
+      {
+        "text": "Adult female height in Bihar, 2 cm bins 130 થી વધે છે, અંદાજે 0.06 પર ટોચ પર પહોંચે છે અને 170 સુધી ઘટે છે.",
+        "probability": 0.77
+      },
+      {
+        "text": "Adult female height in Bihar, 0.5 cm bins 130 થી વધે છે, અંદાજે 0.07 પર ટોચ પર પહોંચે છે અને 170 સુધી ઘટે છે.",
+        "probability": 0.801
+      },
+      {
+        "text": "બિનનું કદ ઘટતા વિતરણ વધુ સમમિત અને બેલ આકારનું બને છે.",
+        "probability": 0.912
+      }
+    ],
+    "kind": "histograms",
+    "facts": [
+      "Title: Playing with the bins",
+      "4 panels: Adult female height in Bihar with 10 cm, 5 cm, 2 cm, and 0.5 cm bins",
+      "X-axis: Height in cm, from 120 to 200",
+      "Y-axis: Density, from 0.00 to 0.06 or 0.07",
+      "10 cm bins: rises from 130, peaks at approximately 0.05 between 140-150, falls to 0 by 180",
+      "5 cm bins: rises from 130, peaks at approximately 0.06 between 145-150, falls by 170",
+      "2 cm bins: rises from 130, peaks at approximately 0.06 around 150, falls by 170",
+      "0.5 cm bins: rises from 130, peaks at approximately 0.07 around 150, falls by 170"
+    ],
+    "narration": "અહીં 4 હિસ્ટોગ્રામ્સ છે. Adult female height in Bihar, 10 cm bins 130 થી વધે છે, અંદાજે 0.05 પર ટોચ પર પહોંચે છે અને 180 સુધી ઘટે છે. Adult female height in Bihar, 5 cm bins 130 થી વધે છે, અંદાજે 0.06 પર ટોચ પર પહોંચે છે અને 170 સુધી ઘટે છે. Adult female height in Bihar, 2 cm bins 130 થી વધે છે, અંદાજે 0.06 પર ટોચ પર પહોંચે છે અને 170 સુધી ઘટે છે. Adult female height in Bihar, 0.5 cm bins 130 થી વધે છે, અંદાજે 0.07 પર ટોચ પર પહોંચે છે અને 170 સુધી ઘટે છે. બિનનું કદ ઘટતા વિતરણ વધુ સમમિત અને બેલ આકારનું બને છે.",
+    "readings": [
+      {
+        "title": "Adult female height in Bihar, 10 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0",
+              "140": "0.05",
+              "160": "0.003",
+              "180": "0",
+              "200": "0"
+            },
+            "trend": "The density is 0 at 120, rises to approximately 0.005 between 130 and 140, peaks at 0.05 between 140 and 150, falls to approximately 0.043 between 150 and 160, falls to approximately 0.003 between 160 and 170, and returns to 0 by 180."
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 5 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.01 to 0.035",
+              "160": "0.025 to 0.005",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 130, peaks between 145 and 150, and falls until 170"
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 2 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.01",
+              "160": "0.02",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 120 to a peak around 150, then falls to 200"
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 0.5 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.02",
+              "160": "0.01",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 130 to a peak at 150, then falls to 170"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "કદાચ ડાબી તરફ નમેલું, પણ પછી જ્યારે હું થોડા વધુ ડબ્બાઓ તરફ જાઉં છું ત્યારે તે દૂર થવા લાગે છે અને પછી વધુ ડબ્બાઓ દૂર થવા લાગે છે અને પછી સૌથી વધુ ડબ્બાઓ સાથે તે એકદમ સપ્રમાણ દેખાવા લાગે છે અને ત્રાંસુ નથી અને ઘંટડી આકારનું, ઘંટડી આકારનું લાગે છે. તેથી એવું લાગે છે કે આપણે લાભ મેળવીશું. અંતર્ગત રેન્ડમ વેરીએબલના વિતરણની આપણી સમજણમાં, જો આપણી પાસે તેનું વર્ણન કરવાની વધુ સરળ, વધુ સતત રીત હોય તો. અને તે છે",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "આપેલા હિસ્ટોગ્રામ્સમાં બિનનું કદ ઘટતાં વિતરણના આકારમાં શું ફેરફાર થાય છે?",
+      "answer": "બિનનું કદ ઘટતાં વિતરણ વધુ સમમિત અને બેલ આકારનું બને છે.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

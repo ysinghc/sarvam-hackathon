@@ -1,0 +1,201 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 12.0
+    },
+    "pause_at": 5.49,
+    "decider": "clef",
+    "probability": 0.9722043774187549,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "So, uh whatever, uh whatever point is the point at which the integral below is equal to 1/2 and above is equal to 1/2 is the median of the distribution.",
+    "checked": [
+      {
+        "text": "ત્રણ PDF ગ્રાફ છે.",
+        "probability": 0.903
+      },
+      {
+        "text": "અક્ષોમાં ઊભી y-axis અને આડી x-axis છે.",
+        "probability": 0.92
+      },
+      {
+        "text": "ઉપરના પેનલમાં, કાળી રેખા y-axis થી શરૂ થઈને x-axis તરફ નીચે ઉતરે છે.",
+        "probability": 0.91
+      },
+      {
+        "text": "નીચે ડાબી બાજુના પેનલમાં, કાળી રેખા ઉદભવ બિંદુથી ટોચ સુધી વધે છે અને પછી ધીમે ધીમે ઘટે છે.",
+        "probability": 0.915
+      },
+      {
+        "text": "નીચે જમણી બાજુના પેનલમાં, કાળી રેખા ટોચ સુધી વધે છે અને પછી ઘટે છે.",
+        "probability": 0.871
+      },
+      {
+        "text": "સૌથી મોટો તફાવત વળાંકોના આકારમાં છે, જે ઘટતા, ત્રાંસા અને સમમિત આકારના છે.",
+        "probability": 0.819
+      }
+    ],
+    "kind": "Probability Density Function graphs",
+    "facts": [
+      "Title: Probability---moments of a distribution",
+      "Text: The median is the point above and below which the integral of the PDF is equal to 1/2.",
+      "Three panels, each with a vertical y-axis and a horizontal x-axis.",
+      "Top panel: black curve falls from the y-axis and asymptotically approaches the x-axis.",
+      "Bottom left panel: black curve rises from the origin to a peak, then falls gradually.",
+      "Bottom right panel: black curve rises to a peak and then falls.",
+      "Red lines point to the median on each curve."
+    ],
+    "narration": "ત્રણ PDF ગ્રાફ છે. અક્ષોમાં ઊભી y-axis અને આડી x-axis છે. ઉપરના પેનલમાં, કાળી રેખા y-axis થી શરૂ થઈને x-axis તરફ નીચે ઉતરે છે. નીચે ડાબી બાજુના પેનલમાં, કાળી રેખા ઉદભવ બિંદુથી ટોચ સુધી વધે છે અને પછી ધીમે ધીમે ઘટે છે. નીચે જમણી બાજુના પેનલમાં, કાળી રેખા ટોચ સુધી વધે છે અને પછી ઘટે છે. સૌથી મોટો તફાવત વળાંકોના આકારમાં છે, જે ઘટતા, ત્રાંસા અને સમમિત આકારના છે.",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "black curve",
+            "values": {},
+            "trend": "falls from the y-axis and asymptotically approaches the x-axis"
+          },
+          {
+            "style": "red straight line",
+            "values": {},
+            "trend": "falls from left to right, crossing the x-axis"
+          },
+          {
+            "style": "red arrow",
+            "values": {},
+            "trend": "points from the left towards the black curve"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "black line",
+            "values": {},
+            "trend": "rises from the origin to a peak, then falls gradually"
+          }
+        ]
+      },
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "hand-drawn black line",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "તો, અહ જે હોય તે, અહ જે પણ બિંદુ હોય જે બિંદુ પર નીચેનું સંકલન 1/2 ની બરાબર હોય અને ઉપરનું 1/2 ની બરાબર હોય તે વિતરણનું મધ્યક છે.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ચાલો, નીચે ડાબી બાજુના પેનલમાં કાળી રેખા કયા બિંદુ સુધી વધ્યા પછી ધીમે ધીમે ઘટવા માંડે છે?",
+      "answer": "ટોચ પર પહોંચ્યા પછી તે ધીમે ધીમે ઘટવા માંડે છે.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 12.0,
+      "end": 39.5
+    },
+    "pause_at": 13.546000000000001,
+    "decider": "clef",
+    "probability": 0.9685006196975565,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "1/2 and above is equal to 1/2 is the median of the distribution. And then the mean, also known as the expectation or expected value, the distribution, is defined in this way. I'll give you a sort of a geometric interpretation of it in just a second. But, um, basically the way we define the mean of the distribution or the expectation is just the integral over the support of the distribution of uh X times the PDF of X. Okay.",
+    "checked": [
+      {
+        "text": "ત્રણ PDF ગ્રાફ છે.",
+        "probability": 0.879
+      },
+      {
+        "text": "અક્ષોમાં ઊભી y-axis અને આડી x-axis છે.",
+        "probability": 0.912
+      },
+      {
+        "text": "ઉપરના પેનલમાં, કાળી રેખા y-axis થી શરૂ થઈને x-axis તરફ નીચે ઉતરે છે અને તેના પર mean દર્શાવતો લાલ તીર છે.",
+        "probability": 0.879
+      },
+      {
+        "text": "નીચે ડાબી બાજુના પેનલમાં, કાળી રેખા ટોચ સુધી વધે છે અને પછી ઘટે છે, અને વળાંક પર mean દર્શાવતો લાલ તીર છે.",
+        "probability": 0.587
+      },
+      {
+        "text": "નીચે જમણી બાજુના પેનલમાં, કાળી રેખા ટોચ સુધી વધે છે અને પછી ઘટે છે, અને ટોચ પર mean દર્શાવતો લાલ તીર છે.",
+        "probability": 0.731
+      },
+      {
+        "text": "સૌથી મોટો તફાવત વળાંકોના આકારમાં છે, જે ઘટતા, ત્રાંસા અને સમમિત છે.",
+        "probability": 0.803
+      }
+    ],
+    "kind": "Probability distribution graphs",
+    "facts": [
+      "Title: Probability---moments of a distribution",
+      "Text: The mean, or expectation, or expected value, is defined as E(X) = ∫x f_X(x) dx",
+      "Axes: Vertical y-axis and horizontal x-axis",
+      "Top panel: Black curve falls from y-axis to x-axis; red arrow from the word mean to the curve",
+      "Bottom left panel: Black curve rises to a peak and then falls; red arrow from the word mean to the curve",
+      "Bottom right panel: Black curve rises to a peak and then falls symmetrically; red arrow from the word mean to the peak"
+    ],
+    "narration": "ત્રણ PDF ગ્રાફ છે. અક્ષોમાં ઊભી y-axis અને આડી x-axis છે. ઉપરના પેનલમાં, કાળી રેખા y-axis થી શરૂ થઈને x-axis તરફ નીચે ઉતરે છે અને તેના પર mean દર્શાવતો લાલ તીર છે. નીચે ડાબી બાજુના પેનલમાં, કાળી રેખા ટોચ સુધી વધે છે અને પછી ઘટે છે, અને વળાંક પર mean દર્શાવતો લાલ તીર છે. નીચે જમણી બાજુના પેનલમાં, કાળી રેખા ટોચ સુધી વધે છે અને પછી ઘટે છે, અને ટોચ પર mean દર્શાવતો લાલ તીર છે. સૌથી મોટો તફાવત વળાંકોના આકારમાં છે, જે ઘટતા, ત્રાંસા અને સમમિત છે.",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "black curved line",
+            "values": {},
+            "trend": "falls"
+          },
+          {
+            "style": "upper red straight line",
+            "values": {},
+            "trend": "falls"
+          },
+          {
+            "style": "lower red straight line",
+            "values": {},
+            "trend": "falls"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "black curve",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "hand-drawn black line",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "1/2 અને તેનાથી ઉપરનું મૂલ્ય 1/2 જેટલું થાય છે, જે વિતરણનું મધ્યક છે. અને પછી સરેરાશ, જેને અપેક્ષા અથવા અપેક્ષિત મૂલ્ય તરીકે પણ ઓળખવામાં આવે છે, તે વિતરણને આ રીતે વ્યાખ્યાયિત કરવામાં આવે છે. હું તમને થોડી જ વારમાં તેનું ભૌમિતિક અર્થઘટન આપીશ. પરંતુ, મૂળભૂત રીતે આપણે વિતરણની સરેરાશ અથવા અપેક્ષાને જે રીતે વ્યાખ્યાયિત કરીએ છીએ તે X ના PDF ના X ના સપોર્ટ પરનું સંકલન છે. ઓકે.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "મિત્ર, નીચે ડાબી બાજુના પેનલમાં mean દર્શાવતો તીર વળાંક પર છે, જ્યારે નીચે જમણી બાજુના પેનલમાં તે ક્યાં છે?",
+      "answer": "નીચે જમણી બાજુના પેનલમાં તે ટોચ પર છે.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

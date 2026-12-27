@@ -1,0 +1,270 @@
+[
+  {
+    "shot": {
+      "start": 8.0,
+      "end": 10.0
+    },
+    "pause_at": 9.5,
+    "decider": "clef",
+    "probability": 0.9702399060540357,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "kernel regression is taking a weighted, a weighted mean, but there is nothing to the right, so",
+    "checked": [
+      {
+        "text": "ਇਹ ਬਲੈਕਬੋਰਡ 'ਤੇ ਇੱਕ ਗ੍ਰਾਫ ਹੈ।",
+        "probability": 0.906
+      },
+      {
+        "text": "ਐਕਸ-ਐਕਸਿਸ 'ਤੇ x0 ਅਤੇ x1 ਲਿਖਿਆ ਹੋਇਆ ਹੈ।",
+        "probability": 0.912
+      },
+      {
+        "text": "ਇੱਕ ਲਾਈਨ x0 ਤੋਂ ਉੱਪਰ ਜਾਂਦੀ ਹੈ, ਫਿਰ ਸਿੱਧੀ ਰਹਿੰਦੀ ਹੈ, ਅਤੇ ਫਿਰ ਦੁਬਾਰਾ ਉੱਪਰ ਜਾਂਦੀ ਹੈ।",
+        "probability": 0.792
+      },
+      {
+        "text": "ਇਹ ਸਿਖਰ 'ਤੇ ਪਹੁੰਚਦੀ ਹੈ ਅਤੇ ਫਿਰ ਅੰਤ ਵਿੱਚ ਥੋੜ੍ਹਾ ਹੇਠਾਂ ਡਿੱਗਦੀ ਹੈ।",
+        "probability": 0.506
+      },
+      {
+        "text": "ਲਾਈਨ ਦੇ ਹੇਠਾਂ ਖੜ੍ਹੇ ਬਾਰ ਹਨ।",
+        "probability": 0.827
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "X-axis labels: x0, x1",
+      "Y-axis: no labels",
+      "Trend: A line rises from x0, stays flat, rises again, stays flat, reaches a peak, and then slightly decreases",
+      "Vertical bars are present below the line"
+    ],
+    "narration": "ਇਹ ਬਲੈਕਬੋਰਡ 'ਤੇ ਇੱਕ ਗ੍ਰਾਫ ਹੈ। ਐਕਸ-ਐਕਸਿਸ 'ਤੇ x0 ਅਤੇ x1 ਲਿਖਿਆ ਹੋਇਆ ਹੈ। ਇੱਕ ਲਾਈਨ x0 ਤੋਂ ਉੱਪਰ ਜਾਂਦੀ ਹੈ, ਫਿਰ ਸਿੱਧੀ ਰਹਿੰਦੀ ਹੈ, ਅਤੇ ਫਿਰ ਦੁਬਾਰਾ ਉੱਪਰ ਜਾਂਦੀ ਹੈ। ਇਹ ਸਿਖਰ 'ਤੇ ਪਹੁੰਚਦੀ ਹੈ ਅਤੇ ਫਿਰ ਅੰਤ ਵਿੱਚ ਥੋੜ੍ਹਾ ਹੇਠਾਂ ਡਿੱਗਦੀ ਹੈ। ਲਾਈਨ ਦੇ ਹੇਠਾਂ ਖੜ੍ਹੇ ਬਾਰ ਹਨ।",
+    "readings": [],
+    "teacher": {
+      "text": "ਕਰਨਲ ਰਿਗਰੈਸ਼ਨ ਇੱਕ ਵੇਟਿਡ, ਇੱਕ ਵੇਟਿਡ ਮੀਨ ਲੈ ਰਿਹਾ ਹੈ, ਪਰ ਸੱਜੇ ਪਾਸੇ ਕੁਝ ਵੀ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਜਦੋਂ ਲਾਈਨ ਸਿਖਰ ਤੇ ਪਹੁੰਚ ਜਾਂਦੀ ਹੈ, ਤਾਂ ਉਸ ਤੋਂ ਬਾਅਦ ਕੀ ਹੁੰਦਾ ਹੈ?",
+      "answer": "ਇਹ ਅੰਤ ਵਿੱਚ ਥੋੜ੍ਹਾ ਹੇਠਾਂ ਡਿੱਗਦੀ ਹੈ।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 13.5,
+      "end": 15.5
+    },
+    "pause_at": 15.0,
+    "decider": "clef",
+    "probability": 0.9585377272885904,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "nothing to the right, so it only takes the left, and therefore it has a lot of bias at the boundaries.",
+    "checked": [
+      {
+        "text": "ਗ੍ਰਾਫ ਵਿੱਚ ਕੋਈ ਬਦਲਾਅ ਨਹੀਂ ਹੈ।",
+        "probability": 1.0
+      },
+      {
+        "text": "ਟੀਚਰ ਹੁਣ ਆਪਣੇ ਦੋਵਾਂ ਹੱਥਾਂ ਨਾਲ ਗ੍ਰਾਫ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰ ਰਹੀ ਹੈ।",
+        "probability": 1.0
+      },
+      {
+        "text": "ਉਹ ਗ੍ਰਾਫ ਦੇ ਸੱਜੇ ਪਾਸੇ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰ ਰਹੀ ਹੈ।",
+        "probability": 1.0
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "X-axis labels: x0, x1",
+      "Line rises, stays flat, rises, stays flat, rises, then dips",
+      "Vertical bars under the line"
+    ],
+    "narration": "ਗ੍ਰਾਫ ਵਿੱਚ ਕੋਈ ਬਦਲਾਅ ਨਹੀਂ ਹੈ। ਟੀਚਰ ਹੁਣ ਆਪਣੇ ਦੋਵਾਂ ਹੱਥਾਂ ਨਾਲ ਗ੍ਰਾਫ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰ ਰਹੀ ਹੈ। ਉਹ ਗ੍ਰਾਫ ਦੇ ਸੱਜੇ ਪਾਸੇ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰ ਰਹੀ ਹੈ।",
+    "readings": [],
+    "teacher": {
+      "text": "ਸੱਜੇ ਪਾਸੇ ਕੁਝ ਨਹੀਂ, ਇਸ ਲਈ ਇਹ ਸਿਰਫ ਖੱਬੇ ਪਾਸੇ ਲੈਂਦਾ ਹੈ, ਅਤੇ ਇਸ ਲਈ ਇਸਦੀਆਂ ਹੱਦਾਂ 'ਤੇ ਬਹੁਤ ਜ਼ਿਆਦਾ ਪੱਖਪਾਤ ਹੁੰਦਾ ਹੈ।",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਜਦੋਂ ਟੀਚਰ ਦੋਵਾਂ ਹੱਥਾਂ ਨਾਲ ਗ੍ਰਾਫ ਦੇ ਸੱਜੇ ਪਾਸੇ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰ ਰਹੀ ਹੈ, ਤਾਂ ਗ੍ਰਾਫ ਦੇ ਖੱਬੇ ਪਾਸੇ ਅਤੇ ਸੱਜੇ ਪਾਸੇ ਵਿੱਚ ਕੀ ਤੁਲਨਾ ਹੈ?",
+      "answer": "ਗ੍ਰਾਫ ਵਿੱਚ ਕੋਈ ਬਦਲਾਅ ਨਹੀਂ ਹੈ।",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 20.5,
+      "end": 22.5
+    },
+    "pause_at": 21.830000000000002,
+    "decider": "clef",
+    "probability": 0.9618217257384336,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "So, the regression doesn't have that problem because it's extrapolating. So it is not biased at",
+    "checked": [
+      {
+        "text": "ਗ੍ਰਾਫ ਵਿੱਚ ਕੋਈ ਬਦਲਾਅ ਨਹੀਂ ਹੈ।",
+        "probability": 0.046
+      },
+      {
+        "text": "ਟੀਚਰ ਅਜੇ ਵੀ ਆਪਣੇ ਹੱਥਾਂ ਨਾਲ ਗ੍ਰਾਫ ਦੇ ਸੱਜੇ ਪਾਸੇ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰ ਰਹੀ ਹੈ।",
+        "probability": 0.615
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "y-axis: unlabeled",
+      "trend: a line that increases in steps from left to right"
+    ],
+    "narration": "ਟੀਚਰ ਅਜੇ ਵੀ ਆਪਣੇ ਹੱਥਾਂ ਨਾਲ ਗ੍ਰਾਫ ਦੇ ਸੱਜੇ ਪਾਸੇ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰ ਰਹੀ ਹੈ।",
+    "readings": [],
+    "teacher": {
+      "text": "ਇਸ ਲਈ, ਰਿਗਰੈਸ਼ਨ ਵਿੱਚ ਉਹ ਸਮੱਸਿਆ ਨਹੀਂ ਹੈ ਕਿਉਂਕਿ ਇਹ ਬਾਹਰ ਕੱਢ ਰਹੀ ਹੈ। ਇਸ ਲਈ ਇਹ ਪੱਖਪਾਤੀ ਨਹੀਂ ਹੈ।",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਗ੍ਰਾਫ ਦੇ ਕਿਸ ਪਾਸੇ ਟੀਚਰ ਆਪਣੇ ਹੱਥਾਂ ਨਾਲ ਇਸ਼ਾਰਾ ਕਰ ਰਹੀ ਹੈ?",
+      "answer": "ਟੀਚਰ ਅਜੇ ਵੀ ਗ੍ਰਾਫ ਦੇ ਸੱਜੇ ਪਾਸੇ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰ ਰਹੀ ਹੈ।",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 44.0,
+      "end": 46.0
+    },
+    "pause_at": 45.5,
+    "decider": "clef",
+    "probability": 0.96036116089903,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "fine. But one specific example where it's going to matter a lot is one we are going to see in a minute, which is.",
+    "checked": [
+      {
+        "text": "ਟੀਚਰ ਨੇ ਹੁਣ ਗ੍ਰਾਫ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰਨਾ ਬੰਦ ਕਰ ਦਿੱਤਾ ਹੈ।",
+        "probability": 0.633
+      },
+      {
+        "text": "ਉਹ ਹੁਣ ਆਪਣੇ ਦੋਵਾਂ ਹੱਥਾਂ ਨੂੰ ਆਪਣੇ ਸਾਹਮਣੇ ਰੱਖ ਕੇ ਇਸ਼ਾਰੇ ਕਰ ਰਹੀ ਹੈ।",
+        "probability": 0.927
+      },
+      {
+        "text": "ਉਹ ਗੱਲ ਕਰਦੇ ਹੋਏ ਕੁਝ ਸਮਝਾ ਰਹੀ ਹੈ।",
+        "probability": 0.88
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "y-axis: unlabeled",
+      "trend: step-like increasing function with three plateaus"
+    ],
+    "narration": "ਟੀਚਰ ਨੇ ਹੁਣ ਗ੍ਰਾਫ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰਨਾ ਬੰਦ ਕਰ ਦਿੱਤਾ ਹੈ। ਉਹ ਹੁਣ ਆਪਣੇ ਦੋਵਾਂ ਹੱਥਾਂ ਨੂੰ ਆਪਣੇ ਸਾਹਮਣੇ ਰੱਖ ਕੇ ਇਸ਼ਾਰੇ ਕਰ ਰਹੀ ਹੈ। ਉਹ ਗੱਲ ਕਰਦੇ ਹੋਏ ਕੁਝ ਸਮਝਾ ਰਹੀ ਹੈ।",
+    "readings": [],
+    "teacher": {
+      "text": "ਠੀਕ ਹੈ। ਪਰ ਇੱਕ ਖਾਸ ਉਦਾਹਰਣ ਜਿੱਥੇ ਇਸਦਾ ਬਹੁਤ ਮਹੱਤਵ ਹੋਵੇਗਾ, ਉਹ ਇੱਕ ਅਸੀਂ ਇੱਕ ਮਿੰਟ ਵਿੱਚ ਵੇਖਣ ਜਾ ਰਹੇ ਹਾਂ, ਜੋ ਕਿ ਹੈ।",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਗ੍ਰਾਫ ਵੱਲ ਇਸ਼ਾਰਾ ਬੰਦ ਕਰਨ ਤੋਂ ਬਾਅਦ ਟੀਚਰ ਹੁਣ ਕੀ ਕਰ ਰਹੀ ਹੈ?",
+      "answer": "ਉਹ ਹੁਣ ਆਪਣੇ ਦੋਵਾਂ ਹੱਥਾਂ ਨੂੰ ਆਪਣੇ ਸਾਹਮਣੇ ਰੱਖ ਕੇ ਇਸ਼ਾਰੇ ਕਰ ਰਹੀ ਹੈ।",
+      "audio": "03-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 67.5,
+      "end": 70.0
+    },
+    "pause_at": 69.5,
+    "decider": "clef",
+    "probability": 0.9319595797274409,
+    "audio": "04.mp3",
+    "frame": "04.jpg",
+    "said": "Latin, strictly depends on a score at an exam. So your probability to be admitted to the school goes from",
+    "checked": [
+      {
+        "text": "ਬਲੈਕਬੋਰਡ 'ਤੇ ਉਹੀ ਗ੍ਰਾਫ ਹੈ।",
+        "probability": 0.763
+      },
+      {
+        "text": "ਟੀਚਰ ਹੁਣ ਦੁਬਾਰਾ ਇਸ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰ ਰਹੀ ਹੈ।",
+        "probability": 0.853
+      },
+      {
+        "text": "ਉਹ ਚਾਕ ਨਾਲ x-axis 'ਤੇ x1 ਦੇ ਕੋਲ ਇਸ਼ਾਰਾ ਕਰ ਰਹੀ ਹੈ।",
+        "probability": 0.833
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "line with positive slope starting from the origin"
+    ],
+    "narration": "ਬਲੈਕਬੋਰਡ 'ਤੇ ਉਹੀ ਗ੍ਰਾਫ ਹੈ। ਟੀਚਰ ਹੁਣ ਦੁਬਾਰਾ ਇਸ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰ ਰਹੀ ਹੈ। ਉਹ ਚਾਕ ਨਾਲ x-axis 'ਤੇ x1 ਦੇ ਕੋਲ ਇਸ਼ਾਰਾ ਕਰ ਰਹੀ ਹੈ।",
+    "readings": [],
+    "teacher": {
+      "text": "ਲਾਤੀਨੀ, ਸਖਤੀ ਨਾਲ ਇੱਕ ਪ੍ਰੀਖਿਆ ਵਿੱਚ ਸਕੋਰ 'ਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ। ਇਸ ਲਈ ਤੁਹਾਡੇ ਸਕੂਲ ਵਿੱਚ ਦਾਖਲ ਹੋਣ ਦੀ ਸੰਭਾਵਨਾ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:",
+      "audio": "04-teacher.mp3"
+    },
+    "practice": {
+      "question": "x1 ਦੇ ਕੋਲ ਟੀਚਰ ਦਾ ਇਸ਼ਾਰਾ ਬਲੈਕਬੋਰਡ 'ਤੇ ਨਵੇਂ ਗ੍ਰਾਫ ਵੱਲ ਹੈ ਜਾਂ ਉਹੀ ਗ੍ਰਾਫ ਵੱਲ?",
+      "answer": "ਬਲੈਕਬੋਰਡ 'ਤੇ ਉਹੀ ਗ੍ਰਾਫ ਹੈ।",
+      "audio": "04-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 70.0,
+      "end": 72.0
+    },
+    "pause_at": 71.5,
+    "decider": "clef",
+    "probability": 0.9543079676184154,
+    "audio": "05.mp3",
+    "frame": "05.jpg",
+    "said": "score at an exam. So your probability to be admitted to the school goes from 0 to uh something positive.",
+    "checked": [
+      {
+        "text": "ਬਲੈਕਬੋਰਡ 'ਤੇ ਇੱਕ ਗ੍ਰਾਫ ਹੈ।",
+        "probability": 0.917
+      },
+      {
+        "text": "x-axis 'ਤੇ x0 ਅਤੇ x1 ਲਿਖੇ ਹਨ, ਅਤੇ y-axis 'ਤੇ y ਲਿਖਿਆ ਹੈ।",
+        "probability": 0.213
+      },
+      {
+        "text": "ਇੱਕ ਕਰਵ ਮੂਲ ਬਿੰਦੂ ਤੋਂ ਸੱਜੇ ਪਾਸੇ ਉੱਪਰ ਵੱਲ ਜਾ ਰਿਹਾ ਹੈ।",
+        "probability": 0.413
+      },
+      {
+        "text": "ਟੀਚਰ ਉਸ ਬਿੰਦੂ ਨੂੰ ਮਾਰਕ ਕਰ ਰਹੀ ਹੈ ਜਿੱਥੇ ਇਹ ਕਰਵ x1 'ਤੇ ਇੱਕ ਖੜੀ ਲਾਈਨ ਨਾਲ ਮਿਲਦਾ ਹੈ।",
+        "probability": 0.849
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "y-axis label: y",
+      "a curve rises from the origin",
+      "a vertical line is drawn at x1",
+      "the teacher marks a point where the curve intersects the vertical line at x1"
+    ],
+    "narration": "ਬਲੈਕਬੋਰਡ 'ਤੇ ਇੱਕ ਗ੍ਰਾਫ ਹੈ। ਟੀਚਰ ਉਸ ਬਿੰਦੂ ਨੂੰ ਮਾਰਕ ਕਰ ਰਹੀ ਹੈ ਜਿੱਥੇ ਇਹ ਕਰਵ x1 'ਤੇ ਇੱਕ ਖੜੀ ਲਾਈਨ ਨਾਲ ਮਿਲਦਾ ਹੈ।",
+    "readings": [],
+    "teacher": {
+      "text": "ਇੱਕ ਇਮਤਿਹਾਨ ਵਿੱਚ ਸਕੋਰ ਕਰੋ। ਇਸ ਲਈ ਤੁਹਾਡਾ ਸਕੂਲ ਵਿੱਚ ਦਾਖਲ ਹੋਣ ਦੀ ਸੰਭਾਵਨਾ 0 ਤੋਂ ਕਿਸੇ ਸਕਾਰਾਤਮਕ ਚੀਜ਼ ਤੱਕ ਜਾਂਦੀ ਹੈ।",
+      "audio": "05-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਦੱਸੋ, ਇਸ ਵਰਣਨ ਵਿੱਚ ਕਰਵ ਅਤੇ x1 ਵਾਲੀ ਖੜੀ ਲਾਈਨ ਇੱਕ ਬਿੰਦੂ 'ਤੇ ਮਿਲਦੇ ਹਨ ਜਾਂ ਕਈ ਬਿੰਦੂਆਂ 'ਤੇ?",
+      "answer": "ਉਹ ਇੱਕ ਬਿੰਦੂ 'ਤੇ ਮਿਲਦੇ ਹਨ।",
+      "audio": "05-practice.mp3"
+    }
+  }
+]

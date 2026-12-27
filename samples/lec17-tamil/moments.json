@@ -1,0 +1,108 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 31.0
+    },
+    "pause_at": 4.8839999999999995,
+    "decider": "clef",
+    "probability": 0.927099726575378,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Up at the top. But all that means is that we're ruling out a case where all of our observations on X are on a particular value X naught. Okay? And the reason we rule out this case is because this doesn't give us any variation in X that we need to identify the mean of Y as a function of X. Okay? If we're trying to fit a, you know, sort of a regression line, we just have a bunch of observations on a particular point and we can't do it. Okay.",
+    "checked": [
+      {
+        "text": "இது ஒரு வரைபடம் மற்றும் உரை.",
+        "probability": 0.935
+      },
+      {
+        "text": "கிடைமட்ட அச்சு x என்றும் செங்குத்து அச்சு y என்றும் குறிக்கப்பட்டுள்ளது.",
+        "probability": 0.958
+      },
+      {
+        "text": "x-அச்சில் x₀ என்ற ஒரு புள்ளி உள்ளது.",
+        "probability": 0.957
+      },
+      {
+        "text": "x₀-க்கு மேலே செங்குத்தாக சில புள்ளிகள் வரிசையாக உள்ளன.",
+        "probability": 0.944
+      }
+    ],
+    "kind": "graph with text",
+    "facts": [
+      "Title: Statistics---the linear model",
+      "Formula: ii) identification---(1/n)Σ(Xᵢ-X̄)² > 0",
+      "X-axis labeled x",
+      "Y-axis labeled y",
+      "A point x₀ on the x-axis",
+      "A vertical column of dots above x₀",
+      "Text: We rule out a case like this because it doesn't give us the variation in X that we need to identify the mean of Y conditional on X."
+    ],
+    "narration": "இது ஒரு வரைபடம் மற்றும் உரை. கிடைமட்ட அச்சு x என்றும் செங்குத்து அச்சு y என்றும் குறிக்கப்பட்டுள்ளது. x-அச்சில் x₀ என்ற ஒரு புள்ளி உள்ளது. x₀-க்கு மேலே செங்குத்தாக சில புள்ளிகள் வரிசையாக உள்ளன.",
+    "readings": [],
+    "teacher": {
+      "text": "மேலே மேலே. ஆனால் அதெல்லாம் X பற்றிய நமது அவதானிப்புகள் எல்லாம் ஒரு குறிப்பிட்ட மதிப்பு X நாட்-ல் இருக்கும் ஒரு சாத்தியத்தை நாம் நிராகரிக்கிறோம் என்று அர்த்தம். சரிதானா? இந்த சாத்தியத்தை நாம் நிராகரிப்பதற்கான காரணம், இது Y-ன் சராசரியை X-ன் சார்பாக அடையாளம் காண நமக்குத் தேவையான எந்த மாறுபாட்டையும் X-ல் கொடுக்கவில்லை என்பதுதான். சரிதானா? நாம் ஒரு, உங்களுக்குத் தெரியும், ஒரு பின்னடைவு கோட்டைப் பொருத்த முயற்சிக்கிறோமென்றால், ஒரு குறிப்பிட்ட புள்ளியில் நிறைய அவதானிப்புகள் உள்ளன, நம்மால் அதைச் செய்ய முடியாது. சரி.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "நண்பரே, இந்த வரைபடத்தில் x₀ என்ற புள்ளிக்கு மேலே உள்ள புள்ளிகள், x₀-ஐ விட எந்த திசையில் வரிசையாக அமைந்துள்ளன?",
+      "answer": "அவை x₀-க்கு மேலே செங்குத்தாக வரிசையாக உள்ளன.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 31.0,
+      "end": 72.0
+    },
+    "pause_at": 35.666,
+    "decider": "clef",
+    "probability": 0.9665370653480092,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "observations on a particular point and we can't do it. Okay. uh the the 3rd um assumption is that the error has a 0 mean. Well, so basically what we rule out, so here I've drawn a picture of an error having a positive mean, okay? And we just rule this out because we don't have any information that would help us separately. You know, sort out whether our error just had a a 0 mean and the uh the regression line was shifted up, or whether the 0 uh whether the error had a positive mean and our regression line was shifted down. Okay.",
+    "checked": [
+      {
+        "text": "இது உரை மற்றும் ஒரு வரைபடம்.",
+        "probability": 0.932
+      },
+      {
+        "text": "கிடைமட்ட அச்சு x என்றும் செங்குத்து அச்சு y என்றும் குறிக்கப்பட்டுள்ளது.",
+        "probability": 0.953
+      },
+      {
+        "text": "ஒரு நேர்க்கோடும் சில தரவுப் புள்ளிகளும் மேல்நோக்கிச் செல்கின்றன.",
+        "probability": 0.939
+      },
+      {
+        "text": "அனைத்து தரவுப் புள்ளிகளும் அந்த நேர்க்கோட்டிற்கு மேலே உள்ளன.",
+        "probability": 0.851
+      },
+      {
+        "text": "வரைபடத்திற்கு மேலேயும் கீழேயும் ஆங்கில உரை உள்ளது.",
+        "probability": 0.934
+      }
+    ],
+    "kind": "graph with text",
+    "facts": [
+      "Title: Statistics---the linear model",
+      "Subtitle: iii) zero mean---E(εᵢ) = 0",
+      "X-axis: x",
+      "Y-axis: y",
+      "A straight line and data points trend upwards",
+      "All data points are above the line",
+      "Bottom text: We rule out something like this, but we don't have any information that would help us figure out whether the mean was non-zero and the intercept was just different."
+    ],
+    "narration": "இது உரை மற்றும் ஒரு வரைபடம். கிடைமட்ட அச்சு x என்றும் செங்குத்து அச்சு y என்றும் குறிக்கப்பட்டுள்ளது. ஒரு நேர்க்கோடும் சில தரவுப் புள்ளிகளும் மேல்நோக்கிச் செல்கின்றன. அனைத்து தரவுப் புள்ளிகளும் அந்த நேர்க்கோட்டிற்கு மேலே உள்ளன. வரைபடத்திற்கு மேலேயும் கீழேயும் ஆங்கில உரை உள்ளது.",
+    "readings": [],
+    "teacher": {
+      "text": "ஒரு குறிப்பிட்ட புள்ளியில் சில அவதானிப்புகள் உள்ளன, அதை நம்மால் செய்ய முடியாது. சரி. மூன்றாவது அனுமானம் என்னவென்றால், பிழைக்கு 0 சராசரி உள்ளது. அடிப்படையில் நாம் எதை நிராகரிக்கிறோம் என்றால், இங்கே நான் ஒரு பிழைக்கு நேர்மறை சராசரி உள்ள ஒரு படத்தை வரைந்துள்ளேன், சரியா? எந்த தகவலும் நமக்குத் தனியாக உதவவில்லை என்பதால் இதை நிராகரிக்கிறோம். அதாவது, நம் பிழைக்கு 0 சராசரி இருந்ததா மற்றும் பின்னடைவு கோடு மேல்நோக்கி நகர்ந்துள்ளதா, அல்லது பிழைக்கு நேர்மறை சராசரி இருந்ததா மற்றும் நம் பின்னடைவு கோடு கீழ்நோக்கி நகர்ந்துள்ளதா என்பதை வரிசைப்படுத்த வேண்டும். சரி.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "அன்பே, நேர்க்கோடும் தரவுப் புள்ளிகளும் மேல்நோக்கிச் செல்லும் நிலையில், தரவுப் புள்ளிகள் நேர்க்கோட்டிற்கு மேலே உள்ளதா அல்லது கீழே உள்ளதா?",
+      "answer": "அனைத்து தரவுப் புள்ளிகளும் நேர்க்கோட்டிற்கு மேலே உள்ளன.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

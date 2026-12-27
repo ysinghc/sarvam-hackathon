@@ -1,0 +1,206 @@
+[
+  {
+    "shot": {
+      "start": 1.5,
+      "end": 5.0
+    },
+    "pause_at": 3.044,
+    "decider": "clef",
+    "probability": 0.9808759632491112,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "We'll come back to that in a minute. So, Steph Curry, uh, do they follow? So, this",
+    "checked": [
+      {
+        "text": "ಇದು ಒಂದು ಹಿಸ್ಟೋಗ್ರಾಂ.",
+        "probability": 0.935
+      },
+      {
+        "text": "Y-ಅಕ್ಷವು 0 ರಿಂದ 8 ರವರೆಗೆ Count ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ ಮತ್ತು X-ಅಕ್ಷವು 0 ರಿಂದ 20 ರವರೆಗೆ ಇದೆ.",
+        "probability": 0.644
+      },
+      {
+        "text": "ಬಾರ್‌ಗಳು ಹೆಚ್ಚಾಗುತ್ತಾ 10 ರ ಹತ್ತಿರ ಗರಿಷ್ಠ ಮಟ್ಟವನ್ನು ತಲುಪುತ್ತವೆ.",
+        "probability": 0.808
+      },
+      {
+        "text": "ನಂತರ ಬಾರ್‌ಗಳು 20 ರ ಕಡೆಗೆ ಕಡಿಮೆಯಾಗುತ್ತವೆ.",
+        "probability": 0.897
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Does the number of Steph Curry's successful shot follows a binomial distribution?",
+      "Subtitle: Shots made in first 20 attempts (over 56 games)",
+      "Y-axis label: Count",
+      "Y-axis range: 0 to 8",
+      "X-axis range: 0 to 20",
+      "The bars rise from left to right, peak near 10, and then fall."
+    ],
+    "narration": "ಇದು ಒಂದು ಹಿಸ್ಟೋಗ್ರಾಂ. Y-ಅಕ್ಷವು 0 ರಿಂದ 8 ರವರೆಗೆ Count ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ ಮತ್ತು X-ಅಕ್ಷವು 0 ರಿಂದ 20 ರವರೆಗೆ ಇದೆ. ಬಾರ್‌ಗಳು ಹೆಚ್ಚಾಗುತ್ತಾ 10 ರ ಹತ್ತಿರ ಗರಿಷ್ಠ ಮಟ್ಟವನ್ನು ತಲುಪುತ್ತವೆ. ನಂತರ ಬಾರ್‌ಗಳು 20 ರ ಕಡೆಗೆ ಕಡಿಮೆಯಾಗುತ್ತವೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ನಾವು ಒಂದು ನಿಮಿಷದಲ್ಲಿ ಅದಕ್ಕೆ ಹಿಂತಿರುಗುತ್ತೇವೆ. ಹಾಗಾದರೆ, ಸ್ಟೆಫ್ ಕರಿ, ಅವರು ಅನುಸರಿಸುತ್ತಾರೆಯೇ? ಹಾಗಾದರೆ, ಇದು",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಹಿಸ್ಟೋಗ್ರಾಂನಲ್ಲಿ ಬಾರ್‌ಗಳು ಹೆಚ್ಚಾಗುತ್ತಾ ಯಾವ ಸಂಖ್ಯೆಯ ಹತ್ತಿರ ಗರಿಷ್ಠ ಮಟ್ಟವನ್ನು ತಲುಪಿ ನಂತರ ಕಡಿಮೆಯಾಗುತ್ತವೆ?",
+      "answer": "10 ರ ಹತ್ತಿರ ಗರಿಷ್ಠ ಮಟ್ಟವನ್ನು ತಲುಪಿ ನಂತರ ಕಡಿಮೆಯಾಗುತ್ತವೆ.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 5.0,
+      "end": 7.0
+    },
+    "pause_at": 6.5,
+    "decider": "clef",
+    "probability": 0.983596967483837,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "We'll come back to that in a minute. So, Steph Curry, uh, do they follow? So, this is how binomial looks like. So, and this",
+    "checked": [
+      {
+        "text": "ಇದು Binomial ಹಿಸ್ಟೋಗ್ರಾಂ.",
+        "probability": 0.926
+      },
+      {
+        "text": "Y-ಅಕ್ಷವು 0.0 ರಿಂದ 0.2 ರವರೆಗೆ ಮತ್ತು X-ಅಕ್ಷವು 0 ರಿಂದ 40 ರವರೆಗೆ ಇದೆ.",
+        "probability": 0.946
+      },
+      {
+        "text": "ನೀಲಿ ಬಣ್ಣದ ಬಾರ್‌ಗಳು p = 0.2 ಅನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತವೆ ಮತ್ತು ಇವು 10 ರ ಹತ್ತಿರ ಗರಿಷ್ಠ ಮಟ್ಟವನ್ನು ತಲುಪುತ್ತವೆ.",
+        "probability": 0.921
+      },
+      {
+        "text": "ಕಿತ್ತಳೆ ಬಣ್ಣದ ಬಾರ್‌ಗಳು p = 0.5 ಅನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತವೆ ಮತ್ತು ಇವು 20 ರ ಹತ್ತಿರ ಗರಿಷ್ಠ ಮಟ್ಟವನ್ನು ತಲುಪುತ್ತವೆ.",
+        "probability": 0.953
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Binomial",
+      "Y-axis: labels 0.0, 0.1, 0.1, 0.2",
+      "X-axis: labels 0, 10, 20, 30, 40",
+      "Legend: blue bars for p = 0.2, orange bars for p = 0.5",
+      "Blue bars peak around 8",
+      "Orange bars peak around 20"
+    ],
+    "narration": "ಇದು Binomial ಹಿಸ್ಟೋಗ್ರಾಂ. Y-ಅಕ್ಷವು 0.0 ರಿಂದ 0.2 ರವರೆಗೆ ಮತ್ತು X-ಅಕ್ಷವು 0 ರಿಂದ 40 ರವರೆಗೆ ಇದೆ. ನೀಲಿ ಬಣ್ಣದ ಬಾರ್‌ಗಳು p = 0.2 ಅನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತವೆ ಮತ್ತು ಇವು 10 ರ ಹತ್ತಿರ ಗರಿಷ್ಠ ಮಟ್ಟವನ್ನು ತಲುಪುತ್ತವೆ. ಕಿತ್ತಳೆ ಬಣ್ಣದ ಬಾರ್‌ಗಳು p = 0.5 ಅನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತವೆ ಮತ್ತು ಇವು 20 ರ ಹತ್ತಿರ ಗರಿಷ್ಠ ಮಟ್ಟವನ್ನು ತಲುಪುತ್ತವೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ನಾವು ಒಂದು ನಿಮಿಷದಲ್ಲಿ ಅದಕ್ಕೆ ಹಿಂತಿರುಗುತ್ತೇವೆ. ಹಾಗಾದರೆ, ಸ್ಟೆಫ್ ಕರಿ, ಅವರು ಅನುಸರಿಸುತ್ತಾರೆಯೇ? ಹಾಗಾದರೆ, ದ್ವಿಪದವು ಹೀಗೆ ಕಾಣುತ್ತದೆ. ಹಾಗಾದರೆ, ಮತ್ತು ಇದು",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಈ Binomial ಹಿಸ್ಟೋಗ್ರಾಂನಲ್ಲಿ p ನ ಮೌಲ್ಯ 0.2 ರಿಂದ 0.5 ಕ್ಕೆ ಹೆಚ್ಚಾದಾಗ ಗರಿಷ್ಠ ಮಟ್ಟವು ಯಾವ ಕಡೆಗೆ ಚಲಿಸುತ್ತದೆ?",
+      "answer": "ಗರಿಷ್ಠ ಮಟ್ಟವು 10 ರ ಹತ್ತಿರದಿಂದ 20 ರ ಹತ್ತಿರಕ್ಕೆ ಚಲಿಸುತ್ತದೆ.",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 50.0,
+      "end": 68.0
+    },
+    "pause_at": 58.57299999999999,
+    "decider": "clef",
+    "probability": 0.983342959990771,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "Bernoulli, or of course a sum of sum of binomial as long as they have the same p. But the success is made of the success of the 3-point shots and the success of the 3-point shots. And this is how the 3-point shot looks like. A success on the 3-point shot looks like, and it's definitely quite skewed.",
+    "checked": [
+      {
+        "text": "ಇದು ಒಂದು ಹಿಸ್ಟೋಗ್ರಾಂ.",
+        "probability": 0.9
+      },
+      {
+        "text": "Y-ಅಕ್ಷವು 0 ರಿಂದ 15 ರವರೆಗೆ Count ಅನ್ನು ಮತ್ತು X-ಅಕ್ಷವು 0 ರಿಂದ 10 ರವರೆಗೆ Number of shots made ಅನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತದೆ.",
+        "probability": 0.89
+      },
+      {
+        "text": "ಕೆಂಪು ಬಣ್ಣದ ಬಾರ್‌ಗಳು ಇಲ್ಲಿನ ಡೇಟಾವನ್ನು ತೋರಿಸುತ್ತವೆ.",
+        "probability": 0.879
+      },
+      {
+        "text": "ಅತಿ ಎತ್ತರದ ಬಾರ್ 2 ಮತ್ತು 3 ರ ನಡುವೆ ಇದೆ ಮತ್ತು ಶಾಟ್‌ಗಳ ಸಂಖ್ಯೆ ಹೆಚ್ಚಾದಂತೆ ಬಾರ್‌ಗಳ ಎತ್ತರವು ಸಾಮಾನ್ಯವಾಗಿ ಕಡಿಮೆಯಾಗುತ್ತದೆ.",
+        "probability": 0.106
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: But it is not likely–3pt success",
+      "Subtitle: Three-point shots made in first 10 attempts (over 56 games)",
+      "Y-axis label: Count",
+      "Y-axis range: 0 to 15",
+      "X-axis label: Number of shots made",
+      "X-axis range: 0 to 10",
+      "The data is represented by red bars.",
+      "The highest bar is located between 2 and 3 on the X-axis.",
+      "The distribution is skewed to the right, with bars generally decreasing in height as the number of shots increases beyond 3."
+    ],
+    "narration": "ಇದು ಒಂದು ಹಿಸ್ಟೋಗ್ರಾಂ. Y-ಅಕ್ಷವು 0 ರಿಂದ 15 ರವರೆಗೆ Count ಅನ್ನು ಮತ್ತು X-ಅಕ್ಷವು 0 ರಿಂದ 10 ರವರೆಗೆ Number of shots made ಅನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತದೆ. ಕೆಂಪು ಬಣ್ಣದ ಬಾರ್‌ಗಳು ಇಲ್ಲಿನ ಡೇಟಾವನ್ನು ತೋರಿಸುತ್ತವೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ಬರ್ನೌಲಿ, ಅಥವಾ ಸಹಜವಾಗಿ ದ್ವಿಪದೀಯದ ಮೊತ್ತವು ಒಂದೇ p ಅನ್ನು ಹೊಂದಿರುವವರೆಗೆ. ಆದರೆ ಯಶಸ್ಸು 3-ಪಾಯಿಂಟ್ ಹೊಡೆತಗಳ ಯಶಸ್ಸು ಮತ್ತು 3-ಪಾಯಿಂಟ್ ಹೊಡೆತಗಳ ಯಶಸ್ಸಿನಿಂದ ಮಾಡಲ್ಪಟ್ಟಿದೆ. ಮತ್ತು 3-ಪಾಯಿಂಟ್ ಹೊಡೆತವು ಈ ರೀತಿ ಕಾಣುತ್ತದೆ. 3-ಪಾಯಿಂಟ್ ಹೊಡೆತದಲ್ಲಿನ ಯಶಸ್ಸು ಹೀಗೆ ಕಾಣುತ್ತದೆ, ಮತ್ತು ಇದು ಖಂಡಿತವಾಗಿಯೂ ಸಾಕಷ್ಟು ವಕ್ರವಾಗಿದೆ.",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "ವಿದ್ಯಾರ್ಥಿಯೇ, Count ನ ವ್ಯಾಪ್ತಿ 0 ರಿಂದ 15 ರವರೆಗೆ ಇದೆ ಎಂದು ತಿಳಿದಿದೆ. ಹಾಗಾದರೆ Number of shots made ನ ವ್ಯಾಪ್ತಿ ಅದಕ್ಕಿಂತ ಹೆಚ್ಚು ಅಥವಾ ಕಡಿಮೆ?",
+      "answer": "Number of shots made ನ ವ್ಯಾಪ್ತಿ 0 ರಿಂದ 10 ರವರೆಗೆ ಇದೆ.",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 68.0,
+      "end": 72.0
+    },
+    "pause_at": 71.12599999999999,
+    "decider": "clef",
+    "probability": 0.9843363512883317,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "success on the 3-point shot looks like, and it's definitely quite skewed. And this is a 2-point which is skewed the other way. So this is",
+    "checked": [
+      {
+        "text": "ಇದು ಒಂದು ಹಿಸ್ಟೋಗ್ರಾಂ.",
+        "probability": 0.939
+      },
+      {
+        "text": "Y-ಅಕ್ಷವು 0 ರಿಂದ 14 ರವರೆಗೆ Count ಅನ್ನು ಮತ್ತು X-ಅಕ್ಷವು 0 ರಿಂದ 10 ರವರೆಗೆ Number of shots made ಅನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತದೆ.",
+        "probability": 0.955
+      },
+      {
+        "text": "ನೀಲಿ ಬಣ್ಣದ ಬಾರ್‌ಗಳು ಇಲ್ಲಿನ ಡೇಟಾವನ್ನು ತೋರಿಸುತ್ತವೆ.",
+        "probability": 0.959
+      },
+      {
+        "text": "ಬಾರ್‌ಗಳು 4 ರಿಂದ 5 ಶಾರ್ಟ್‌ಗಳವರೆಗೆ ಏರಿ ಅತ್ಯುನ್ನತ ಮಟ್ಟವನ್ನು ತಲುಪಿ, ನಂತರ ಇಳಿಕೆಯಾಗುತ್ತವೆ.",
+        "probability": 0.875
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: But it is not likely-2pt success",
+      "Subtitle: Two-point shots made in first 10 attempts (over 56 games)",
+      "Y-axis: Count, from 0 to 14",
+      "X-axis: Number of shots made, from 0 to 10",
+      "Bars are blue",
+      "The highest bar is between 4 and 5 on the X-axis",
+      "The bars generally increase from 2 to 5 and then decrease from 5 to 9"
+    ],
+    "narration": "ಇದು ಒಂದು ಹಿಸ್ಟೋಗ್ರಾಂ. Y-ಅಕ್ಷವು 0 ರಿಂದ 14 ರವರೆಗೆ Count ಅನ್ನು ಮತ್ತು X-ಅಕ್ಷವು 0 ರಿಂದ 10 ರವರೆಗೆ Number of shots made ಅನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತದೆ. ನೀಲಿ ಬಣ್ಣದ ಬಾರ್‌ಗಳು ಇಲ್ಲಿನ ಡೇಟಾವನ್ನು ತೋರಿಸುತ್ತವೆ. ಬಾರ್‌ಗಳು 4 ರಿಂದ 5 ಶಾರ್ಟ್‌ಗಳವರೆಗೆ ಏರಿ ಅತ್ಯುನ್ನತ ಮಟ್ಟವನ್ನು ತಲುಪಿ, ನಂತರ ಇಳಿಕೆಯಾಗುತ್ತವೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "3-ಪಾಯಿಂಟ್ ಶಾಟ್‌ನಲ್ಲಿ ಯಶಸ್ಸು ಹೇಗಿರುತ್ತದೆ ಎಂದು ತೋರುತ್ತದೆ, ಮತ್ತು ಇದು ಖಂಡಿತವಾಗಿಯೂ ಸಾಕಷ್ಟು ವಕ್ರವಾಗಿದೆ. ಮತ್ತು ಇದು 2-ಪಾಯಿಂಟ್ ಆಗಿದ್ದು ಅದು ಇನ್ನೊಂದು ರೀತಿಯಲ್ಲಿ ವಕ್ರವಾಗಿದೆ. ಆದ್ದರಿಂದ ಇದು",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಈ ಹಿಸ್ಟೋಗ್ರಾಂನಲ್ಲಿ 4 ರಿಂದ 5 Number of shots made ವರೆಗೆ ಬಾರ್‌ಗಳು ಏರಿ ಅತ್ಯುನ್ನತ Count ಮಟ್ಟವನ್ನು ತಲುಪಿದ ನಂತರ, ಮುಂದಿನ ಬಾರ್‌ಗಳು ಯಾವ ದಿಕ್ಕಿನಲ್ಲಿ ಸಾಗುತ್ತವೆ?",
+      "answer": "ಅವು ಇಳಿಕೆಯಾಗುತ್ತವೆ.",
+      "audio": "03-practice.mp3"
+    }
+  }
+]

@@ -1,0 +1,200 @@
+[
+  {
+    "shot": {
+      "start": 3.5,
+      "end": 10.0
+    },
+    "pause_at": 7.268,
+    "decider": "clef",
+    "probability": 0.8860265358862826,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "In to the function for the estimator, then basically what we're doing is we're getting some realization from this distribution. So, it's it depending",
+    "checked": [
+      {
+        "text": "ब्लैकबोर्ड पर एक डायग्राम है।",
+        "probability": 0.957
+      },
+      {
+        "text": "इसमें दो बेल-शेप्ड कर्व्स हैं, जिनमें से एक लंबा और पतला है और दूसरा छोटा और चौड़ा है।",
+        "probability": 0.942
+      },
+      {
+        "text": "चौड़े कर्व के नीचे एक रेक्टेंगल बना हुआ है और एक हॉरिजॉन्टल लाइन इन कर्व्स को काटती है।",
+        "probability": 0.725
+      }
+    ],
+    "kind": "diagram",
+    "facts": [
+      "Two bell-shaped curves: one tall and narrow, one short and wide",
+      "A rectangle is drawn under the wider curve",
+      "A horizontal line intersects the curves"
+    ],
+    "narration": "ब्लैकबोर्ड पर एक डायग्राम है। इसमें दो बेल-शेप्ड कर्व्स हैं, जिनमें से एक लंबा और पतला है और दूसरा छोटा और चौड़ा है। चौड़े कर्व के नीचे एक रेक्टेंगल बना हुआ है और एक हॉरिजॉन्टल लाइन इन कर्व्स को काटती है।",
+    "readings": [],
+    "teacher": {
+      "text": "अनुमानक के लिए फ़ंक्शन में, तो मूल रूप से हम जो कर रहे हैं, वह यह है कि हमें इस वितरण से कुछ अनुभूति मिल रही है। तो, यह इस पर निर्भर करता है।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "बताओ, इन दोनों बेल-शेप्ड कर्व्स की तुलना में, उनकी ऊँचाई और चौड़ाई में क्या अंतर है?",
+      "answer": "एक कर्व लंबा और पतला है जबकि दूसरा छोटा और चौड़ा है।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 10.0,
+      "end": 19.5
+    },
+    "pause_at": 19.0,
+    "decider": "clef",
+    "probability": 0.8860265358862826,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "some realization from this distribution. So, it's it depending on how tightly distributed it is around the the the population mean, it could be, you know, it could be very close to this with high probability.",
+    "checked": [
+      {
+        "text": "टीचर हॉरिजॉन्टल लाइन के बीच में लिखे सिंबल μ की ओर इशारा कर रही हैं।",
+        "probability": 0.415
+      },
+      {
+        "text": "डायग्राम में एक लंबा और पतला और एक छोटा और चौड़ा बेल-शेप्ड कर्व है।",
+        "probability": 0.9
+      },
+      {
+        "text": "चौड़े कर्व के नीचे एक रेक्टेंगल बना हुआ है।",
+        "probability": 0.769
+      }
+    ],
+    "kind": "diagram",
+    "facts": [
+      "Two bell-shaped curves: one tall and narrow, one short and wide",
+      "A rectangle is drawn under the shorter, wider curve",
+      "A horizontal axis with the symbol μ at the center"
+    ],
+    "narration": "डायग्राम में एक लंबा और पतला और एक छोटा और चौड़ा बेल-शेप्ड कर्व है। चौड़े कर्व के नीचे एक रेक्टेंगल बना हुआ है।",
+    "readings": [],
+    "teacher": {
+      "text": "इस वितरण से कुछ अहसास। तो, यह इस बात पर निर्भर करता है कि यह जनसंख्या माध्य के आसपास कितनी कसकर वितरित है, यह, आप जानते हैं, उच्च संभावना के साथ इसके बहुत करीब हो सकता है।",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "लंबे और पतले बेल-शेप्ड कर्व की तुलना में, चौड़े कर्व की ऊंचाई और चौड़ाई कैसी है, बताइए?",
+      "answer": "छोटा और चौड़ा कर्व अधिक चौड़ा और छोटा है।",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 32.0,
+      "end": 35.0
+    },
+    "pause_at": 33.241,
+    "decider": "clef",
+    "probability": 0.7405498035298201,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "So these are just 2 sort of useful facts that we'll refer to uh in the future.",
+    "checked": [
+      {
+        "text": "ग्राफ में कोई बदलाव नहीं है, बस x-axis पर μ लिखा है।",
+        "probability": 0.751
+      }
+    ],
+    "kind": "drawing",
+    "facts": [
+      "Two bell-shaped curves, one tall and narrow, one short and wide",
+      "A rectangle is under the wide curve",
+      "The x-axis is labeled with the Greek letter mu (μ)"
+    ],
+    "narration": "ग्राफ में कोई बदलाव नहीं है, बस x-axis पर μ लिखा है।",
+    "readings": [],
+    "teacher": {
+      "text": "तो ये सिर्फ़ 2 तरह के उपयोगी तथ्य हैं जिनका हम भविष्य में उल्लेख करेंगे।",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "इस ग्राफ में पहले और बाद में रेखा की स्थिति में क्या तुलना है?",
+      "answer": "ग्राफ में कोई बदलाव नहीं है।",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 63.0,
+      "end": 69.5
+    },
+    "pause_at": 69.0,
+    "decider": "clef",
+    "probability": 0.6548947290421275,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "estimator that has a very diffuse distribution, and that estimator, even if its expectation is is the the um parameter that we're trying to estimate, even if that's its expectation, in",
+    "checked": [
+      {
+        "text": "ब्लैकबोर्ड पर वही बेल कर्व ग्राफ है, इसमें कोई बदलाव नहीं हुआ है।",
+        "probability": 0.692
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Bell curve",
+      "x-axis labeled μ"
+    ],
+    "narration": "ब्लैकबोर्ड पर वही बेल कर्व ग्राफ है, इसमें कोई बदलाव नहीं हुआ है।",
+    "readings": [],
+    "teacher": {
+      "text": "एक ऐसा अनुमानक जिसकी वितरण बहुत व्यापक है, और वह अनुमानक, भले ही उसकी अपेक्षा वह परम प्राचल हो जिसका हम अनुमान लगाने की कोशिश कर रहे हैं, भले ही वह उसकी अपेक्षा हो,",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "बताओ, इस बेल कर्व में बीच का मान किनारों के मानों की तुलना में कैसा है?",
+      "answer": "बीच का मान किनारों के मानों से बड़ा है।",
+      "audio": "03-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 69.5,
+      "end": 72.0
+    },
+    "pause_at": 71.149,
+    "decider": "clef",
+    "probability": 0.6495786194168923,
+    "audio": "04.mp3",
+    "frame": "04.jpg",
+    "said": "is is the the um parameter that we're trying to estimate, even if that's its expectation, in other words, even if it's unbiased, might not",
+    "checked": [
+      {
+        "text": "ब्लैकबोर्ड पर वही बेल कर्व ग्राफ है।",
+        "probability": 0.766
+      },
+      {
+        "text": "इसके केंद्र में mu लिखा है।",
+        "probability": 0.51
+      },
+      {
+        "text": "इसमें कोई बदलाव नहीं हुआ है।",
+        "probability": 0.345
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Bell curve",
+      "Label μ at the center of the horizontal axis",
+      "Horizontal line segment under the curve"
+    ],
+    "narration": "ब्लैकबोर्ड पर वही बेल कर्व ग्राफ है। इसके केंद्र में mu लिखा है।",
+    "readings": [],
+    "teacher": {
+      "text": "हम जिस यूएम पैरामीटर का अनुमान लगाने की कोशिश कर रहे हैं, वह यह है, भले ही यह उसकी अपेक्षा हो, दूसरे शब्दों में, भले ही यह निष्पक्ष हो, शायद न हो।",
+      "audio": "04-teacher.mp3"
+    },
+    "practice": {
+      "question": "इस बेल कर्व के दोनों सिरों की तुलना में, केंद्र पर क्या विशेष लिखा है?",
+      "answer": "इसके केंद्र में mu लिखा है।",
+      "audio": "04-practice.mp3"
+    }
+  }
+]

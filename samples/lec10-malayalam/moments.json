@@ -1,0 +1,211 @@
+[
+  {
+    "shot": {
+      "start": 1.5,
+      "end": 5.0
+    },
+    "pause_at": 3.044,
+    "decider": "clef",
+    "probability": 0.9808759632491112,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "We'll come back to that in a minute. So, Steph Curry, uh, do they follow? So, this",
+    "checked": [
+      {
+        "text": "ഇതൊരു ഹിസ്റ്റോഗ്രാം ആണ്.",
+        "probability": 0.94
+      },
+      {
+        "text": "Y-അക്ഷം 'Count' എന്ന് രേഖപ്പെടുത്തിയിരിക്കുന്നു, ഇത് 0 മുതൽ 8 വരെയാണ്.",
+        "probability": 0.919
+      },
+      {
+        "text": "X-അക്ഷം 0 മുതൽ 20 വരെയാണ്.",
+        "probability": 0.632
+      },
+      {
+        "text": "ബാറുകൾ ഇടത്തുനിന്ന് ഉയരുകയും X-അക്ഷത്തിലെ 9-ന് അടുത്ത് ഏറ്റവും ഉയർന്ന നിലയിലെത്തുകയും ചെയ്യുന്നു.",
+        "probability": 0.811
+      },
+      {
+        "text": "അതിനുശേഷം ബാറുകൾ വലതുവശത്തേക്ക് താഴുന്നു.",
+        "probability": 0.883
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Does the number of Steph Curry's successful shot follows a binomial distribution?",
+      "Subtitle: Shots made in first 20 attempts (over 56 games)",
+      "Y-axis label: Count",
+      "Y-axis range: 0 to 8",
+      "X-axis range: 0 to 20",
+      "The bars increase in height from the left, peak around 9 on the x-axis, and then decrease towards the right."
+    ],
+    "narration": "ഇതൊരു ഹിസ്റ്റോഗ്രാം ആണ്. Y-അക്ഷം 'Count' എന്ന് രേഖപ്പെടുത്തിയിരിക്കുന്നു, ഇത് 0 മുതൽ 8 വരെയാണ്. X-അക്ഷം 0 മുതൽ 20 വരെയാണ്. ബാറുകൾ ഇടത്തുനിന്ന് ഉയരുകയും X-അക്ഷത്തിലെ 9-ന് അടുത്ത് ഏറ്റവും ഉയർന്ന നിലയിലെത്തുകയും ചെയ്യുന്നു. അതിനുശേഷം ബാറുകൾ വലതുവശത്തേക്ക് താഴുന്നു.",
+    "readings": [],
+    "teacher": {
+      "text": "നമുക്കതിലേക്ക് ഒരല്പം കഴിഞ്ഞ് വരാം. അപ്പോൾ, സ്റ്റെഫ് കറി, അവരത് പിന്തുടരുന്നുണ്ടോ? അപ്പോൾ, ഇത്.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ഹിസ്റ്റോഗ്രാമിലെ ബാറുകൾ ഇടത്തുനിന്ന് വലത്തോട്ട് പോകുമ്പോൾ 9-ന് അടുത്ത് ഏറ്റവും ഉയർന്ന നിലയിലെത്തുന്നതിന് മുമ്പും ശേഷവും അവയുടെ Count മൂല്യത്തിൽ എന്ത് വ്യത്യാസമാണ് ഉള്ളത്?",
+      "answer": "9-ന് മുമ്പ് Count കൂടുകയും 9-ന് ശേഷം കുറയുകയും ചെയ്യുന്നു.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 5.0,
+      "end": 7.0
+    },
+    "pause_at": 6.5,
+    "decider": "clef",
+    "probability": 0.983596967483837,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "We'll come back to that in a minute. So, Steph Curry, uh, do they follow? So, this is how binomial looks like. So, and this",
+    "checked": [
+      {
+        "text": "ഇതൊരു ഹിസ്റ്റോഗ്രാം ആണ്, ഇതിന് Binomial എന്നാണ് പേര്.",
+        "probability": 0.931
+      },
+      {
+        "text": "X-അക്ഷം 0 മുതൽ 40 വരെയും Y-അക്ഷം 0.0 മുതൽ 0.2 വരെയും ആണ്.",
+        "probability": 0.959
+      },
+      {
+        "text": "ഇതിൽ p = 0.2-ന് നീല നിറത്തിലുള്ള ബാറുകളും p = 0.5-ന് ഓറഞ്ച് നിറത്തിലുള്ള ബാറുകളും ഉണ്ട്.",
+        "probability": 0.971
+      },
+      {
+        "text": "നീല ബാറുകൾ 8-നും 10-നും ഇടയിൽ ഏറ്റവും ഉയരത്തിലാവുകയും ഓറഞ്ച് ബാറുകൾ 20-ന് അടുത്ത് ഏറ്റവും ഉയരത്തിലാവുകയും ചെയ്യുന്നു.",
+        "probability": 0.912
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Binomial",
+      "X-axis: 0 to 40",
+      "Y-axis: 0.0 to 0.2",
+      "Legend: blue bars for p = 0.2, orange bars for p = 0.5",
+      "Blue bars peak between 8 and 10",
+      "Orange bars peak around 20"
+    ],
+    "narration": "ഇതൊരു ഹിസ്റ്റോഗ്രാം ആണ്, ഇതിന് Binomial എന്നാണ് പേര്. X-അക്ഷം 0 മുതൽ 40 വരെയും Y-അക്ഷം 0.0 മുതൽ 0.2 വരെയും ആണ്. ഇതിൽ p = 0.2-ന് നീല നിറത്തിലുള്ള ബാറുകളും p = 0.5-ന് ഓറഞ്ച് നിറത്തിലുള്ള ബാറുകളും ഉണ്ട്. നീല ബാറുകൾ 8-നും 10-നും ഇടയിൽ ഏറ്റവും ഉയരത്തിലാവുകയും ഓറഞ്ച് ബാറുകൾ 20-ന് അടുത്ത് ഏറ്റവും ഉയരത്തിലാവുകയും ചെയ്യുന്നു.",
+    "readings": [],
+    "teacher": {
+      "text": "നമ്മളതിലേക്ക് ഒരല്പം കഴിഞ്ഞ് വരാം. അപ്പോൾ, സ്റ്റെഫ് കറി, അവരത് പിന്തുടരുന്നുണ്ടോ? അപ്പോൾ, ബൈനോമിയൽ ഇങ്ങനെയിരിക്കും. അപ്പോൾ, ഇത്.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ഈ ഹിസ്റ്റോഗ്രാമിൽ p = 0.2-ന് അനുസരിച്ചുള്ള ബാറുകൾ ഏറ്റവും ഉയരത്തിൽ എത്തുന്ന ഇടവേളയും p = 0.5-ന് അനുസരിച്ചുള്ള ബാറുകൾ ഏറ്റവും ഉയരത്തിൽ എത്തുന്ന സ്ഥാനവും തമ്മിൽ എന്ത് വ്യത്യാസമാണ് ഉള്ളത്?",
+      "answer": "p = 0.2-ന് അനുസരിച്ചുള്ള ബാറുകൾ 8-നും 10-നും ഇടയിലും p = 0.5-ന് അനുസരിച്ചുള്ള ബാറുകൾ 20-ന് അടുത്തും ഏറ്റവും ഉയരത്തിലാവുന്നു.",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 50.0,
+      "end": 68.0
+    },
+    "pause_at": 58.57299999999999,
+    "decider": "clef",
+    "probability": 0.983342959990771,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "Bernoulli, or of course a sum of sum of binomial as long as they have the same p. But the success is made of the success of the 3-point shots and the success of the 3-point shots. And this is how the 3-point shot looks like. A success on the 3-point shot looks like, and it's definitely quite skewed.",
+    "checked": [
+      {
+        "text": "ഇതൊരു ഹിസ്റ്റോഗ്രാം ആണ്.",
+        "probability": 0.925
+      },
+      {
+        "text": "X-അക്ഷം 0 മുതൽ 10 വരെയുള്ള Number of shots made-ഉം, Y-അക്ഷം 0 മുതൽ 15 വരെയുള്ള Count-ഉം ആണ്.",
+        "probability": 0.908
+      },
+      {
+        "text": "ഇതിന്റെ തലക്കെട്ട് But it is not likely–3pt success എന്നാണ്.",
+        "probability": 0.934
+      },
+      {
+        "text": "ചുവന്ന നിറത്തിലുള്ള ബാറുകളിൽ 2-നും 3-നും ഇടയിലുള്ളതാണ് ഏറ്റവും ഉയരത്തിലുള്ളത്.",
+        "probability": 0.897
+      },
+      {
+        "text": "ഈ ഗ്രാഫ് വലതുവശത്തേക്ക് ചരിഞ്ഞതാണ്.",
+        "probability": 0.396
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: But it is not likely–3pt success",
+      "Subtitle: Three-point shots made in first 10 attempts (over 56 games)",
+      "X-axis: Number of shots made, from 0 to 10",
+      "Y-axis: Count, from 0 to 15",
+      "Data: Red bars",
+      "The highest bar is between 2 and 3",
+      "The distribution is skewed to the right"
+    ],
+    "narration": "ഇതൊരു ഹിസ്റ്റോഗ്രാം ആണ്. X-അക്ഷം 0 മുതൽ 10 വരെയുള്ള Number of shots made-ഉം, Y-അക്ഷം 0 മുതൽ 15 വരെയുള്ള Count-ഉം ആണ്. ഇതിന്റെ തലക്കെട്ട് But it is not likely–3pt success എന്നാണ്. ചുവന്ന നിറത്തിലുള്ള ബാറുകളിൽ 2-നും 3-നും ഇടയിലുള്ളതാണ് ഏറ്റവും ഉയരത്തിലുള്ളത്.",
+    "readings": [],
+    "teacher": {
+      "text": "ബെർണോളി, അല്ലെങ്കിൽ ഒരേ p ഉള്ളിടത്തോളം കാലം ബൈനോമിയലിന്റെ തുക. പക്ഷേ വിജയം 3-പോയിന്റ് ഷോട്ടുകളുടെ വിജയവും 3-പോയിന്റ് ഷോട്ടുകളുടെ വിജയവുമാണ്. 3-പോയിന്റ് ഷോട്ട് ഇങ്ങനെയിരിക്കും. 3-പോയിന്റ് ഷോട്ടിലെ വിജയം ഇങ്ങനെയിരിക്കും, ഇത് തീർച്ചയായും വളരെയധികം ചരിഞ്ഞതാണ്.",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "ഈ ഹിസ്റ്റോഗ്രാമിൽ കൗണ്ട് ഏറ്റവും കൂടുതലുള്ള ഷോട്ടുകളുടെ റേഞ്ച് ഏതാണ്?",
+      "answer": "2-നും 3-നും ഇടയിലാണ് കൗണ്ട് ഏറ്റവും കൂടുതൽ.",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 68.0,
+      "end": 72.0
+    },
+    "pause_at": 71.12599999999999,
+    "decider": "clef",
+    "probability": 0.9843363512883317,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "success on the 3-point shot looks like, and it's definitely quite skewed. And this is a 2-point which is skewed the other way. So this is",
+    "checked": [
+      {
+        "text": "ഇതൊരു ഹിസ്റ്റോഗ്രാം ആണ്.",
+        "probability": 0.944
+      },
+      {
+        "text": "ഇതിന്റെ തലക്കെട്ട് But it is not likely–2pt success എന്നാണ്.",
+        "probability": 0.967
+      },
+      {
+        "text": "X-അക്ഷം 0 മുതൽ 10 വരെയുള്ള Number of shots made-ഉം, Y-അക്ഷം 0 മുതൽ 14 വരെയുള്ള Count-ഉം ആണ്.",
+        "probability": 0.959
+      },
+      {
+        "text": "നീല നിറത്തിലുള്ള ബാറുകളിൽ 4-നും 5-നും ഇടയിലുള്ളതാണ് ഏറ്റവും ഉയരത്തിലുള്ളത്.",
+        "probability": 0.945
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: But it is not likely–2pt success",
+      "Subtitle: Two-point shots made in first 10 attempts (over 56 games)",
+      "X-axis: Number of shots made, range 0 to 10",
+      "Y-axis: Count, range 0 to 14",
+      "The bars are blue",
+      "The highest bar is located between 4 and 5 on the X-axis"
+    ],
+    "narration": "ഇതൊരു ഹിസ്റ്റോഗ്രാം ആണ്. ഇതിന്റെ തലക്കെട്ട് But it is not likely–2pt success എന്നാണ്. X-അക്ഷം 0 മുതൽ 10 വരെയുള്ള Number of shots made-ഉം, Y-അക്ഷം 0 മുതൽ 14 വരെയുള്ള Count-ഉം ആണ്. നീല നിറത്തിലുള്ള ബാറുകളിൽ 4-നും 5-നും ഇടയിലുള്ളതാണ് ഏറ്റവും ഉയരത്തിലുള്ളത്.",
+    "readings": [],
+    "teacher": {
+      "text": "3-പോയിന്റ് ഷോട്ടിന്റെ വിജയം ഇങ്ങനെ തോന്നുന്നു, ഇത് തീർച്ചയായും വളരെയധികം ചരിഞ്ഞതാണ്. ഇത് 2-പോയിന്റാണ്, അത് മറുവശത്തേക്ക് ചരിഞ്ഞതാണ്. അതിനാൽ ഇത്.",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "ഹിസ്റ്റോഗ്രാമിൽ ഷോട്ടുകൾ നേടിയ എണ്ണം 0 മുതൽ 10 വരെയാകുമ്പോൾ, കൗണ്ട് ഏറ്റവും ഉയർന്നത് ഏത് ഇടവേളയിലാണ്?",
+      "answer": "4-നും 5-നും ഇടയിലാണ് ഏറ്റവും ഉയർന്ന കൗണ്ട്.",
+      "audio": "03-practice.mp3"
+    }
+  }
+]

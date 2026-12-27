@@ -1,0 +1,54 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 34.5
+    },
+    "pause_at": 2.903,
+    "decider": "clef",
+    "probability": 0.9772842436755209,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "The probabilities with which a continuous random variable is in various regions, okay? And that function is called a density. um, so all of you have seen lots of examples of densities. The there over on the left is a normal density. This is a triangular density. These are examples of log beta densities. So, you've all seen examples of them, and we will sort of see many. Additional examples and sort of learn how to manipulate them in various ways. um,",
+    "checked": [
+      {
+        "text": "স্লাইডের বামদিকের গ্রাফটির x-অক্ষ -৪ থেকে ৪ এবং y-অক্ষ ০.০ থেকে ০.৪ পর্যন্ত, যা x=০ তে সর্বোচ্চ একটি বেল-আকৃতির কার্ভ তৈরি করেছে।",
+        "probability": 0.941
+      },
+      {
+        "text": "মাঝখানের গ্রাফটির x-অক্ষ ০ থেকে ৩ এবং y-অক্ষ ০ থেকে ১ পর্যন্ত, যা x=১ এ সর্বোচ্চ হয়ে x=২ তে শূন্যতে নেমে আসে।",
+        "probability": 0.944
+      },
+      {
+        "text": "ডানে চারটি ছোট গ্রাফ আছে যাদের x-অক্ষ ০ থেকে ৫ পর্যন্ত এবং y-অক্ষ Probability Density নির্দেশ করে।",
+        "probability": 0.314
+      }
+    ],
+    "kind": "slide with text and plots",
+    "facts": [
+      "Title: Probability---random variables",
+      "Text: For continuous random variables, we rarely start with a verbal description that we use to calculate probabilities. Instead, we are typically given a function, called a density, that describes the probability that the random variable is in various regions. You've seen these.",
+      "Left plot title: Standard Normal density function",
+      "Left plot x-axis: -4 to 4",
+      "Left plot y-axis: 0.0 to 0.4",
+      "Left plot shape: Bell-shaped curve peaking at x=0",
+      "Middle plot x-axis: 0 to 3",
+      "Middle plot y-axis: 0 to 1",
+      "Middle plot shape: Triangular, rising from (0,0) to a peak at (1,1), then falling to (2,0), and remaining at 0 until x=3",
+      "Middle plot label: ρ(x) near the peak",
+      "Right plots heading: Log Beta Probability Density Functions",
+      "Right plots: Four small plots with x-axes from 0 to 5 and y-axes labeled Probability Density"
+    ],
+    "narration": "স্লাইডের বামদিকের গ্রাফটির x-অক্ষ -৪ থেকে ৪ এবং y-অক্ষ ০.০ থেকে ০.৪ পর্যন্ত, যা x=০ তে সর্বোচ্চ একটি বেল-আকৃতির কার্ভ তৈরি করেছে। মাঝখানের গ্রাফটির x-অক্ষ ০ থেকে ৩ এবং y-অক্ষ ০ থেকে ১ পর্যন্ত, যা x=১ এ সর্বোচ্চ হয়ে x=২ তে শূন্যতে নেমে আসে।",
+    "readings": [],
+    "teacher": {
+      "text": "একটি অবিচ্ছিন্ন দৈব চলক বিভিন্ন অঞ্চলে থাকার সম্ভাবনা, ঠিক আছে? এবং সেই ফাংশনটিকে ঘনত্ব বলা হয়। উম, আপনারা সবাই ঘনত্বের অনেক উদাহরণ দেখেছেন। বাম দিকে ওখানে একটি স্বাভাবিক ঘনত্ব রয়েছে। এটি একটি ত্রিভুজাকার ঘনত্ব। এগুলো লগ বিটা ঘনত্বের উদাহরণ। সুতরাং, আপনারা সবাই এগুলোর উদাহরণ দেখেছেন, এবং আমরা অনেকগুলো দেখব। অতিরিক্ত উদাহরণ এবং বিভিন্ন উপায়ে এগুলোকে কীভাবে কাজে লাগাতে হয় তা শিখব। উম,",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "মাঝখানের গ্রাফে x=১ তে সর্বোচ্চ হওয়ার পর x বাড়ার সাথে সাথে y কীভাবে পরিবর্তিত হয়?",
+      "answer": "x=২ তে y-এর মান শূন্যে নেমে আসে।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

@@ -1,0 +1,201 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 12.0
+    },
+    "pause_at": 5.49,
+    "decider": "clef",
+    "probability": 0.9722043774187549,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "So, uh whatever, uh whatever point is the point at which the integral below is equal to 1/2 and above is equal to 1/2 is the median of the distribution.",
+    "checked": [
+      {
+        "text": "ਇੱਥੇ 3 PDF ਗ੍ਰਾਫ ਹਨ।",
+        "probability": 0.91
+      },
+      {
+        "text": "ਹਰੇਕ ਵਿੱਚ ਇੱਕ ਖੜ੍ਹੀ y-ਧੁਰਾ ਅਤੇ ਇੱਕ ਲੇਟਵੀ x-ਧੁਰਾ ਹੈ।",
+        "probability": 0.915
+      },
+      {
+        "text": "ਉੱਪਰਲਾ ਗ੍ਰਾਫ: ਕਾਲੀ ਲਾਈਨ y-ਧੁਰੇ ਤੋਂ ਸ਼ੁਰੂ ਹੋ ਕੇ x-ਧੁਰੇ ਵੱਲ ਹੇਠਾਂ ਡਿੱਗਦੀ ਹੈ।",
+        "probability": 0.913
+      },
+      {
+        "text": "ਹੇਠਲਾ ਖੱਬਾ ਗ੍ਰਾਫ: ਕਾਲੀ ਲਾਈਨ ਮੂਲ ਬਿੰਦੂ ਤੋਂ ਇੱਕ ਚੋਟੀ ਤੱਕ ਵਧਦੀ ਹੈ ਅਤੇ ਫਿਰ ਹੌਲੀ-ਹੌਲੀ ਡਿੱਗਦੀ ਹੈ।",
+        "probability": 0.885
+      },
+      {
+        "text": "ਹੇਠਲਾ ਸੱਜਾ ਗ੍ਰਾਫ: ਕਾਲੀ ਲਾਈਨ ਇੱਕ ਚੋਟੀ ਤੱਕ ਵਧਦੀ ਹੈ ਅਤੇ ਫਿਰ ਡਿੱਗਦੀ ਹੈ।",
+        "probability": 0.903
+      },
+      {
+        "text": "ਸਭ ਤੋਂ ਵੱਡਾ ਅੰਤਰ ਕਰਵਾਂ ਦੇ ਆਕਾਰ ਵਿੱਚ ਹੈ।",
+        "probability": 0.747
+      }
+    ],
+    "kind": "Probability density function graphs",
+    "facts": [
+      "Title: Probability---moments of a distribution",
+      "Text: The median is the point above and below which the integral of the PDF is equal to 1/2.",
+      "Three panels with x and y axes.",
+      "Top panel: black curve falls from the y-axis towards the x-axis.",
+      "Bottom left panel: black curve rises from the origin to a peak and then falls gradually.",
+      "Bottom right panel: black curve rises to a peak and then falls symmetrically.",
+      "Red lines point to the median on each curve."
+    ],
+    "narration": "ਇੱਥੇ 3 PDF ਗ੍ਰਾਫ ਹਨ। ਹਰੇਕ ਵਿੱਚ ਇੱਕ ਖੜ੍ਹੀ y-ਧੁਰਾ ਅਤੇ ਇੱਕ ਲੇਟਵੀ x-ਧੁਰਾ ਹੈ। ਉੱਪਰਲਾ ਗ੍ਰਾਫ: ਕਾਲੀ ਲਾਈਨ y-ਧੁਰੇ ਤੋਂ ਸ਼ੁਰੂ ਹੋ ਕੇ x-ਧੁਰੇ ਵੱਲ ਹੇਠਾਂ ਡਿੱਗਦੀ ਹੈ। ਹੇਠਲਾ ਖੱਬਾ ਗ੍ਰਾਫ: ਕਾਲੀ ਲਾਈਨ ਮੂਲ ਬਿੰਦੂ ਤੋਂ ਇੱਕ ਚੋਟੀ ਤੱਕ ਵਧਦੀ ਹੈ ਅਤੇ ਫਿਰ ਹੌਲੀ-ਹੌਲੀ ਡਿੱਗਦੀ ਹੈ। ਹੇਠਲਾ ਸੱਜਾ ਗ੍ਰਾਫ: ਕਾਲੀ ਲਾਈਨ ਇੱਕ ਚੋਟੀ ਤੱਕ ਵਧਦੀ ਹੈ ਅਤੇ ਫਿਰ ਡਿੱਗਦੀ ਹੈ। ਸਭ ਤੋਂ ਵੱਡਾ ਅੰਤਰ ਕਰਵਾਂ ਦੇ ਆਕਾਰ ਵਿੱਚ ਹੈ।",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "black curve",
+            "values": {},
+            "trend": "falls from the y-axis and asymptotically approaches the x-axis"
+          },
+          {
+            "style": "red straight line",
+            "values": {},
+            "trend": "falls from left to right, crossing the x-axis"
+          },
+          {
+            "style": "red arrow",
+            "values": {},
+            "trend": "points from the left towards the black curve"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "black line",
+            "values": {},
+            "trend": "rises from the origin to a peak, then falls gradually"
+          }
+        ]
+      },
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "hand-drawn black line",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "ਤੇ, ਅਹ ਜੋ ਵੀ ਹੈ, ਅਹ ਜੋ ਵੀ ਬਿੰਦੂ ਉਹ ਬਿੰਦੂ ਹੈ ਜਿਸ 'ਤੇ ਹੇਠਾਂ ਦਿੱਤਾ ਇੰਟੈਗਰਲ 1/2 ਦੇ ਬਰਾਬਰ ਹੈ ਅਤੇ ਉੱਪਰ 1/2 ਦੇ ਬਰਾਬਰ ਹੈ, ਉਹ ਡਿਸਟ੍ਰੀਬਿਊਸ਼ਨ ਦਾ ਮੱਧਿਕਾ ਹੈ।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਦੋਵੇਂ ਹੇਠਲੇ ਗ੍ਰਾਫ਼ਾਂ ਦੀਆਂ ਕਰਵਾਂ ਵਿੱਚ ਚੋਟੀ ਤੋਂ ਬਾਅਦ ਲਾਈਨ ਦੇ ਡਿੱਗਣ ਦੇ ਤਰੀਕੇ ਵਿੱਚ ਕੀ ਫ਼ਰਕ ਹੈ?",
+      "answer": "ਹੇਠਲੇ ਖੱਬੇ ਗ੍ਰਾਫ਼ ਵਿੱਚ ਲਾਈਨ ਹੌਲੀ-ਹੌਲੀ ਡਿੱਗਦੀ ਹੈ ਜਦਕਿ ਹੇਠਲੇ ਸੱਜੇ ਗ੍ਰਾਫ਼ ਵਿੱਚ ਇਹ ਡਿੱਗਦੀ ਹੈ।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 12.0,
+      "end": 39.5
+    },
+    "pause_at": 13.546000000000001,
+    "decider": "clef",
+    "probability": 0.9685006196975565,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "1/2 and above is equal to 1/2 is the median of the distribution. And then the mean, also known as the expectation or expected value, the distribution, is defined in this way. I'll give you a sort of a geometric interpretation of it in just a second. But, um, basically the way we define the mean of the distribution or the expectation is just the integral over the support of the distribution of uh X times the PDF of X. Okay.",
+    "checked": [
+      {
+        "text": "ਇੱਥੇ 3 PDF ਗ੍ਰਾਫ ਹਨ।",
+        "probability": 0.884
+      },
+      {
+        "text": "ਸਾਰਿਆਂ ਵਿੱਚ ਇੱਕ ਖੜ੍ਹੀ y-ਧੁਰਾ ਅਤੇ ਇੱਕ ਲੇਟਵੀ x-ਧੁਰਾ ਹੈ।",
+        "probability": 0.921
+      },
+      {
+        "text": "ਉੱਪਰਲਾ ਗ੍ਰਾਫ: ਕਾਲੀ ਲਾਈਨ y-ਧੁਰੇ ਤੋਂ ਸ਼ੁਰੂ ਹੋ ਕੇ ਹੇਠਾਂ ਡਿੱਗਦੀ ਹੈ ਅਤੇ ਇੱਕ ਲਾਲ ਤੀਰ ਇਸ ਦੇ ਇੱਕ ਬਿੰਦੂ 'ਤੇ mean ਵੱਲ ਇਸ਼ਾਰਾ ਕਰਦਾ ਹੈ।",
+        "probability": 0.853
+      },
+      {
+        "text": "ਹੇਠਲਾ ਖੱਬਾ ਗ੍ਰਾਫ: ਕਾਲੀ ਲਾਈਨ ਇੱਕ ਚੋਟੀ ਤੱਕ ਵਧਦੀ ਹੈ ਅਤੇ ਫਿਰ ਡਿੱਗਦੀ ਹੈ, ਜਿੱਥੇ ਇੱਕ ਲਾਲ ਤੀਰ ਚੋਟੀ 'ਤੇ mean ਵੱਲ ਇਸ਼ਾਰਾ ਕਰਦਾ ਹੈ।",
+        "probability": 0.492
+      },
+      {
+        "text": "ਹੇਠਲਾ ਸੱਜਾ ਗ੍ਰਾਫ: ਕਾਲੀ ਲਾਈਨ ਇੱਕ ਚੋਟੀ ਤੱਕ ਵਧਦੀ ਹੈ ਅਤੇ ਫਿਰ ਡਿੱਗਦੀ ਹੈ, ਜਿੱਥੇ ਇੱਕ ਲਾਲ ਤੀਰ ਚੋਟੀ 'ਤੇ mean ਵੱਲ ਇਸ਼ਾਰਾ ਕਰਦਾ ਹੈ।",
+        "probability": 0.823
+      },
+      {
+        "text": "ਸਭ ਤੋਂ ਵੱਡਾ ਅੰਤਰ ਕਰਵਾਂ ਦੇ ਆਕਾਰ ਵਿੱਚ ਹੈ।",
+        "probability": 0.726
+      }
+    ],
+    "kind": "PDF graphs",
+    "facts": [
+      "Title: Probability---moments of a distribution",
+      "Text: The mean, or expectation, or expected value, is defined as E(X) = ∫x f_X(x) dx",
+      "Axes: Vertical y-axis and horizontal x-axis for all graphs",
+      "Top Graph: Black line starts high on the y-axis and falls toward the x-axis; a red arrow points to a point on the curve labeled mean",
+      "Bottom Left Graph: Black line rises to a peak and then falls; a red arrow points to the peak labeled mean",
+      "Bottom Right Graph: Black line rises to a peak and then falls symmetrically; a red arrow points to the peak labeled mean"
+    ],
+    "narration": "ਇੱਥੇ 3 PDF ਗ੍ਰਾਫ ਹਨ। ਸਾਰਿਆਂ ਵਿੱਚ ਇੱਕ ਖੜ੍ਹੀ y-ਧੁਰਾ ਅਤੇ ਇੱਕ ਲੇਟਵੀ x-ਧੁਰਾ ਹੈ। ਉੱਪਰਲਾ ਗ੍ਰਾਫ: ਕਾਲੀ ਲਾਈਨ y-ਧੁਰੇ ਤੋਂ ਸ਼ੁਰੂ ਹੋ ਕੇ ਹੇਠਾਂ ਡਿੱਗਦੀ ਹੈ ਅਤੇ ਇੱਕ ਲਾਲ ਤੀਰ ਇਸ ਦੇ ਇੱਕ ਬਿੰਦੂ 'ਤੇ mean ਵੱਲ ਇਸ਼ਾਰਾ ਕਰਦਾ ਹੈ। ਹੇਠਲਾ ਸੱਜਾ ਗ੍ਰਾਫ: ਕਾਲੀ ਲਾਈਨ ਇੱਕ ਚੋਟੀ ਤੱਕ ਵਧਦੀ ਹੈ ਅਤੇ ਫਿਰ ਡਿੱਗਦੀ ਹੈ, ਜਿੱਥੇ ਇੱਕ ਲਾਲ ਤੀਰ ਚੋਟੀ 'ਤੇ mean ਵੱਲ ਇਸ਼ਾਰਾ ਕਰਦਾ ਹੈ। ਸਭ ਤੋਂ ਵੱਡਾ ਅੰਤਰ ਕਰਵਾਂ ਦੇ ਆਕਾਰ ਵਿੱਚ ਹੈ।",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "black curved line",
+            "values": {},
+            "trend": "falls"
+          },
+          {
+            "style": "upper red straight line",
+            "values": {},
+            "trend": "falls"
+          },
+          {
+            "style": "lower red straight line",
+            "values": {},
+            "trend": "falls"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "black curve",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "hand-drawn black line",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "1/2 ਅਤੇ ਇਸ ਤੋਂ ਉੱਪਰ 1/2 ਦੇ ਬਰਾਬਰ ਹੈ, ਜੋ ਕਿ ਵੰਡ ਦਾ ਮੱਧਿਕ ਹੈ। ਅਤੇ ਫਿਰ ਔਸਤ, ਜਿਸਨੂੰ ਉਮੀਦ ਜਾਂ ਸੰਭਾਵਿਤ ਮੁੱਲ ਵੀ ਕਿਹਾ ਜਾਂਦਾ ਹੈ, ਵੰਡ ਨੂੰ ਇਸ ਤਰੀਕੇ ਨਾਲ ਪਰਿਭਾਸ਼ਿਤ ਕੀਤਾ ਗਿਆ ਹੈ। ਮੈਂ ਤੁਹਾਨੂੰ ਇੱਕ ਸਕਿੰਟ ਵਿੱਚ ਇਸਦੀ ਇੱਕ ਕਿਸਮ ਦੀ ਜਿਓਮੈਟ੍ਰਿਕ ਵਿਆਖਿਆ ਦੇਵਾਂਗੀ। ਪਰ, ਅਸਲ ਵਿੱਚ ਜਿਸ ਤਰੀਕੇ ਨਾਲ ਅਸੀਂ ਵੰਡ ਦੇ ਔਸਤ ਜਾਂ ਉਮੀਦ ਨੂੰ ਪਰਿਭਾਸ਼ਿਤ ਕਰਦੇ ਹਾਂ, ਉਹ X ਦੇ PDF ਦੇ X ਦੇ ਸਮਰਥਨ ਉੱਤੇ ਇੰਟੈਗਰਲ ਹੈ। ਠੀਕ ਹੈ।",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਦੱਸੋ, ਉੱਪਰਲੇ ਗ੍ਰਾਫ ਅਤੇ ਹੇਠਲੇ ਸੱਜੇ ਗ੍ਰਾਫ ਦੀਆਂ ਕਰਵਾਂ ਦੇ ਆਕਾਰ ਵਿੱਚ ਮੁੱਖ ਫ਼ਰਕ ਕੀ ਹੈ?",
+      "answer": "ਉੱਪਰਲੇ ਗ੍ਰਾਫ ਵਿੱਚ ਲਾਈਨ ਹੇਠਾਂ ਡਿੱਗਦੀ ਹੈ ਜਦਕਿ ਹੇਠਲੇ ਸੱਜੇ ਗ੍ਰਾਫ ਵਿੱਚ ਲਾਈਨ ਚੋਟੀ ਤੱਕ ਵਧ ਕੇ ਫਿਰ ਡਿੱਗਦੀ ਹੈ।",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

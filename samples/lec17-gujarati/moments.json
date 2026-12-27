@@ -1,0 +1,104 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 31.0
+    },
+    "pause_at": 4.8839999999999995,
+    "decider": "clef",
+    "probability": 0.927099726575378,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Up at the top. But all that means is that we're ruling out a case where all of our observations on X are on a particular value X naught. Okay? And the reason we rule out this case is because this doesn't give us any variation in X that we need to identify the mean of Y as a function of X. Okay? If we're trying to fit a, you know, sort of a regression line, we just have a bunch of observations on a particular point and we can't do it. Okay.",
+    "checked": [
+      {
+        "text": "આ એક ગ્રાફ અને લખાણ છે.",
+        "probability": 0.937
+      },
+      {
+        "text": "આડી ધરી x અને ઉભી ધરી y તરીકે દર્શાવેલ છે.",
+        "probability": 0.95
+      },
+      {
+        "text": "x-ધરી પર એક બિંદુ x₀ છે.",
+        "probability": 0.944
+      },
+      {
+        "text": "x₀ થી ઉપર તરફ બિંદુઓની એક ઉભી ટપકાંવાળી રેખા છે.",
+        "probability": 0.921
+      }
+    ],
+    "kind": "graph with text",
+    "facts": [
+      "Title: Statistics---the linear model",
+      "Formula: ii) identification---(1/n)Σ(Xᵢ-X̄)² > 0",
+      "X-axis labeled x",
+      "Y-axis labeled y",
+      "Point x₀ on the x-axis",
+      "A vertical dotted line of points above x₀",
+      "Text: We rule out a case like this because it doesn't give us the variation in X that we need to identify the mean of Y conditional on X."
+    ],
+    "narration": "આ એક ગ્રાફ અને લખાણ છે. આડી ધરી x અને ઉભી ધરી y તરીકે દર્શાવેલ છે. x-ધરી પર એક બિંદુ x₀ છે. x₀ થી ઉપર તરફ બિંદુઓની એક ઉભી ટપકાંવાળી રેખા છે.",
+    "readings": [],
+    "teacher": {
+      "text": "ઉપર ટોચ પર. પણ એનો અર્થ એ થાય છે કે આપણે એવા કિસ્સાને નકારી રહ્યા છીએ જ્યાં X પરના આપણા બધા અવલોકનો કોઈ ચોક્કસ મૂલ્ય X નૉટ પર હોય. બરાબર? અને આપણે આ કિસ્સાને નકારીએ છીએ કારણ કે આ આપણને X માં કોઈ ભિન્નતા આપતું નથી જેની મદદથી આપણે Y ના સરેરાશને X ના વિધેય તરીકે ઓળખી શકીએ. બરાબર? જો આપણે કોઈ, તમને ખબર છે, એક પ્રકારની રીગ્રેશન લાઇન ફિટ કરવાનો પ્રયાસ કરી રહ્યા છીએ, તો આપણી પાસે કોઈ ચોક્કસ બિંદુ પર ઘણા બધા અવલોકનો છે અને આપણે તે કરી શકતા નથી. બરાબર.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "મિત્ર, x₀ થી ઉપર તરફ જતી ટપકાંવાળી રેખા પર y ની કિંમત વધે છે ત્યારે x ની કિંમત કેવી રીતે બદલાય છે?",
+      "answer": "x ની કિંમત અચળ રહે છે.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 31.0,
+      "end": 72.0
+    },
+    "pause_at": 35.666,
+    "decider": "clef",
+    "probability": 0.9665370653480092,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "observations on a particular point and we can't do it. Okay. uh the the 3rd um assumption is that the error has a 0 mean. Well, so basically what we rule out, so here I've drawn a picture of an error having a positive mean, okay? And we just rule this out because we don't have any information that would help us separately. You know, sort out whether our error just had a a 0 mean and the uh the regression line was shifted up, or whether the 0 uh whether the error had a positive mean and our regression line was shifted down. Okay.",
+    "checked": [
+      {
+        "text": "આ એક ગ્રાફ અને લખાણ છે.",
+        "probability": 0.942
+      },
+      {
+        "text": "આડી ધરી x અને ઉભી ધરી y છે.",
+        "probability": 0.948
+      },
+      {
+        "text": "ગ્રાફમાં એક સીધી રેખા ઉપરની તરફ જાય છે.",
+        "probability": 0.945
+      },
+      {
+        "text": "બધા જ ડેટા પોઈન્ટ્સ આ રેખાની ઉપર છે અને તે પણ ઉપરની તરફ જાય છે.",
+        "probability": 0.845
+      }
+    ],
+    "kind": "graph and text",
+    "facts": [
+      "Title: Statistics---the linear model",
+      "Subtitle: iii) zero mean---E(εᵢ) = 0",
+      "X-axis: x",
+      "Y-axis: y",
+      "A straight line slopes upwards from the origin.",
+      "A series of dots are plotted above the line, also trending upwards.",
+      "Bottom text: We rule out something like this, but we don't have any information that would help us figure out whether the mean was non-zero and the intercept was just different."
+    ],
+    "narration": "આ એક ગ્રાફ અને લખાણ છે. આડી ધરી x અને ઉભી ધરી y છે. ગ્રાફમાં એક સીધી રેખા ઉપરની તરફ જાય છે. બધા જ ડેટા પોઈન્ટ્સ આ રેખાની ઉપર છે અને તે પણ ઉપરની તરફ જાય છે.",
+    "readings": [],
+    "teacher": {
+      "text": "કોઈ ચોક્કસ મુદ્દા પર અવલોકનો અને અમે તે કરી શકતા નથી. સારું. અહમ, ત્રીજી ધારણા એ છે કે ભૂલનો સરેરાશ 0 છે. સારું, તો મૂળભૂત રીતે અમે જે નકારી કાઢીએ છીએ, તો અહીં મેં હકારાત્મક સરેરાશ ધરાવતી ભૂલનું ચિત્ર દોર્યું છે, બરાબર? અને અમે આને નકારી કાઢીએ છીએ કારણ કે અમારી પાસે કોઈ માહિતી નથી જે અમને અલગથી મદદ કરી શકે. તમને ખબર છે, એ શોધવું કે શું અમારી ભૂલનો સરેરાશ માત્ર 0 હતો અને રિગ્રેશન લાઇન ઉપર ખસેડવામાં આવી હતી, અથવા ભૂલનો સરેરાશ હકારાત્મક હતો અને અમારી રિગ્રેશન લાઇન નીચે ખસેડવામાં આવી હતી. સારું.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ચાલો, આ ગ્રાફમાં ડેટા પોઈન્ટ્સ અને સીધી રેખા બંને કઈ દિશામાં આગળ વધે છે?",
+      "answer": "બંને ઉપરની તરફ આગળ વધે છે.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

@@ -1,0 +1,202 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 12.0
+    },
+    "pause_at": 5.49,
+    "decider": "clef",
+    "probability": 0.9722043774187549,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "So, uh whatever, uh whatever point is the point at which the integral below is equal to 1/2 and above is equal to 1/2 is the median of the distribution.",
+    "checked": [
+      {
+        "text": "हे ३ PDF ग्राफ्स आहेत.",
+        "probability": 0.892
+      },
+      {
+        "text": "प्रत्येक ग्राफला एक उभा y-axis आणि एक आडवा x-axis आहे.",
+        "probability": 0.922
+      },
+      {
+        "text": "Top panel मध्ये black curve y-axis पासून खाली येतो आणि x-axis कडे जातो.",
+        "probability": 0.921
+      },
+      {
+        "text": "Bottom left panel मध्ये black curve origin पासून वाढून peak पर्यंत जातो आणि मग हळूहळू खाली येतो.",
+        "probability": 0.916
+      },
+      {
+        "text": "Bottom right panel मध्ये black curve वाढून peak पर्यंत जातो आणि मग खाली येतो.",
+        "probability": 0.929
+      },
+      {
+        "text": "Top panel मध्ये curve फक्त खाली येतो, तर इतर दोन panels मध्ये curve आधी वाढतो आणि मग खाली येतो.",
+        "probability": 0.919
+      }
+    ],
+    "kind": "Probability Density Function graphs",
+    "facts": [
+      "Title: Probability---moments of a distribution",
+      "Text: The median is the point above and below which the integral of the PDF is equal to 1/2.",
+      "Three panels, each with a vertical y-axis and a horizontal x-axis.",
+      "Top panel: black curve falls from the y-axis and asymptotically approaches the x-axis.",
+      "Bottom left panel: black curve rises from the origin to a peak, then falls gradually.",
+      "Bottom right panel: black curve rises to a peak and then falls.",
+      "All panels have a red line pointing to a point on the curve labeled 'median'."
+    ],
+    "narration": "हे ३ PDF ग्राफ्स आहेत. प्रत्येक ग्राफला एक उभा y-axis आणि एक आडवा x-axis आहे. Top panel मध्ये black curve y-axis पासून खाली येतो आणि x-axis कडे जातो. Bottom left panel मध्ये black curve origin पासून वाढून peak पर्यंत जातो आणि मग हळूहळू खाली येतो. Bottom right panel मध्ये black curve वाढून peak पर्यंत जातो आणि मग खाली येतो. Top panel मध्ये curve फक्त खाली येतो, तर इतर दोन panels मध्ये curve आधी वाढतो आणि मग खाली येतो.",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "black curve",
+            "values": {},
+            "trend": "falls from the y-axis and asymptotically approaches the x-axis"
+          },
+          {
+            "style": "red straight line",
+            "values": {},
+            "trend": "falls from left to right, crossing the x-axis"
+          },
+          {
+            "style": "red arrow",
+            "values": {},
+            "trend": "points from the left towards the black curve"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "black line",
+            "values": {},
+            "trend": "rises from the origin to a peak, then falls gradually"
+          }
+        ]
+      },
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "hand-drawn black line",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "तर, जे काही असेल ते, ज्या बिंदूवर खालील इंटिग्रल 1/2 च्या बरोबर आहे आणि वरील 1/2 च्या बरोबर आहे, तो बिंदू वितरणाचा मध्यक आहे.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "Top panel मधील curve फक्त खाली येतो, तर इतर दोन panels मधील curve origin पासून peak पर्यंत वाढल्यानंतर काय करते?",
+      "answer": "मग खाली येतो.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 12.0,
+      "end": 39.5
+    },
+    "pause_at": 13.546000000000001,
+    "decider": "clef",
+    "probability": 0.9685006196975565,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "1/2 and above is equal to 1/2 is the median of the distribution. And then the mean, also known as the expectation or expected value, the distribution, is defined in this way. I'll give you a sort of a geometric interpretation of it in just a second. But, um, basically the way we define the mean of the distribution or the expectation is just the integral over the support of the distribution of uh X times the PDF of X. Okay.",
+    "checked": [
+      {
+        "text": "हे ३ probability distribution ग्राफ्स आहेत.",
+        "probability": 0.865
+      },
+      {
+        "text": "प्रत्येक ग्राफला एक उभा y-axis आणि एक आडवा x-axis आहे.",
+        "probability": 0.904
+      },
+      {
+        "text": "Top panel मध्ये, black curve खाली येतो आणि 'mean' शब्दाकडून एक लाल बाण या curve वरील एका बिंदूकडे जातो.",
+        "probability": 0.891
+      },
+      {
+        "text": "Bottom left panel मध्ये, black curve peak पर्यंत वाढून खाली येतो आणि लाल बाण या peak कडे जातो.",
+        "probability": 0.532
+      },
+      {
+        "text": "Bottom right panel मध्ये, black curve peak पर्यंत वाढून खाली येतो आणि लाल बाण या peak कडे जातो.",
+        "probability": 0.703
+      },
+      {
+        "text": "Top panel मध्ये mean curve च्या सुरुवातीला आहे, तर इतर दोन panels मध्ये तो peak वर आहे.",
+        "probability": 0.535
+      }
+    ],
+    "kind": "probability distribution graphs",
+    "facts": [
+      "Title: Probability---moments of a distribution",
+      "Text: The mean, or expectation, or expected value, is defined as E(X) = ∫x f_X(x) dx",
+      "Label: mean",
+      "Top panel: Black curve falls from y-axis towards x-axis; red arrow from 'mean' points to a point on the curve",
+      "Bottom left panel: Black curve rises to a peak and then falls; red arrow from 'mean' points to the peak",
+      "Bottom right panel: Black curve rises to a peak and then falls; red arrow from 'mean' points to the peak",
+      "Axes: Vertical y-axis and horizontal x-axis"
+    ],
+    "narration": "हे ३ probability distribution ग्राफ्स आहेत. प्रत्येक ग्राफला एक उभा y-axis आणि एक आडवा x-axis आहे. Top panel मध्ये, black curve खाली येतो आणि 'mean' शब्दाकडून एक लाल बाण या curve वरील एका बिंदूकडे जातो. Bottom left panel मध्ये, black curve peak पर्यंत वाढून खाली येतो आणि लाल बाण या peak कडे जातो. Bottom right panel मध्ये, black curve peak पर्यंत वाढून खाली येतो आणि लाल बाण या peak कडे जातो. Top panel मध्ये mean curve च्या सुरुवातीला आहे, तर इतर दोन panels मध्ये तो peak वर आहे.",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "black curved line",
+            "values": {},
+            "trend": "falls"
+          },
+          {
+            "style": "upper red straight line",
+            "values": {},
+            "trend": "falls"
+          },
+          {
+            "style": "lower red straight line",
+            "values": {},
+            "trend": "falls"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "black curve",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "hand-drawn black line",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "1/2 आणि त्यावरील भाग हा 1/2 च्या बरोबर असतो, हे वितरणाचे मध्यमान आहे. आणि मग मध्य, ज्याला अपेक्षा किंवा अपेक्षित मूल्य देखील म्हणतात, हे वितरण अशा प्रकारे परिभाषित केले जाते. मी तुम्हाला त्याचे भूमितीय स्पष्टीकरण थोड्याच वेळात देईन. पण, मुळात आपण वितरणाचा मध्य किंवा अपेक्षा ज्या प्रकारे परिभाषित करतो, तो म्हणजे X च्या PDF च्या X च्या समर्थनावरचा इंटिग्रल. ठीक आहे.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "पहिल्या ग्राफमधील 'mean' ची जागा आणि इतर दोन ग्राफ्समधील 'mean' ची जागा यांची तुलना काय सांगते?",
+      "answer": "पहिल्या ग्राफमध्ये 'mean' वक्राच्या सुरुवातीला आहे, तर इतर दोन ग्राफ्समध्ये ते शिखरावर आहे.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

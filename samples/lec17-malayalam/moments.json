@@ -1,0 +1,105 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 31.0
+    },
+    "pause_at": 4.8839999999999995,
+    "decider": "clef",
+    "probability": 0.927099726575378,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Up at the top. But all that means is that we're ruling out a case where all of our observations on X are on a particular value X naught. Okay? And the reason we rule out this case is because this doesn't give us any variation in X that we need to identify the mean of Y as a function of X. Okay? If we're trying to fit a, you know, sort of a regression line, we just have a bunch of observations on a particular point and we can't do it. Okay.",
+    "checked": [
+      {
+        "text": "ഇതൊരു x, y അക്ഷങ്ങളുള്ള ഗ്രാഫാണ്.",
+        "probability": 0.956
+      },
+      {
+        "text": "x-അക്ഷം തിരശ്ചീനമായും y-അക്ഷം ലംബമായും നൽകിയിരിക്കുന്നു.",
+        "probability": 0.969
+      },
+      {
+        "text": "x-അക്ഷത്തിൽ x₀ എന്ന് അടയാളപ്പെടുത്തിയ ഒരു പോയിന്റ് ഉണ്ട്.",
+        "probability": 0.967
+      },
+      {
+        "text": "ഈ പോയിന്റിന് മുകളിലായി ലംബമായി ഒരു കൂട്ടം ഡോട്ടുകൾ കാണാം.",
+        "probability": 0.963
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Title: Statistics---the linear model",
+      "Formula: ii) identification---(1/n)Σᵢ(Xᵢ-X̄)² > 0",
+      "X-axis labeled x",
+      "Y-axis labeled y",
+      "A point x₀ on the x-axis",
+      "A vertical column of dots above x₀",
+      "Text: We rule out a case like this because it doesn't give us the variation in X that we need to identify the mean of Y conditional on X."
+    ],
+    "narration": "ഇതൊരു x, y അക്ഷങ്ങളുള്ള ഗ്രാഫാണ്. x-അക്ഷം തിരശ്ചീനമായും y-അക്ഷം ലംബമായും നൽകിയിരിക്കുന്നു. x-അക്ഷത്തിൽ x₀ എന്ന് അടയാളപ്പെടുത്തിയ ഒരു പോയിന്റ് ഉണ്ട്. ഈ പോയിന്റിന് മുകളിലായി ലംബമായി ഒരു കൂട്ടം ഡോട്ടുകൾ കാണാം.",
+    "readings": [],
+    "teacher": {
+      "text": "മുകളിൽ. എന്നാൽ അതിനർത്ഥം X നെക്കുറിച്ചുള്ള നമ്മുടെ എല്ലാ നിരീക്ഷണങ്ങളും ഒരു പ്രത്യേക മൂല്യമായ X naught-ൽ ആണെങ്കിൽ, അങ്ങനെയൊരു സാധ്യത നമ്മൾ ഒഴിവാക്കുന്നു എന്നാണ്. മനസ്സിലായോ? ഈ സാധ്യത ഒഴിവാക്കാൻ കാരണം, Y യുടെ ശരാശരി X-ന്റെ ഫംഗ്ഷനായി തിരിച്ചറിയാൻ ആവശ്യമായ X-ലെ വ്യതിയാനം ഇത് നൽകുന്നില്ല എന്നതാണ്. മനസ്സിലായോ? നമ്മൾ ഒരു റിഗ്രഷൻ ലൈൻ ഫിറ്റ് ചെയ്യാൻ ശ്രമിക്കുകയാണെങ്കിൽ, ഒരു പ്രത്യേക പോയിന്റിൽ കുറേ നിരീക്ഷണങ്ങൾ ഉണ്ടാകും, അത് നമുക്ക് ചെയ്യാൻ കഴിയില്ല. മനസ്സിലായി.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "x₀ എന്ന അടയാളപ്പെടുത്തിയ പോയിന്റിനെ അപേക്ഷിച്ച് ഡോട്ടുകൾ ഏത് ദിശയിലാണ് ക്രമീകരിച്ചിരിക്കുന്നത്?",
+      "answer": "ഡോട്ടുകൾ x₀ എന്ന പോയിന്റിന് മുകളിലായി ലംബമായി ക്രമീകരിച്ചിരിക്കുന്നു.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 31.0,
+      "end": 72.0
+    },
+    "pause_at": 35.666,
+    "decider": "clef",
+    "probability": 0.9665370653480092,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "observations on a particular point and we can't do it. Okay. uh the the 3rd um assumption is that the error has a 0 mean. Well, so basically what we rule out, so here I've drawn a picture of an error having a positive mean, okay? And we just rule this out because we don't have any information that would help us separately. You know, sort out whether our error just had a a 0 mean and the uh the regression line was shifted up, or whether the 0 uh whether the error had a positive mean and our regression line was shifted down. Okay.",
+    "checked": [
+      {
+        "text": "ഇതൊരു സ്കാറ്റർ പ്ലോട്ടാണ്.",
+        "probability": 0.906
+      },
+      {
+        "text": "x-അക്ഷം തിരശ്ചീനമായും y-അക്ഷം ലംബമായും നൽകിയിരിക്കുന്നു.",
+        "probability": 0.963
+      },
+      {
+        "text": "ഇതിൽ ഇടത്തുനിന്ന് വലത്തോട്ട് മുകളിലേക്ക് പോകുന്ന ഒരു regression line ഉണ്ട്.",
+        "probability": 0.949
+      },
+      {
+        "text": "എല്ലാ ഡാറ്റാ പോയിന്റുകളും ഈ ലൈനിന് മുകളിലായാണ് കാണപ്പെടുന്നത്.",
+        "probability": 0.89
+      }
+    ],
+    "kind": "scatter plot",
+    "facts": [
+      "Title: Statistics---the linear model",
+      "Subtitle: iii) zero mean---E(εᵢ) = 0",
+      "X-axis: labeled x",
+      "Y-axis: labeled y",
+      "A straight regression line trends upwards from left to right",
+      "Data points (dots) also trend upwards from left to right",
+      "All data points are positioned above the regression line",
+      "Text at bottom: We rule out something like this, but we don't have any information that would help us figure out whether the mean was non-zero and the intercept was just different."
+    ],
+    "narration": "ഇതൊരു സ്കാറ്റർ പ്ലോട്ടാണ്. x-അക്ഷം തിരശ്ചീനമായും y-അക്ഷം ലംബമായും നൽകിയിരിക്കുന്നു. ഇതിൽ ഇടത്തുനിന്ന് വലത്തോട്ട് മുകളിലേക്ക് പോകുന്ന ഒരു regression line ഉണ്ട്. എല്ലാ ഡാറ്റാ പോയിന്റുകളും ഈ ലൈനിന് മുകളിലായാണ് കാണപ്പെടുന്നത്.",
+    "readings": [],
+    "teacher": {
+      "text": "ഒരു പ്രത്യേക പോയിന്റിലുള്ള നിരീക്ഷണങ്ങൾ, അത് നമുക്ക് ചെയ്യാൻ കഴിയില്ല. ശരി. മൂന്നാമത്തെ അനുമാനം, പിശകിന് 0 ശരാശരിയാണെന്നാണ്. അടിസ്ഥാനപരമായി നമ്മൾ ഒഴിവാക്കുന്നത്, ഇവിടെ ഞാൻ പോസിറ്റീവ് ശരാശരിയുള്ള ഒരു പിശകിന്റെ ചിത്രം വരച്ചിട്ടുണ്ട്, ശരിയല്ലേ? നമുക്ക് പ്രത്യേകമായി സഹായിക്കുന്ന വിവരങ്ങളൊന്നും ഇല്ലാത്തതുകൊണ്ട് നമ്മൾ ഇത് ഒഴിവാക്കുന്നു. നമ്മുടെ പിശകിന് 0 ശരാശരി ഉണ്ടായിരുന്നോ എന്നും റിഗ്രഷൻ ലൈൻ മുകളിലേക്ക് മാറ്റിയോ എന്നും അല്ലെങ്കിൽ പിശകിന് പോസിറ്റീവ് ശരാശരി ഉണ്ടായിരുന്നോ എന്നും നമ്മുടെ റിഗ്രഷൻ ലൈൻ താഴേക്ക് മാറ്റിയോ എന്നും വേർതിരിച്ചറിയാൻ സാധിക്കില്ല. ശരി.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ഈ സ്കാറ്റർ പ്ലോട്ടിലെ ഡാറ്റാ പോയിന്റുകൾ റിഗ്രഷൻ ലൈനിനെ അപേക്ഷിച്ച് ഏത് ഭാഗത്താണ് സ്ഥിതി ചെയ്യുന്നത്?",
+      "answer": "ഡാറ്റാ പോയിന്റുകൾ റിഗ്രഷൻ ലൈനിന് മുകളിലാണ്.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

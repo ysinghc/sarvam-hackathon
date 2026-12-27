@@ -1,0 +1,58 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 7.906,
+    "decider": "clef",
+    "probability": 0.9815951096107584,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "uh, that uh, that's the probability that we we are say below uh below minus 2 or above 2. um, and uh, this there is no closed form formula for the integral of the of the PDF, but a number of people have worked very hard on approximating it for us. So that's that's rough, that's roughly how it looks like, which is uh the you have about 68% of the of of the area under the curve is between minus 1 and 1. uh, 95% in between minus 2 and 2. Something we make a lot of use of uh in uh in what follows. And then uh 97.7% is uh sorry, did I did I miss I missed I missed you. Yeah yeah yeah. Start again. I think this is mislabeled a little bit. Yeah, it's it's just too high, no? No. No no no. So 95 toy. Yeah, it's mislabeled. Yeah, my bad.",
+    "checked": [
+      {
+        "text": "यह एक बेल कर्व ग्राफ है।",
+        "probability": 0.932
+      },
+      {
+        "text": "y-अक्ष Frequency है और x-अक्ष Standard deviations है, जो -3 से 3 तक है।",
+        "probability": 0.969
+      },
+      {
+        "text": "कर्व 0 पर सबसे ऊंचा है और सिमेट्रिक है।",
+        "probability": 0.962
+      },
+      {
+        "text": "-1 और 1 के बीच का क्षेत्र 68.2%, -2 और 2 के बीच 95%, और -3 और 3 के बीच 99.7% लेबल किया गया है।",
+        "probability": 0.926
+      },
+      {
+        "text": "बाएं से दाएं, अलग-अलग हिस्सों को 2.1%, 13.6%, 34.1%, 34.1%, 13.6%, और 2.1% लेबल किया गया है।",
+        "probability": 0.828
+      }
+    ],
+    "kind": "bell curve graph",
+    "facts": [
+      "Y-axis label: Frequency",
+      "X-axis label: Standard deviations",
+      "X-axis values: -3, -2, -1, 0, 1, 2, 3",
+      "The curve is symmetric and peaks at 0",
+      "Area between -1 and 1 is labeled 68.2%",
+      "Area between -2 and 2 is labeled 95%",
+      "Area between -3 and 3 is labeled 99.7%",
+      "Segments from left to right are labeled: 2.1%, 13.6%, 34.1%, 34.1%, 13.6%, 2.1%"
+    ],
+    "narration": "यह एक बेल कर्व ग्राफ है। y-अक्ष Frequency है और x-अक्ष Standard deviations है, जो -3 से 3 तक है। कर्व 0 पर सबसे ऊंचा है और सिमेट्रिक है। -1 और 1 के बीच का क्षेत्र 68.2%, -2 और 2 के बीच 95%, और -3 और 3 के बीच 99.7% लेबल किया गया है। बाएं से दाएं, अलग-अलग हिस्सों को 2.1%, 13.6%, 34.1%, 34.1%, 13.6%, और 2.1% लेबल किया गया है।",
+    "readings": [],
+    "teacher": {
+      "text": "उह, वह, वह संभावना है कि हम, हम कह रहे हैं, माइनस 2 से नीचे या 2 से ऊपर हैं। उह, और उह, पीडीएफ के इंटीग्रल के लिए कोई क्लोज्ड फॉर्म फॉर्मूला नहीं है, लेकिन कई लोगों ने हमारे लिए इसे अनुमानित करने के लिए बहुत मेहनत की है। तो यह, यह लगभग वैसा दिखता है, जो कि, आपके पास लगभग 68% क्षेत्र वक्र के नीचे माइनस 1 और 1 के बीच है। उह, 95% माइनस 2 और 2 के बीच। कुछ ऐसा जिसका हम बहुत उपयोग करते हैं, उह, आगे जो है उसमें। और फिर उह 97.7% उह, माफ़ करना, क्या मैंने, क्या मैंने आपको याद किया? हाँ हाँ हाँ। फिर से शुरू करें। मुझे लगता है कि यह थोड़ा गलत लेबल किया गया है। हाँ, यह बहुत अधिक है, है ना? नहीं। नहीं, नहीं, नहीं। तो 95 खिलौना। हाँ, यह गलत लेबल किया गया है। हाँ, मेरी गलती।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "बेल कर्व में -2 और 2 Standard deviations के बीच के क्षेत्र का प्रतिशत -1 और 1 Standard deviations के बीच के क्षेत्र के प्रतिशत से अधिक है। -2 और 2 के बीच का प्रतिशत कितना है?",
+      "answer": "-2 और 2 Standard deviations के बीच का क्षेत्र 95% है।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

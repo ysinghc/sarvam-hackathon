@@ -1,0 +1,102 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 51.5
+    },
+    "pause_at": 1.2850000000000001,
+    "decider": "clef",
+    "probability": 0.9713473306904065,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Draw the line for x equals y. So this is the line here, x equals y. This is part of the support of the joint PDF. I didn't draw the entire support. I could have continued and drawn the whole thing, but the rest of it was irrelevant for this probability question. So I only drew part of the support. And basically, The um what I want to do is integrate over this slice because this slice is the part, it's the sort of intersection between the values where x is greater than y. So all the values sort of southeast of this line are values such that x is greater than y. And it's the intersection between those and the support. Okay? So is that clear? Okay, so once I",
+    "checked": [
+      {
+        "text": "ಇದು ಗಣಿತದ ಪಠ್ಯ ಮತ್ತು ಕೈಬರೆದ ಗ್ರಾಫ್ ಆಗಿದೆ.",
+        "probability": 0.938
+      },
+      {
+        "text": "x-ಅಕ್ಷ ಮತ್ತು y-ಅಕ್ಷಗಳನ್ನು ಗುರುತಿಸಲಾಗಿದೆ.",
+        "probability": 0.956
+      },
+      {
+        "text": "y=x ಸರಳ ರೇಖೆ ಮತ್ತು y=x^2 ವಕ್ರರೇಖೆಯು (1,1) ಬಿಂದುವಿನಲ್ಲಿ ಸಂಧಿಸುತ್ತವೆ.",
+        "probability": 0.953
+      },
+      {
+        "text": "ಈ ಎರಡು ರೇಖೆಗಳ ನಡುವಿನ ಪ್ರದೇಶವನ್ನು ನೆರಳು ಮಾಡಲಾಗಿದೆ.",
+        "probability": 0.939
+      }
+    ],
+    "kind": "hand-drawn graph with mathematical text",
+    "facts": [
+      "Title: Probability---example",
+      "Equation: f_XY(x,y) = (21/4)x^2y for x^2 <= y <= 1, and 0 otherwise",
+      "Question: What is P(X>Y)?",
+      "Axes: x-axis and y-axis",
+      "Line label: y=x",
+      "Curve label: y=x^2",
+      "Intersection point: (1,1)",
+      "Shaded region: The area between the line y=x and the curve y=x^2"
+    ],
+    "narration": "ಇದು ಗಣಿತದ ಪಠ್ಯ ಮತ್ತು ಕೈಬರೆದ ಗ್ರಾಫ್ ಆಗಿದೆ. x-ಅಕ್ಷ ಮತ್ತು y-ಅಕ್ಷಗಳನ್ನು ಗುರುತಿಸಲಾಗಿದೆ. y=x ಸರಳ ರೇಖೆ ಮತ್ತು y=x^2 ವಕ್ರರೇಖೆಯು (1,1) ಬಿಂದುವಿನಲ್ಲಿ ಸಂಧಿಸುತ್ತವೆ. ಈ ಎರಡು ರೇಖೆಗಳ ನಡುವಿನ ಪ್ರದೇಶವನ್ನು ನೆರಳು ಮಾಡಲಾಗಿದೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "x ಸಮನಾಗಿ y ಗೆ ರೇಖೆ ಎಳೆಯಿರಿ. ಆದ್ದರಿಂದ ಇದು ಇಲ್ಲಿ ರೇಖೆ, x ಸಮನಾಗಿ y. ಇದು ಜಂಟಿ PDF ನ ಬೆಂಬಲದ ಭಾಗವಾಗಿದೆ. ನಾನು ಸಂಪೂರ್ಣ ಬೆಂಬಲವನ್ನು ಎಳೆಯಲಿಲ್ಲ. ನಾನು ಮುಂದುವರಿಸಿ ಎಲ್ಲವನ್ನೂ ಎಳೆಯಬಹುದಿತ್ತು, ಆದರೆ ಉಳಿದವು ಈ ಸಂಭವನೀಯತೆಯ ಪ್ರಶ್ನೆಗೆ ಅಪ್ರಸ್ತುತವಾಗಿತ್ತು. ಆದ್ದರಿಂದ ನಾನು ಬೆಂಬಲದ ಭಾಗವನ್ನು ಮಾತ್ರ ಎಳೆದಿದ್ದೇನೆ. ಮತ್ತು ಮೂಲಭೂತವಾಗಿ, ನಾನು ಏನು ಮಾಡಲು ಬಯಸುತ್ತೇನೆಂದರೆ ಈ ಹೋಳು ಮೇಲೆ ಸಂಯೋಜಿಸುವುದು ಏಕೆಂದರೆ ಈ ಹೋಳು ಭಾಗವಾಗಿದೆ, ಇದು ಮೌಲ್ಯಗಳ ನಡುವಿನ ಒಂದು ರೀತಿಯ ಛೇದಕವಾಗಿದೆ, ಅಲ್ಲಿ x, y ಗಿಂತ ದೊಡ್ಡದಾಗಿದೆ. ಆದ್ದರಿಂದ ಈ ರೇಖೆಯ ಆಗ್ನೇಯಕ್ಕೆ ಇರುವ ಎಲ್ಲಾ ಮೌಲ್ಯಗಳು x, y ಗಿಂತ ದೊಡ್ಡದಾಗಿರುವ ಮೌಲ್ಯಗಳಾಗಿವೆ. ಮತ್ತು ಇದು ಅವು ಮತ್ತು ಬೆಂಬಲದ ನಡುವಿನ ಛೇದಕವಾಗಿದೆ. ಸರಿ? ಅದು ಸ್ಪಷ್ಟವಾಗಿದೆಯೇ? ಸರಿ, ನಾನು ಒಮ್ಮೆ",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "y=x ಸರಳ ರೇಖೆ ಮತ್ತು y=x^2 ವಕ್ರರೇಖೆಗಳು ಎಲ್ಲಿ ಪರಸ್ಪರ ಸಂಧಿಸುತ್ತವೆ?",
+      "answer": "ಅವು (1,1) ಬಿಂದುವಿನಲ್ಲಿ ಸಂಧಿಸುತ್ತವೆ.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 51.5,
+      "end": 72.0
+    },
+    "pause_at": 54.885,
+    "decider": "clef",
+    "probability": 0.9740426428022031,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "Okay? So is that clear? Okay, so once I know, once I've sort of identified what region we need to integrate over, then all we have to do is just remember our multivariable calculus and and figure out how to set the limits of integration, do the integral, and we're all done. Okay.",
+    "checked": [
+      {
+        "text": "ಗ್ರಾಫ್‌ನ ಮೇಲೆ Probability---example ಎಂಬ ಶೀರ್ಷಿಕೆ ಮತ್ತು f_XY(x,y) ನ ಸಮೀಕರಣವಿದೆ.",
+        "probability": 0.944
+      },
+      {
+        "text": "ಅದರ ಕೆಳಗೆ What is P(X>Y)?",
+        "probability": 0.929
+      },
+      {
+        "text": "ಎಂಬ ಪ್ರಶ್ನೆ ಇದೆ.",
+        "probability": 0.81
+      },
+      {
+        "text": "ಗ್ರಾಫ್‌ನ ಕೆಳಗೆ, ಇದು joint PDF ನ support ಮತ್ತು x > y ಇರುವ half-plane ಗಳ ನಡುವಿನ intersection ಎಂದು ಬರೆಯಲಾಗಿದೆ.",
+        "probability": 0.946
+      }
+    ],
+    "kind": "mathematical text and graph",
+    "facts": [
+      "Title: Probability---example",
+      "Function: f_XY(x,y) = (21/4)x^2y for x^2 <= y <= 1, 0 otherwise",
+      "Question: What is P(X>Y)?",
+      "Bottom text: This is the intersection between the support of the joint PDF and the half-plane where x > y."
+    ],
+    "narration": "ಗ್ರಾಫ್‌ನ ಮೇಲೆ Probability---example ಎಂಬ ಶೀರ್ಷಿಕೆ ಮತ್ತು f_XY(x,y) ನ ಸಮೀಕರಣವಿದೆ. ಅದರ ಕೆಳಗೆ What is P(X>Y)? ಎಂಬ ಪ್ರಶ್ನೆ ಇದೆ. ಗ್ರಾಫ್‌ನ ಕೆಳಗೆ, ಇದು joint PDF ನ support ಮತ್ತು x > y ಇರುವ half-plane ಗಳ ನಡುವಿನ intersection ಎಂದು ಬರೆಯಲಾಗಿದೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ಸರಿನಾ? ಹಾಗಾದರೆ ಅದು ಸ್ಪಷ್ಟವಾಗಿದೆಯೇ? ಸರಿ, ಒಮ್ಮೆ ನನಗೆ ತಿಳಿದ ನಂತರ, ನಾವು ಯಾವ ಪ್ರದೇಶದ ಮೇಲೆ ಸಮೀಕರಣವನ್ನು ಮಾಡಬೇಕೆಂದು ಗುರುತಿಸಿದ ನಂತರ, ನಾವು ಮಾಡಬೇಕಾಗಿರುವುದು ನಮ್ಮ ಮಲ್ಟಿವೇರಿಯೇಬಲ್ ಕ್ಯಾಲ್ಕುಲಸ್ ಅನ್ನು ನೆನಪಿಟ್ಟುಕೊಳ್ಳುವುದು ಮತ್ತು ಇಂಟಿಗ್ರೇಷನ್‌ನ ಮಿತಿಗಳನ್ನು ಹೇಗೆ ಹೊಂದಿಸುವುದು ಎಂದು ಕಂಡುಹಿಡಿಯುವುದು, ಇಂಟೆಗ್ರಲ್ ಮಾಡುವುದು, ಮತ್ತು ನಮ್ಮ ಕೆಲಸ ಮುಗಿಯಿತು. ಸರಿ.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಜಾಯಿಂಟ್ ಪಿಡಿಎಫ್ ನ ಸಪೋರ್ಟ್ ಮತ್ತು x > y ಇರುವ ಹಾಫ್-ಪ್ಲೇನ್ ಗಳ ನಡುವೆ ಗ್ರಾಫ್‌ನಲ್ಲಿ ಯಾವ ರೀತಿಯ ಸಂಬಂಧವನ್ನು ವಿವರಿಸಲಾಗಿದೆ?",
+      "answer": "ಇದು ಜಾಯಿಂಟ್ ಪಿಡಿಎಫ್ ನ ಸಪೋರ್ಟ್ ಮತ್ತು x > y ಇರುವ ಹಾಫ್-ಪ್ಲೇನ್ ಗಳ ನಡುವಿನ intersection ಆಗಿದೆ.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

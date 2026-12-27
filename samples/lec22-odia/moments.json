@@ -1,0 +1,59 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 3.8019999999999996,
+    "decider": "clef",
+    "probability": 0.9649873730532592,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "moved up because suppose the effects are, you know, kind of take 2 years to fully develop. Then, uh, when you're comparing uh these guys, when you're looking at these guys, they are actually less treated than these guys. They are still treated, but less than these guys and uh. um, and this one is uh is still a comparison and then in the in the 3rd year you don't have everybody anymore but people got treated in different ways. So you can deal with that with with the analysis but it's a little but it become a little bit messy. uh another thing that uh another problem with this kind of design is that um. Typically it's pretty clear what's going to happen, so you inform people of when they are going to be treated, and in some cases the anticipation of being treated in the future could change your behavior. um, so for example, uh, if you anticipate to receive a loan in the future, because microcredit is coming to your village, you might decide that. You know, you're going to postpone some investment project until the loan comes. Or on the contrary, you're going to start a company, like a little business, because you know that you'll have loans in the future.",
+    "checked": [
+      {
+        "text": "ଏହା ଏକ ସ୍ଲାଇଡ୍ ଯାହାର ଶୀର୍ଷକ ହେଉଛି Randomized phase-in।",
+        "probability": 0.96
+      },
+      {
+        "text": "ଏଥିରେ ଏକ ଟେବୁଲ୍ ଅଛି ଯେଉଁଥିରେ Year, Group A, Group B ଏବଂ Group C କଲମ୍ ଅଛି।",
+        "probability": 0.964
+      },
+      {
+        "text": "Year 1 ରେ, Group A ହେଉଛି Treatment group ଏବଂ Group B ଓ C ହେଉଛନ୍ତି Comparison group।",
+        "probability": 0.968
+      },
+      {
+        "text": "Year 2 ରେ, Group A ଏବଂ B Treatment group ହୋଇଛନ୍ତି ଏବଂ Group C Comparison group ରହିଛି।",
+        "probability": 0.964
+      },
+      {
+        "text": "Year 3 ରେ, ସବୁ ଗ୍ରୁପ୍ ପାଇଁ ଏକ ଔଷଧ ବୋତଲର ଚିତ୍ର ଦିଶାଯାଇଛି।",
+        "probability": 0.952
+      }
+    ],
+    "kind": "slide",
+    "facts": [
+      "Title: Randomized phase-in",
+      "Bullet 1: Choose target individuals or communities to be covered over several years",
+      "Bullet 2: Randomize the order in which they are phased in",
+      "Bullet 3: Those not yet phased in are the comparison",
+      "Table columns: Year, Group A, Group B, Group C",
+      "Year 1: Group A is Treatment group, Group B is Comparison group, Group C is Comparison group",
+      "Year 2: Group A is Treatment group, Group B is Treatment group, Group C is Comparison group",
+      "Year 3: Group A, Group B, and Group C all show a pill bottle icon",
+      "Footer: © Glennerster and Takavarasha “Running randomized evaluations”, 6 / 40"
+    ],
+    "narration": "ଏହା ଏକ ସ୍ଲାଇଡ୍ ଯାହାର ଶୀର୍ଷକ ହେଉଛି Randomized phase-in। ଏଥିରେ ଏକ ଟେବୁଲ୍ ଅଛି ଯେଉଁଥିରେ Year, Group A, Group B ଏବଂ Group C କଲମ୍ ଅଛି। Year 1 ରେ, Group A ହେଉଛି Treatment group ଏବଂ Group B ଓ C ହେଉଛନ୍ତି Comparison group। Year 2 ରେ, Group A ଏବଂ B Treatment group ହୋଇଛନ୍ତି ଏବଂ Group C Comparison group ରହିଛି। Year 3 ରେ, ସବୁ ଗ୍ରୁପ୍ ପାଇଁ ଏକ ଔଷଧ ବୋତଲର ଚିତ୍ର ଦିଶାଯାଇଛି।",
+    "readings": [],
+    "teacher": {
+      "text": "ଉପରକୁ ଗଲା କାରଣ ମନେକରନ୍ତୁ ପ୍ରଭାବଗୁଡ଼ିକ ସମ୍ପୂର୍ଣ୍ଣ ରୂପେ ବିକଶିତ ହେବାକୁ ପ୍ରାୟ 2 ବର୍ଷ ଲାଗେ। ତା’ପରେ, ଯେତେବେଳେ ଆପଣ ଏହି ଲୋକମାନଙ୍କୁ ତୁଳନା କରୁଛନ୍ତି, ଯେତେବେଳେ ଆପଣ ଏହି ଲୋକମାନଙ୍କୁ ଦେଖୁଛନ୍ତି, ସେମାନଙ୍କୁ ପ୍ରକୃତରେ ଏହି ଲୋକମାନଙ୍କ ଅପେକ୍ଷା କମ୍ ଚିକିତ୍ସା କରାଯାଏ। ସେମାନଙ୍କୁ ଚିକିତ୍ସା କରାଯାଏ, କିନ୍ତୁ ଏହି ଲୋକମାନଙ୍କ ଅପେକ୍ଷା କମ୍ ଏବଂ ଏହା ଏକ ତୁଳନା ଅଟେ ଏବଂ ତୃତୀୟ ବର୍ଷରେ ଆପଣଙ୍କ ପାଖରେ ଆଉ ସମସ୍ତେ ନଥାନ୍ତି କିନ୍ତୁ ଲୋକମାନେ ଭିନ୍ନ ଭାବରେ ଚିକିତ୍ସିତ ହୋଇଥିଲେ। ତେଣୁ ଆପଣ ବିଶ୍ଳେଷଣ ସହିତ ଏହାକୁ ସାମ୍ନା କରିପାରିବେ କିନ୍ତୁ ଏହା ଟିକେ ଅଳ୍ପ ହୋଇଯାଏ। ଅନ୍ୟ ଏକ ଜିନିଷ ଯେ ଏହି ପ୍ରକାର ଡିଜାଇନ୍ର ଅନ୍ୟ ଏକ ସମସ୍ୟା ହେଉଛି ଯେ ସାଧାରଣତଃ କ’ଣ ଘଟିବାକୁ ଯାଉଛି ତାହା ସ୍ପଷ୍ଟ ଭାବରେ ଜଣାପଡେ, ତେଣୁ ଆପଣ ଲୋକମାନଙ୍କୁ ସୂଚନା ଦିଅନ୍ତି ଯେ ସେମାନଙ୍କୁ କେବେ ଚିକିତ୍ସା କରାଯିବ, ଏବଂ କେତେକ କ୍ଷେତ୍ରରେ ଭବିଷ୍ୟତରେ ଚିକିତ୍ସିତ ହେବାର ଆଶା ଆପଣଙ୍କ ଆଚରଣକୁ ବଦଳାଇପାରେ।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "Year 1 ଓ Year 2 ମଧ୍ୟରେ Group B ର ଗ୍ରୁପ୍ ପ୍ରକାରରେ କ'ଣ ପରିବର୍ତ୍ତନ ହେଲା?",
+      "answer": "Year 1 ରେ Group B Comparison group ଥିଲା ଏବଂ Year 2 ରେ Treatment group ହେଲା।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

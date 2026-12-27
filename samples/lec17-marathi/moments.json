@@ -1,0 +1,104 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 31.0
+    },
+    "pause_at": 4.8839999999999995,
+    "decider": "clef",
+    "probability": 0.927099726575378,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Up at the top. But all that means is that we're ruling out a case where all of our observations on X are on a particular value X naught. Okay? And the reason we rule out this case is because this doesn't give us any variation in X that we need to identify the mean of Y as a function of X. Okay? If we're trying to fit a, you know, sort of a regression line, we just have a bunch of observations on a particular point and we can't do it. Okay.",
+    "checked": [
+      {
+        "text": "हे एक ग्राफ आहे.",
+        "probability": 0.804
+      },
+      {
+        "text": "आडव्या अक्षाला x आणि उभ्या अक्षाला y असे नाव दिले आहे.",
+        "probability": 0.955
+      },
+      {
+        "text": "x-अक्षावर x₀ हा बिंदू आहे.",
+        "probability": 0.948
+      },
+      {
+        "text": "x₀ च्या वर ठिपक्यांची एक उभी ओळ आहे.",
+        "probability": 0.936
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Title: Statistics---the linear model",
+      "Formula: ii) identification---(1/n)Σ(Xᵢ-X̄)² > 0",
+      "X-axis label: x",
+      "Y-axis label: y",
+      "Point on X-axis: x₀",
+      "Visual: A vertical column of dots located at x₀",
+      "Bottom text: We rule out a case like this because it doesn't give us the variation in X that we need to identify the mean of Y conditional on X."
+    ],
+    "narration": "हे एक ग्राफ आहे. आडव्या अक्षाला x आणि उभ्या अक्षाला y असे नाव दिले आहे. x-अक्षावर x₀ हा बिंदू आहे. x₀ च्या वर ठिपक्यांची एक उभी ओळ आहे.",
+    "readings": [],
+    "teacher": {
+      "text": "वरच्या बाजूला. पण याचा अर्थ फक्त एवढाच आहे की आपण X वरील आपले सर्व निरीक्षणे एका विशिष्ट मूल्यावर, X नॉटवर आहेत, असा खटला नाकारत आहोत. ठीक आहे? आणि आपण हा खटला नाकारण्याचे कारण म्हणजे यातून आपल्याला X मध्ये कोणताही बदल मिळत नाही, जो आपल्याला Y चा अर्थ X च्या फंक्शनच्या रूपात ओळखण्यासाठी आवश्यक आहे. ठीक आहे? जर आपण एक, तुम्हाला माहीत आहे, एक प्रकारची रिग्रेशन लाईन फिट करण्याचा प्रयत्न करत असाल, तर आपल्याकडे एका विशिष्ट बिंदूवर निरीक्षणांचा समूह आहे आणि आपण ते करू शकत नाही. ठीक आहे.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "तर, x-अक्षावरील बिंदू x₀ आणि त्याच्या वरच्या ठिपक्यांच्या ओळीमध्ये x-मूल्याची तुलना कशी आहे?",
+      "answer": "दोन्ही ठिकाणी x-मूल्य समान आहे.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 31.0,
+      "end": 72.0
+    },
+    "pause_at": 35.666,
+    "decider": "clef",
+    "probability": 0.9665370653480092,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "observations on a particular point and we can't do it. Okay. uh the the 3rd um assumption is that the error has a 0 mean. Well, so basically what we rule out, so here I've drawn a picture of an error having a positive mean, okay? And we just rule this out because we don't have any information that would help us separately. You know, sort out whether our error just had a a 0 mean and the uh the regression line was shifted up, or whether the 0 uh whether the error had a positive mean and our regression line was shifted down. Okay.",
+    "checked": [
+      {
+        "text": "हा एक स्कॅटर प्लॉट आहे.",
+        "probability": 0.891
+      },
+      {
+        "text": "आडवा अक्ष x आणि उभा अक्ष y आहे.",
+        "probability": 0.956
+      },
+      {
+        "text": "यात एक सरळ regression line डावीकडून उजवीकडे वर जात आहे.",
+        "probability": 0.953
+      },
+      {
+        "text": "सर्व डेटा पॉइंट्स या रेषेच्या वर आहेत आणि ते सुद्धा वरच्या दिशेने जात आहेत.",
+        "probability": 0.882
+      }
+    ],
+    "kind": "scatter plot",
+    "facts": [
+      "Title: Statistics---the linear model",
+      "Subtitle: iii) zero mean---E(εᵢ) = 0",
+      "X-axis label: x",
+      "Y-axis label: y",
+      "A straight regression line trends upwards from left to right",
+      "Data points (dots) trend upwards from left to right and are all located above the regression line",
+      "Bottom text: We rule out something like this, but we don't have any information that would help us figure out whether the mean was non-zero and the intercept was just different."
+    ],
+    "narration": "हा एक स्कॅटर प्लॉट आहे. आडवा अक्ष x आणि उभा अक्ष y आहे. यात एक सरळ regression line डावीकडून उजवीकडे वर जात आहे. सर्व डेटा पॉइंट्स या रेषेच्या वर आहेत आणि ते सुद्धा वरच्या दिशेने जात आहेत.",
+    "readings": [],
+    "teacher": {
+      "text": "एका विशिष्ट बिंदूवर निरीक्षणे आहेत आणि आम्ही ते करू शकत नाही. ठीक आहे. तर तिसरी गोष्ट म्हणजे त्रुटीचा सरासरी 0 आहे. तर, मुळात आम्ही काय वगळतो, तर इथे मी सकारात्मक सरासरी असलेल्या त्रुटीचे चित्र काढले आहे, ठीक आहे? आणि आम्ही हे वगळतो कारण आमच्याकडे कोणतीही माहिती नाही जी आम्हाला स्वतंत्रपणे मदत करेल. तुम्हाला माहीत आहे, आपली त्रुटी फक्त 0 सरासरीची होती आणि प्रतिगमन रेषा वर सरकली होती, किंवा त्रुटीचा सकारात्मक सरासरी होता आणि आपली प्रतिगमन रेषा खाली सरकली होती. ठीक आहे.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "मित्रा, या स्कॅटर प्लॉटमध्ये regression line च्या तुलनेत डेटा पॉइंट्स कुठे आहेत?",
+      "answer": "सर्व डेटा पॉइंट्स regression line च्या वर आहेत.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 3.8019999999999996,
+    "decider": "clef",
+    "probability": 0.9649873730532592,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "moved up because suppose the effects are, you know, kind of take 2 years to fully develop. Then, uh, when you're comparing uh these guys, when you're looking at these guys, they are actually less treated than these guys. They are still treated, but less than these guys and uh. um, and this one is uh is still a comparison and then in the in the 3rd year you don't have everybody anymore but people got treated in different ways. So you can deal with that with with the analysis but it's a little but it become a little bit messy. uh another thing that uh another problem with this kind of design is that um. Typically it's pretty clear what's going to happen, so you inform people of when they are going to be treated, and in some cases the anticipation of being treated in the future could change your behavior. um, so for example, uh, if you anticipate to receive a loan in the future, because microcredit is coming to your village, you might decide that. You know, you're going to postpone some investment project until the loan comes. Or on the contrary, you're going to start a company, like a little business, because you know that you'll have loans in the future.",
+    "checked": [
+      {
+        "text": "ఇది Randomized phase-in అనే శీర్షికతో ఉన్న స్లైడ్.",
+        "probability": 0.957
+      },
+      {
+        "text": "ఇందులో Year, Group A, Group B మరియు Group C కాలమ్స్‌తో ఒక టేబుల్ ఉంది.",
+        "probability": 0.962
+      },
+      {
+        "text": "Year 1లో Group A Treatment group గా, Group B మరియు C Comparison groups గా ఉన్నాయి.",
+        "probability": 0.966
+      },
+      {
+        "text": "Year 2లో Group A మరియు B Treatment groups గా మారాయి, Group C Comparison group గానే ఉంది.",
+        "probability": 0.94
+      },
+      {
+        "text": "Year 3లో మూడు గ్రూపులలోనూ ట్రీట్‌మెంట్ ఐకాన్ కనిపిస్తోంది.",
+        "probability": 0.944
+      }
+    ],
+    "kind": "slide",
+    "facts": [
+      "Title: Randomized phase-in",
+      "Bullet points: Choose target individuals or communities to be covered over several years; Randomize the order in which they are phased in; Those not yet phased in are the comparison",
+      "Table columns: Year, Group A, Group B, Group C",
+      "Year 1: Group A is Treatment group, Group B is Comparison group, Group C is Comparison group",
+      "Year 2: Group A is Treatment group, Group B is Treatment group, Group C is Comparison group",
+      "Year 3: Group A, Group B, and Group C all have a treatment icon",
+      "Footer: © Glennerster and Takavarasha “Running randomized evaluations” 6 / 40"
+    ],
+    "narration": "ఇది Randomized phase-in అనే శీర్షికతో ఉన్న స్లైడ్. ఇందులో Year, Group A, Group B మరియు Group C కాలమ్స్‌తో ఒక టేబుల్ ఉంది. Year 1లో Group A Treatment group గా, Group B మరియు C Comparison groups గా ఉన్నాయి. Year 2లో Group A మరియు B Treatment groups గా మారాయి, Group C Comparison group గానే ఉంది. Year 3లో మూడు గ్రూపులలోనూ ట్రీట్‌మెంట్ ఐకాన్ కనిపిస్తోంది.",
+    "readings": [],
+    "teacher": {
+      "text": "పైకి కదిలింది ఎందుకంటే ప్రభావాలు పూర్తిగా అభివృద్ధి చెందడానికి 2 సంవత్సరాలు పడుతుంది అనుకుందాం. ఆపై, మీరు ఈ వ్యక్తులను పోల్చినప్పుడు, మీరు ఈ వ్యక్తులను చూస్తున్నప్పుడు, వారు నిజానికి ఈ వ్యక్తుల కంటే తక్కువగా చూడబడతారు. వారికి ఇంకా చికిత్స జరుగుతుంది, కానీ ఈ వ్యక్తుల కంటే తక్కువగా మరియు ఉమ్, మరియు ఇది ఇంకా ఒక పోలిక మరియు ఆపై 3వ సంవత్సరంలో మీకు అందరూ ఉండరు కానీ ప్రజలకు వేర్వేరు విధాలుగా చికిత్స జరిగింది. కాబట్టి మీరు విశ్లేషణతో దానిని పరిష్కరించవచ్చు కానీ ఇది కొంచెం గందరగోళంగా మారుతుంది. ఉమ్ మరొక విషయం ఏమిటంటే ఈ రకమైన డిజైన్‌తో మరొక సమస్య ఏమిటంటే ఉమ్. సాధారణంగా ఏమి జరగబోతుందో చాలా స్పష్టంగా ఉంటుంది, కాబట్టి ప్రజలకు ఎప్పుడు చికిత్స చేయబోతున్నారో మీరు తెలియజేస్తారు మరియు కొన్ని సందర్భాల్లో భవిష్యత్తులో చికిత్స చేయబడతారనే అంచనా మీ ప్రవర్తనను మార్చవచ్చు.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "Year 1 మరియు Year 2 లలో Group C Comparison group గా ఉండగా, Year 3 లో ఆ గ్రూపుకు ఏమి జరిగింది?",
+      "answer": "Year 3 లో Group C కూడా Treatment group గా మారింది.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "shot": {
+      "start": 1.5,
+      "end": 72.0
+    },
+    "pause_at": 7.119,
+    "decider": "clef",
+    "probability": 0.9828232909876817,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "is zoom in. So we could zoom in geographically, but I'm now going to represent different visualization of the data where I'm zooming in in the 2 dimensional plane of data where I'm looking at the the green north of the Huai River boundary. So negative means it's in the south, and then positive is in the north. And we are going closer and closer and closer to the river. And we are drawing just simple, each of these bubble is simple and it's it's a simple average of the data around different points of the degree with the the size of the circle in proportion to the population in those in each of these locations. So again, there is a lot in that in a graph. uh, there's a lot of data represented very nicely in that graph. We have the river, which is the vertical line. We have the the average concentration at each point, which is each of the bubbles. And then they also draw a nice line on each side. You can see that they're not trying to impose any particular",
+    "checked": [
+      {
+        "text": "ಇದು ಒಂದು ಸ್ಕ್ಯಾಟರ್ ಪ್ಲಾಟ್ ಆಗಿದೆ.",
+        "probability": 0.857
+      },
+      {
+        "text": "X-ಅಕ್ಷವು -20 ರಿಂದ 20 ರವರೆಗೆ ಮತ್ತು Y-ಅಕ್ಷವು 40 ರಿಂದ 160 ರವರೆಗೆ ಇದೆ.",
+        "probability": 0.944
+      },
+      {
+        "text": "ದಕ್ಷಿಣದ ಭಾಗದಲ್ಲಿ ನೀಲಿ ರಿಗ್ರೆಷನ್ ಲೈನ್ ಮೇಲಕ್ಕೆ ಏರುತ್ತದೆ.",
+        "probability": 0.899
+      },
+      {
+        "text": "ಉತ್ತರ ಭಾಗದಲ್ಲಿ ಹಸಿರು ರಿಗ್ರೆಷನ್ ಲೈನ್ ಮೇಲಕ್ಕೆ ಏರಿ ನಂತರ ಕೆಳಕ್ಕೆ ಬೀಳುತ್ತದೆ.",
+        "probability": 0.502
+      }
+    ],
+    "kind": "scatter plot with regression lines",
+    "facts": [
+      "Title: Figure 2 Particulate Matter Levels (PM10) South and North of the Huai River Boundary",
+      "X-axis: Degrees North of the Huai River Boundary, ranging from -20 to 20",
+      "Y-axis: PM10 (µg/m³), ranging from 40 to 160",
+      "Legend: Blue circles for PM10 in South, green circles for PM10 in North, and a grey line for Local Linear Regression",
+      "A vertical line is positioned at 0 on the x-axis",
+      "The regression line for the south (negative x values) rises as it approaches 0",
+      "The regression line for the north (positive x values) peaks and then falls as it moves toward 20",
+      "A red box states: The estimated change in PM10 (and height of the brace) just north of the Huai River is 41.6 µg/m³ and is statistically significant (95% CI: 11.6, 71.6)"
+    ],
+    "narration": "ಇದು ಒಂದು ಸ್ಕ್ಯಾಟರ್ ಪ್ಲಾಟ್ ಆಗಿದೆ. X-ಅಕ್ಷವು -20 ರಿಂದ 20 ರವರೆಗೆ ಮತ್ತು Y-ಅಕ್ಷವು 40 ರಿಂದ 160 ರವರೆಗೆ ಇದೆ. ದಕ್ಷಿಣದ ಭಾಗದಲ್ಲಿ ನೀಲಿ ರಿಗ್ರೆಷನ್ ಲೈನ್ ಮೇಲಕ್ಕೆ ಏರುತ್ತದೆ. ಉತ್ತರ ಭಾಗದಲ್ಲಿ ಹಸಿರು ರಿಗ್ರೆಷನ್ ಲೈನ್ ಮೇಲಕ್ಕೆ ಏರಿ ನಂತರ ಕೆಳಕ್ಕೆ ಬೀಳುತ್ತದೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ಇದು ಜೂಮ್ ಇನ್ ಆಗಿದೆ. ಆದ್ದರಿಂದ ನಾವು ಭೌಗೋಳಿಕವಾಗಿ ಜೂಮ್ ಇನ್ ಮಾಡಬಹುದು, ಆದರೆ ನಾನು ಈಗ ದತ್ತಾಂಶದ ವಿಭಿನ್ನ ದೃಶ್ಯೀಕರಣವನ್ನು ಪ್ರತಿನಿಧಿಸಲಿದ್ದೇನೆ, ಅಲ್ಲಿ ನಾನು ಹುವಾಯಿ ನದಿ ಗಡಿಯ ಉತ್ತರದ ಹಸಿರು ಬಣ್ಣವನ್ನು ನೋಡುತ್ತಿರುವ ದತ್ತಾಂಶದ 2 ಆಯಾಮದ ಸಮತಲದಲ್ಲಿ ಜೂಮ್ ಇನ್ ಮಾಡುತ್ತಿದ್ದೇನೆ. ಆದ್ದರಿಂದ ನಕಾರಾತ್ಮಕ ಎಂದರೆ ಅದು ದಕ್ಷಿಣದಲ್ಲಿದೆ, ಮತ್ತು ನಂತರ ಧನಾತ್ಮಕ ಎಂದರೆ ಅದು ಉತ್ತರದಲ್ಲಿದೆ. ಮತ್ತು ನಾವು ನದಿಗೆ ಹತ್ತಿರವಾಗುತ್ತಿದ್ದೇವೆ ಮತ್ತು ಹತ್ತಿರವಾಗುತ್ತಿದ್ದೇವೆ. ಮತ್ತು ನಾವು ಸರಳವಾಗಿ ಚಿತ್ರಿಸುತ್ತಿದ್ದೇವೆ, ಈ ಪ್ರತಿಯೊಂದು ಗುಳ್ಳೆ ಸರಳವಾಗಿದೆ ಮತ್ತು ಇದು ಆ ಸ್ಥಳಗಳಲ್ಲಿನ ಜನಸಂಖ್ಯೆಗೆ ಅನುಗುಣವಾಗಿ ವೃತ್ತದ ಗಾತ್ರದೊಂದಿಗೆ ಡಿಗ್ರಿಯ ವಿವಿಧ ಬಿಂದುಗಳ ಸುತ್ತಲಿನ ದತ್ತಾಂಶದ ಸರಳ ಸರಾಸರಿಯಾಗಿದೆ. ಆದ್ದರಿಂದ ಮತ್ತೆ, ಗ್ರಾಫ್‌ನಲ್ಲಿ ಬಹಳಷ್ಟು ಇದೆ. ಆ ಗ್ರಾಫ್‌ನಲ್ಲಿ ಬಹಳಷ್ಟು ದತ್ತಾಂಶವನ್ನು ಬಹಳ ಚೆನ್ನಾಗಿ ಪ್ರತಿನಿಧಿಸಲಾಗಿದೆ. ನಮ್ಮಲ್ಲಿ ನದಿಯಿದೆ, ಅದು ಲಂಬ ರೇಖೆ. ಪ್ರತಿ ಬಿಂದುವಿನಲ್ಲಿ ಸರಾಸರಿ ಸಾಂದ್ರತೆಯನ್ನು ನಾವು ಹೊಂದಿದ್ದೇವೆ, ಅದು ಪ್ರತಿ ಗುಳ್ಳೆ.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಈ ಸ್ಕ್ಯಾಟರ್ ಪ್ಲಾಟ್‌ನಲ್ಲಿ ದಕ್ಷಿಣದ ಭಾಗದ ರಿಗ್ರೆಷನ್ ಲೈನ್‌ನ ಪ್ರವೃತ್ತಿ ಮತ್ತು ಉತ್ತರ ಭಾಗದ ರಿಗ್ರೆಷನ್ ಲೈನ್‌ನ ಪ್ರವೃತ್ತಿಯಲ್ಲಿ ಏನು ವ್ಯತ್ಯಾಸವಿದೆ?",
+      "answer": "ದಕ್ಷಿಣದ ಭಾಗದಲ್ಲಿ ರಿಗ್ರೆಷನ್ ಲೈನ್ ಮೇಲಕ್ಕೆ ಏರುತ್ತದೆ, ಆದರೆ ಉತ್ತರ ಭಾಗದಲ್ಲಿ ಮೇಲಕ್ಕೆ ಏರಿ ನಂತರ ಕೆಳಕ್ಕೆ ಬೀಳುತ್ತದೆ.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

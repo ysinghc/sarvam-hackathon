@@ -1,0 +1,226 @@
+[
+  {
+    "shot": {
+      "start": 3.5,
+      "end": 10.0
+    },
+    "pause_at": 7.268,
+    "decider": "clef",
+    "probability": 0.8860265358862826,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "In to the function for the estimator, then basically what we're doing is we're getting some realization from this distribution. So, it's it depending",
+    "checked": [
+      {
+        "text": "ഇതൊരു ബ്ലാക്ക്ബോർഡിലെ ഡയഗ്രമാണ്.",
+        "probability": 0.921
+      },
+      {
+        "text": "എക്സ്-ആക്സിസിൽ μ എന്ന ചിഹ്നമുണ്ട്.",
+        "probability": 0.545
+      },
+      {
+        "text": "ഇതിൽ രണ്ട് ബെൽ-ആകൃതിയിലുള്ള കർവുകൾ ഉണ്ട്.",
+        "probability": 0.853
+      },
+      {
+        "text": "ഒരു കർവ് ഉയരമുള്ളതും ഇടുങ്ങിയതുമാണ്, മറ്റൊന്ന് ഉയരം കുറഞ്ഞതും വീതിയുള്ളതുമാണ്.",
+        "probability": 0.914
+      },
+      {
+        "text": "ഈ കർവുകളുടെ താഴെ ഒരു ചതുരം വരച്ചിട്ടുണ്ട്.",
+        "probability": 0.648
+      }
+    ],
+    "kind": "diagram",
+    "facts": [
+      "x-axis label: μ",
+      "two bell-shaped curves",
+      "one curve is taller and narrower",
+      "one curve is shorter and wider",
+      "a rectangle is drawn around the base of the curves"
+    ],
+    "narration": "ഇതൊരു ബ്ലാക്ക്ബോർഡിലെ ഡയഗ്രമാണ്. എക്സ്-ആക്സിസിൽ μ എന്ന ചിഹ്നമുണ്ട്. ഇതിൽ രണ്ട് ബെൽ-ആകൃതിയിലുള്ള കർവുകൾ ഉണ്ട്. ഒരു കർവ് ഉയരമുള്ളതും ഇടുങ്ങിയതുമാണ്, മറ്റൊന്ന് ഉയരം കുറഞ്ഞതും വീതിയുള്ളതുമാണ്. ഈ കർവുകളുടെ താഴെ ഒരു ചതുരം വരച്ചിട്ടുണ്ട്.",
+    "readings": [],
+    "teacher": {
+      "text": "എസ്റ്റീമേറ്ററിനായുള്ള ഫംഗ്ഷനിലേക്ക്, അടിസ്ഥാനപരമായി നമ്മൾ ചെയ്യുന്നത് ഈ ഡിസ്ട്രിബ്യൂഷനിൽ നിന്ന് കുറച്ച് തിരിച്ചറിവ് നേടുകയാണ്. അതിനാൽ, ഇത് അതിനെ ആശ്രയിച്ചിരിക്കുന്നു.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "പ്രിയ വിദ്യാർത്ഥി, ഈ രണ്ട് ബെൽ-ആകൃതിയിലുള്ള കർവുകളും തമ്മിൽ ഉയരം, വീതി എന്നിവയിൽ എന്ത് താരതമ്യമാണ് നൽകിയിരിക്കുന്നത്?",
+      "answer": "ഒരു കർവ് ഉയരമുള്ളതും ഇടുങ്ങിയതുമാണ്, മറ്റൊന്ന് ഉയരം കുറഞ്ഞതും വീതിയുള്ളതുമാണ്.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 10.0,
+      "end": 19.5
+    },
+    "pause_at": 19.0,
+    "decider": "clef",
+    "probability": 0.8860265358862826,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "some realization from this distribution. So, it's it depending on how tightly distributed it is around the the the population mean, it could be, you know, it could be very close to this with high probability.",
+    "checked": [
+      {
+        "text": "അധ്യാപിക ഇപ്പോൾ ബ്ലാക്ക്ബോർഡിന് മുന്നിലുണ്ട്.",
+        "probability": 0.952
+      },
+      {
+        "text": "അവർ എക്സ്-ആക്സിസിലെ μ എന്ന ചിഹ്നത്തിലേക്ക് വിരൽ ചൂണ്ടുന്നു.",
+        "probability": 0.525
+      },
+      {
+        "text": "അവരുടെ വലതുകൈയ്യിൽ ഒരു ചോക്ക് ഉണ്ട്.",
+        "probability": 0.63
+      }
+    ],
+    "kind": "blackboard diagram",
+    "facts": [
+      "x-axis label: μ",
+      "two bell curves: one tall and narrow, one short and wide",
+      "rectangle below curves",
+      "teacher pointing to μ"
+    ],
+    "narration": "അധ്യാപിക ഇപ്പോൾ ബ്ലാക്ക്ബോർഡിന് മുന്നിലുണ്ട്. അവർ എക്സ്-ആക്സിസിലെ μ എന്ന ചിഹ്നത്തിലേക്ക് വിരൽ ചൂണ്ടുന്നു. അവരുടെ വലതുകൈയ്യിൽ ഒരു ചോക്ക് ഉണ്ട്.",
+    "readings": [],
+    "teacher": {
+      "text": "ഈ വിതരണത്തിൽ നിന്ന് കുറച്ച് തിരിച്ചറിവ് ലഭിക്കുന്നു. അതിനാൽ, ഇത് എത്രത്തോളം ജനസംഖ്യാ ശരാശരിക്ക് ചുറ്റും വിതരണം ചെയ്യപ്പെട്ടിരിക്കുന്നു എന്നതിനെ ആശ്രയിച്ചിരിക്കുന്നു, ഇത് വളരെ അടുത്തായിരിക്കാം, ഉയർന്ന സാധ്യതയോടെ.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "എക്സ്-ആക്സിസിലെ μ എന്ന ചിഹ്നത്തിലേക്ക് വിരൽ ചൂണ്ടുമ്പോൾ അധ്യാപികയുടെ വലതുകൈയ്യിൽ എന്ത് വസ്തുവാണ് പിടിച്ചിരിക്കുന്നത്?",
+      "answer": "അവരുടെ വലതുകൈയ്യിൽ ഒരു ചോക്ക് ഉണ്ട്.",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 32.0,
+      "end": 35.0
+    },
+    "pause_at": 33.241,
+    "decider": "clef",
+    "probability": 0.7405498035298201,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "So these are just 2 sort of useful facts that we'll refer to uh in the future.",
+    "checked": [
+      {
+        "text": "ബ്ലാക്ക്ബോർഡിലെ ഗ്രാഫിൽ μ എന്ന കേന്ദ്രബിന്ദുവിൽ രണ്ട് ബെൽ ഷേപ്പ്ഡ് കർവുകൾ ഉണ്ട്.",
+        "probability": 0.779
+      },
+      {
+        "text": "ഇതിൽ ഒന്ന് ഉയരവും കുറഞ്ഞ വീതിയും ഉള്ളതാണ്, മറ്റൊന്ന് ഉയരം കുറഞ്ഞതും കൂടുതൽ വീതിയുള്ളതുമാണ്.",
+        "probability": 0.848
+      },
+      {
+        "text": "അധ്യാപിക ഇപ്പോൾ ലാപ്ടോപ്പിലേക്ക് നോക്കുകയാണ്.",
+        "probability": 0.889
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "X-axis labeled with mu",
+      "Two bell-shaped curves centered at mu",
+      "One curve is taller and narrower",
+      "One curve is shorter and wider",
+      "Teacher is looking at a laptop"
+    ],
+    "narration": "ബ്ലാക്ക്ബോർഡിലെ ഗ്രാഫിൽ μ എന്ന കേന്ദ്രബിന്ദുവിൽ രണ്ട് ബെൽ ഷേപ്പ്ഡ് കർവുകൾ ഉണ്ട്. ഇതിൽ ഒന്ന് ഉയരവും കുറഞ്ഞ വീതിയും ഉള്ളതാണ്, മറ്റൊന്ന് ഉയരം കുറഞ്ഞതും കൂടുതൽ വീതിയുള്ളതുമാണ്. അധ്യാപിക ഇപ്പോൾ ലാപ്ടോപ്പിലേക്ക് നോക്കുകയാണ്.",
+    "readings": [],
+    "teacher": {
+      "text": "അതുകൊണ്ട് ഭാവിയിൽ നമ്മൾ പരാമർശിക്കുന്ന 2 ഉപയോഗപ്രദമായ വസ്തുതകൾ മാത്രമാണിത്.",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "μ കേന്ദ്രബിന്ദുവിൽ രണ്ട് ബെൽ ഷേപ്പ്ഡ് കർവുകൾ ഉള്ളതായി കേട്ടല്ലോ; അവയിൽ ഉയരം കൂടിയ കർവിന്റെ വീതിയും ഉയരം കുറഞ്ഞ കർവിന്റെ വീതിയും തമ്മിലുള്ള വ്യത്യാസം എന്താണ്?",
+      "answer": "ഉയരം കൂടിയ കർവിന് കുറഞ്ഞ വീതിയും ഉയരം കുറഞ്ഞ കർവിന് കൂടുതൽ വീതിയും ആണുള്ളത്.",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 63.0,
+      "end": 69.5
+    },
+    "pause_at": 69.0,
+    "decider": "clef",
+    "probability": 0.6548947290421275,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "estimator that has a very diffuse distribution, and that estimator, even if its expectation is is the the um parameter that we're trying to estimate, even if that's its expectation, in",
+    "checked": [
+      {
+        "text": "അധ്യാപിക ഇപ്പോൾ ബ്ലാക്ക്ബോർഡിന് മുന്നിൽ നിന്ന് കൈകൾ കൂട്ടിപ്പിടിച്ച് സംസാരിക്കുന്നു.",
+        "probability": 0.924
+      },
+      {
+        "text": "ഗ്രാഫിൽ മാറ്റങ്ങളൊന്നുമില്ല.",
+        "probability": 0.368
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Horizontal axis labeled μ",
+      "Two bell-shaped curves centered at μ",
+      "One curve is tall and narrow",
+      "One curve is short and wide"
+    ],
+    "narration": "അധ്യാപിക ഇപ്പോൾ ബ്ലാക്ക്ബോർഡിന് മുന്നിൽ നിന്ന് കൈകൾ കൂട്ടിപ്പിടിച്ച് സംസാരിക്കുന്നു.",
+    "readings": [],
+    "teacher": {
+      "text": "വളരെ വ്യാപകമായ വിതരണമുള്ള ഒരു എസ്റ്റിമേറ്റർ, ആ എസ്റ്റിമേറ്റർ, അതിന്റെ പ്രതീക്ഷ നമ്മൾ കണക്കാക്കാൻ ശ്രമിക്കുന്ന ഉം പാരാമീറ്റർ ആണെങ്കിൽ പോലും, അത് അതിന്റെ പ്രതീക്ഷയാണെങ്കിൽ പോലും,",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "മോളെ, ഗ്രാഫിൽ അധ്യാപിക ബ്ലാക്ക്ബോർഡിന് മുന്നിൽ നിന്ന് സംസാരിക്കുമ്പോൾ കൈകൾ കൂട്ടിപ്പിടിച്ച നിലയിലാണോ അതോ തുറന്ന നിലയിലാണോ?",
+      "answer": "കൈകൾ കൂട്ടിപ്പിടിച്ച നിലയിലാണ്.",
+      "audio": "03-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 69.5,
+      "end": 72.0
+    },
+    "pause_at": 71.149,
+    "decider": "clef",
+    "probability": 0.6495786194168923,
+    "audio": "04.mp3",
+    "frame": "04.jpg",
+    "said": "is is the the um parameter that we're trying to estimate, even if that's its expectation, in other words, even if it's unbiased, might not",
+    "checked": [
+      {
+        "text": "ബ്ലാക്ക്ബോർഡിൽ ഒരു ഗ്രാഫ് കാണാം.",
+        "probability": 0.951
+      },
+      {
+        "text": "ഇതിന്റെ എക്സ്-ആക്സിസിൽ μ എന്ന് അടയാളപ്പെടുത്തിയിരിക്കുന്നു.",
+        "probability": 0.917
+      },
+      {
+        "text": "ഇത് മധ്യഭാഗത്ത് ഉയരുകയും ഇരുവശങ്ങളിലേക്കും താഴുകയും ചെയ്യുന്ന ഒരു ബെൽ-ഷേപ്പ് കർവ് ആണ്.",
+        "probability": 0.939
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Bell-shaped curve",
+      "x-axis labeled with Greek letter mu (μ)"
+    ],
+    "narration": "ബ്ലാക്ക്ബോർഡിൽ ഒരു ഗ്രാഫ് കാണാം. ഇതിന്റെ എക്സ്-ആക്സിസിൽ μ എന്ന് അടയാളപ്പെടുത്തിയിരിക്കുന്നു. ഇത് മധ്യഭാഗത്ത് ഉയരുകയും ഇരുവശങ്ങളിലേക്കും താഴുകയും ചെയ്യുന്ന ഒരു ബെൽ-ഷേപ്പ് കർവ് ആണ്.",
+    "readings": [],
+    "teacher": {
+      "text": "നമ്മൾ കണക്കാക്കാൻ ശ്രമിക്കുന്ന യുഎം പാരാമീറ്റർ ആണ്, അത് അതിന്റെ പ്രതീക്ഷയാണെങ്കിൽ പോലും, മറ്റൊരു വിധത്തിൽ പറഞ്ഞാൽ, പക്ഷപാതമില്ലാത്തതാണെങ്കിൽ പോലും, ആയിരിക്കണമെന്നില്ല.",
+      "audio": "04-teacher.mp3"
+    },
+    "practice": {
+      "question": "ഈ ബെൽ-ഷേപ്പ് കർവിന്റെ മധ്യഭാഗത്ത് നിന്ന് ഇരുവശങ്ങളിലേക്കും നീങ്ങുമ്പോൾ ഉയരം എങ്ങനെ മാറുന്നു?",
+      "answer": "മധ്യഭാഗത്ത് ഉയരുകയും ഇരുവശങ്ങളിലേക്കും താഴുകയും ചെയ്യുന്നു.",
+      "audio": "04-practice.mp3"
+    }
+  }
+]

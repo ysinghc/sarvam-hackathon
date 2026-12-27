@@ -1,0 +1,53 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 7.906,
+    "decider": "clef",
+    "probability": 0.9815951096107584,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "uh, that uh, that's the probability that we we are say below uh below minus 2 or above 2. um, and uh, this there is no closed form formula for the integral of the of the PDF, but a number of people have worked very hard on approximating it for us. So that's that's rough, that's roughly how it looks like, which is uh the you have about 68% of the of of the area under the curve is between minus 1 and 1. uh, 95% in between minus 2 and 2. Something we make a lot of use of uh in uh in what follows. And then uh 97.7% is uh sorry, did I did I miss I missed I missed you. Yeah yeah yeah. Start again. I think this is mislabeled a little bit. Yeah, it's it's just too high, no? No. No no no. So 95 toy. Yeah, it's mislabeled. Yeah, my bad.",
+    "checked": [
+      {
+        "text": "ഇതൊരു ബെൽ കർവ് ഗ്രാഫാണ്.",
+        "probability": 0.955
+      },
+      {
+        "text": "എക്സ്-ആക്സിസ് -3 മുതൽ 3 വരെയുള്ള Standard deviations ആണ്, വൈ-ആക്സിസ് Frequency ആണ്.",
+        "probability": 0.97
+      },
+      {
+        "text": "കർവ് 0-ൽ ഏറ്റവും ഉയരത്തിൽ എത്തുകയും ഇരുവശങ്ങളിലേക്കും താഴുകയും ചെയ്യുന്നു.",
+        "probability": 0.968
+      },
+      {
+        "text": "കേന്ദ്രത്തിന് ചുറ്റുമുള്ള 34.1% ഭാഗങ്ങളാണ് ഏറ്റവും ഉയർന്നത്.",
+        "probability": 0.765
+      }
+    ],
+    "kind": "Normal distribution bell curve",
+    "facts": [
+      "X-axis is labeled Standard deviations and ranges from -3 to 3",
+      "Y-axis is labeled Frequency",
+      "The curve is symmetric and peaks at 0",
+      "The area between -1 and 1 is labeled 68.2%",
+      "The area between -2 and 2 is labeled 95%",
+      "The area between -3 and 3 is labeled 99.7%",
+      "The curve is divided into six segments with percentages from left to right: 2.1%, 13.6%, 34.1%, 34.1%, 13.6%, and 2.1%"
+    ],
+    "narration": "ഇതൊരു ബെൽ കർവ് ഗ്രാഫാണ്. എക്സ്-ആക്സിസ് -3 മുതൽ 3 വരെയുള്ള Standard deviations ആണ്, വൈ-ആക്സിസ് Frequency ആണ്. കർവ് 0-ൽ ഏറ്റവും ഉയരത്തിൽ എത്തുകയും ഇരുവശങ്ങളിലേക്കും താഴുകയും ചെയ്യുന്നു. കേന്ദ്രത്തിന് ചുറ്റുമുള്ള 34.1% ഭാഗങ്ങളാണ് ഏറ്റവും ഉയർന്നത്.",
+    "readings": [],
+    "teacher": {
+      "text": "മ്മ്, അത്, അത് നമ്മൾ മൈനസ് 2-ൽ താഴെയോ 2-ന് മുകളിലോ ഉള്ള സാധ്യതയാണ്. ഉം, പി.ഡി.എഫിന്റെ ഇന്റഗ്രലിന് കൃത്യമായ ഫോർമുലയില്ല, പക്ഷേ നമ്മുക്ക് വേണ്ടി അത് ഏകദേശം കണക്കാക്കാൻ പലരും കഠിനാധ്വാനം ചെയ്തിട്ടുണ്ട്. അത് ഏകദേശം ഇങ്ങനെയിരിക്കും, ഏകദേശം 68% ഏരിയയും മൈനസ് 1-നും 1-നും ഇടയിലാണ്. 95% മൈനസ് 2-നും 2-നും ഇടയിലാണ്. ഇത് നമ്മൾ ധാരാളമായി ഉപയോഗിക്കുന്നു. 97.7% എന്നത്, ക്ഷമിക്കണം, ഞാൻ പറഞ്ഞത് തെറ്റായിപ്പോയി. ശരി, ഇത് തെറ്റായി ലേബൽ ചെയ്തിരിക്കുന്നു. ഇത് വളരെ കൂടുതലാണ്, അല്ലേ? അല്ല. അല്ല, അല്ല, അല്ല. അതിനാൽ 95 കളിപ്പാട്ടം. ശരി, ഇത് തെറ്റായി ലേബൽ ചെയ്തിരിക്കുന്നു. എന്റെ തെറ്റ്.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ഈ ബെൽ കർവ് 0-ൽ ഏറ്റവും ഉയരത്തിൽ എത്തുകയും ഇരുവശങ്ങളിലേക്കും താഴുകയും ചെയ്യുന്നുവെന്ന് കേട്ടിരിക്കുന്നു; കേന്ദ്രത്തിൽ നിന്ന് ഇരുവശങ്ങളിലേക്കും സ്റ്റാൻഡേർഡ് ഡീവിയേഷൻ കൂടുമ്പോൾ ഫ്രീക്വൻസി ഏത് ദിശയിലേക്കാണ് മാറുന്നത്?",
+      "answer": "അത് താഴേക്ക് കുറയുന്നു.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

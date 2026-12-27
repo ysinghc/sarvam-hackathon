@@ -1,0 +1,56 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 1.44,
+    "decider": "clef",
+    "probability": 0.9674102552339746,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "And mean 0, okay? Because under the null, the mean is equal to 0. And then this is the distribution of the test statistic under the alternative. So it looks exactly the same, but it's shifted over 1. It has mean 1. Okay? So this is an important point. Is everyone on board with these two different distributions and where they came from? Okay. So I've drawn the distribution of the test statistic under the null and under the alternative. So the probability, so we set some k here, okay, and we accept the null for values of our test statistic less than k. And so this red shaded part here is the probability of accepting a false null. How did we get that? This means this is how the test statistic is distributed if the null is false. Okay? And so this is the probability that our test statistic is less than k under that presumption. Okay? What's the probability that we reject a true null? Well, the true null means that our test statistic is distributed this way.",
+    "checked": [
+      {
+        "text": "हे एक सांख्यिकीय आलेख आणि मजकूर आहे.",
+        "probability": 0.924
+      },
+      {
+        "text": "आडव्या अक्षावर beta, 0, k, 1 आणि alpha ही चिन्हे आहेत.",
+        "probability": 0.928
+      },
+      {
+        "text": "येथे f_X-bar under H_0 आणि f_X-bar under H_A असे दोन बेल कर्व्ह आहेत.",
+        "probability": 0.944
+      },
+      {
+        "text": "k च्या उजवीकडे H_0 च्या खालील भाग लाल रंगात आणि k च्या डावीकडे H_A च्या खालील भाग निळ्या रंगात रंगवला आहे.",
+        "probability": 0.057
+      }
+    ],
+    "kind": "statistical graph with text",
+    "facts": [
+      "Title: Statistics---example",
+      "Text: So we'll base our testing procedure on the test statistic T = X-bar and reject for 'large' values.",
+      "Text: In other words, critical region C will take the form X-bar > k for some k yet to be determined.",
+      "Text: How do we choose k? Trade off two types of error.",
+      "Two bell curves are plotted on a horizontal axis.",
+      "Left curve label: f_X-bar under H_0",
+      "Right curve label: f_X-bar under H_A",
+      "Horizontal axis labels from left to right: beta, 0, k, 1, alpha",
+      "Red shaded area is under the H_0 curve to the right of k",
+      "Blue shaded area is under the H_A curve to the left of k"
+    ],
+    "narration": "हे एक सांख्यिकीय आलेख आणि मजकूर आहे. आडव्या अक्षावर beta, 0, k, 1 आणि alpha ही चिन्हे आहेत. येथे f_X-bar under H_0 आणि f_X-bar under H_A असे दोन बेल कर्व्ह आहेत.",
+    "readings": [],
+    "teacher": {
+      "text": "आणि म्हणजे 0, ठीक आहे? कारण शून्य गृहीत धरल्यास, मध्यमान 0 च्या बरोबर असतो. आणि मग हे वैकल्पिक गृहीत धरल्यास चाचणी आकडेवारीचे वितरण आहे. त्यामुळे ते तंतोतंत सारखेच दिसते, पण ते 1 ने सरकवले आहे. त्याचा मध्यमान 1 आहे. ठीक आहे? तर हा एक महत्त्वाचा मुद्दा आहे. या दोन वेगवेगळ्या वितरणांबद्दल आणि ते कुठून आले याबद्दल सगळे सहमत आहेत का? ठीक आहे. तर मी शून्य गृहीत धरल्यास आणि वैकल्पिक गृहीत धरल्यास चाचणी आकडेवारीचे वितरण काढले आहे. तर संभाव्यता, म्हणून आपण येथे काही k सेट करतो, ठीक आहे, आणि k पेक्षा कमी असलेल्या आपल्या चाचणी आकडेवारीच्या मूल्यांसाठी आपण शून्य गृहीत धरतो. आणि म्हणून हा लाल रंगाचा भाग खोटे शून्य गृहीत धरण्याची संभाव्यता आहे. ते आपल्याला कसे मिळाले? याचा अर्थ असा आहे की जर शून्य खोटे असेल तर चाचणी आकडेवारी अशा प्रकारे वितरीत केली जाते. ठीक आहे? आणि म्हणून ही संभाव्यता आहे की आपली चाचणी आकडेवारी त्या गृहितकानुसार k पेक्षा कमी आहे. ठीक आहे? आपण खरे शून्य नाकारण्याची संभाव्यता काय आहे?",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "मित्रा, या आलेखातील beta, 0, k, 1 आणि alpha या चिन्हांमध्ये 0 आणि 1 यांच्या मध्ये कोणते चिन्ह येते?",
+      "answer": "k हे चिन्ह 0 आणि 1 यांच्या मध्ये येते.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

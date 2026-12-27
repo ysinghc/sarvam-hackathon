@@ -1,0 +1,49 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 46.0
+    },
+    "pause_at": 1.846,
+    "decider": "clef",
+    "probability": 0.9263037302939515,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Indonesia, so it's not that they are absent from this trend. So this has become sort of uh much more at least discussed uh ways of of of doing things with people against and for etcetera. But all that to say, it's not just a theoretical construct, it is there. I would hope they are to stay. So that's for policy. And what we are going to do when we talk about experimental design, we're going to talk about a lot about how you design this type of policy experiment to learn what you're interested in, the question, to learn something about the questions you're interested in. Yep. What are the barriers that help you choose your J-Cal sites? Like you have relationships,",
+    "checked": [
+      {
+        "text": "हे एक जागतिक नकाशा आहे.",
+        "probability": 0.963
+      },
+      {
+        "text": "याचे शीर्षक 'J-PAL 729 (and counting) evaluations in 67 countries' असे आहे.",
+        "probability": 0.973
+      },
+      {
+        "text": "नकाशावर विविध रंगांचे ठिपके आहेत जे Agriculture, Education आणि Health यांसारख्या वेगवेगळ्या क्षेत्रांचे प्रतिनिधित्व करतात.",
+        "probability": 0.974
+      },
+      {
+        "text": "येथे उत्तर अमेरिका, युरोप, दक्षिण आशिया, दक्षिण-पूर्व आशिया, लॅटिन अमेरिका आणि आफ्रिका यांसारख्या प्रादेशिक केंद्रांची माहिती दिली आहे.",
+        "probability": 0.956
+      }
+    ],
+    "kind": "world map",
+    "facts": [
+      "Title: J-PAL 729 (and counting) evaluations in 67 countries",
+      "Regional labels: J-PAL NORTH AMERICA (MIT Cambridge, USA), J-PAL EUROPE (Paris School of Economics Paris, France), J-PAL SOUTH ASIA (IFMR Chennai and New Delhi, India), J-PAL SOUTHEAST ASIA (University of Indonesia Jakarta, Indonesia), J-PAL LATIN AMERICA AND THE CARIBBEAN (Pontificia Universidad Católica de Chile Santiago, Chile), J-PAL AFRICA (University of Cape Town Cape Town, South Africa), J-PAL GLOBAL (MIT Cambridge, USA)",
+      "Legend categories: Agriculture (Green), Crime (Light Blue), Education (Dark Blue), Environment & Energy (Gray), Finance & Microfinance (Yellow), Health (Orange), Labor Markets (Brown), Political Economy & Governance (Purple)"
+    ],
+    "narration": "हे एक जागतिक नकाशा आहे. याचे शीर्षक 'J-PAL 729 (and counting) evaluations in 67 countries' असे आहे. नकाशावर विविध रंगांचे ठिपके आहेत जे Agriculture, Education आणि Health यांसारख्या वेगवेगळ्या क्षेत्रांचे प्रतिनिधित्व करतात. येथे उत्तर अमेरिका, युरोप, दक्षिण आशिया, दक्षिण-पूर्व आशिया, लॅटिन अमेरिका आणि आफ्रिका यांसारख्या प्रादेशिक केंद्रांची माहिती दिली आहे.",
+    "readings": [],
+    "teacher": {
+      "text": "इंडोनेशिया, त्यामुळे त्या या ट्रेंडमध्ये नाहीत असे नाही. त्यामुळे हे अधिक प्रमाणात, लोकांच्या विरोधात आणि बाजूने गोष्टी करण्याच्या पद्धतींवर चर्चा झाली आहे. पण हे सर्व सांगण्याचा उद्देश हा आहे की, हे केवळ सैद्धांतिक नाही, ते अस्तित्वात आहे. मला आशा आहे की ते टिकून राहतील. त्यामुळे ते धोरणासाठी आहे. आणि जेव्हा आपण प्रायोगिक डिझाइनबद्दल बोलणार आहोत, तेव्हा आपण या प्रकारच्या धोरणात्मक प्रयोगाची रचना कशी करावी याबद्दल बोलणार आहोत, तुम्हाला कशात रस आहे, प्रश्न काय आहे, तुम्हाला कोणत्या प्रश्नांबद्दल जाणून घ्यायचे आहे. हो. तुमच्या J-Cal साइट्स निवडण्यात मदत करणारे अडथळे काय आहेत? जसे की तुमचे संबंध आहेत.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "729 मूल्यांकने 67 देशांमध्ये असताना, Agriculture, Education आणि Health या क्षेत्रांच्या तुलनेत कोणते प्रादेशिक केंद्र समाविष्ट आहेत?",
+      "answer": "उत्तर अमेरिका, युरोप, दक्षिण आशिया, दक्षिण-पूर्व आशिया, लॅटिन अमेरिका आणि आफ्रिका या प्रादेशिक केंद्रांमध्ये Agriculture, Education आणि Health या क्षेत्रांचे मूल्यांकन दर्शवले आहे.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

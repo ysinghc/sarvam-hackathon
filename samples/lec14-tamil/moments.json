@@ -1,0 +1,53 @@
+[
+  {
+    "shot": {
+      "start": 5.0,
+      "end": 72.0
+    },
+    "pause_at": 8.368,
+    "decider": "clef",
+    "probability": 0.9665370653480092,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "each other and in what direction. So, this is what's represented in these DAGs. So, what makes it the DAG is that it's directed, which means that the arrow don't go both ways. So, the season causes the sprinkler, but the sprinkler doesn't cause the season. It's acyclical, which means it doesn't go back. So, we can't have like a long loop that brings back to season, otherwise that's again would complicate relationships of cause and effect. And it's it's a graph, that's for the G. So this is just a way, really a way to represent in in a graphical form, which which relationship are you going to rule out. between variables and which relationship you want to keep. So here, that's that's his representation of what's going on in this world. It's a dry season or it's a wet season. If it's a that affects whether or not I turn the sprinkler because in dry season I'm more likely to put them off on. This could be a basically, by the way, could be a probabilistic statement or a certain.",
+    "checked": [
+      {
+        "text": "இது ஒரு DAG வரைபடம்.",
+        "probability": 0.942
+      },
+      {
+        "text": "இதில் Season, Sprinkler, Rain, Wet மற்றும் Slippery ஆகிய ஐந்து நோட்கள் உள்ளன.",
+        "probability": 0.96
+      },
+      {
+        "text": "Season-லிருந்து Sprinkler மற்றும் Rain-க்கும், Sprinkler மற்றும் Rain-லிருந்து Wet-க்கும், பிறகு Wet-லிருந்து Slippery-க்கும் அம்புக்குறிகள் செல்கின்றன.",
+        "probability": 0.964
+      },
+      {
+        "text": "வலதுபுறத்தில் Conditional Probability Distributions பட்டியலிடப்பட்டுள்ளன, அவற்றின் மொத்த அட்டவணை பதிவுகள் 22 ஆகும்.",
+        "probability": 0.958
+      }
+    ],
+    "kind": "Directed Acyclic Graph (DAG)",
+    "facts": [
+      "Title: DAG",
+      "Nodes: X1 (SEASON), X2 (SPRINKLER), X3 (RAIN), X4 (WET), X5 (SLIPPERY)",
+      "Edges: X1 to X2, X1 to X3, X2 to X4, X3 to X4, X4 to X5",
+      "Conditional Probability Distributions: P(X1): 2, P(X3|X1): 4, P(X2|X1): 4, P(X4|X2, X3): 8, P(X5|X4): 4",
+      "Total # of Table Entries = 22",
+      "Figure: DAG Representation",
+      "reference: Pearl, 2000, 2009 Causality"
+    ],
+    "narration": "இது ஒரு DAG வரைபடம். இதில் Season, Sprinkler, Rain, Wet மற்றும் Slippery ஆகிய ஐந்து நோட்கள் உள்ளன. Season-லிருந்து Sprinkler மற்றும் Rain-க்கும், Sprinkler மற்றும் Rain-லிருந்து Wet-க்கும், பிறகு Wet-லிருந்து Slippery-க்கும் அம்புக்குறிகள் செல்கின்றன. வலதுபுறத்தில் Conditional Probability Distributions பட்டியலிடப்பட்டுள்ளன, அவற்றின் மொத்த அட்டவணை பதிவுகள் 22 ஆகும்.",
+    "readings": [],
+    "teacher": {
+      "text": "ஒவ்வொருவரும் எந்த திசையில் இருக்கிறார்கள் என்பதைப் பொறுத்தது. எனவே, இந்த DAG-களில் இதுதான் பிரதிநிதித்துவப்படுத்தப்படுகிறது. எனவே, இது DAG ஆக இருப்பதற்கு காரணம், இது ஒரு திசையில் செல்வதுதான், அதாவது அம்புக்குறி இரண்டு வழிகளிலும் செல்லாது. எனவே, பருவம் தெளிப்பானை ஏற்படுத்துகிறது, ஆனால் தெளிப்பான் பருவத்தை ஏற்படுத்தாது. இது சுழற்சியற்றது, அதாவது அது பின்னோக்கிச் செல்லாது. எனவே, பருவம் திரும்பக் கொண்டுவரும் நீண்ட சுழற்சி நமக்கு இருக்க முடியாது, இல்லையெனில் அது மீண்டும் காரணம் மற்றும் விளைவு உறவுகளை சிக்கலாக்கும். மேலும் இது ஒரு வரைபடம், அது G க்கானது. எனவே இது ஒரு வழி, உண்மையில் ஒரு வரைபட வடிவத்தில் பிரதிநிதித்துவப்படுத்துவதற்கான ஒரு வழி, எந்த உறவை நீங்கள் நிராகரிக்கப் போகிறீர்கள். மாறிகளுக்கு இடையே எந்த உறவை நீங்கள் வைத்திருக்க விரும்புகிறீர்கள். எனவே இங்கே, இது இந்த உலகில் என்ன நடக்கிறது என்பதற்கான அவரது பிரதிநிதித்துவம். இது வறண்ட பருவம் அல்லது ஈரமான பருவம்.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "இந்த DAG வரைபடத்தில் Wet நோட்டிற்கு வரும் அம்புக்குறிகளின் எண்ணிக்கையும் Slippery நோட்டிற்கு வரும் அம்புக்குறிகளின் எண்ணிக்கையும் எவ்வாறு ஒப்பிடப்படுகின்றன?",
+      "answer": "Wet நோட்டிற்கு இரண்டு அம்புக்குறிகள் வருகின்றன, Slippery நோட்டிற்கு ஒன்று வருகிறது.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

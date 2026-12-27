@@ -1,0 +1,90 @@
+[
+  {
+    "shot": {
+      "start": 11.5,
+      "end": 66.0
+    },
+    "pause_at": 12.905000000000001,
+    "decider": "clef",
+    "probability": 0.9502265513945876,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "on both tails of the distribution. And I'll I have pictures for that as well. Okay. So, it's putting bounds on both tails of the distribution and those bounds are a function of the variance. Okay. So basically if you have a uh, if you have a um a random variable with an expectation and you know whose expectation and variance exists, basically if you look more than t away from the expectation on in both tails, and you sort of add up that probability that's more than t away from the expectation in both tails, that probability is going to be bounded above by the variance of x over t squared. We use 2 Markov inequalities to sort of define like an asymmetric Chebyshev. uh, I believe that is true. So the Chebyshev inequality can be derived from the Markov inequality. So",
+    "checked": [
+      {
+        "text": "અહીં બે પ્રોબેબિલિટી ડિસ્ટ્રિબ્યુશન પ્લોટ્સ છે.",
+        "probability": 0.786
+      },
+      {
+        "text": "બંનેમાં x-axis પર E(x) છે અને તેની બંને બાજુ t અંતર દર્શાવેલ છે.",
+        "probability": 0.925
+      },
+      {
+        "text": "ડાબી બાજુના પ્લોટમાં, એક વક્ર રેખા ડાબેથી જમણે વધે છે અને પછી સીધી નીચે પડે છે.",
+        "probability": 0.15
+      },
+      {
+        "text": "જમણી બાજુના પ્લોટમાં, એક બેલ-શેપ્ડ કર્વ E(x) પર ટોચ પર પહોંચે છે અને પછી નીચે ઉતરે છે.",
+        "probability": 0.937
+      },
+      {
+        "text": "મુખ્ય તફાવત એ છે કે ડાબો પ્લોટ અસમપ્રમાણ છે જ્યારે જમણો પ્લોટ E(x) ની આસપાસ સમપ્રમાણ છે.",
+        "probability": 0.356
+      }
+    ],
+    "kind": "Probability distribution plots",
+    "facts": [
+      "Title: Probability---inequalities, Chebyshev Inequality",
+      "Text: X is a random variable for which Var(X) exists. Then for any t>0, P(|X-E(X)| >= t) <= Var(X)/t²",
+      "Axes: x-axis labeled E(x) with distance t marked on both sides",
+      "Panel 1: A curved line rises from left to right and then drops vertically; includes four adjacent rectangles with hatched ends",
+      "Panel 2: A bell-shaped curve rises to a peak at E(x) and then falls; tails are hatched"
+    ],
+    "narration": "અહીં બે પ્રોબેબિલિટી ડિસ્ટ્રિબ્યુશન પ્લોટ્સ છે. બંનેમાં x-axis પર E(x) છે અને તેની બંને બાજુ t અંતર દર્શાવેલ છે. જમણી બાજુના પ્લોટમાં, એક બેલ-શેપ્ડ કર્વ E(x) પર ટોચ પર પહોંચે છે અને પછી નીચે ઉતરે છે.",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "solid curved line",
+            "values": {},
+            "trend": "rises from left to right, then drops vertically"
+          },
+          {
+            "style": "four adjacent rectangles, with the leftmost and rightmost being hatched",
+            "values": {},
+            "trend": "constant height"
+          }
+        ]
+      },
+      {
+        "title": "Hand-drawn distribution plot",
+        "data": [
+          {
+            "style": "bell-shaped curve",
+            "values": {
+              "E(x)": "peak"
+            },
+            "trend": "rises to a peak at E(x) and then falls"
+          },
+          {
+            "style": "solid line",
+            "values": {
+              "E(x)": "intermediate value"
+            },
+            "trend": "rises from left to right"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "વિતરણની બંને બાજુઓ પર. અને મારી પાસે તેના માટે પણ ચિત્રો હશે. ઓકે. તો, તે વિતરણની બંને બાજુઓ પર સીમાઓ મૂકે છે અને તે સીમાઓ વિચરણનું કાર્ય છે. ઓકે. તો મૂળભૂત રીતે જો તમારી પાસે અહ, જો તમારી પાસે અહ, અપેક્ષા સાથેનો રેન્ડમ વેરીએબલ હોય અને તમને ખબર હોય કે કોની અપેક્ષા અને વિચરણ અસ્તિત્વમાં છે, મૂળભૂત રીતે જો તમે બંને બાજુઓ પર અપેક્ષાથી t થી વધુ દૂર જુઓ છો, અને તમે તે સંભાવનાને ઉમેરો છો જે બંને બાજુઓ પર અપેક્ષાથી t થી વધુ દૂર છે, તો તે સંભાવના x ના વિચરણ દ્વારા ઉપરથી બંધાયેલી હશે t સ્ક્વેર્ડ. અમે અસમપ્રમાણ ચેબીશેવની જેમ વ્યાખ્યાયિત કરવા માટે 2 માર્કોવ અસમાનતાનો ઉપયોગ કરીએ છીએ. અહ, હું માનું છું કે તે સાચું છે. તેથી ચેબીશેવ અસમાનતા માર્કોવ અસમાનતામાંથી મેળવી શકાય છે. તેથી",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "જમણી બાજુના પ્લોટમાં બેલ-શેપ્ડ કર્વ E(x) પર ટોચ પર પહોંચ્યા પછી કઈ દિશામાં જાય છે?",
+      "answer": "તે નીચે ઉતરે છે.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

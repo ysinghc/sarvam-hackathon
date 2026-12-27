@@ -1,0 +1,54 @@
+[
+  {
+    "shot": {
+      "start": 5.0,
+      "end": 72.0
+    },
+    "pause_at": 8.368,
+    "decider": "clef",
+    "probability": 0.9665370653480092,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "each other and in what direction. So, this is what's represented in these DAGs. So, what makes it the DAG is that it's directed, which means that the arrow don't go both ways. So, the season causes the sprinkler, but the sprinkler doesn't cause the season. It's acyclical, which means it doesn't go back. So, we can't have like a long loop that brings back to season, otherwise that's again would complicate relationships of cause and effect. And it's it's a graph, that's for the G. So this is just a way, really a way to represent in in a graphical form, which which relationship are you going to rule out. between variables and which relationship you want to keep. So here, that's that's his representation of what's going on in this world. It's a dry season or it's a wet season. If it's a that affects whether or not I turn the sprinkler because in dry season I'm more likely to put them off on. This could be a basically, by the way, could be a probabilistic statement or a certain.",
+    "checked": [
+      {
+        "text": "ఇది ఒక DAG రిప్రజెంటేషన్.",
+        "probability": 0.962
+      },
+      {
+        "text": "ఇందులో Season, Sprinkler, Rain, Wet మరియు Slippery అనే నోడ్స్ ఉన్నాయి.",
+        "probability": 0.972
+      },
+      {
+        "text": "Season నుండి Sprinkler మరియు Rain కి, Sprinkler మరియు Rain నుండి Wet కి, మరియు Wet నుండి Slippery కి బాణాలు ఉన్నాయి.",
+        "probability": 0.973
+      },
+      {
+        "text": "కుడి వైపున Conditional Probability Distributions మరియు వాటి టేబుల్ ఎంట్రీలు ఇవ్వబడ్డాయి, వీటి మొత్తం సంఖ్య 22.",
+        "probability": 0.972
+      }
+    ],
+    "kind": "Directed Acyclic Graph (DAG)",
+    "facts": [
+      "Title: DAG",
+      "Nodes: X1 (SEASON), X2 (SPRINKLER), X3 (RAIN), X4 (WET), X5 (SLIPPERY)",
+      "Edges: X1 to X2, X1 to X3, X2 to X4, X3 to X4, X4 to X5",
+      "Conditional Probability Distributions: P(X1): 2, P(X3|X1): 4, P(X2|X1): 4, P(X4|X2, X3): 8, P(X5|X4): 4",
+      "Total # of Table Entries = 22",
+      "Figure: DAG Representation",
+      "reference: Pearl, 2000, 2009 Causality",
+      "Page: 10/1"
+    ],
+    "narration": "ఇది ఒక DAG రిప్రజెంటేషన్. ఇందులో Season, Sprinkler, Rain, Wet మరియు Slippery అనే నోడ్స్ ఉన్నాయి. Season నుండి Sprinkler మరియు Rain కి, Sprinkler మరియు Rain నుండి Wet కి, మరియు Wet నుండి Slippery కి బాణాలు ఉన్నాయి. కుడి వైపున Conditional Probability Distributions మరియు వాటి టేబుల్ ఎంట్రీలు ఇవ్వబడ్డాయి, వీటి మొత్తం సంఖ్య 22.",
+    "readings": [],
+    "teacher": {
+      "text": "ఒకదానికొకటి మరియు ఏ దిశలో ఉన్నాయో తెలుసుకోవడానికి. కాబట్టి, ఈ DAGలలో ఇది సూచించబడుతుంది. కాబట్టి, ఇది DAGగా ఉండటానికి కారణం ఇది నిర్దేశించబడింది, అంటే బాణం రెండు వైపులా వెళ్లదు. కాబట్టి, సీజన్ స్ప్రింక్లర్‌కు కారణమవుతుంది, కానీ స్ప్రింక్లర్ సీజన్‌కు కారణం కాదు. ఇది అసైక్లికల్, అంటే ఇది వెనక్కి వెళ్లదు. కాబట్టి, సీజన్‌కు తిరిగి తీసుకువచ్చే పొడవైన లూప్ మనకు ఉండకూడదు, లేకపోతే అది మళ్లీ కారణం మరియు ప్రభావ సంబంధాలను క్లిష్టతరం చేస్తుంది. మరియు ఇది ఒక గ్రాఫ్, అది G కోసం. కాబట్టి ఇది ఒక మార్గం, నిజంగా గ్రాఫికల్ రూపంలో సూచించడానికి ఒక మార్గం, మీరు వేరియబుల్స్ మధ్య ఏ సంబంధాన్ని తోసిపుచ్చబోతున్నారు మరియు మీరు ఏ సంబంధాన్ని ఉంచాలనుకుంటున్నారు. కాబట్టి ఇక్కడ, ఇది ఈ ప్రపంచంలో ఏమి జరుగుతుందో అతని ప్రాతినిధ్యం. ఇది పొడి కాలం లేదా ఇది తడి కాలం.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ఈ DAG లో Season నుండి ప్రారంభమయ్యే బాణాల సంఖ్య, Wet నుండి Slippery కి ఉన్న బాణాల సంఖ్య కంటే ఎక్కువగా ఉంది; ఆ రెండు సంఖ్యలు ఏమిటి?",
+      "answer": "Season నుండి రెండు బాణాలు, Wet నుండి ఒకటి బాణం ఉన్నాయి.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

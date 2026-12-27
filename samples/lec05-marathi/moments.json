@@ -1,0 +1,130 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 31.0
+    },
+    "pause_at": 2.6119999999999997,
+    "decider": "clef",
+    "probability": 0.9815244057904553,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Skewing to the left maybe, uh but then when I move to a few more bins that starts going away and then even more bins that start going away and then with the most uh bins it starts looking quite symmetrical and not skewed and kind of bell bell bell shaping, bell shapedy. So it seems that we would gain. In our understanding of the distribution of the underlying random variable, if we had a smoother, more continuous way of describing it. And that's",
+    "checked": [
+      {
+        "text": "येथे ४ हिस्टोग्राम आहेत.",
+        "probability": 0.952
+      },
+      {
+        "text": "X-अक्ष १२० ते २०० सेमी उंची दर्शवतो आणि Y-अक्ष ०.०० ते ०.०६ घनता दर्शवतो.",
+        "probability": 0.888
+      },
+      {
+        "text": "Adult female height in Bihar, 10 cm bins मध्ये घनता १४० ते १५० दरम्यान अंदाजे ०.०५ वर पोहोचते आणि १८० पर्यंत शून्य होते.",
+        "probability": 0.657
+      },
+      {
+        "text": "Adult female height in Bihar, 5 cm bins मध्ये घनता १४५ ते १५० दरम्यान उच्चांकावर पोहोचते आणि १७० पर्यंत खाली येते.",
+        "probability": 0.903
+      },
+      {
+        "text": "Adult female height in Bihar, 2 cm bins मध्ये घनता १५० च्या आसपास उच्चांकावर पोहोचते आणि २०० पर्यंत खाली येते.",
+        "probability": 0.814
+      },
+      {
+        "text": "Adult female height in Bihar, 0.5 cm bins मध्ये घनता १५० वर उच्चांकावर पोहोचते आणि १७० पर्यंत खाली येते.",
+        "probability": 0.882
+      },
+      {
+        "text": "बिन आकार कमी झाल्यामुळे शेवटचा आलेख सर्वात जास्त symmetrical आणि bell-shaped दिसतो.",
+        "probability": 0.913
+      }
+    ],
+    "kind": "histograms",
+    "facts": [
+      "Main title: Playing with the bins",
+      "X-axis: Height in cm, ranging from 120 to 200",
+      "Y-axis: Density, ranging from 0.00 to 0.06",
+      "Panel 1 title: Adult female height in Bihar, 10 cm bins; density peaks at approximately 0.05 between 140 and 150, then falls to 0 by 180",
+      "Panel 2 title: Adult female height in Bihar, 5 cm bins; density peaks between 145 and 150, then falls until 170",
+      "Panel 3 title: Adult female height in Bihar, 2 cm bins; density peaks around 150, then falls to 200",
+      "Panel 4 title: Adult female height in Bihar, 0.5 cm bins; density peaks at 150, then falls to 170"
+    ],
+    "narration": "येथे ४ हिस्टोग्राम आहेत. X-अक्ष १२० ते २०० सेमी उंची दर्शवतो आणि Y-अक्ष ०.०० ते ०.०६ घनता दर्शवतो. Adult female height in Bihar, 10 cm bins मध्ये घनता १४० ते १५० दरम्यान अंदाजे ०.०५ वर पोहोचते आणि १८० पर्यंत शून्य होते. Adult female height in Bihar, 5 cm bins मध्ये घनता १४५ ते १५० दरम्यान उच्चांकावर पोहोचते आणि १७० पर्यंत खाली येते. Adult female height in Bihar, 2 cm bins मध्ये घनता १५० च्या आसपास उच्चांकावर पोहोचते आणि २०० पर्यंत खाली येते. Adult female height in Bihar, 0.5 cm bins मध्ये घनता १५० वर उच्चांकावर पोहोचते आणि १७० पर्यंत खाली येते. बिन आकार कमी झाल्यामुळे शेवटचा आलेख सर्वात जास्त symmetrical आणि bell-shaped दिसतो.",
+    "readings": [
+      {
+        "title": "Adult female height in Bihar, 10 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0",
+              "140": "0.05",
+              "160": "0.003",
+              "180": "0",
+              "200": "0"
+            },
+            "trend": "The density is 0 at 120, rises to approximately 0.005 between 130 and 140, peaks at 0.05 between 140 and 150, falls to approximately 0.043 between 150 and 160, falls to approximately 0.003 between 160 and 170, and returns to 0 by 180."
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 5 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.01 to 0.035",
+              "160": "0.025 to 0.005",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 130, peaks between 145 and 150, and falls until 170"
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 2 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.01",
+              "160": "0.02",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 120 to a peak around 150, then falls to 200"
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 0.5 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.02",
+              "160": "0.01",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 130 to a peak at 150, then falls to 170"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "कदाचित डावीकडे तिरपेपणा, पण मग जेव्हा मी आणखी काही डब्यांकडे जाते, तेव्हा तो कमी होऊ लागतो आणि मग आणखी जास्त डबे कमी होऊ लागतात आणि मग सर्वात जास्त डब्यांमध्ये ते अगदी सममितीय दिसू लागते आणि तिरपे नसते आणि घंटीच्या आकाराचे, घंटीच्या आकाराचे दिसते. त्यामुळे असे दिसते की आपल्याला फायदा होईल. अंतर्निहित यादृच्छिक चल वितरणाच्या आपल्या समजुतीत, जर आपल्याकडे त्याचे वर्णन करण्याचा अधिक गुळगुळीत, अधिक सतत मार्ग असता तर. आणि ते...",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "मित्रा, जेव्हा बिन आकार कमी केला जातो, तेव्हा शेवटच्या हिस्टोग्रामच्या आकारावर काय परिणाम होतो?",
+      "answer": "शेवटचा आलेख सर्वात जास्त symmetrical आणि bell-shaped दिसतो.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "shot": {
+      "start": 6.5,
+      "end": 22.5
+    },
+    "pause_at": 7.864,
+    "decider": "clef",
+    "probability": 0.9718859428738872,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Yeah. The uniform random variable, right? So let me draw a picture to convince you of that, right? So, does everyone recognize this as the CDF of a uniform 0 1 random variable? So remember the PDF of a uniform",
+    "checked": [
+      {
+        "text": "ਇਹ ਇੱਕ ਹੱਥ ਨਾਲ ਬਣਾਇਆ ਗਿਆ ਗ੍ਰਾਫ ਹੈ।",
+        "probability": 0.941
+      },
+      {
+        "text": "ਖੜੀ ਧੁਰੀ Fy ਹੈ ਅਤੇ ਲੇਟਵੀਂ ਧੁਰੀ y ਹੈ, ਜੋ 0 ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ।",
+        "probability": 0.93
+      },
+      {
+        "text": "ਲਾਈਨ y-ਧੁਰੀ 'ਤੇ 0 ਤੋਂ 1 ਤੱਕ ਸਿੱਧੀ ਵਧਦੀ ਹੈ।",
+        "probability": 0.81
+      },
+      {
+        "text": "1 ਤੋਂ ਬਾਅਦ, ਇਹ ਲਾਈਨ ਲੇਟਵੀਂ ਹੋ ਜਾਂਦੀ ਹੈ।",
+        "probability": 0.895
+      }
+    ],
+    "kind": "hand-drawn graph",
+    "facts": [
+      "Title: Probability---probability integral transformatn",
+      "Vertical axis: Fy",
+      "Horizontal axis: y",
+      "Origin is labeled 0",
+      "A value 1 is marked on the y-axis",
+      "The line increases linearly from 0 to 1 and then remains constant as a horizontal line"
+    ],
+    "narration": "ਇਹ ਇੱਕ ਹੱਥ ਨਾਲ ਬਣਾਇਆ ਗਿਆ ਗ੍ਰਾਫ ਹੈ। ਖੜੀ ਧੁਰੀ Fy ਹੈ ਅਤੇ ਲੇਟਵੀਂ ਧੁਰੀ y ਹੈ, ਜੋ 0 ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ। ਲਾਈਨ y-ਧੁਰੀ 'ਤੇ 0 ਤੋਂ 1 ਤੱਕ ਸਿੱਧੀ ਵਧਦੀ ਹੈ। 1 ਤੋਂ ਬਾਅਦ, ਇਹ ਲਾਈਨ ਲੇਟਵੀਂ ਹੋ ਜਾਂਦੀ ਹੈ।",
+    "readings": [],
+    "teacher": {
+      "text": "ਹਾਂ। ਯੂਨੀਫਾਰਮ ਰੈਂਡਮ ਵੇਰੀਏਬਲ, ਠੀਕ ਹੈ? ਤਾਂ ਆਓ ਮੈਂ ਤੁਹਾਨੂੰ ਸਮਝਾਉਣ ਲਈ ਇੱਕ ਤਸਵੀਰ ਬਣਾਉਂਦੀ ਹਾਂ, ਠੀਕ ਹੈ? ਤਾਂ, ਕੀ ਹਰ ਕੋਈ ਇਸਨੂੰ ਯੂਨੀਫਾਰਮ 0 1 ਰੈਂਡਮ ਵੇਰੀਏਬਲ ਦੇ CDF ਵਜੋਂ ਪਛਾਣਦਾ ਹੈ? ਤਾਂ ਯੂਨੀਫਾਰਮ ਦਾ PDF ਯਾਦ ਰੱਖੋ।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "0 ਤੋਂ 1 ਦੇ ਵਿਚਕਾਰ ਲਾਈਨ ਕਿਵੇਂ ਬਦਲਦੀ ਹੈ ਅਤੇ 1 ਤੋਂ ਬਾਅਦ ਕਿਵੇਂ ਬਦਲਦੀ ਹੈ?",
+      "answer": "0 ਤੋਂ 1 ਤੱਕ ਲਾਈਨ Fy ਅਤੇ y-ਧੁਰੀ 'ਤੇ ਸਿੱਧੀ ਵਧਦੀ ਹੈ ਅਤੇ 1 ਤੋਂ ਬਾਅਦ ਲੇਟਵੀਂ ਹੋ ਜਾਂਦੀ ਹੈ।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

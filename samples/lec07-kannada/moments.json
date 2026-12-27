@@ -1,0 +1,52 @@
+[
+  {
+    "shot": {
+      "start": 6.5,
+      "end": 22.5
+    },
+    "pause_at": 7.864,
+    "decider": "clef",
+    "probability": 0.9718859428738872,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Yeah. The uniform random variable, right? So let me draw a picture to convince you of that, right? So, does everyone recognize this as the CDF of a uniform 0 1 random variable? So remember the PDF of a uniform",
+    "checked": [
+      {
+        "text": "ಇದು ಕೈಯಿಂದ ಬಿಡಿಸಿದ ಗ್ರಾಫ್.",
+        "probability": 0.947
+      },
+      {
+        "text": "ಲಂಬ ಅಕ್ಷವನ್ನು Fy ಎಂದು ಮತ್ತು ಅಡ್ಡ ಅಕ್ಷವನ್ನು y ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ.",
+        "probability": 0.96
+      },
+      {
+        "text": "ಅಡ್ಡ ಅಕ್ಷವು 0 ರಿಂದ ಪ್ರಾರಂಭವಾಗಿ 1 ರ ಗುರುತನ್ನು ಹೊಂದಿದೆ.",
+        "probability": 0.944
+      },
+      {
+        "text": "ರೇಖೆಯು 0 ರಿಂದ 1 ರವರೆಗೆ linearly ಹೆಚ್ಚಾಗುತ್ತದೆ ಮತ್ತು ನಂತರ ಸಮತಲ ರೇಖೆಯಾಗುತ್ತದೆ.",
+        "probability": 0.896
+      }
+    ],
+    "kind": "hand-drawn graph",
+    "facts": [
+      "Title: Probability---probability integral transformatn",
+      "Vertical axis label: Fy",
+      "Horizontal axis label: y",
+      "Origin is labeled 0",
+      "A value 1 is marked on the horizontal axis",
+      "The line increases linearly from 0 to 1 and then continues as a horizontal line"
+    ],
+    "narration": "ಇದು ಕೈಯಿಂದ ಬಿಡಿಸಿದ ಗ್ರಾಫ್. ಲಂಬ ಅಕ್ಷವನ್ನು Fy ಎಂದು ಮತ್ತು ಅಡ್ಡ ಅಕ್ಷವನ್ನು y ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ. ಅಡ್ಡ ಅಕ್ಷವು 0 ರಿಂದ ಪ್ರಾರಂಭವಾಗಿ 1 ರ ಗುರುತನ್ನು ಹೊಂದಿದೆ. ರೇಖೆಯು 0 ರಿಂದ 1 ರವರೆಗೆ linearly ಹೆಚ್ಚಾಗುತ್ತದೆ ಮತ್ತು ನಂತರ ಸಮತಲ ರೇಖೆಯಾಗುತ್ತದೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ಹೌದು. ಏಕರೂಪದ ಯಾದೃಚ್ಛಿಕ ಚರ, ಸರಿ? ಹಾಗಾದರೆ ಅದನ್ನು ನಿನಗೆ ಮನವರಿಕೆ ಮಾಡಲು ಒಂದು ಚಿತ್ರವನ್ನು ಬಿಡಿಸುತ್ತೇನೆ, ಸರಿ? ಹಾಗಾದರೆ, ಪ್ರತಿಯೊಬ್ಬರೂ ಇದನ್ನು ಏಕರೂಪದ 0 1 ಯಾದೃಚ್ಛಿಕ ಚರದ CDF ಎಂದು ಗುರುತಿಸುತ್ತಾರೆಯೇ? ಹಾಗಾದರೆ ಏಕರೂಪದ PDF ಅನ್ನು ನೆನಪಿಡಿ.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಈ ಗ್ರಾಫ್‌ನಲ್ಲಿ y 0 ರಿಂದ 1 ರವರೆಗೆ ಹೋದಾಗ Fy ನಲ್ಲಿ ಆಗುವ ಬದಲಾವಣೆ ಮತ್ತು 1 ರ ನಂತರ ಆಗುವ ಬದಲಾವಣೆಯನ್ನು ಹೋಲಿಸಿ.",
+      "answer": "0 ರಿಂದ 1 ರವರೆಗೆ Fy ರೇಖೀಯವಾಗಿ ಹೆಚ್ಚಾಗುತ್ತದೆ ಮತ್ತು 1 ರ ನಂತರ ಅದು ಸಮತಲ ರೇಖೆಯಾಗಿ ಸ್ಥಿರವಾಗುತ್ತದೆ.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

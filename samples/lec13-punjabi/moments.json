@@ -1,0 +1,56 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 1.44,
+    "decider": "clef",
+    "probability": 0.9674102552339746,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "And mean 0, okay? Because under the null, the mean is equal to 0. And then this is the distribution of the test statistic under the alternative. So it looks exactly the same, but it's shifted over 1. It has mean 1. Okay? So this is an important point. Is everyone on board with these two different distributions and where they came from? Okay. So I've drawn the distribution of the test statistic under the null and under the alternative. So the probability, so we set some k here, okay, and we accept the null for values of our test statistic less than k. And so this red shaded part here is the probability of accepting a false null. How did we get that? This means this is how the test statistic is distributed if the null is false. Okay? And so this is the probability that our test statistic is less than k under that presumption. Okay? What's the probability that we reject a true null? Well, the true null means that our test statistic is distributed this way.",
+    "checked": [
+      {
+        "text": "ਇਹ ਇੱਕ ਟੈਕਸਟ ਦੇ ਨਾਲ ਸਟੈਟਿਸਟিকাল ਗ੍ਰਾਫ ਹੈ।",
+        "probability": 0.935
+      },
+      {
+        "text": "ਹੋਰਿਜ਼ੋਂਟਲ ਐਕਸਿਸ 'ਤੇ ਬੀਟਾ, 0, k, 1, ਅਤੇ ਐਲਫਾ ਲਿਖੇ ਹੋਏ ਹਨ।",
+        "probability": 0.899
+      },
+      {
+        "text": "ਇੱਥੇ ਦੋ ਬੈੱਲ ਕਰਵ ਹਨ: ਇੱਕ H0 ਲਈ ਜੋ 0 'ਤੇ ਸਭ ਤੋਂ ਉੱਚਾ ਹੈ ਅਤੇ ਇੱਕ HA ਲਈ ਜੋ 1 'ਤੇ ਸਭ ਤੋਂ ਉੱਚਾ ਹੈ।",
+        "probability": 0.609
+      },
+      {
+        "text": "k 'ਤੇ ਇੱਕ ਵਰਟੀਕਲ ਲਾਈਨ ਹੈ, ਜਿਸਦੇ ਸੱਜੇ ਪਾਸੇ H0 ਕਰਵ ਦੇ ਹੇਠਾਂ ਲਾਲ ਰੰਗ ਅਤੇ ਖੱਬੇ ਪਾਸੇ HA ਕਰਵ ਦੇ ਹੇਠਾਂ ਨੀਲਾ ਰੰਗ ਹੈ।",
+        "probability": 0.1
+      }
+    ],
+    "kind": "statistical graph with text",
+    "facts": [
+      "Title: Statistics---example",
+      "Text: So we'll base our testing procedure on the test statistic T = X-bar and reject for 'large' values.",
+      "Text: In other words, critical region C will take the form X-bar > k for some k yet to be determined.",
+      "Text: How do we choose k? Trade off two types of error.",
+      "Horizontal axis labels from left to right: beta, 0, k, 1, alpha",
+      "Curve labeled f_X under H_0 peaks at 0",
+      "Curve labeled f_X under H_A peaks at 1",
+      "Vertical line at k",
+      "Red shaded area under H_0 curve to the right of k",
+      "Blue shaded area under H_A curve to the left of k"
+    ],
+    "narration": "ਹੋਰਿਜ਼ੋਂਟਲ ਐਕਸਿਸ 'ਤੇ ਬੀਟਾ, 0, k, 1, ਅਤੇ ਐਲਫਾ ਲਿਖੇ ਹੋਏ ਹਨ। ਇੱਥੇ ਦੋ ਬੈੱਲ ਕਰਵ ਹਨ: ਇੱਕ H0 ਲਈ ਜੋ 0 'ਤੇ ਸਭ ਤੋਂ ਉੱਚਾ ਹੈ ਅਤੇ ਇੱਕ HA ਲਈ ਜੋ 1 'ਤੇ ਸਭ ਤੋਂ ਉੱਚਾ ਹੈ।",
+    "readings": [],
+    "teacher": {
+      "text": "ਅਤੇ ਮਤਲਬ 0, ਠੀਕ ਹੈ? ਕਿਉਂਕਿ ਨਲ ਦੇ ਅਧੀਨ, ਮਤਲਬ 0 ਦੇ ਬਰਾਬਰ ਹੁੰਦਾ ਹੈ। ਅਤੇ ਫਿਰ ਇਹ ਵਿਕਲਪ ਦੇ ਅਧੀਨ ਟੈਸਟ ਅੰਕੜੇ ਦੀ ਵੰਡ ਹੈ। ਇਸ ਲਈ ਇਹ ਬਿਲਕੁਲ ਇੱਕੋ ਜਿਹਾ ਦਿਖਾਈ ਦਿੰਦਾ ਹੈ, ਪਰ ਇਹ 1 ਤੋਂ ਵੱਧ ਹੈ। ਇਸਦਾ ਮਤਲਬ 1 ਹੈ। ਠੀਕ ਹੈ? ਇਸ ਲਈ ਇਹ ਇੱਕ ਮਹੱਤਵਪੂਰਨ ਨੁਕਤਾ ਹੈ। ਕੀ ਹਰ ਕੋਈ ਇਹਨਾਂ ਦੋ ਵੱਖ-ਵੱਖ ਵੰਡਾਂ ਅਤੇ ਉਹ ਕਿੱਥੋਂ ਆਏ ਹਨ, ਨਾਲ ਸਹਿਮਤ ਹੈ? ਠੀਕ ਹੈ। ਇਸ ਲਈ ਮੈਂ ਨਲ ਅਤੇ ਵਿਕਲਪ ਦੇ ਅਧੀਨ ਟੈਸਟ ਅੰਕੜੇ ਦੀ ਵੰਡ ਖਿੱਚੀ ਹੈ। ਇਸ ਲਈ ਸੰਭਾਵਨਾ, ਇਸ ਲਈ ਅਸੀਂ ਇੱਥੇ ਕੁਝ k ਸੈੱਟ ਕਰਦੇ ਹਾਂ, ਠੀਕ ਹੈ, ਅਤੇ ਅਸੀਂ ਆਪਣੇ ਟੈਸਟ ਅੰਕੜੇ ਦੇ k ਤੋਂ ਘੱਟ ਮੁੱਲਾਂ ਲਈ ਨਲ ਨੂੰ ਸਵੀਕਾਰ ਕਰਦੇ ਹਾਂ। ਅਤੇ ਇਸ ਲਈ ਇੱਥੇ ਇਹ ਲਾਲ ਰੰਗ ਦਾ ਹਿੱਸਾ ਇੱਕ ਝੂਠੇ ਨਲ ਨੂੰ ਸਵੀਕਾਰ ਕਰਨ ਦੀ ਸੰਭਾਵਨਾ ਹੈ। ਸਾਨੂੰ ਇਹ ਕਿਵੇਂ ਮਿਲਿਆ? ਇਸਦਾ ਮਤਲਬ ਹੈ ਕਿ ਜੇ ਨਲ ਝੂਠਾ ਹੈ ਤਾਂ ਟੈਸਟ ਅੰਕੜਾ ਇਸ ਤਰ੍ਹਾਂ ਵੰਡਿਆ ਜਾਂਦਾ ਹੈ। ਠੀਕ ਹੈ? ਅਤੇ ਇਸ ਲਈ ਇਹ ਸੰਭਾਵਨਾ ਹੈ ਕਿ ਸਾਡਾ ਟੈਸਟ ਅੰਕੜਾ ਉਸ ਧਾਰਨਾ ਦੇ ਅਧੀਨ k ਤੋਂ ਘੱਟ ਹੈ। ਠੀਕ ਹੈ? ਇਸ ਗੱਲ ਦੀ ਕੀ ਸੰਭਾਵਨਾ ਹੈ ਕਿ ਅਸੀਂ ਇੱਕ ਸੱਚੇ ਨਲ ਨੂੰ ਰੱਦ ਕਰਦੇ ਹਾਂ?",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "H0 ਅਤੇ HA ਦੀਆਂ ਚੋਟੀਆਂ ਵਿਚਕਾਰ ਕੀ ਫ਼ਰਕ ਹੈ?",
+      "answer": "H0 ਦੀ ਚੋਟ 0 'ਤੇ ਹੈ ਜਦਕਿ HA ਦੀ ਚੋਟ 1 'ਤੇ ਹੈ।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

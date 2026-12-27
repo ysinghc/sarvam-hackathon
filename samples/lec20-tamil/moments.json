@@ -1,0 +1,269 @@
+[
+  {
+    "shot": {
+      "start": 8.0,
+      "end": 10.0
+    },
+    "pause_at": 9.5,
+    "decider": "clef",
+    "probability": 0.9702399060540357,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "kernel regression is taking a weighted, a weighted mean, but there is nothing to the right, so",
+    "checked": [
+      {
+        "text": "இது கரும்பலகையில் உள்ள ஒரு வரைபடம்.",
+        "probability": 0.9
+      },
+      {
+        "text": "X-அச்சில் x0 மற்றும் x1 என்று குறிக்கப்பட்டுள்ளது.",
+        "probability": 0.943
+      },
+      {
+        "text": "கோடு x0-வில் தொடங்கி படிகளாக உயர்கிறது.",
+        "probability": 0.824
+      },
+      {
+        "text": "இது தொடர்ச்சியான கிடைமட்ட சமதளங்களை உருவாக்குகிறது.",
+        "probability": 0.742
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "X-axis labels: x0, x1",
+      "Y-axis: no labels",
+      "Trend: a line increasing in steps with horizontal plateaus"
+    ],
+    "narration": "இது கரும்பலகையில் உள்ள ஒரு வரைபடம். X-அச்சில் x0 மற்றும் x1 என்று குறிக்கப்பட்டுள்ளது. கோடு x0-வில் தொடங்கி படிகளாக உயர்கிறது. இது தொடர்ச்சியான கிடைமட்ட சமதளங்களை உருவாக்குகிறது.",
+    "readings": [],
+    "teacher": {
+      "text": "கர்னல் பின்னடைவு என்பது ஒரு எடையிடப்பட்ட, ஒரு எடையிடப்பட்ட சராசரியை எடுப்பது, ஆனால் வலதுபுறத்தில் எதுவும் இல்லை, எனவே",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "இந்த வரைபடத்தில் கோடு இடமிருந்து வலமாக நகரும்போது, அதன் உயரமும் எந்த வகையில் மாறுகிறது?",
+      "answer": "அது படிகளாக உயர்கிறது.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 13.5,
+      "end": 15.5
+    },
+    "pause_at": 15.0,
+    "decider": "clef",
+    "probability": 0.9585377272885904,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "nothing to the right, so it only takes the left, and therefore it has a lot of bias at the boundaries.",
+    "checked": [
+      {
+        "text": "முந்தைய வரைபடத்துடன் ஒரு மென்மையான வளைகோடு சேர்க்கப்பட்டுள்ளது.",
+        "probability": 0.907
+      },
+      {
+        "text": "இந்த வளைகோடு தொடக்கப் புள்ளியிலிருந்து தொடங்கி, படிகோட்டின் போக்கைப் பின்பற்றி உயர்கிறது.",
+        "probability": 0.947
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "X-axis labels: x0, x1",
+      "Step function rising from left to right",
+      "Smooth curve rising from left to right, following the step function"
+    ],
+    "narration": "முந்தைய வரைபடத்துடன் ஒரு மென்மையான வளைகோடு சேர்க்கப்பட்டுள்ளது. இந்த வளைகோடு தொடக்கப் புள்ளியிலிருந்து தொடங்கி, படிகோட்டின் போக்கைப் பின்பற்றி உயர்கிறது.",
+    "readings": [],
+    "teacher": {
+      "text": "வலதுபுறத்தில் எதுவும் இல்லை, எனவே இடதுபுறம் மட்டுமே எடுத்துக்கொள்ளப்படுகிறது, எனவே எல்லைகளில் நிறைய சார்பு உள்ளது.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "இந்த மென்மையான வளைகோடு தொடக்கப் புள்ளியிலிருந்து தொடங்கி எந்தப் போக்கைப் பின்பற்றி உயர்கிறது?",
+      "answer": "படிகோட்டின் போக்கைப் பின்பற்றி உயர்கிறது.",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 20.5,
+      "end": 22.5
+    },
+    "pause_at": 21.830000000000002,
+    "decider": "clef",
+    "probability": 0.9618217257384336,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "So, the regression doesn't have that problem because it's extrapolating. So it is not biased at",
+    "checked": [
+      {
+        "text": "வரைபடம் மாற்றமின்றி அப்படியே உள்ளது.",
+        "probability": 0.176
+      },
+      {
+        "text": "ஆசிரியர் கைகளால் சைகை செய்து விளக்குகிறார்.",
+        "probability": 0.909
+      },
+      {
+        "text": "அவர் கரும்பலகைக்கு முன்னால் நின்று பேசுகிறார்.",
+        "probability": 0.909
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "X-axis labels: x0, x1",
+      "Step function increasing",
+      "Smooth curve increasing"
+    ],
+    "narration": "ஆசிரியர் கைகளால் சைகை செய்து விளக்குகிறார். அவர் கரும்பலகைக்கு முன்னால் நின்று பேசுகிறார்.",
+    "readings": [],
+    "teacher": {
+      "text": "எனவே, பின்னடைவு அந்த சிக்கலைக் கொண்டிருக்கவில்லை, ஏனெனில் அது வெளிப்புறமாக நீட்டிக்கப்படுகிறது. எனவே அது ஒருதலைப்பட்சமாக இல்லை.",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "நண்பரே, கரும்பலகைக்கு முன்னால் நிற்பதற்கும் கைகளால் சைகை செய்வதற்கும் இடையே உள்ள தொடர்பு என்ன?",
+      "answer": "ஆசிரியர் கரும்பலகைக்கு முன்னால் நின்று கொண்டே கைகளால் சைகை செய்து விளக்கினார்.",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 44.0,
+      "end": 46.0
+    },
+    "pause_at": 45.5,
+    "decider": "clef",
+    "probability": 0.96036116089903,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "fine. But one specific example where it's going to matter a lot is one we are going to see in a minute, which is.",
+    "checked": [
+      {
+        "text": "கரும்பலகையில் ஒரு வரைபடம் உள்ளது.",
+        "probability": 0.951
+      },
+      {
+        "text": "இதன் x-அச்சில் x0 மற்றும் x1 என குறிக்கப்பட்டுள்ளது.",
+        "probability": 0.954
+      },
+      {
+        "text": "இந்த வரைபடம் படிக்கட்டு போன்ற வடிவத்தில் இடமிருந்து வலமாக உயர்ந்து செல்கிறது.",
+        "probability": 0.885
+      },
+      {
+        "text": "ஒவ்வொரு உயர்வுக்குப் பிறகும் ஒரு சமதளப் பகுதி உள்ளது.",
+        "probability": 0.791
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "y-axis: unlabeled",
+      "trend: step-like increasing pattern from left to right"
+    ],
+    "narration": "கரும்பலகையில் ஒரு வரைபடம் உள்ளது. இதன் x-அச்சில் x0 மற்றும் x1 என குறிக்கப்பட்டுள்ளது. இந்த வரைபடம் படிக்கட்டு போன்ற வடிவத்தில் இடமிருந்து வலமாக உயர்ந்து செல்கிறது. ஒவ்வொரு உயர்வுக்குப் பிறகும் ஒரு சமதளப் பகுதி உள்ளது.",
+    "readings": [],
+    "teacher": {
+      "text": "சரி. ஆனால் இது மிகவும் முக்கியமான ஒரு குறிப்பிட்ட உதாரணம், அதை நாம் ஒரு நிமிடத்தில் பார்க்கப் போகிறோம், அது என்னவென்றால்.",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "இந்த வரைபடம் படிக்கட்டு வடிவத்தில் இடமிருந்து வலமாக நகரும்போது, அதன் உயரம் எந்த திசையில் செல்கிறது; மேலேயும் செல்கிறதா அல்லது கீழேயும் செல்கிறதா?",
+      "answer": "இடமிருந்து வலமாக நகரும்போது அதன் உயரம் மேலேயும் செல்கிறது.",
+      "audio": "03-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 67.5,
+      "end": 70.0
+    },
+    "pause_at": 69.5,
+    "decider": "clef",
+    "probability": 0.9319595797274409,
+    "audio": "04.mp3",
+    "frame": "04.jpg",
+    "said": "Latin, strictly depends on a score at an exam. So your probability to be admitted to the school goes from",
+    "checked": [
+      {
+        "text": "வரைபடம் அப்படியே உள்ளது.",
+        "probability": 0.496
+      },
+      {
+        "text": "ஆசிரியர் இப்போது வரைபடத்தைச் சுட்டிக்காட்டுகிறார்.",
+        "probability": 0.943
+      },
+      {
+        "text": "அவர் வரைபடத்தின் வலது பக்கத்தைக் குறிப்பிடுகிறார்.",
+        "probability": 0.525
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "y-axis: unlabeled with an arrow at the top",
+      "trend: step function rising from left to right"
+    ],
+    "narration": "ஆசிரியர் இப்போது வரைபடத்தைச் சுட்டிக்காட்டுகிறார். அவர் வரைபடத்தின் வலது பக்கத்தைக் குறிப்பிடுகிறார்.",
+    "readings": [],
+    "teacher": {
+      "text": "லத்தீன், கண்டிப்பாக ஒரு தேர்வில் பெறும் மதிப்பெண்ணைப் பொறுத்தது. எனவே நீங்கள் பள்ளிக்கு அனுமதிக்கப்படுவதற்கான நிகழ்தகவு பின்வருமாறு செல்கிறது.",
+      "audio": "04-teacher.mp3"
+    },
+    "practice": {
+      "question": "அன்பே, இந்த வரைபடத்தில் இடது பக்கத்தை விட ஆசிரியர் எதைக் குறிப்பிட்டார்?",
+      "answer": "அவர் வரைபடத்தின் வலது பக்கத்தைக் குறிப்பிட்டார்.",
+      "audio": "04-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 70.0,
+      "end": 72.0
+    },
+    "pause_at": 71.5,
+    "decider": "clef",
+    "probability": 0.9543079676184154,
+    "audio": "05.mp3",
+    "frame": "05.jpg",
+    "said": "score at an exam. So your probability to be admitted to the school goes from 0 to uh something positive.",
+    "checked": [
+      {
+        "text": "இது ஒரு வரைபடம்.",
+        "probability": 0.794
+      },
+      {
+        "text": "அதன் y-அச்சு y என்றும், x-அச்சில் x0 மற்றும் x1 என்றும் குறிக்கப்பட்டுள்ளது.",
+        "probability": 0.501
+      },
+      {
+        "text": "ஒரு வளைகோடு ஆதிப்புள்ளியில் தொடங்கி வலதுபுறம் உயர்கிறது.",
+        "probability": 0.497
+      },
+      {
+        "text": "x1 இல் வரையப்பட்டுள்ள செங்குத்து கோடு இந்த வளைகோட்டை சந்திக்கும் புள்ளியை ஆசிரியர் சுட்டிக்காட்டுகிறார்.",
+        "probability": 0.713
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "y-axis labeled y",
+      "x-axis labeled x0 and x1",
+      "a curve rises from the origin to the right",
+      "a vertical line is drawn at x1"
+    ],
+    "narration": "இது ஒரு வரைபடம். அதன் y-அச்சு y என்றும், x-அச்சில் x0 மற்றும் x1 என்றும் குறிக்கப்பட்டுள்ளது. x1 இல் வரையப்பட்டுள்ள செங்குத்து கோடு இந்த வளைகோட்டை சந்திக்கும் புள்ளியை ஆசிரியர் சுட்டிக்காட்டுகிறார்.",
+    "readings": [],
+    "teacher": {
+      "text": "தேர்வில் மதிப்பெண் பெறுங்கள். அதனால் நீங்கள் பள்ளிக்கு அனுமதிக்கப்படுவதற்கான நிகழ்தகவு 0-லிருந்து ஏதோ ஒரு நேர்மறை எண்ணுக்குச் செல்கிறது.",
+      "audio": "05-teacher.mp3"
+    },
+    "practice": {
+      "question": "நண்பா, x1-இல் உள்ள செங்குத்து கோடு வளைகோட்டை சந்திக்கும் புள்ளியை ஆசிரியர் சுட்டிக்காட்டுகிறார்; இந்த புள்ளி, x0-இல் உள்ள குறிப்பை விட எந்த வகையில் வேறுபட்டது?",
+      "answer": "இது வளைகோட்டை சந்திக்கும் புள்ளியாகும், எனவே x1-இல் செங்குத்து கோடு வளைகோட்டை சந்திக்கிறது.",
+      "audio": "05-practice.mp3"
+    }
+  }
+]

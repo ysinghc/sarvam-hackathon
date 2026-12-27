@@ -1,0 +1,58 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 3.8019999999999996,
+    "decider": "clef",
+    "probability": 0.9649873730532592,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "moved up because suppose the effects are, you know, kind of take 2 years to fully develop. Then, uh, when you're comparing uh these guys, when you're looking at these guys, they are actually less treated than these guys. They are still treated, but less than these guys and uh. um, and this one is uh is still a comparison and then in the in the 3rd year you don't have everybody anymore but people got treated in different ways. So you can deal with that with with the analysis but it's a little but it become a little bit messy. uh another thing that uh another problem with this kind of design is that um. Typically it's pretty clear what's going to happen, so you inform people of when they are going to be treated, and in some cases the anticipation of being treated in the future could change your behavior. um, so for example, uh, if you anticipate to receive a loan in the future, because microcredit is coming to your village, you might decide that. You know, you're going to postpone some investment project until the loan comes. Or on the contrary, you're going to start a company, like a little business, because you know that you'll have loans in the future.",
+    "checked": [
+      {
+        "text": "ಇದು Randomized phase-in ಎಂಬ ಶೀರ್ಷಿಕೆಯ ಸ್ಲೈಡ್ ಆಗಿದ್ದು, ಇದರಲ್ಲಿ ಒಂದು ಕೋಷ್ಟಕವಿದೆ.",
+        "probability": 0.952
+      },
+      {
+        "text": "ಈ ಕೋಷ್ಟಕವು Year, Group A, Group B ಮತ್ತು Group C ಎಂಬ ಕಾಲಮ್‌ಗಳನ್ನು ಹೊಂದಿದೆ.",
+        "probability": 0.962
+      },
+      {
+        "text": "Year 1 ರಲ್ಲಿ, Group A Treatment group ಆಗಿದೆ ಮತ್ತು Group B ಮತ್ತು C Comparison group ಗಳು ಆಗಿವೆ.",
+        "probability": 0.966
+      },
+      {
+        "text": "Year 2 ರಲ್ಲಿ, Group A ಮತ್ತು B Treatment group ಗಳು ಆಗಿದ್ದು, Group C Comparison group ಆಗಿ ಉಳಿದಿದೆ.",
+        "probability": 0.959
+      },
+      {
+        "text": "Year 3 ರ ವೇಳೆಗೆ, ಮೂರೂ ಗುಂಪುಗಳು treatment ಐಕಾನ್ ಅನ್ನು ಹೊಂದಿವೆ.",
+        "probability": 0.958
+      }
+    ],
+    "kind": "slide",
+    "facts": [
+      "Title: Randomized phase-in",
+      "Bullet points: Choose target individuals or communities to be covered over several years; Randomize the order in which they are phased in; Those not yet phased in are the comparison",
+      "Table columns: Year, Group A, Group B, Group C",
+      "Table rows: Year 1, Year 2, Year 3",
+      "Year 1: Group A is Treatment group; Group B is Comparison group; Group C is Comparison group",
+      "Year 2: Group A is Treatment group; Group B is Treatment group; Group C is Comparison group",
+      "Year 3: Group A, Group B, and Group C all have a pill bottle icon",
+      "Footer: © Glennerster and Takavarasha “Running randomized evaluations” 6 / 40"
+    ],
+    "narration": "ಇದು Randomized phase-in ಎಂಬ ಶೀರ್ಷಿಕೆಯ ಸ್ಲೈಡ್ ಆಗಿದ್ದು, ಇದರಲ್ಲಿ ಒಂದು ಕೋಷ್ಟಕವಿದೆ. ಈ ಕೋಷ್ಟಕವು Year, Group A, Group B ಮತ್ತು Group C ಎಂಬ ಕಾಲಮ್‌ಗಳನ್ನು ಹೊಂದಿದೆ. Year 1 ರಲ್ಲಿ, Group A Treatment group ಆಗಿದೆ ಮತ್ತು Group B ಮತ್ತು C Comparison group ಗಳು ಆಗಿವೆ. Year 2 ರಲ್ಲಿ, Group A ಮತ್ತು B Treatment group ಗಳು ಆಗಿದ್ದು, Group C Comparison group ಆಗಿ ಉಳಿದಿದೆ. Year 3 ರ ವೇಳೆಗೆ, ಮೂರೂ ಗುಂಪುಗಳು treatment ಐಕಾನ್ ಅನ್ನು ಹೊಂದಿವೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ಏಕೆಂದರೆ ಪರಿಣಾಮಗಳು ಸಂಪೂರ್ಣವಾಗಿ ಬೆಳೆಯಲು 2 ವರ್ಷಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತವೆ ಎಂದು ಭಾವಿಸೋಣ. ನಂತರ, ನೀವು ಈ ವ್ಯಕ್ತಿಗಳನ್ನು ಹೋಲಿಸಿದಾಗ, ನೀವು ಈ ವ್ಯಕ್ತಿಗಳನ್ನು ನೋಡಿದಾಗ, ಅವರಿಗೆ ಈ ವ್ಯಕ್ತಿಗಳಿಗಿಂತ ಕಡಿಮೆ ಚಿಕಿತ್ಸೆ ನೀಡಲಾಗುತ್ತದೆ. ಅವರಿಗೆ ಇನ್ನೂ ಚಿಕಿತ್ಸೆ ನೀಡಲಾಗುತ್ತದೆ, ಆದರೆ ಈ ವ್ಯಕ್ತಿಗಳಿಗಿಂತ ಕಡಿಮೆ ಮತ್ತು ಇದು ಇನ್ನೂ ಒಂದು ಹೋಲಿಕೆಯಾಗಿದೆ ಮತ್ತು 3 ನೇ ವರ್ಷದಲ್ಲಿ ನಿಮಗೆ ಎಲ್ಲರೂ ಇರುವುದಿಲ್ಲ ಆದರೆ ಜನರಿಗೆ ವಿಭಿನ್ನ ರೀತಿಯಲ್ಲಿ ಚಿಕಿತ್ಸೆ ನೀಡಲಾಗುತ್ತದೆ. ಆದ್ದರಿಂದ ನೀವು ವಿಶ್ಲೇಷಣೆಯೊಂದಿಗೆ ಅದನ್ನು ನಿಭಾಯಿಸಬಹುದು ಆದರೆ ಅದು ಸ್ವಲ್ಪ ಗೊಂದಲಮಯವಾಗುತ್ತದೆ. ಈ ರೀತಿಯ ವಿನ್ಯಾಸದ ಮತ್ತೊಂದು ವಿಷಯವೆಂದರೆ ಸಾಮಾನ್ಯವಾಗಿ ಏನಾಗಲಿದೆ ಎಂಬುದು ಸ್ಪಷ್ಟವಾಗಿರುತ್ತದೆ, ಆದ್ದರಿಂದ ಅವರು ಯಾವಾಗ ಚಿಕಿತ್ಸೆ ಪಡೆಯಲಿದ್ದಾರೆ ಎಂದು ನೀವು ಜನರಿಗೆ ತಿಳಿಸುತ್ತೀರಿ ಮತ್ತು ಕೆಲವು ಸಂದರ್ಭಗಳಲ್ಲಿ ಭವಿಷ್ಯದಲ್ಲಿ ಚಿಕಿತ್ಸೆ ಪಡೆಯುವ ನಿರೀಕ್ಷೆಯು ನಿಮ್ಮ ನಡವಳಿಕೆಯನ್ನು ಬದಲಾಯಿಸಬಹುದು.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "Year 1 ರಿಂದ Year 2 ಕ್ಕೆ Group B ಯ ಸ್ಥಿತಿ ಹೇಗೆ ಬದಲಾಯಿತು?",
+      "answer": "Year 2 ರಲ್ಲಿ Group B Treatment group ಆಯಿತು.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

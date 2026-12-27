@@ -1,0 +1,54 @@
+[
+  {
+    "shot": {
+      "start": 1.5,
+      "end": 72.0
+    },
+    "pause_at": 7.119,
+    "decider": "clef",
+    "probability": 0.9828232909876817,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "is zoom in. So we could zoom in geographically, but I'm now going to represent different visualization of the data where I'm zooming in in the 2 dimensional plane of data where I'm looking at the the green north of the Huai River boundary. So negative means it's in the south, and then positive is in the north. And we are going closer and closer and closer to the river. And we are drawing just simple, each of these bubble is simple and it's it's a simple average of the data around different points of the degree with the the size of the circle in proportion to the population in those in each of these locations. So again, there is a lot in that in a graph. uh, there's a lot of data represented very nicely in that graph. We have the river, which is the vertical line. We have the the average concentration at each point, which is each of the bubbles. And then they also draw a nice line on each side. You can see that they're not trying to impose any particular",
+    "checked": [
+      {
+        "text": "இது ஒரு scatter plot.",
+        "probability": 0.91
+      },
+      {
+        "text": "X-அச்சு Huai ஆற்றின் எல்லைக்கு வடக்கே உள்ள டிகிரிகளை -20 முதல் 20 வரை காட்டுகிறது, Y-அச்சு PM10 அளவை 40 முதல் 160 வரை காட்டுகிறது.",
+        "probability": 0.96
+      },
+      {
+        "text": "தெற்கே உள்ள நீல நிற வட்டங்கள் மற்றும் regression கோடு மையத்தை நோக்கி மேல்நோக்கிச் செல்கின்றன.",
+        "probability": 0.936
+      },
+      {
+        "text": "வடக்கே உள்ள பச்சை நிற வட்டங்கள் மற்றும் regression கோடு பொதுவாக உயரமாக உள்ளன, பின்னர் கீழ்நோக்கிச் செல்கின்றன.",
+        "probability": 0.925
+      }
+    ],
+    "kind": "scatter plot",
+    "facts": [
+      "Title: Figure 2 Particulate Matter Levels (PM10) South and North of the Huai River Boundary",
+      "Y-axis: PM10 (µg/m³), ranging from 40 to 160",
+      "X-axis: Degrees North of the Huai River Boundary, ranging from -20 to 20",
+      "Legend: Blue circles represent PM10 in South, green circles represent PM10 in North, and a grey line represents Local Linear Regression",
+      "A vertical line is positioned at 0 on the x-axis",
+      "The blue circles and regression line trend upwards as they approach 0 from the left",
+      "The green circles and regression line are generally higher than the blue ones and trend downwards after x=5",
+      "A red box indicates an estimated change in PM10 of 41.6 µg/m³ (95% CI: 11.6, 71.6) just north of the river"
+    ],
+    "narration": "இது ஒரு scatter plot. X-அச்சு Huai ஆற்றின் எல்லைக்கு வடக்கே உள்ள டிகிரிகளை -20 முதல் 20 வரை காட்டுகிறது, Y-அச்சு PM10 அளவை 40 முதல் 160 வரை காட்டுகிறது. தெற்கே உள்ள நீல நிற வட்டங்கள் மற்றும் regression கோடு மையத்தை நோக்கி மேல்நோக்கிச் செல்கின்றன. வடக்கே உள்ள பச்சை நிற வட்டங்கள் மற்றும் regression கோடு பொதுவாக உயரமாக உள்ளன, பின்னர் கீழ்நோக்கிச் செல்கின்றன.",
+    "readings": [],
+    "teacher": {
+      "text": "ஜூம் இன் செய்கிறது. அதனால் நாம் புவியியல் ரீதியாக ஜூம் செய்ய முடியும், ஆனால் நான் இப்போது தரவின் வெவ்வேறு காட்சிப்படுத்தலை பிரதிநிதித்துவப்படுத்தப் போகிறேன், அங்கு நான் ஹுவாய் நதி எல்லையின் வடக்கே உள்ள பச்சை நிறத்தை பார்க்கும் 2 பரிமாண தரவு தளத்தில் ஜூம் செய்கிறேன். எனவே எதிர்மறை என்றால் அது தெற்கில் உள்ளது, பின்னர் நேர்மறை என்பது வடக்கில் உள்ளது. மேலும் நாம் ஆற்றுக்கு அருகில், அருகில் மற்றும் அருகில் சென்று கொண்டிருக்கிறோம். மேலும் நாம் எளிய, இந்த ஒவ்வொரு குமிழியும் எளியது மற்றும் இது ஒவ்வொரு இடத்திலும் உள்ள மக்கள் தொகைக்கு விகிதாசாரமாக வட்டத்தின் அளவைக் கொண்டு வெவ்வேறு புள்ளிகளில் தரவின் எளிய சராசரி ஆகும். எனவே மீண்டும், ஒரு வரைபடத்தில் நிறைய இருக்கிறது. ஆ, அந்த வரைபடத்தில் நிறைய தரவு மிகவும் அழகாக பிரதிநிதித்துவப்படுத்தப்பட்டுள்ளது. எங்களிடம் நதி உள்ளது, அது செங்குத்து கோடு. ஒவ்வொரு புள்ளியிலும் சராசரி செறிவு உள்ளது, அது ஒவ்வொரு குமிழியும் ஆகும்.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "தெற்கே regression கோடு மையத்தை நோக்கி மேல்நோக்கிச் செல்வதற்கும், வடக்கே regression கோடு பொதுவாக உயரமாக இருந்து பின்னர் கீழ்நோக்கிச் செல்வதற்கும் இடையே, PM10 அளவிற்கும் டிகிரிகளுக்கும் இடையிலான உறவில் உள்ள முக்கிய வேறுபாடு என்ன?",
+      "answer": "தெற்கே PM10 அளவு மையத்தை நோக்கி அதிகரிக்கிறது, வடக்கே அது பொதுவாக உயரமாக இருந்து பின்னர் குறைகிறது.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

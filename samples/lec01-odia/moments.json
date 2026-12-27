@@ -1,0 +1,54 @@
+[
+  {
+    "shot": {
+      "start": 1.5,
+      "end": 72.0
+    },
+    "pause_at": 7.119,
+    "decider": "clef",
+    "probability": 0.9828232909876817,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "is zoom in. So we could zoom in geographically, but I'm now going to represent different visualization of the data where I'm zooming in in the 2 dimensional plane of data where I'm looking at the the green north of the Huai River boundary. So negative means it's in the south, and then positive is in the north. And we are going closer and closer and closer to the river. And we are drawing just simple, each of these bubble is simple and it's it's a simple average of the data around different points of the degree with the the size of the circle in proportion to the population in those in each of these locations. So again, there is a lot in that in a graph. uh, there's a lot of data represented very nicely in that graph. We have the river, which is the vertical line. We have the the average concentration at each point, which is each of the bubbles. And then they also draw a nice line on each side. You can see that they're not trying to impose any particular",
+    "checked": [
+      {
+        "text": "ଏହା ଏକ ସ୍କାଟର ପ୍ଲଟ୍ ଅଟେ।",
+        "probability": 0.886
+      },
+      {
+        "text": "X-ଅକ୍ଷଟି -୨୦ ରୁ ୨୦ ପର୍ଯ୍ୟନ୍ତ Degrees North of the Huai River Boundary ଏବଂ Y-ଅକ୍ଷଟି ୪୦ ରୁ ୧୬୦ ପର୍ଯ୍ୟନ୍ତ PM10 (µg/m³) ଅଟେ।",
+        "probability": 0.96
+      },
+      {
+        "text": "South ର Local Linear Regression ଲାଇନଟି ବାଉଣ୍ଡାରୀ ଆଡକୁ ଉପରକୁ ଯାଉଛି।",
+        "probability": 0.958
+      },
+      {
+        "text": "North ର Local Linear Regression ଲାଇନଟି ଉପରୁ ଆରମ୍ଭ ହୋଇ ଡାହାଣ ପଟକୁ ଧୀରେ ଧୀରେ ତଳକୁ ଯାଉଛି।",
+        "probability": 0.951
+      }
+    ],
+    "kind": "scatter plot with regression lines",
+    "facts": [
+      "Title: Figure 2 Particulate Matter Levels (PM10) South and North of the Huai River Boundary",
+      "Y-axis: PM10 (µg/m³), ranging from 40 to 160",
+      "X-axis: Degrees North of the Huai River Boundary, ranging from -20 to 20",
+      "Legend: Blue circles represent PM10 in South, green circles represent PM10 in North, and a grey line represents Local Linear Regression",
+      "A vertical line is positioned at 0 on the x-axis",
+      "The Local Linear Regression line for the south rises as it approaches 0",
+      "The Local Linear Regression line for the north starts higher at 0 and generally falls as it moves toward 20",
+      "A red box notes that the estimated change in PM10 just north of the Huai River is 41.6 µg/m³ (95% CI: 11.6, 71.6)"
+    ],
+    "narration": "ଏହା ଏକ ସ୍କାଟର ପ୍ଲଟ୍ ଅଟେ। X-ଅକ୍ଷଟି -୨୦ ରୁ ୨୦ ପର୍ଯ୍ୟନ୍ତ Degrees North of the Huai River Boundary ଏବଂ Y-ଅକ୍ଷଟି ୪୦ ରୁ ୧୬୦ ପର୍ଯ୍ୟନ୍ତ PM10 (µg/m³) ଅଟେ। South ର Local Linear Regression ଲାଇନଟି ବାଉଣ୍ଡାରୀ ଆଡକୁ ଉପରକୁ ଯାଉଛି। North ର Local Linear Regression ଲାଇନଟି ଉପରୁ ଆରମ୍ଭ ହୋଇ ଡାହାଣ ପଟକୁ ଧୀରେ ଧୀରେ ତଳକୁ ଯାଉଛି।",
+    "readings": [],
+    "teacher": {
+      "text": "ଏହା ଜୁମ୍ ଅଟେ | ତେଣୁ ଆମେ ଭୌଗୋଳିକ ଭାବରେ ଜୁମ୍ କରିପାରିବା, କିନ୍ତୁ ମୁଁ ବର୍ତ୍ତମାନ ତଥ୍ୟର ଭିନ୍ନ ଭିଜୁଆଲାଇଜେସନ୍ ପ୍ରଦର୍ଶନ କରିବାକୁ ଯାଉଛି ଯେଉଁଠାରେ ମୁଁ ତଥ୍ୟର 2 ଡାଇମେନ୍ସନାଲ୍ ପ୍ଲେନରେ ଜୁମ୍ କରୁଛି ଯେଉଁଠାରେ ମୁଁ ହୁଆଇ ନଦୀ ସୀମାର ଉତ୍ତରରେ ଥିବା ସବୁଜ ଦେଖୁଛି | ତେଣୁ ନେଗେଟିଭ୍ ଅର୍ଥ ଏହା ଦକ୍ଷିଣରେ ଅଛି, ଏବଂ ତା’ପରେ ପଜିଟିଭ୍ ଉତ୍ତରରେ ଅଛି | ଏବଂ ଆମେ ନଦୀର ନିକଟତର ହେଉଛୁ | ଏବଂ ଆମେ କେବଳ ସରଳ ଚିତ୍ର ଆଙ୍କୁଛୁ, ଏହି ପ୍ରତ୍ୟେକ ବବୁଲ୍ ସରଳ ଅଟେ ଏବଂ ଏହା ଡିଗ୍ରୀର ବିଭିନ୍ନ ପଏଣ୍ଟରେ ଥିବା ତଥ୍ୟର ଏକ ସରଳ ହାରାହାରି ଅଟେ ଯେଉଁଥିରେ ପ୍ରତ୍ୟେକ ସ୍ଥାନରେ ଥିବା ଜନସଂଖ୍ୟା ଅନୁପାତରେ ବୃତ୍ତର ଆକାର ଅଛି | ତେଣୁ ପୁନର୍ବାର, ଏକ ଗ୍ରାଫରେ ଅନେକ କିଛି ଅଛି | ଉହ, ସେହି ଗ୍ରାଫରେ ବହୁତ ତଥ୍ୟ ବହୁତ ସୁନ୍ଦର ଭାବରେ ପ୍ରଦର୍ଶିତ ହୋଇଛି | ଆମ ପାଖରେ ନଦୀ ଅଛି, ଯାହା ଲମ୍ବ ରେଖା ଅଟେ | ଆମ ପାଖରେ ପ୍ରତ୍ୟେକ ପଏଣ୍ଟରେ ହାରାହାରି ସାନ୍ଦ୍ରତା ଅଛି, ଯାହା ପ୍ରତ୍ୟେକ ବବୁଲ୍ ଅଟେ |",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ଦକ୍ଷିଣ ପାର୍ଶ୍ୱର Local Linear Regression ଲାଇନଟି ବାଉଣ୍ଡାରୀ ଆଡକୁ ଉପରକୁ ଯାଉଥିବା ବେଳେ, ଉତ୍ତର ପାର୍ଶ୍ୱର Local Linear Regression ଲାଇନଟି ଡାହାଣ ପଟକୁ କିପରି ଗତି କରୁଛି?",
+      "answer": "ଉତ୍ତର ପାର୍ଶ୍ୱର Local Linear Regression ଲାଇନଟି ଡାହାଣ ପଟକୁ ଧୀରେ ଧୀରେ ତଳକୁ ଯାଉଛି।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]
