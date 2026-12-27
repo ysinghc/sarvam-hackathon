@@ -682,7 +682,7 @@ input::file-selector-button { padding: .3rem .8rem; margin-right: .8rem; color: 
 .scrubber-track { position: absolute; top: 50%; right: 0; left: 0; height: 4px; margin-top: -2px; overflow: hidden; background: rgb(255 255 255 / .28); border-radius: 999px; pointer-events: none; }
 .scrubber-played { display: block; width: 0; height: 100%; background: var(--periwinkle); border-radius: inherit; transition: width .08s linear; }
 .scrubber-marks { position: absolute; inset: 0; pointer-events: none; }
-.scrubber-marks .mark { position: absolute; top: 50%; z-index: 3; width: 10px; height: 10px; margin: -5px 0 0 -5px; padding: 0; background: var(--pink); border: 2px solid var(--on-accent); border-radius: 3px; transform: rotate(45deg); cursor: pointer; pointer-events: auto; }
+.scrubber-marks .mark { position: absolute; top: 50%; z-index: 3; width: 10px; height: 10px; min-height: 0; margin: -5px 0 0 -5px; padding: 0; background: var(--pink); border: 2px solid var(--on-accent); border-radius: 3px; transform: rotate(45deg); cursor: pointer; pointer-events: auto; }
 .scrubber-marks .mark:hover { background: var(--yellow); transform: rotate(45deg) scale(1.25); }
 .scrubber-input { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
 .scrubber:focus-within .scrubber-track { box-shadow: 0 0 0 3px rgb(57 60 193 / .35); }
