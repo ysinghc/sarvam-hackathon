@@ -26,11 +26,16 @@
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
-      <a href="read.html">Read a page</a>
-      <a href="watch.html">Live lecture</a>
-      <a href="demos.html" aria-current="page">Demos</a>
-      <a href="languages.html">Languages</a>
-      <a class="nav-cta" href="read.html">Try the page reader</a>
+      <div class="nav-group" id="playground-menu">
+        <button class="nav-playground" id="playground-toggle" type="button" aria-expanded="false" aria-controls="playground-links" aria-haspopup="true">
+          Playground <span class="caret" aria-hidden="true"></span>
+        </button>
+        <div class="playground-links" id="playground-links" role="menu" aria-labelledby="playground-toggle">
+          <a href="watch.html" role="menuitem"><strong>Lecture demo</strong><small>Pause at every graph and ask aloud</small></a>
+          <a href="read.html" role="menuitem"><strong>Page reader</strong><small>Photos, PDFs, tables and pictures</small></a>
+          <a href="demos.html" role="menuitem" aria-current="page"><strong>Live demos</strong><small>Recorded runs of both features</small></a>
+        </div>
+      </div>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.4 8.4 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -141,12 +146,12 @@
   <section class="cta-band">
     <div class="wrap">
       <div class="cta-card reveal">
-        <p class="kicker">Now try it yourself</p>
-        <h2>Play the lecture, pause at a graph, ask your own question.</h2>
-        <p class="lead">Samples play free, no sign-up needed.</p>
+        <p class="kicker">Playground</p>
+        <h2>Try it in the playground.</h2>
+        <p class="lead">Play a lecture, pause at a graph, ask your own question — or open a page. Samples play free, no sign-up needed.</p>
         <div class="cta-actions">
-          <a class="btn btn-primary" href="watch.html">Open the live demo <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn" href="languages.html">See all ten languages</a>
+          <a class="btn btn-primary" href="watch.html">Try the lecture demo <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="read.html">Open the page reader</a>
         </div>
       </div>
     </div>
@@ -167,7 +172,6 @@
           <li><a href="read.html">Read a page</a></li>
           <li><a href="watch.html">Live lecture</a></li>
           <li><a href="demos.html">Demos</a></li>
-          <li><a href="languages.html">Languages</a></li>
         </ul>
       </div>
       <div>
