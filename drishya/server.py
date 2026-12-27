@@ -485,10 +485,12 @@ def start_a_call(request: Request, org: str, workspace: str, agent: str) -> dict
         )
         reply.raise_for_status()
         return reply.json()
-    except (httpx.HTTPError, ValueError):
+    except (httpx.HTTPError, ValueError) as problem:
         log.exception("A call could not start")
         with lock:
             used.subtract(spent)  # it cost nothing
+        if isinstance(problem, httpx.HTTPStatusError) and problem.response.status_code == 429:
+            raise HTTPException(429, "All the lines are busy.") from None  # the plan allows four calls at once
         raise HTTPException(502, "The call could not start. Please try again.") from None
 
 

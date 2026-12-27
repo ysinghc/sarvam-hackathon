@@ -4,8 +4,10 @@ const LONGEST = 180; // seconds
 const LONGEST_PAGE = 5000; // characters of the page that the agent is given
 
 /** Start a call. Returns a function that ends it. `onEnd` runs once, however the call ends. */
-export async function call(agent, { page, part, language }, { onState, onWords, onEnd }) {
+export async function call(agent, { page, part, language }, { onConnect, onWords, onEnd }) {
   const { ConversationAgent, BrowserAudioInterface, InteractionType, AgentState } = await import(SDK);
+  // A translated page starts with its terms in the student's language. The agent's instruction says "Speak {{language}}".
+  const speech = page.startsWith("Terms in ") ? `${language}, with the ${language} terms listed at the start of the page,` : language;
   let over = false;
   let timer = null;
   const finish = async (problem) => {
@@ -26,13 +28,11 @@ export async function call(agent, { page, part, language }, { onState, onWords, 
       input_sample_rate: 16000,
       output_sample_rate: 16000,
       initial_language_name: language,
-      agent_variables: { page: page.slice(0, LONGEST_PAGE), part: part.slice(0, 1500), language },
+      agent_variables: { page: page.slice(0, LONGEST_PAGE), part: part.slice(0, 1500), language: speech },
     },
     audioInterface: new BrowserAudioInterface(),
     stateCallback: (state) => {
-      if (over) return;
-      if (state === AgentState.LISTENING || state === AgentState.CONNECTED) onState("listening");
-      if (state === AgentState.SPEAKING) onState("speaking");
+      if (!over && [AgentState.CONNECTED, AgentState.LISTENING, AgentState.SPEAKING].includes(state)) onConnect();
     },
     transcriptCallback: async ({ role, content }) => over || onWords(String(role).toLowerCase() === "user", content),
     endCallback: async () => finish(),

@@ -130,3 +130,12 @@ def test_a_call_that_fails_is_not_counted(monkeypatch):
     monkeypatch.setattr(server, "AGENT", ("a", "b", "c"))
     assert client.get("/api/talk/orgs/a/workspaces/b/apps/c/url").status_code == 502
     assert not +server.used
+
+
+def test_a_busy_line_is_said_plainly(monkeypatch):
+    busy = lambda url, **kwargs: httpx.Response(429, json={}, request=httpx.Request("GET", url))
+    monkeypatch.setattr(server.httpx, "get", busy)
+    monkeypatch.setattr(server, "used", server.Counter())
+    monkeypatch.setattr(server, "AGENT", ("a", "b", "c"))
+    reply = client.get("/api/talk/orgs/a/workspaces/b/apps/c/url")
+    assert reply.status_code == 429 and "busy" in reply.json()["detail"]

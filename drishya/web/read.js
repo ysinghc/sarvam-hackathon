@@ -33,9 +33,9 @@ function setMode(next) {
   $("page-ask").disabled = mode === "thinking" || mode === "talking" || !page;
   $("page-talk").disabled = mode === "asking" || (mode === "thinking" && !hangUp) || !page;
   $("page-talk").classList.toggle("live", mode === "talking");
-  $("page-talk").firstElementChild.textContent = mode === "talking" ? "End the call" : "Talk about it";
+  $("page-talk").firstElementChild.textContent = mode === "talking" ? "End call" : "Talk";
   $("page-ask").classList.toggle("live", mode === "asking");
-  $("page-ask").firstElementChild.textContent = mode === "asking" ? "Send" : "Ask a question";
+  $("page-ask").firstElementChild.textContent = mode === "asking" ? "Send" : "Ask";
   $("page-turn").hidden = !book || book.count < 2;
   $("page-before").disabled = busy || !page || page.number < 2;
   $("page-after").disabled = busy || !page || page.number >= book.count;
@@ -451,10 +451,10 @@ async function talk() {
     language: names[about.language],
   };
   const end = await call(agent, words, {
-    onState(state) {
-      if (mine !== turn) return;
-      if (mode !== "talking") setMode("talking");
-      say(state === "speaking" ? "Speaking. You can interrupt." : "Listening. Just talk. Press T to end the call.");
+    onConnect() {
+      if (mine !== turn || mode === "talking") return;
+      setMode("talking");
+      say("You are on a call. Just talk, and interrupt at any time. Press T to end it.");
     },
     onWords(student, text) {
       if (page !== about || !text?.trim()) return;
@@ -465,7 +465,9 @@ async function talk() {
       hangUp = null;
       if (mine !== turn) return;
       setMode("idle");
-      say(problem ? "The call could not start. Press Q to ask a question instead." : "The call has ended. Press K to carry on reading.");
+      const busy = problem?.name === "RateLimitError" || /limit|busy/i.test(problem?.message ?? "");
+      const why = busy ? "All the lines are busy, or today's calls are used up." : "The call could not start.";
+      say(problem ? `${why} Press Q to ask a question instead.` : "The call has ended. Press K to carry on reading.");
     },
   });
   if (mine !== turn) return end(); // something else began while it was connecting
