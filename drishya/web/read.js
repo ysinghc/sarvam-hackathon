@@ -1,0 +1,489 @@
+/** The page reader: open a photo or a PDF, hear it part by part, and ask about it. */
+import { api, onTakeOver, playSound, takeOver } from "./sound.js";
+
+const $ = (id) => document.getElementById(id);
+const PDF = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/";
+const LONGEST_SIDE = 2200; // pixels sent for one page
+const AHEAD = 4; // how many parts are explained before the student reaches them
+const SIZES = [1.2, 1.5, 1.9, 2.4, 3.1, 4];
+const NAMES = { table: "Table", picture: "Picture", formula: "Formula" };
+
+const voice = new Audio();
+const bell = new Audio("/api/chime");
+let book = null; // { title, count, page(number) }
+let page = null; // the open page: { number, language, printed, text, parts, blob, bitmap, asked }
+let at = { part: 0, piece: 0 };
+let mode = "idle"; // idle, reading, asking, thinking
+let turn = 0; // goes up when the reader is interrupted, so old sound cannot carry on
+let recorder = null;
+let size = Number(localStorage.getItem("drishya-size") ?? 1);
+
+const say = (text) => ($("page-status").textContent = text);
+
+function setMode(next) {
+  mode = next;
+  $("page").classList.toggle("asking", mode === "asking");
+  const busy = mode === "thinking" || mode === "asking";
+  $("page-play").firstChild.textContent = mode === "reading" ? "Pause " : "Play ";
+  for (const id of ["page-play", "page-back", "page-next", "page-heading"]) $(id).disabled = busy || !page;
+  $("page-ask").disabled = mode === "thinking" || !page;
+  $("page-ask").classList.toggle("live", mode === "asking");
+  $("page-ask").firstElementChild.textContent = mode === "asking" ? "Send" : "Ask a question";
+  $("page-turn").hidden = !book || book.count < 2;
+  $("page-before").disabled = busy || !page || page.number < 2;
+  $("page-after").disabled = busy || !page || page.number >= book.count;
+}
+
+function hush() {
+  turn += 1;
+  voice.pause();
+  bell.pause();
+}
+
+onTakeOver("page", () => {
+  hush();
+  if (recorder?.state === "recording") recorder.stop();
+  if (mode === "reading") setMode("idle");
+});
+
+// ---- opening a page ----
+
+function shrink(source, width, height) {
+  const scale = Math.min(1, LONGEST_SIDE / Math.max(width, height));
+  const canvas = new OffscreenCanvas(Math.round(width * scale), Math.round(height * scale));
+  const draw = canvas.getContext("2d");
+  draw.fillStyle = "#fff";
+  draw.fillRect(0, 0, canvas.width, canvas.height);
+  draw.drawImage(source, 0, 0, canvas.width, canvas.height);
+  return canvas;
+}
+
+const toJpeg = (canvas, quality = 0.88) => canvas.convertToBlob({ type: "image/jpeg", quality });
+
+async function openPhoto(file) {
+  const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" }).catch(() => {
+    throw new Error("This file is not a picture that can be opened. Please choose a photo or a PDF.");
+  });
+  const canvas = shrink(bitmap, bitmap.width, bitmap.height);
+  return { count: 1, image: async () => canvas };
+}
+
+async function openPdf(file) {
+  const pdf = await import(`${PDF}pdf.min.mjs`);
+  pdf.GlobalWorkerOptions.workerSrc = `${PDF}pdf.worker.min.mjs`;
+  const opened = await pdf.getDocument({ data: await file.arrayBuffer() }).promise.catch(() => {
+    throw new Error("This PDF could not be opened. It may be locked with a password.");
+  });
+  return {
+    count: opened.numPages,
+    async image(number) {
+      const sheet = await opened.getPage(number);
+      const plain = sheet.getViewport({ scale: 1 });
+      const viewport = sheet.getViewport({ scale: LONGEST_SIDE / Math.max(plain.width, plain.height) });
+      const canvas = new OffscreenCanvas(Math.round(viewport.width), Math.round(viewport.height));
+      await sheet.render({ canvasContext: canvas.getContext("2d"), viewport, background: "#fff" }).promise;
+      return canvas;
+    },
+  };
+}
+
+/** Pages are kept once they are read, and the next one can be fetched early. */
+function keep(title, source, language) {
+  const pages = new Map();
+  return {
+    title,
+    count: source.count,
+    page(number) {
+      if (!pages.has(number)) {
+        const reading = (async () => {
+          const canvas = await source.image(number);
+          const blob = await toJpeg(canvas);
+          const form = new FormData();
+          form.append("image", blob, "page.jpg");
+          form.append("language", language);
+          const found = await api("/api/pages", { method: "POST", body: form });
+          return { ...found, number, blob, canvas, asked: [] };
+        })();
+        reading.catch(() => pages.delete(number)); // so that it can be tried again
+        pages.set(number, reading);
+      }
+      return pages.get(number);
+    },
+  };
+}
+
+async function openSample(sample) {
+  const found = await api(`/${sample.folder}/page.json`);
+  const blob = await (await fetch(`/${sample.folder}/page.jpg`)).blob();
+  const bitmap = await createImageBitmap(blob);
+  const ready = { ...found, number: 1, blob, canvas: shrink(bitmap, bitmap.width, bitmap.height), asked: [] };
+  return { title: sample.title, count: 1, credit: sample.credit, page: async () => ready };
+}
+
+async function open(making, note) {
+  takeOver("page");
+  hush();
+  const mine = turn;
+  try {
+    const next = await making;
+    if (mine !== turn) return;
+    book = next;
+    await turnTo(1, false);
+    if (note) note.textContent = "";
+  } catch (error) {
+    if (note) note.textContent = error.message;
+  }
+}
+
+async function turnTo(number, play = true) {
+  hush();
+  const mine = turn;
+  const from = book;
+  setMode("thinking");
+  say(book.count > 1 ? `Reading page ${number} of ${book.count}…` : "Reading the page…");
+  let found;
+  try {
+    found = await from.page(number);
+  } catch (error) {
+    if (mine !== turn) return;
+    setMode("idle");
+    say(error.message);
+    throw error;
+  }
+  if (mine !== turn) return;
+  page = found;
+  at = { part: 0, piece: 0 };
+  show();
+  setMode("idle");
+  const count = (kind) => page.parts.filter((part) => part.kind === kind).length;
+  const things = [["picture", "pictures"], ["table", "tables"], ["formula", "formulas"]]
+    .map(([one, more]) => [count(one), one, more])
+    .filter(([n]) => n)
+    .map(([n, one, more]) => `${n} ${n === 1 ? one : more}`);
+  say(`${book.count > 1 ? `Page ${number} of ${book.count}. ` : ""}${things.length ? `This page has ${things.join(", ")}. ` : ""}Press K to ${play ? "stop" : "listen"}.`);
+  explainFrom(0);
+  if (play) read();
+  else {
+    $("page").focus();
+    $("page").scrollIntoView({ block: "start" });
+  }
+}
+
+// ---- showing it ----
+
+function fill(part) {
+  const box = part.element;
+  const spoken = part.pieces?.map((piece, i) => {
+    const span = Object.assign(document.createElement("span"), { textContent: piece.text, className: "piece" });
+    span.onclick = () => readFrom(page.parts.indexOf(part), i);
+    piece.element = span;
+    return span;
+  });
+  const body = part.body;
+  body.classList.toggle("waiting", !spoken);
+  if (!spoken) body.textContent = part.kind === "picture" ? "Getting a description…" : part.text && part.kind !== "table" ? part.text : "Getting this ready…";
+  else if (!spoken.length) body.textContent = "This part could not be described safely, so it is left out. You can ask about it.";
+  else body.replaceChildren(...spoken.flatMap((span) => [span, " "]));
+  box.lang = page.language;
+}
+
+function show() {
+  $("page").hidden = false;
+  $("page-title").textContent = book.title;
+  $("page-credit").textContent = book.credit ?? "";
+  const picture = $("page-picture");
+  URL.revokeObjectURL(picture.src);
+  picture.src = URL.createObjectURL(page.blob);
+  $("page-text").replaceChildren(
+    ...page.parts.map((part) => {
+      const box = document.createElement(part.kind === "heading" ? "h3" : "div");
+      box.className = `part ${part.kind}`;
+      if (NAMES[part.kind]) box.append(Object.assign(document.createElement("b"), { textContent: NAMES[part.kind], lang: "en" }));
+      part.body = document.createElement(part.kind === "heading" ? "span" : "p");
+      box.append(part.body);
+      part.element = box;
+      fill(part);
+      return box;
+    }),
+  );
+  mark();
+}
+
+/** Light up the sentence being read, and its place on the printed page. */
+function mark() {
+  $("page-text").querySelectorAll(".now").forEach((element) => element.classList.remove("now"));
+  const part = page.parts[at.part];
+  const [left, top, right, bottom] = part.box;
+  Object.assign($("page-box").style, {
+    left: `${100 * left}%`, top: `${100 * top}%`, width: `${100 * (right - left)}%`, height: `${100 * (bottom - top)}%`,
+  });
+  part.element.classList.add("now");
+  const sentence = part.pieces?.[at.piece]?.element;
+  sentence?.classList.add("now");
+  if (mode === "reading") (sentence ?? part.element).scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+
+// ---- explaining tables and pictures ----
+
+function explain(part) {
+  if (part.pieces) return Promise.resolve();
+  part.asking ??= (async () => {
+    const mine = page;
+    const form = new FormData();
+    form.append("kind", part.kind);
+    form.append("text", part.text);
+    form.append("page", mine.text.slice(0, 5000));
+    form.append("language", mine.language);
+    if (part.kind === "picture") {
+      const [left, top, right, bottom] = part.box;
+      const edge = 0.012;
+      const x = Math.max(0, left - edge) * mine.canvas.width;
+      const y = Math.max(0, top - edge) * mine.canvas.height;
+      const cut = new OffscreenCanvas(
+        Math.max(1, Math.round(Math.min(1, right + edge) * mine.canvas.width - x)),
+        Math.max(1, Math.round(Math.min(1, bottom + edge) * mine.canvas.height - y)),
+      );
+      cut.getContext("2d").drawImage(mine.canvas, -x, -y);
+      form.append("image", await toJpeg(cut, 0.92), "picture.jpg");
+    }
+    try {
+      part.pieces = (await api("/api/pages/parts", { method: "POST", body: form })).pieces;
+    } catch (error) {
+      part.asking = null; // so that it can be tried again
+      throw error;
+    }
+    if (page === mine) {
+      fill(part);
+      if (mine.parts[at.part] === part) mark();
+    }
+  })();
+  return part.asking;
+}
+
+function explainFrom(start) {
+  for (const part of page.parts.slice(start, start + AHEAD)) explain(part).catch(() => {});
+  if (book.count > page.number && start >= page.parts.length - 5) book.page(page.number + 1).catch(() => {});
+}
+
+// ---- reading aloud ----
+
+async function read() {
+  takeOver("page");
+  hush();
+  const mine = turn;
+  setMode("reading");
+  while (page && at.part < page.parts.length) {
+    const part = page.parts[at.part];
+    explainFrom(at.part);
+    mark();
+    if (!part.pieces) {
+      try {
+        await explain(part);
+      } catch (error) {
+        if (mine !== turn) return;
+        setMode("idle");
+        return say(`${error.message} Press K to try again, or N to go on.`);
+      }
+      if (mine !== turn) return;
+    }
+    if (at.piece === 0 && NAMES[part.kind] && part.pieces.length) {
+      await playSound(bell);
+      if (mine !== turn) return;
+    }
+    while (at.piece < part.pieces.length) {
+      mark();
+      const after = part.pieces[at.piece + 1] ?? page.parts[at.part + 1]?.pieces?.[0];
+      if (after) fetch(after.audio).catch(() => {}); // the browser keeps it, so there is no wait between sentences
+      const finished = await playSound(voice, part.pieces[at.piece].audio);
+      if (mine !== turn) return;
+      if (!finished) {
+        setMode("idle");
+        return say("The sound stopped early. Press K to carry on.");
+      }
+      at.piece += 1;
+    }
+    at = { part: at.part + 1, piece: 0 };
+  }
+  if (book.count > page.number) return turnTo(page.number + 1).catch(() => {});
+  at = { part: 0, piece: 0 };
+  setMode("idle");
+  say("That is the end. Press Q to ask about the page, or K to hear it again.");
+}
+
+function readFrom(part, piece = 0) {
+  if (mode === "asking" || mode === "thinking") return;
+  at = { part, piece };
+  say("");
+  read();
+}
+
+function toggle() {
+  if (!page || mode === "asking" || mode === "thinking") return;
+  if (mode === "reading") {
+    hush();
+    setMode("idle");
+    return say("Stopped. Press K to carry on.");
+  }
+  say("");
+  read();
+}
+
+function step(by, wanted = () => true) {
+  if (!page || mode === "asking" || mode === "thinking") return;
+  let next = at.part + by;
+  while (page.parts[next] && !wanted(page.parts[next])) next += by;
+  if (page.parts[next]) return readFrom(next);
+  if (by < 0) return readFrom(0);
+  hush();
+  setMode("idle");
+  say(wanted.length ? "There are no more headings on this page." : "That was the last part of this page.");
+}
+const nextHeading = () => step(1, (part) => part.kind === "heading");
+
+function leaf(by) {
+  const number = page?.number + by;
+  if (mode === "asking" || mode === "thinking" || !(number >= 1 && number <= book?.count)) return;
+  turnTo(number).catch(() => {});
+}
+
+// ---- questions ----
+
+async function ask() {
+  if (!page || mode === "thinking") return;
+  if (mode === "asking") return recorder?.stop();
+  takeOver("page");
+  hush();
+  const mine = turn;
+  const about = page;
+  setMode("asking");
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch {
+    setMode("idle");
+    return say("Drishya needs the microphone to hear you. Allow it in the browser and try again.");
+  }
+  const release = () => stream.getTracks().forEach((track) => track.stop());
+  if (mine !== turn) return release();
+  say("Listening. Ask in any Indian language, then press Q to send.");
+  const sound = [];
+  recorder = new MediaRecorder(stream);
+  recorder.ondataavailable = (event) => sound.push(event.data);
+  const limit = setTimeout(() => recorder.state === "recording" && recorder.stop(), 25000);
+  recorder.onstop = async () => {
+    clearTimeout(limit);
+    release();
+    if (mine !== turn) return setMode("idle");
+    setMode("thinking");
+    say("Finding the answer on the page…");
+    const part = about.parts[at.part];
+    const form = new FormData();
+    form.append("audio", new Blob(sound, { type: recorder.mimeType }), "recording");
+    form.append("image", about.blob, "page.jpg");
+    form.append("language", about.language);
+    form.append("page", about.text);
+    form.append("part", [part?.text, ...(part?.pieces ?? []).map((piece) => piece.text)].join("\n").slice(0, 4000));
+    form.append("before", JSON.stringify(about.asked.slice(-3)));
+    try {
+      const reply = await api("/api/pages/questions", { method: "POST", body: form });
+      if (mine !== turn) return;
+      about.asked.push(`Question: ${reply.question} Answer: ${reply.answer}`.slice(0, 700));
+      write(part, reply);
+      setMode("reading");
+      say("");
+      for (const piece of reply.pieces) {
+        const finished = await playSound(voice, piece.audio);
+        if (mine !== turn) return;
+        if (!finished) break;
+      }
+      setMode("idle");
+      say("Press K to carry on reading, or Q to ask again.");
+    } catch (error) {
+      if (mine !== turn) return;
+      setMode("idle");
+      say(error.message);
+    }
+  };
+  recorder.start();
+}
+
+function write(part, reply) {
+  const line = (label, text, mine) => {
+    const p = document.createElement("p");
+    p.append(Object.assign(document.createElement("b"), { textContent: label, lang: "en" }), text);
+    p.classList.toggle("q", mine);
+    return p;
+  };
+  const box = Object.assign(document.createElement("div"), { className: "answered", lang: page.language });
+  box.append(line("Your question", reply.question, true), line("Answer", reply.answer, false));
+  (part?.element ?? $("page-text")).append(box);
+  box.scrollIntoView({ block: "center" });
+}
+
+// ---- the size of the text ----
+
+function resize(by) {
+  size = Math.min(SIZES.length - 1, Math.max(0, size + by));
+  localStorage.setItem("drishya-size", size);
+  $("page-text").style.setProperty("--size", `min(${SIZES[size]}rem, ${6 + 1.2 * size}vw + .6rem)`);
+  $("page-smaller").disabled = size === 0;
+  $("page-larger").disabled = size === SIZES.length - 1;
+  if (page && by) {
+    say(`Text size ${size + 1} of ${SIZES.length}.`);
+    ($("page-text").querySelector(".piece.now") ?? page.parts[at.part]?.element)?.scrollIntoView({ block: "center" });
+  }
+}
+
+const keys = {
+  k: toggle, n: () => step(1), b: () => step(-1), h: nextHeading, q: ask, l: () => leaf(1), j: () => leaf(-1),
+  "+": () => resize(1), "=": () => resize(1), "-": () => resize(-1),
+};
+document.addEventListener("keydown", (event) => {
+  if (document.body.dataset.using !== "page" || !page) return;
+  if (event.ctrlKey || event.metaKey || event.altKey || event.repeat || event.target.closest("input, select")) return;
+  const action = keys[event.key.toLowerCase()];
+  if (action) {
+    event.preventDefault();
+    action();
+  }
+});
+$("page-play").onclick = toggle;
+$("page-next").onclick = keys.n;
+$("page-back").onclick = keys.b;
+$("page-heading").onclick = nextHeading;
+$("page-ask").onclick = ask;
+$("page-before").onclick = keys.j;
+$("page-after").onclick = keys.l;
+$("page-smaller").onclick = keys["-"];
+$("page-larger").onclick = keys["+"];
+resize(0);
+
+$("open-page").onsubmit = async (event) => {
+  event.preventDefault();
+  const file = $("page-file").files[0];
+  const button = event.target.querySelector("button");
+  const note = $("open-note");
+  if (!file) return;
+  button.disabled = true;
+  note.textContent = "Reading the page. This takes about 8 seconds…";
+  const pdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+  const title = file.name.replace(/\.[^.]+$/, "") || "Your page";
+  const language = $("page-language").value;
+  await open((pdf ? openPdf(file) : openPhoto(file)).then((source) => keep(title, source, language)), note);
+  button.disabled = false;
+};
+
+export function start({ languages, pages }) {
+  $("page-language").append(...Object.entries(languages).map(([code, name]) => new Option(name, code)));
+  $("page-samples").replaceChildren(
+    ...pages.map((sample) => {
+      const button = document.createElement("button");
+      button.append(
+        Object.assign(document.createElement("strong"), { textContent: sample.title }),
+        Object.assign(document.createElement("span"), { textContent: sample.about }),
+      );
+      button.onclick = () => open(openSample(sample), $("open-note"));
+      return button;
+    }),
+  );
+}

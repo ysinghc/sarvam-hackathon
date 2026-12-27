@@ -126,7 +126,7 @@ class Sarvam:
             "model": "sarvam-105b-conversations" if quick else "sarvam-105b",
             "messages": [{"role": "user", "content": prompt}],
             "temperature": 0.2,
-            "max_tokens": 1000 if quick else 10_000,  # it can think for 3,000 before a short reply
+            "max_tokens": 3000 if quick else 10_000,  # it can think for 3,000 before a short reply
         }
         reply = self._post("/v2/chat/completions", json=body)
         return (reply["choices"][0]["message"]["content"] or "").strip()

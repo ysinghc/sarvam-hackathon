@@ -1,0 +1,290 @@
+{
+ "printed": "en-IN",
+ "language": "en-IN",
+ "text": "\n# Law of Refraction\nFigure 25.12 shows how a ray of light changes direction when it passes from one medium to another. As before, the angles are measured relative to a perpendicular to the surface at the point where the light ray crosses it. (Some of the incident light will be reflected from the surface, but for now we will concentrate on the light that is transmitted.) The change in direction of the light ray depends on how the speed of light changes. The change in the speed of light is related to the indices of refraction of the media involved. In the situations shown in Figure 25.12, medium 2 has a greater index of refraction than medium 1. This means that the speed of light is less in medium 2 than in medium 1. Note that as shown in Figure 25.12(a), the direction of the ray moves closer to the perpendicular when it slows down. Conversely, as shown in Figure 25.12(b), the direction of the ray moves away from the perpendicular when it speeds up. The path is exactly reversible. In both cases, you can imagine what happens by thinking about pushing a lawn mower from a footpath onto grass, and vice versa. Going from the footpath to grass, the front wheels are slowed and pulled to the side as shown. This is the same change in direction as for light when it goes from a fast medium to a slow one. When going from the grass to the footpath, the front wheels can move faster and the mower changes direction as shown. This, too, is the same change in direction as for light going from slow to fast.\n[Picture: (a) (b) FIGURE 25.12 The change in direction of a light ray depends on how the speed of light changes when it crosses from one medium to another. The speed of light is greater in medium 1 than in medium 2 in the situations shown here. (a) A ray of light moves closer to the perpendicular when it slows down. This is analogous to what happens when a lawn mower goes from a footpath to grass. (b) A ray of light moves away from the perpendicular when it speeds up. This is analogous to what happens when a lawn mower goes from grass to footpath. The paths are exactly reversible.]\nThe amount that a light ray changes its direction depends both on the incident angle and the amount that the speed changes. For a ray at a given incident angle, a large change in speed causes a large change in direction, and thus a large change in angle. The exact mathematical relationship is the law of refraction, or “Snell’s Law,” which is stated in equation form as\nn₁ sin θ ₁ = n₂ sin θ ₂. (25.7)\nHere n₁ and n₂ are the indices of refraction for medium 1 and 2, and θ₁ and θ₂ are the angles between the rays and the perpendicular in medium 1 and 2, as shown in Figure 25.12. The incoming ray is called the incident ray and the outgoing ray the refracted ray, and the associated angles the incident angle and the refracted angle. The law of refraction is also called Snell's law after the Dutch mathematician Willebrord Snell (1591–1626). While the law has been named after Snell, the Arabian physicist, Ibn Sahl, found the law of refraction in 984 and used it in his work On Burning Mirrors and Lenses. Snell's experiments showed that the law of refraction was obeyed and that a characteristic index of refraction n could be assigned to a given medium. Snell was not aware that the speed of light varied in different media, but through experiments he was able to determine indices of refraction from the way light rays changed direction.\nn₁ sin θ ₁ = n₂ sin θ ₂ (25.8)",
+ "parts": [
+  {
+   "kind": "heading",
+   "text": "Law of Refraction",
+   "box": [
+    0.1131,
+    0.0739,
+    0.2681,
+    0.0893
+   ],
+   "spoken": "Law of Refraction",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "Law of Refraction",
+     "audio": "/samples/pages/refraction/01.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "Figure 25.12 shows how a ray of light changes direction when it passes from one medium to another. As before, the angles are measured relative to a perpendicular to the surface at the point where the light ray crosses it. (Some of the incident light will be reflected from the surface, but for now we will concentrate on the light that is transmitted.) The change in direction of the light ray depends on how the speed of light changes. The change in the speed of light is related to the indices of refraction of the media involved. In the situations shown in Figure 25.12, medium 2 has a greater index of refraction than medium 1. This means that the speed of light is less in medium 2 than in medium 1. Note that as shown in Figure 25.12(a), the direction of the ray moves closer to the perpendicular when it slows down. Conversely, as shown in Figure 25.12(b), the direction of the ray moves away from the perpendicular when it speeds up. The path is exactly reversible. In both cases, you can imagine what happens by thinking about pushing a lawn mower from a footpath onto grass, and vice versa. Going from the footpath to grass, the front wheels are slowed and pulled to the side as shown. This is the same change in direction as for light when it goes from a fast medium to a slow one. When going from the grass to the footpath, the front wheels can move faster and the mower changes direction as shown. This, too, is the same change in direction as for light going from slow to fast.",
+   "box": [
+    0.1113,
+    0.0985,
+    0.88,
+    0.3066
+   ],
+   "spoken": "Figure 25.12 shows how a ray of light changes direction when it passes from one medium to another. As before, the angles are measured relative to a perpendicular to the surface at the point where the light ray crosses it. (Some of the incident light will be reflected from the surface, but for now we will concentrate on the light that is transmitted.) The change in direction of the light ray depends on how the speed of light changes. The change in the speed of light is related to the indices of refraction of the media involved. In the situations shown in Figure 25.12, medium 2 has a greater index of refraction than medium 1. This means that the speed of light is less in medium 2 than in medium 1. Note that as shown in Figure 25.12(a), the direction of the ray moves closer to the perpendicular when it slows down. Conversely, as shown in Figure 25.12(b), the direction of the ray moves away from the perpendicular when it speeds up. The path is exactly reversible. In both cases, you can imagine what happens by thinking about pushing a lawn mower from a footpath onto grass, and vice versa. Going from the footpath to grass, the front wheels are slowed and pulled to the side as shown. This is the same change in direction as for light when it goes from a fast medium to a slow one. When going from the grass to the footpath, the front wheels can move faster and the mower changes direction as shown. This, too, is the same change in direction as for light going from slow to fast.",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "Figure 25.12 shows how a ray of light changes direction when it passes from one medium to another.",
+     "audio": "/samples/pages/refraction/02.mp3"
+    },
+    {
+     "text": "As before, the angles are measured relative to a perpendicular to the surface at the point where the light ray crosses it.",
+     "audio": "/samples/pages/refraction/03.mp3"
+    },
+    {
+     "text": "(Some of the incident light will be reflected from the surface, but for now we will concentrate on the light that is transmitted.) The change in direction of the light ray depends on how the speed of light changes.",
+     "audio": "/samples/pages/refraction/04.mp3"
+    },
+    {
+     "text": "The change in the speed of light is related to the indices of refraction of the media involved.",
+     "audio": "/samples/pages/refraction/05.mp3"
+    },
+    {
+     "text": "In the situations shown in Figure 25.12, medium 2 has a greater index of refraction than medium 1.",
+     "audio": "/samples/pages/refraction/06.mp3"
+    },
+    {
+     "text": "This means that the speed of light is less in medium 2 than in medium 1.",
+     "audio": "/samples/pages/refraction/07.mp3"
+    },
+    {
+     "text": "Note that as shown in Figure 25.12(a), the direction of the ray moves closer to the perpendicular when it slows down.",
+     "audio": "/samples/pages/refraction/08.mp3"
+    },
+    {
+     "text": "Conversely, as shown in Figure 25.12(b), the direction of the ray moves away from the perpendicular when it speeds up.",
+     "audio": "/samples/pages/refraction/09.mp3"
+    },
+    {
+     "text": "The path is exactly reversible.",
+     "audio": "/samples/pages/refraction/10.mp3"
+    },
+    {
+     "text": "In both cases, you can imagine what happens by thinking about pushing a lawn mower from a footpath onto grass, and vice versa.",
+     "audio": "/samples/pages/refraction/11.mp3"
+    },
+    {
+     "text": "Going from the footpath to grass, the front wheels are slowed and pulled to the side as shown.",
+     "audio": "/samples/pages/refraction/12.mp3"
+    },
+    {
+     "text": "This is the same change in direction as for light when it goes from a fast medium to a slow one.",
+     "audio": "/samples/pages/refraction/13.mp3"
+    },
+    {
+     "text": "When going from the grass to the footpath, the front wheels can move faster and the mower changes direction as shown.",
+     "audio": "/samples/pages/refraction/14.mp3"
+    },
+    {
+     "text": "This, too, is the same change in direction as for light going from slow to fast.",
+     "audio": "/samples/pages/refraction/15.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "picture",
+   "text": "(a) (b) FIGURE 25.12 The change in direction of a light ray depends on how the speed of light changes when it crosses from one medium to another. The speed of light is greater in medium 1 than in medium 2 in the situations shown here. (a) A ray of light moves closer to the perpendicular when it slows down. This is analogous to what happens when a lawn mower goes from a footpath to grass. (b) A ray of light moves away from the perpendicular when it speeds up. This is analogous to what happens when a lawn mower goes from grass to footpath. The paths are exactly reversible.",
+   "box": [
+    0.1913,
+    0.31,
+    0.8075,
+    0.5099
+   ],
+   "spoken": "FIGURE 25.12 The change in direction of a light ray depends on how the speed of light changes when it crosses from one medium to another. The speed of light is greater in medium 1 than in medium 2 in the situations shown here. (a) A ray of light moves closer to the perpendicular when it slows down. This is analogous to what happens when a lawn mower goes from a footpath to grass. (b) A ray of light moves away from the perpendicular when it speeds up. This is analogous to what happens when a lawn mower goes from grass to footpath. The paths are exactly reversible.\nThis figure contains two diagrams, (a) and (b), showing light rays and lawn mowers crossing a boundary between a sidewalk and grass. In both, the sidewalk is on top and the grass is on the bottom, with a vertical dashed perpendicular line crossing the boundary. The sidewalk is labeled n1 and the grass is labeled n2. In (a), an incident ray and a lawn mower move from the sidewalk into the grass, where the refracted ray bends closer to the perpendicular. The angle in the sidewalk is theta 1 and the angle in the grass is theta 2. In (b), an incident ray and a lawn mower move from the grass into the sidewalk, where the refracted ray bends away from the perpendicular, with angles theta 2 in the grass and theta 1 in the sidewalk.",
+   "checked": [
+    {
+     "text": "This figure contains two diagrams, (a) and (b), showing light rays and lawn mowers crossing a boundary between a sidewalk and grass.",
+     "probability": 0.958
+    },
+    {
+     "text": "In both, the sidewalk is on top and the grass is on the bottom, with a vertical dashed perpendicular line crossing the boundary.",
+     "probability": 0.938
+    },
+    {
+     "text": "The sidewalk is labeled n1 and the grass is labeled n2.",
+     "probability": 0.962
+    },
+    {
+     "text": "In (a), an incident ray and a lawn mower move from the sidewalk into the grass, where the refracted ray bends closer to the perpendicular.",
+     "probability": 0.93
+    },
+    {
+     "text": "The angle in the sidewalk is theta 1 and the angle in the grass is theta 2.",
+     "probability": 0.908
+    },
+    {
+     "text": "In (b), an incident ray and a lawn mower move from the grass into the sidewalk, where the refracted ray bends away from the perpendicular, with angles theta 2 in the grass and theta 1 in the sidewalk.",
+     "probability": 0.877
+    }
+   ],
+   "pieces": [
+    {
+     "text": "FIGURE 25.12 The change in direction of a light ray depends on how the speed of light changes when it crosses from one medium to another.",
+     "audio": "/samples/pages/refraction/16.mp3"
+    },
+    {
+     "text": "The speed of light is greater in medium 1 than in medium 2 in the situations shown here.",
+     "audio": "/samples/pages/refraction/17.mp3"
+    },
+    {
+     "text": "(a) A ray of light moves closer to the perpendicular when it slows down.",
+     "audio": "/samples/pages/refraction/18.mp3"
+    },
+    {
+     "text": "This is analogous to what happens when a lawn mower goes from a footpath to grass.",
+     "audio": "/samples/pages/refraction/19.mp3"
+    },
+    {
+     "text": "(b) A ray of light moves away from the perpendicular when it speeds up.",
+     "audio": "/samples/pages/refraction/20.mp3"
+    },
+    {
+     "text": "This is analogous to what happens when a lawn mower goes from grass to footpath.",
+     "audio": "/samples/pages/refraction/21.mp3"
+    },
+    {
+     "text": "The paths are exactly reversible.",
+     "audio": "/samples/pages/refraction/22.mp3"
+    },
+    {
+     "text": "This figure contains two diagrams, (a) and (b), showing light rays and lawn mowers crossing a boundary between a sidewalk and grass.",
+     "audio": "/samples/pages/refraction/23.mp3"
+    },
+    {
+     "text": "In both, the sidewalk is on top and the grass is on the bottom, with a vertical dashed perpendicular line crossing the boundary.",
+     "audio": "/samples/pages/refraction/24.mp3"
+    },
+    {
+     "text": "The sidewalk is labeled n1 and the grass is labeled n2.",
+     "audio": "/samples/pages/refraction/25.mp3"
+    },
+    {
+     "text": "In (a), an incident ray and a lawn mower move from the sidewalk into the grass, where the refracted ray bends closer to the perpendicular.",
+     "audio": "/samples/pages/refraction/26.mp3"
+    },
+    {
+     "text": "The angle in the sidewalk is theta 1 and the angle in the grass is theta 2.",
+     "audio": "/samples/pages/refraction/27.mp3"
+    },
+    {
+     "text": "In (b), an incident ray and a lawn mower move from the grass into the sidewalk, where the refracted ray bends away from the perpendicular, with angles theta 2 in the grass and theta 1 in the sidewalk.",
+     "audio": "/samples/pages/refraction/28.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "The amount that a light ray changes its direction depends both on the incident angle and the amount that the speed changes. For a ray at a given incident angle, a large change in speed causes a large change in direction, and thus a large change in angle. The exact mathematical relationship is the law of refraction, or “Snell’s Law,” which is stated in equation form as",
+   "box": [
+    0.1138,
+    0.5954,
+    0.8806,
+    0.6581
+   ],
+   "spoken": "The amount that a light ray changes its direction depends both on the incident angle and the amount that the speed changes. For a ray at a given incident angle, a large change in speed causes a large change in direction, and thus a large change in angle. The exact mathematical relationship is the law of refraction, or “Snell’s Law,” which is stated in equation form as",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "The amount that a light ray changes its direction depends both on the incident angle and the amount that the speed changes.",
+     "audio": "/samples/pages/refraction/29.mp3"
+    },
+    {
+     "text": "For a ray at a given incident angle, a large change in speed causes a large change in direction, and thus a large change in angle.",
+     "audio": "/samples/pages/refraction/30.mp3"
+    },
+    {
+     "text": "The exact mathematical relationship is the law of refraction, or “Snell’s Law,” which is stated in equation form as",
+     "audio": "/samples/pages/refraction/31.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "formula",
+   "text": "n₁ sin θ ₁ = n₂ sin θ ₂. (25.7)",
+   "box": [
+    0.4194,
+    0.6649,
+    0.5763,
+    0.6794
+   ],
+   "spoken": "n₁ sin θ ₁ = n₂ sin θ ₂. (25.7)",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "n₁ sin θ ₁ = n₂ sin θ ₂.",
+     "audio": "/samples/pages/refraction/32.mp3"
+    },
+    {
+     "text": "(25.7)",
+     "audio": "/samples/pages/refraction/33.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "Here n₁ and n₂ are the indices of refraction for medium 1 and 2, and θ₁ and θ₂ are the angles between the rays and the perpendicular in medium 1 and 2, as shown in Figure 25.12. The incoming ray is called the incident ray and the outgoing ray the refracted ray, and the associated angles the incident angle and the refracted angle. The law of refraction is also called Snell's law after the Dutch mathematician Willebrord Snell (1591–1626). While the law has been named after Snell, the Arabian physicist, Ibn Sahl, found the law of refraction in 984 and used it in his work On Burning Mirrors and Lenses. Snell's experiments showed that the law of refraction was obeyed and that a characteristic index of refraction n could be assigned to a given medium. Snell was not aware that the speed of light varied in different media, but through experiments he was able to determine indices of refraction from the way light rays changed direction.",
+   "box": [
+    0.1119,
+    0.689,
+    0.8819,
+    0.8324
+   ],
+   "spoken": "Here n₁ and n₂ are the indices of refraction for medium 1 and 2, and θ₁ and θ₂ are the angles between the rays and the perpendicular in medium 1 and 2, as shown in Figure 25.12. The incoming ray is called the incident ray and the outgoing ray the refracted ray, and the associated angles the incident angle and the refracted angle. The law of refraction is also called Snell's law after the Dutch mathematician Willebrord Snell (1591–1626). While the law has been named after Snell, the Arabian physicist, Ibn Sahl, found the law of refraction in 984 and used it in his work On Burning Mirrors and Lenses. Snell's experiments showed that the law of refraction was obeyed and that a characteristic index of refraction n could be assigned to a given medium. Snell was not aware that the speed of light varied in different media, but through experiments he was able to determine indices of refraction from the way light rays changed direction.",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "Here n₁ and n₂ are the indices of refraction for medium 1 and 2, and θ₁ and θ₂ are the angles between the rays and the perpendicular in medium 1 and 2, as shown in Figure 25.12.",
+     "audio": "/samples/pages/refraction/34.mp3"
+    },
+    {
+     "text": "The incoming ray is called the incident ray and the outgoing ray the refracted ray, and the associated angles the incident angle and the refracted angle.",
+     "audio": "/samples/pages/refraction/35.mp3"
+    },
+    {
+     "text": "The law of refraction is also called Snell's law after the Dutch mathematician Willebrord Snell (1591–1626).",
+     "audio": "/samples/pages/refraction/36.mp3"
+    },
+    {
+     "text": "While the law has been named after Snell, the Arabian physicist, Ibn Sahl, found the law of refraction in 984 and used it in his work On Burning Mirrors and Lenses.",
+     "audio": "/samples/pages/refraction/37.mp3"
+    },
+    {
+     "text": "Snell's experiments showed that the law of refraction was obeyed and that a characteristic index of refraction n could be assigned to a given medium.",
+     "audio": "/samples/pages/refraction/38.mp3"
+    },
+    {
+     "text": "Snell was not aware that the speed of light varied in different media, but through experiments he was able to determine indices of refraction from the way light rays changed direction.",
+     "audio": "/samples/pages/refraction/39.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "formula",
+   "text": "n₁ sin θ ₁ = n₂ sin θ ₂ (25.8)",
+   "box": [
+    0.4225,
+    0.8725,
+    0.5744,
+    0.888
+   ],
+   "spoken": "n₁ sin θ ₁ = n₂ sin θ ₂ (25.8)",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "n₁ sin θ ₁ = n₂ sin θ ₂ (25.8)",
+     "audio": "/samples/pages/refraction/40.mp3"
+    }
+   ]
+  }
+ ]
+}

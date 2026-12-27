@@ -1,0 +1,26 @@
+[
+ {
+  "title": "Law of refraction",
+  "about": "English physics, with two diagrams and formulas",
+  "folder": "samples/pages/refraction",
+  "credit": "From College Physics 2e by OpenStax, page 1118. © Rice University, CC BY-NC-SA 4.0. Access for free at openstax.org. Read by Drishya."
+ },
+ {
+  "title": "The cell cycle, in Hindi",
+  "about": "English biology page, spoken in Hindi",
+  "folder": "samples/pages/cell-cycle",
+  "credit": "From Concepts of Biology by OpenStax, page 137. © Rice University, CC BY-NC-SA 4.0. Access for free at openstax.org. Read in Hindi by Drishya."
+ },
+ {
+  "title": "जल चक्र",
+  "about": "Hindi page, with a labelled diagram",
+  "folder": "samples/pages/water-cycle",
+  "credit": "From the Hindi Wikipedia article जल चक्र by its authors, CC BY-SA 4.0. Diagram by the U.S. Geological Survey. Read by Drishya."
+ },
+ {
+  "title": "Speed of light, in Bengali",
+  "about": "English page with a table, spoken in Bengali",
+  "folder": "samples/pages/speed-of-light",
+  "credit": "From College Physics 2e by OpenStax, page 1117. © Rice University, CC BY-NC-SA 4.0. Access for free at openstax.org. Read in Bengali by Drishya."
+ }
+]

@@ -167,6 +167,9 @@ def sayable(text: str) -> str:
             text = flat(text)
         except Unknown:
             text = re.sub(r"[${}\\]", " ", text)  # an unknown command is said by its name, not left out
+    text = re.sub(r"\s*\(https?://[^\s()]*\)", "", text)  # the same address once more
+    text = re.sub(r"https?://(?:www\.)?([^\s/()]+)[^\s()]*", r"\1", text)
+    text = re.sub(r"(?<=[^\s\d=(])(?:\[\d{1,3}\])+(?=[\s.,;।]|$)", "", text)  # a reference to a footnote
     text = re.sub(r"_{2,}|\.{4,}|…{2,}|(?:_ ){2,}", " blank ", text)  # a gap to fill in
     text = re.sub(r"(?<=\s)[xX](?=\s*[₀-₉(]?\d)", "×", text) if re.search(r"\d\s+[xX]\s+\d", text) else text
     text = re.sub(r"\blim\s*_\(([^()→]*)→([^()]*)\)", r"limit, as \1 goes to \2, of", text)

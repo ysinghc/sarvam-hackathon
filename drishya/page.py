@@ -7,6 +7,8 @@ picture is explained when the student gets near it, so the first sentence can be
 import html
 import json
 import re
+import unicodedata
+from collections import Counter
 from dataclasses import asdict, dataclass, field
 
 from PIL import Image
@@ -16,8 +18,9 @@ from .describe import DEFAULT_MODEL, LANGUAGES, SCRIPTS, in_own_script, look_for
 from .sarvam import Sarvam
 from .symbols import Unknown, flat, sayable
 
-THRESHOLD = 0.5
+THRESHOLD = 0.6  # on the pages tested, false sentences got 0.27 and 0.50, and true ones 0.75 or more
 LONGEST_SPOKEN = 450  # characters in one piece of sound. A short piece starts sooner and fits in a web address
+SMALLEST_PICTURE = 0.005  # share of the page. Anything smaller is an ornament beside a heading
 LONGEST_CONTEXT = 5000  # characters of the page given to a model
 PHOTO_WIDTH = 768  # enough to tell the language and whether the photo is usable
 
@@ -27,6 +30,8 @@ HEADINGS = {"headline", "sub-headline", "chapter-title", "section-title", "title
 PICTURES = {"image", "photograph", "chart", "diagram"}
 CAPTIONS = {"image-caption", "table-caption"}
 SKIPPED = {"header", "footer", "page-number", "folio", "advertisement"}
+BARE = re.compile(r"\s*(?:\(?\w\)?[.,]?(?:\s+|$))*")  # a caption that is only "(a)", or nothing
+NUMBER = re.compile(r"\(?\d+(?:\.\d+)*\)?")  # an equation number, printed beside its formula
 BULLET = re.compile(r"^\s*(?:[■▪•●◆►*]|[-–](?=\s))\s*")
 
 LOOK_AT_PHOTO = """This should be a photo or scan of a page from a book, worksheet or notebook. A blind student took it.
@@ -41,6 +46,35 @@ The text around it: <page>{page}</page>
 Before the rows, say in one or two short sentences in {language}, in its own script, what the table is about and what
 its columns are.{empty} Do not read the rows and do not draw conclusions. No markdown.
 Reply with one JSON object and nothing else: {{"spoken": "..."}}"""
+
+CHOOSE_TERMS = """This page is from a textbook. It is printed in {printed}.
+<page>{page}</page>
+
+A translator needs a glossary for it. Find up to 20 terms of the subject on the page. For each, write the word that NCERT or state
+board textbooks in {language} use, in {language} script. When there is no such word, write how the term sounds in {language} script.
+Leave out symbols, formulas and names of people.
+Reply with a table of two columns and nothing else. The first column is the term in {printed}, spelled exactly as on the page.
+The second column is the word in {language}:
+| {printed} | {language} |
+|---|---|"""
+
+TRANSLATE = """You translate textbooks for schools in India. This page is only for you to understand the subject:
+<page>{page}</page>
+
+Translate the text inside <part> into {language}, in its own script. A blind student will hear it.
+Use the terms listed at the start of the page, and otherwise those of NCERT and state board textbooks in {language}. Only when
+a term has no such word, write the English term in {language} script. Translate every sentence. Add nothing and leave nothing out.
+Copy numbers, formulas and symbols such as G₁, n, v or CO₂ exactly as they are.
+<part>{part}</part>
+Reply with the translation of the part and nothing else. No markdown and no tags."""
+
+TRANSLATE_CELLS = """You translate textbooks for schools in India. This table is from a page about: <page>{page}</page>
+<table>{table}</table>
+Translate these words from the table into {language}, in its own script. A blind student will hear them.
+Use the terms listed at the start of the page, and otherwise those of NCERT and state board textbooks in {language}. Only when
+a term has no such word, write the English term in {language} script. Copy numbers, units and symbols exactly as they are.
+{cells}
+Reply with the same numbered lines, translated, and nothing else."""
 
 SAY_PICTURE = """A blind student is having this textbook page read aloud and has reached this picture.
 Its caption: <caption>{caption}</caption>
@@ -149,10 +183,14 @@ def to_parts(blocks: list[dict]) -> list[Part]:
             continue
         if tag in CAPTIONS:
             captions.append((tag, tidy(text), box))
+        elif tag in PICTURES and (box[2] - box[0]) * (box[3] - box[1]) < SMALLEST_PICTURE:
+            continue
         elif tag in PICTURES:
             parts.append(Part("picture", "", box))
         elif tag == "table":
             parts.append(Part("table", text, box))
+        elif tag == "formula" and NUMBER.fullmatch(plain(text).strip()) and parts and parts[-1].kind == "formula":
+            parts[-1].text = parts[-1].spoken = f"{parts[-1].text} ({plain(text).strip('() ')})"
         elif tag == "formula":
             parts.append(Part("formula", plain(text), box, plain(text)))
         elif tag in HEADINGS:
@@ -170,7 +208,24 @@ def to_parts(blocks: list[dict]) -> list[Part]:
             near.text = f"{near.text} {text}".strip()
         else:
             near.text = f"<caption>{html.escape(text)}</caption>\n{near.text}"
-    return parts
+    return join_pictures(parts)
+
+
+def join_pictures(parts: list[Part]) -> list[Part]:
+    """Pictures (a) and (b) of one figure stand side by side and are there to be compared, so they become one part."""
+    joined: list[Part] = []
+    for part in parts:
+        last = joined[-1] if joined else None
+        if last and last.kind == part.kind == "picture" and (BARE.fullmatch(last.text) or BARE.fullmatch(part.text)):
+            overlap = min(last.box[3], part.box[3]) - max(last.box[1], part.box[1])
+            shorter = min(last.box[3] - last.box[1], part.box[3] - part.box[1])
+            if overlap > 0.7 * shorter:
+                sides = list(zip(last.box, part.box))
+                last.box = [min(sides[0]), min(sides[1]), max(sides[2]), max(sides[3])]
+                last.text = f"{last.text} {part.text}".strip()
+                continue
+        joined.append(part)
+    return joined
 
 
 def page_text(parts: list[Part]) -> str:
@@ -260,22 +315,80 @@ def boxed_text(rows: list[list[str]]) -> list[str]:
     return title + [ended(" ".join(filter(None, row))) for row in body]
 
 
+def digits(text: str) -> Counter:
+    """The digits in a text, whatever script they are written in."""
+    return Counter(unicodedata.digit(c) for c in text if unicodedata.digit(c, None) is not None)
+
+
+def same_length(text: str, translated: str) -> bool:
+    """Whether a translation can be complete, and only of this text. Short texts can change a lot."""
+    return len(text) / 2.5 - 10 < len(translated) < len(text) * 2.5 + 30
+
+
+def with_terms(sarvam: Sarvam, page: str, printed: str, language: str) -> str:
+    """The text of a page with its terms in the student's language first, so that every part uses the same ones."""
+    prompt = CHOOSE_TERMS.format(page=page, printed=LANGUAGES[printed], language=LANGUAGES[language])
+    good: dict[str, str] = {}
+    for _ in range(2):
+        for term, word in re.findall(r"^[\s|]*([^|\n]{3,60}?)\s*\|\s*([^|\n]{2,60}?)[\s|]*$", sarvam.think(prompt, quick=True), re.M):
+            on_page = term.lower() in page.lower() and not digits(term)
+            if on_page and in_own_script(word, language) and not stray_letters(word, language):
+                good.setdefault(term.lower(), word)
+        if len(good) > 2:
+            break
+    terms = "\n".join(f"{term} = {word}" for term, word in good.items())
+    return f"Terms in {LANGUAGES[language]}:\n{terms}\n\n{page}" if good else page
+
+
+def translate(sarvam: Sarvam, text: str, page: str, printed: str, language: str) -> str:
+    """Translate with the page in view, so that "nuclear division" on a page about cells keeps its meaning.
+
+    Sarvam 105B knows the terms of each subject. A reply that loses a number or a sentence is not used, and
+    Sarvam Translate is the backup.
+    """
+    prompt = TRANSLATE.format(page=page[:LONGEST_CONTEXT], part=text, language=LANGUAGES[language])
+    for _ in range(3):
+        said = re.sub(r"</?part>|\*\*", "", sarvam.think(prompt, quick=True)).strip()
+        if in_own_script(said, language) and same_length(text, said) and not digits(text) - digits(said) and said.count("=") <= text.count("="):
+            return said
+    return sarvam.translate(text, printed, language)
+
+
+def translate_rows(
+    sarvam: Sarvam, rows: list[list[str]], table: str, page: str, printed: str, language: str
+) -> list[list[str]]:
+    """Translate the words of a table, each one once. Numbers and symbols are not sent, so they cannot change."""
+    words = list(dict.fromkeys(cell for row in rows for cell in row if re.search(r"[^\W\d_]{3,}", cell)))
+    cells = "\n".join(f"{i}. {word}" for i, word in enumerate(words, 1))
+    prompt = TRANSLATE_CELLS.format(
+        page=page[:1500], table=table[:LONGEST_CONTEXT], cells=cells, language=LANGUAGES[language]
+    )
+    reply = dict(re.findall(r"^\s*(\d+)[.)]\s*(.+?)\s*$", sarvam.think(prompt, quick=True), re.M)) if words else {}
+    known = {}
+    for i, word in enumerate(words, 1):
+        said = reply.get(str(i), "")
+        good = said and same_length(word, said) and not digits(word) - digits(said)
+        known[word] = said if good else translate(sarvam, word, page, printed, language)
+    return [[known.get(cell, cell) for cell in row] for row in rows]
+
+
 def say_table(sarvam: Sarvam, text: str, page: str, language: str) -> str:
     rows = table_rows(text)
     if not rows:
         raise Unsure("This table has no rows")
     printed = language_of(" ".join(map(" ".join, rows)), language)
     if said := boxed_text(rows):
-        return "\n".join(said if printed == language else [sarvam.translate(line, printed, language) for line in said])
+        text = "\n".join(said)
+        return text if printed == language else translate(sarvam, text, page, printed, language)
     filled = any(any(row) for row in rows[1:])
     empty = "" if filled else " Say that its rows are empty, for the student to fill in."
     prompt = INTRODUCE_TABLE.format(
         table=text[:LONGEST_CONTEXT], page=page, language=LANGUAGES[language], empty=empty
     )
     intro = spoken_json(lambda: sarvam.think(prompt, quick=True), language)
+    if filled and printed != language:
+        rows = translate_rows(sarvam, rows, text, page, printed, language)
     said = say_rows(rows) if filled else []
-    if printed != language:
-        said = [sarvam.translate(row, printed, language) for row in said]
     return "\n".join([intro, *said])
 
 
@@ -328,16 +441,16 @@ def explain(
         if picture is None:
             raise ValueError("A picture part needs its picture")
         said, part.checked = say_picture(sarvam, decider, picture, part.text, page, language)
-        caption = part.text if len(part.text) > 5 else ""  # not a bare "(a)"
+        caption = "" if BARE.fullmatch(part.text) else re.sub(r"^(?:\(\w\)\s*)+", "", part.text)
         if caption and language_of(caption, language) != language:
-            caption = sarvam.translate(caption, language_of(caption, language), language)
+            caption = translate(sarvam, caption, page, language_of(caption, language), language)
         part.spoken = f"{caption}\n{said}".strip()
     elif part.kind == "table":
         part.spoken = say_table(sarvam, part.text, page, language)
     elif part.kind == "formula":
         part.spoken = part.text  # signs mean the same in every language
     elif (printed := language_of(part.text, language)) != language:
-        part.spoken = sarvam.translate(part.text, printed, language)
+        part.spoken = translate(sarvam, part.text, page, printed, language)
     else:
         part.spoken = part.text
     return part

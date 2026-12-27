@@ -1,3 +1,6 @@
+import { start as startReader } from "./read.js";
+import { api, onTakeOver, playSound, takeOver } from "./sound.js";
+
 const $ = (id) => document.getElementById(id);
 const player = $("player");
 const lectureBox = $("lecture");
@@ -18,13 +21,6 @@ let names = {};
 const say = (text) => ($("status").textContent = text);
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
-async function api(path, options) {
-  const response = await fetch(path, options);
-  const body = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(typeof body.detail === "string" ? body.detail : "Something went wrong. Please try again.");
-  return body;
-}
-
 function setMode(next) {
   mode = next;
   lectureBox.classList.toggle("narrating", mode === "narrating");
@@ -43,18 +39,6 @@ function setMode(next) {
   $("play").firstChild.textContent = moving ? "Pause " : "Play ";
 }
 
-/** Play one sound. Resolves to true only if it reached its end. */
-function playSound(audio, url) {
-  return new Promise((resolve) => {
-    if (url) audio.src = url;
-    audio.currentTime = 0;
-    audio.onended = () => resolve(true);
-    audio.onerror = () => resolve(false);
-    audio.onpause = () => audio.ended || resolve(false); // a pause also comes just before the end
-    audio.play().catch(() => resolve(false));
-  });
-}
-
 function hush() {
   turn += 1;
   voice.pause();
@@ -62,6 +46,16 @@ function hush() {
   stopFilms();
   $("caption").hidden = true;
 }
+
+onTakeOver("lecture", () => {
+  if (mode === "asking") recorder?.stop();
+  if (mode === "narrating") {
+    hush();
+    setMode("idle");
+  }
+  player.pause();
+});
+onTakeOver("film", () => stopFilms());
 
 /** Show the sentence being spoken, so the caption does not cover the graph. Timed by length, which is close enough. */
 function captionFor(text) {
@@ -76,6 +70,7 @@ function captionFor(text) {
 }
 
 async function narrate(index, text, url) {
+  takeOver("lecture");
   hush();
   const mine = turn;
   player.pause();
@@ -273,6 +268,7 @@ function saveNotes() {
 }
 
 function show(found) {
+  takeOver("lecture");
   hush();
   lecture = found;
   heard = posed = -1;
@@ -331,7 +327,7 @@ async function upload(event) {
 
 const keys = { k: togglePlay, r: () => heard >= 0 && mode !== "asking" && mode !== "thinking" && describe(heard), n: nextGraph, q: () => listen("ask"), p: practise, t: hearTeacher, d: () => listen("note") };
 document.addEventListener("keydown", (event) => {
-  if (!lecture || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+  if (!lecture || document.body.dataset.using === "page" || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
   if (event.target.closest("input, select")) return;
   const action = keys[event.key.toLowerCase()];
   if (action) {
@@ -348,15 +344,10 @@ $("teacher").onclick = hearTeacher;
 $("note").onclick = keys.d;
 $("save").onclick = saveNotes;
 player.onplay = player.onpause = () => setMode(mode);
-player.addEventListener("play", () => stopFilms());
-// Two voices at once are hard to follow, so only one demo or lecture plays at a time.
+player.addEventListener("play", () => takeOver("lecture"));
 for (const film of films) {
   film.onplay = () => {
-    if (mode === "narrating") {
-      togglePlay(); // this also stops the film
-      film.play();
-    }
-    player.pause();
+    takeOver("film");
     stopFilms(film);
   };
 }
@@ -364,6 +355,7 @@ $("upload").onsubmit = upload;
 
 const start = await api("/api/start");
 names = start.languages;
+startReader(start);
 $("upload").hidden = !start.uploads;
 $("no-upload").hidden = start.uploads;
 $("language").replaceChildren(...Object.entries(names).map(([code, name]) => new Option(name, code, code === "hi-IN", code === "hi-IN")));

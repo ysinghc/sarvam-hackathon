@@ -149,6 +149,8 @@ for sample in about["lectures"]:
         dubbed=sample.get("dubbed", False),
     )
 samples = list(lectures)
+page_list = SAMPLES / "pages" / "pages.json"
+page_samples = json.loads(page_list.read_text()) if page_list.exists() else []
 
 
 def visitor(request: Request) -> str:
@@ -233,6 +235,7 @@ def start() -> dict:
         ],
         "max_seconds": MAX_SECONDS,
         "uploads": UPLOADS,
+        "pages": page_samples,
     }
 
 
@@ -400,11 +403,14 @@ def read_a_page(request: Request, image: UploadFile, language: str = Form("")) -
     except pages.BadPhoto as problem:
         raise HTTPException(422, str(problem)) from None
     language = language or printed
+    text = pages.page_text(parts)
+    if language != printed:
+        text = pages.with_terms(Sarvam(), text, printed, language)
     ready = {"heading", "text", "formula"} if language == printed else {"formula"}
     return {
         "printed": printed,
         "language": language,
-        "text": pages.page_text(parts),
+        "text": text,
         # A part without pieces has to be explained or translated first.
         "parts": [
             {"kind": p.kind, "text": p.text, "box": p.box}
@@ -458,6 +464,7 @@ def ask_page(
     return {"question": question, "answer": text, "pieces": spoken(text, language)}
 
 
+app.mount("/samples/pages", StaticFiles(directory=SAMPLES / "pages", check_dir=False), name="pages")
 app.mount("/demo", StaticFiles(directory=SAMPLES.parent / "demo", check_dir=False), name="demo")
 app.mount("/", StaticFiles(directory=WEB, html=True, check_dir=False), name="web")
 

@@ -31,3 +31,12 @@ def test_ordinary_text_is_not_changed(text):
 def test_latex_is_shown_as_ordinary_signs():
     assert flat(r"$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$") == "x = (-b ± √(b² - 4ac))/2a"
     assert flat(r"$\text{Na}_2\text{CO}_3$") == "Na₂CO₃"
+
+
+def test_footnote_numbers_are_not_read():
+    assert sayable("जल स्थिर रहता है[2]।") == "जल स्थिर रहता है।"
+    assert sayable("x = [3]").endswith("[3]")
+
+
+def test_only_the_name_of_a_web_address_is_read():
+    assert sayable("Watch https://openstax.org/l/cyc (http://openstaxcollege.org/l/cyc)") == "Watch openstax.org"

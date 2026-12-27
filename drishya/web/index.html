@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Drishya: hear the graphs in a lecture</title>
-<meta name="description" content="Drishya stops a lecture at each graph and describes it aloud in your language.">
+<title>Drishya: hear a textbook page or a lecture, pictures too</title>
+<meta name="description" content="Drishya reads textbook pages and lectures aloud in Indian languages, with the pictures, tables and formulas in words.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23143029'/><path d='M6 24 13 15l5 4 8-11' fill='none' stroke='%23ffd447' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,15 +12,60 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#lecture">Skip to the lecture</a>
+<a class="skip" href="#read">Skip to reading a page</a>
 <header>
   <h1><span lang="hi">दृश्य</span> <span class="latin">Drishya</span></h1>
-  <p>The teacher says “as you can see here”. Drishya stops the lecture and tells you what is there.</p>
+  <p>Hear a textbook page or a lecture in your language, with the pictures, tables and formulas in words.</p>
 </header>
 
 <main>
+  <section id="read" aria-labelledby="read-title">
+    <h2 id="read-title">Read a page</h2>
+    <form id="open-page">
+      <label for="page-file">A photo of a page, or a PDF</label>
+      <input id="page-file" type="file" accept="image/*,application/pdf" required>
+      <label for="page-language">Read it in</label>
+      <select id="page-language"><option value="">The language it is printed in</option></select>
+      <button type="submit">Read this page</button>
+      <p class="note" id="open-note" role="status"></p>
+      <p class="note">The page is sent to Sarvam AI to be read. This site does not keep it.</p>
+    </form>
+    <div>
+      <h3>Or try one of these</h3>
+      <div class="samples" id="page-samples" role="group" aria-label="Sample pages"></div>
+    </div>
+  </section>
+
+  <section id="page" aria-labelledby="page-title" tabindex="-1" hidden>
+    <h2 id="page-title"></h2>
+    <div class="reader">
+      <div class="controls">
+        <button id="page-play" class="main">Play <kbd>K</kbd></button>
+        <button id="page-back">Back <kbd>B</kbd></button>
+        <button id="page-next">Next <kbd>N</kbd></button>
+        <button id="page-heading">Next heading <kbd>H</kbd></button>
+        <button id="page-ask" class="ask"><span>Ask a question</span> <kbd>Q</kbd></button>
+        <span class="sizes" role="group" aria-label="Text size">
+          <button id="page-smaller" aria-label="Smaller text">A−</button>
+          <button id="page-larger" aria-label="Larger text">A+</button>
+        </span>
+        <span id="page-turn" role="group" aria-label="Pages" hidden>
+          <button id="page-before">Page before <kbd>J</kbd></button>
+          <button id="page-after">Page after <kbd>L</kbd></button>
+        </span>
+      </div>
+      <p id="page-status" role="status"></p>
+      <div id="page-text"></div>
+      <p id="page-credit" class="note"></p>
+    </div>
+    <div class="printed" aria-hidden="true">
+      <img id="page-picture" alt="">
+      <i id="page-box"></i>
+    </div>
+  </section>
+
   <section id="choose" aria-labelledby="choose-title">
-    <h2 id="choose-title">Choose a lecture</h2>
+    <h2 id="choose-title">Watch a lecture</h2>
     <div>
       <h3 id="sample-title"></h3>
       <p class="note">A minute and a half of an MIT lecture with two graphs. Choose the language to hear them in.</p>

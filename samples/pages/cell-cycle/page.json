@@ -1,0 +1,334 @@
+{
+ "printed": "en-IN",
+ "language": "hi-IN",
+ "text": "Terms in Hindi:\nthe cell cycle = कोशिका चक्र\ninterphase = अंतरावस्था\nmitotic phase = समसूत्रीय चरण\ndna replication = डीएनए प्रतिकृति\ncytokinesis = कोशिकाद्रव्य विभाजन\ninternal control checkpoints = आंतरिक नियंत्रण चेकपॉइंट\ns phase = एस चरण\nchromosomes = गुणसूत्र\ncentrosome = सेंट्रोसोम\ndaughter cells = पुत्री कोशिकाएं\nnuclear division = नाभिकीय विभाजन\ncytoplasmic content = कोशिकाद्रव्यीय सामग्री\n\n\n# 6.2 The Cell Cycle\n\n# LEARNING OBJECTIVES\nBy the end of this section, you will be able to:\nDescribe the three stages of interphase\nDiscuss the behavior of chromosomes during mitosis and how the cytoplasmic content divides during cytokinesis\nDefine the quiescent G₀ phase\nExplain how the three internal control checkpoints occur at the end of G₁, at the G₂–M transition, and during metaphase\nThe cell cycle is an ordered series of events involving cell growth and cell division that produces two new daughter cells. Cells on the path to cell division proceed through a series of precisely timed and carefully regulated stages of growth, DNA replication, and division that produce two genetically identical cells. The cell cycle has two major phases: interphase and the mitotic phase (Figure 6.3). During interphase, the cell grows and DNA is replicated. During the mitotic phase, the replicated DNA and cytoplasmic contents are separated and the cell divides. Watch this video about the cell cycle: https://openstax.org/l/biocellcyc (http://openstaxcollege.org/l/biocellcyc)\n[Picture: FIGURE 6.3 A cell moves through a series of phases in an orderly manner. During interphase, G₁ involves cell growth and protein synthesis, the S phase involves DNA replication and the replication of the centrosome, and G₂ involves further growth and protein synthesis. The mitotic phase follows interphase. Mitosis is nuclear division during which duplicated chromosomes are segregated and distributed into daughter nuclei. Usually the cell will divide after mitosis in a process called cytokinesis in which the cytoplasm is divided and two daughter cells are formed.]\n\n# Interphase\nDuring interphase, the cell undergoes normal processes while also preparing for cell division. For a cell to move from interphase to the mitotic phase, many internal and external conditions must be met. The three stages of interphase are called G₁, S, and G₂.\n\n# G₁ Phase\nThe first stage of interphase is called the G₁ phase, or first gap, because little change is visible. However, during the G₁ stage, the cell is quite active at the biochemical level. The cell is accumulating the building blocks of chromosomal DNA and the associated proteins, as well as accumulating enough energy reserves to complete the task of replicating each chromosome in the nucleus.",
+ "parts": [
+  {
+   "kind": "heading",
+   "text": "6.2 The Cell Cycle",
+   "box": [
+    0.1138,
+    0.0724,
+    0.2938,
+    0.0913
+   ],
+   "spoken": "6.2 कोशिका चक्र",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "6.2 कोशिका चक्र",
+     "audio": "/samples/pages/cell-cycle/01.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "text": "LEARNING OBJECTIVES",
+   "box": [
+    0.1131,
+    0.099,
+    0.2888,
+    0.1135
+   ],
+   "spoken": "सीखने के उद्देश्य",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "सीखने के उद्देश्य",
+     "audio": "/samples/pages/cell-cycle/02.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "By the end of this section, you will be able to:",
+   "box": [
+    0.1138,
+    0.1154,
+    0.4181,
+    0.1309
+   ],
+   "spoken": "इस खंड के अंत तक, आप सक्षम होंगे:",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "इस खंड के अंत तक, आप सक्षम होंगे:",
+     "audio": "/samples/pages/cell-cycle/03.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "Describe the three stages of interphase",
+   "box": [
+    0.1338,
+    0.1323,
+    0.4188,
+    0.1458
+   ],
+   "spoken": "अंतरावस्था के तीन चरणों का वर्णन करें।",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "अंतरावस्था के तीन चरणों का वर्णन करें।",
+     "audio": "/samples/pages/cell-cycle/04.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "Discuss the behavior of chromosomes during mitosis and how the cytoplasmic content divides during cytokinesis",
+   "box": [
+    0.1338,
+    0.1473,
+    0.825,
+    0.1777
+   ],
+   "spoken": "माइटोसिस के दौरान गुणसूत्रों के व्यवहार और साइटोकाइनेसिस के दौरान कोशिकाद्रव्यीय सामग्री के विभाजन की चर्चा करें।",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "माइटोसिस के दौरान गुणसूत्रों के व्यवहार और साइटोकाइनेसिस के दौरान कोशिकाद्रव्यीय सामग्री के विभाजन की चर्चा करें।",
+     "audio": "/samples/pages/cell-cycle/05.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "Define the quiescent G₀ phase",
+   "box": [
+    0.1344,
+    0.1796,
+    0.3606,
+    0.1941
+   ],
+   "spoken": "शांत अवस्था G₀ चरण को परिभाषित करें।",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "शांत अवस्था G₀ चरण को परिभाषित करें।",
+     "audio": "/samples/pages/cell-cycle/06.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "Explain how the three internal control checkpoints occur at the end of G₁, at the G₂–M transition, and during metaphase",
+   "box": [
+    0.1325,
+    0.1956,
+    0.8244,
+    0.226
+   ],
+   "spoken": "स्पष्ट कीजिए कि तीन आंतरिक नियंत्रण चेकपॉइंट किस प्रकार कार्य करते हैं, जो G₁ के अंत में, G₂–M संक्रमण पर, और मेटाफेज़ के दौरान घटित होते हैं।",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "स्पष्ट कीजिए कि तीन आंतरिक नियंत्रण चेकपॉइंट किस प्रकार कार्य करते हैं, जो G₁ के अंत में, G₂–M संक्रमण पर, और मेटाफेज़ के दौरान घटित होते हैं।",
+     "audio": "/samples/pages/cell-cycle/07.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "The cell cycle is an ordered series of events involving cell growth and cell division that produces two new daughter cells. Cells on the path to cell division proceed through a series of precisely timed and carefully regulated stages of growth, DNA replication, and division that produce two genetically identical cells. The cell cycle has two major phases: interphase and the mitotic phase (Figure 6.3). During interphase, the cell grows and DNA is replicated. During the mitotic phase, the replicated DNA and cytoplasmic contents are separated and the cell divides. Watch this video about the cell cycle: https://openstax.org/l/biocellcyc (http://openstaxcollege.org/l/biocellcyc)",
+   "box": [
+    0.1125,
+    0.2356,
+    0.8719,
+    0.3308
+   ],
+   "spoken": "सेल साइकिल घटनाओं की एक व्यवस्थित शृंखला है जिसमें कोशिका वृद्धि और कोशिका विभाजन शामिल है, जो दो नई पुत्री कोशिकाओं का निर्माण करती है। कोशिका विभाजन के मार्ग पर चलने वाली कोशिकाएं वृद्धि, डीएनए प्रतिकृति और विभाजन के सटीक समय वाले और सावधानीपूर्वक नियंत्रित चरणों की एक शृंखला से गुजरती हैं, जो दो आनुवंशिक रूप से समान कोशिकाओं का निर्माण करती हैं। सेल साइकिल के दो प्रमुख चरण होते हैं: अंतरावस्था और समसूत्रीय चरण (चित्र 6.3)। अंतरावस्था के दौरान, कोशिका बढ़ती है और डीएनए की प्रतिकृति होती है। समसूत्रीय चरण के दौरान, प्रतिकृत डीएनए और कोशिकाद्रव्यीय सामग्री को अलग किया जाता है और कोशिका विभाजित होती है। सेल साइकिल के बारे में यह वीडियो देखें: https://openstax.org/l/biocellcyc (http://openstaxcollege.org/l/biocellcyc)",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "सेल साइकिल घटनाओं की एक व्यवस्थित शृंखला है जिसमें कोशिका वृद्धि और कोशिका विभाजन शामिल है, जो दो नई पुत्री कोशिकाओं का निर्माण करती है।",
+     "audio": "/samples/pages/cell-cycle/08.mp3"
+    },
+    {
+     "text": "कोशिका विभाजन के मार्ग पर चलने वाली कोशिकाएं वृद्धि, डीएनए प्रतिकृति और विभाजन के सटीक समय वाले और सावधानीपूर्वक नियंत्रित चरणों की एक शृंखला से गुजरती हैं, जो दो आनुवंशिक रूप से समान कोशिकाओं का निर्माण करती हैं।",
+     "audio": "/samples/pages/cell-cycle/09.mp3"
+    },
+    {
+     "text": "सेल साइकिल के दो प्रमुख चरण होते हैं: अंतरावस्था और समसूत्रीय चरण (चित्र 6.3)।",
+     "audio": "/samples/pages/cell-cycle/10.mp3"
+    },
+    {
+     "text": "अंतरावस्था के दौरान, कोशिका बढ़ती है और डीएनए की प्रतिकृति होती है।",
+     "audio": "/samples/pages/cell-cycle/11.mp3"
+    },
+    {
+     "text": "समसूत्रीय चरण के दौरान, प्रतिकृत डीएनए और कोशिकाद्रव्यीय सामग्री को अलग किया जाता है और कोशिका विभाजित होती है।",
+     "audio": "/samples/pages/cell-cycle/12.mp3"
+    },
+    {
+     "text": "सेल साइकिल के बारे में यह वीडियो देखें: https://openstax.org/l/biocellcyc (http://openstaxcollege.org/l/biocellcyc)",
+     "audio": "/samples/pages/cell-cycle/13.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "picture",
+   "text": "FIGURE 6.3 A cell moves through a series of phases in an orderly manner. During interphase, G₁ involves cell growth and protein synthesis, the S phase involves DNA replication and the replication of the centrosome, and G₂ involves further growth and protein synthesis. The mitotic phase follows interphase. Mitosis is nuclear division during which duplicated chromosomes are segregated and distributed into daughter nuclei. Usually the cell will divide after mitosis in a process called cytokinesis in which the cytoplasm is divided and two daughter cells are formed.",
+   "box": [
+    0.1963,
+    0.3419,
+    0.8,
+    0.6606
+   ],
+   "spoken": "चित्र 6.3 एक कोशिका एक व्यवस्थित तरीके से कई चरणों से होकर गुजरती है। अंतरावस्था के दौरान, G₁ में कोशिका का विकास और प्रोटीन संश्लेषण शामिल होता है, S चरण में डीएनए प्रतिकृति और सेंट्रोसोम की प्रतिकृति शामिल होती है, और G₂ में आगे का विकास और प्रोटीन संश्लेषण शामिल होता है। समसूत्रीय चरण अंतरावस्था के बाद आता है। समसूत्रीय विभाजन नाभिकीय विभाजन है जिसके दौरान दोहराए गए गुणसूत्र अलग किए जाते हैं और पुत्री नाभिकों में वितरित किए जाते हैं। आमतौर पर कोशिका समसूत्रीय विभाजन के बाद कोशिकाद्रव्य विभाजन नामक प्रक्रिया में विभाजित होती है, जिसमें कोशिकाद्रव्य विभाजित होता है और दो पुत्री कोशिकाएं बनती हैं।\nयह कोशिका चक्र का एक वृत्ताकार आरेख है। इसमें एक बड़ा घेरा है जिसे अलग-अलग रंगों के हिस्सों में बांटा गया है और लाल तीर घड़ी की दिशा में घूम रहे हैं। अंतरावस्था के तीन हिस्से हैं: G₁ और G₂ जिनमें 'Cell growth' लिखा है, और S चरण जिसमें 'DNA synthesis' लिखा है। एक छोटा नारंगी हिस्सा 'समसूत्रीय चरण' है, जिसमें 'Mitosis' और 'कोशिकाद्रव्य विभाजन' लिखा है। समसूत्रीय चरण से एक तीर बाहर की ओर जाता है, जो '2 पुत्री कोशिकाओं के निर्माण' को दर्शाता है।",
+   "checked": [
+    {
+     "text": "यह कोशिका चक्र का एक वृत्ताकार आरेख है।",
+     "probability": 0.95
+    },
+    {
+     "text": "इसमें एक बड़ा घेरा है जिसे अलग-अलग रंगों के हिस्सों में बांटा गया है और लाल तीर घड़ी की दिशा में घूम रहे हैं।",
+     "probability": 0.86
+    },
+    {
+     "text": "अंतरावस्था के तीन हिस्से हैं: G₁ और G₂ जिनमें 'Cell growth' लिखा है, और S चरण जिसमें 'DNA synthesis' लिखा है।",
+     "probability": 0.951
+    },
+    {
+     "text": "एक छोटा नारंगी हिस्सा 'समसूत्रीय चरण' है, जिसमें 'Mitosis' और 'कोशिकाद्रव्य विभाजन' लिखा है।",
+     "probability": 0.939
+    },
+    {
+     "text": "समसूत्रीय चरण से एक तीर बाहर की ओर जाता है, जो '2 पुत्री कोशिकाओं के निर्माण' को दर्शाता है।",
+     "probability": 0.935
+    }
+   ],
+   "pieces": [
+    {
+     "text": "चित्र 6.3 एक कोशिका एक व्यवस्थित तरीके से कई चरणों से होकर गुजरती है।",
+     "audio": "/samples/pages/cell-cycle/14.mp3"
+    },
+    {
+     "text": "अंतरावस्था के दौरान, G₁ में कोशिका का विकास और प्रोटीन संश्लेषण शामिल होता है, S चरण में डीएनए प्रतिकृति और सेंट्रोसोम की प्रतिकृति शामिल होती है, और G₂ में आगे का विकास और प्रोटीन संश्लेषण शामिल होता है।",
+     "audio": "/samples/pages/cell-cycle/15.mp3"
+    },
+    {
+     "text": "समसूत्रीय चरण अंतरावस्था के बाद आता है।",
+     "audio": "/samples/pages/cell-cycle/16.mp3"
+    },
+    {
+     "text": "समसूत्रीय विभाजन नाभिकीय विभाजन है जिसके दौरान दोहराए गए गुणसूत्र अलग किए जाते हैं और पुत्री नाभिकों में वितरित किए जाते हैं।",
+     "audio": "/samples/pages/cell-cycle/17.mp3"
+    },
+    {
+     "text": "आमतौर पर कोशिका समसूत्रीय विभाजन के बाद कोशिकाद्रव्य विभाजन नामक प्रक्रिया में विभाजित होती है, जिसमें कोशिकाद्रव्य विभाजित होता है और दो पुत्री कोशिकाएं बनती हैं।",
+     "audio": "/samples/pages/cell-cycle/18.mp3"
+    },
+    {
+     "text": "यह कोशिका चक्र का एक वृत्ताकार आरेख है।",
+     "audio": "/samples/pages/cell-cycle/19.mp3"
+    },
+    {
+     "text": "इसमें एक बड़ा घेरा है जिसे अलग-अलग रंगों के हिस्सों में बांटा गया है और लाल तीर घड़ी की दिशा में घूम रहे हैं।",
+     "audio": "/samples/pages/cell-cycle/20.mp3"
+    },
+    {
+     "text": "अंतरावस्था के तीन हिस्से हैं: G₁ और G₂ जिनमें 'Cell growth' लिखा है, और S चरण जिसमें 'DNA synthesis' लिखा है।",
+     "audio": "/samples/pages/cell-cycle/21.mp3"
+    },
+    {
+     "text": "एक छोटा नारंगी हिस्सा 'समसूत्रीय चरण' है, जिसमें 'Mitosis' और 'कोशिकाद्रव्य विभाजन' लिखा है।",
+     "audio": "/samples/pages/cell-cycle/22.mp3"
+    },
+    {
+     "text": "समसूत्रीय चरण से एक तीर बाहर की ओर जाता है, जो '2 पुत्री कोशिकाओं के निर्माण' को दर्शाता है।",
+     "audio": "/samples/pages/cell-cycle/23.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "text": "Interphase",
+   "box": [
+    0.1138,
+    0.7402,
+    0.2081,
+    0.7557
+   ],
+   "spoken": "अंतरावस्था",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "अंतरावस्था",
+     "audio": "/samples/pages/cell-cycle/24.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "During interphase, the cell undergoes normal processes while also preparing for cell division. For a cell to move from interphase to the mitotic phase, many internal and external conditions must be met. The three stages of interphase are called G₁, S, and G₂.",
+   "box": [
+    0.1119,
+    0.7644,
+    0.8838,
+    0.8112
+   ],
+   "spoken": "अंतरावस्था के दौरान, कोशिका सामान्य प्रक्रियाओं से गुजरती है और साथ ही कोशिका विभाजन की तैयारी भी करती है। किसी कोशिका को अंतरावस्था से समसूत्रीय चरण में जाने के लिए, कई आंतरिक और बाहरी शर्तों का पूरा होना आवश्यक है। अंतरावस्था के तीन चरणों को G₁, S, और G₂ कहा जाता है।",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "अंतरावस्था के दौरान, कोशिका सामान्य प्रक्रियाओं से गुजरती है और साथ ही कोशिका विभाजन की तैयारी भी करती है।",
+     "audio": "/samples/pages/cell-cycle/25.mp3"
+    },
+    {
+     "text": "किसी कोशिका को अंतरावस्था से समसूत्रीय चरण में जाने के लिए, कई आंतरिक और बाहरी शर्तों का पूरा होना आवश्यक है।",
+     "audio": "/samples/pages/cell-cycle/26.mp3"
+    },
+    {
+     "text": "अंतरावस्था के तीन चरणों को G₁, S, और G₂ कहा जाता है।",
+     "audio": "/samples/pages/cell-cycle/27.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "text": "G₁ Phase",
+   "box": [
+    0.1144,
+    0.8209,
+    0.1844,
+    0.8353
+   ],
+   "spoken": "जी₁ चरण",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "जी₁ चरण",
+     "audio": "/samples/pages/cell-cycle/28.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "The first stage of interphase is called the G₁ phase, or first gap, because little change is visible. However, during the G₁ stage, the cell is quite active at the biochemical level. The cell is accumulating the building blocks of chromosomal DNA and the associated proteins, as well as accumulating enough energy reserves to complete the task of replicating each chromosome in the nucleus.",
+   "box": [
+    0.1125,
+    0.8368,
+    0.8756,
+    0.9005
+   ],
+   "spoken": "अंतरावस्था का पहला चरण G₁ चरण, या पहला गैप कहलाता है, क्योंकि इसमें बहुत कम बदलाव दिखाई देता है। हालाँकि, G₁ चरण के दौरान, कोशिका जैव-रासायनिक स्तर पर काफी सक्रिय रहती है। कोशिका गुणसूत्र डीएनए के निर्माण खंडों और संबंधित प्रोटीनों को संचित कर रही है, साथ ही नाभिक में प्रत्येक गुणसूत्र की प्रतिकृति बनाने के कार्य को पूरा करने के लिए पर्याप्त ऊर्जा भंडार भी संचित कर रही है।",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "अंतरावस्था का पहला चरण G₁ चरण, या पहला गैप कहलाता है, क्योंकि इसमें बहुत कम बदलाव दिखाई देता है।",
+     "audio": "/samples/pages/cell-cycle/29.mp3"
+    },
+    {
+     "text": "हालाँकि, G₁ चरण के दौरान, कोशिका जैव-रासायनिक स्तर पर काफी सक्रिय रहती है।",
+     "audio": "/samples/pages/cell-cycle/30.mp3"
+    },
+    {
+     "text": "कोशिका गुणसूत्र डीएनए के निर्माण खंडों और संबंधित प्रोटीनों को संचित कर रही है, साथ ही नाभिक में प्रत्येक गुणसूत्र की प्रतिकृति बनाने के कार्य को पूरा करने के लिए पर्याप्त ऊर्जा भंडार भी संचित कर रही है।",
+     "audio": "/samples/pages/cell-cycle/31.mp3"
+    }
+   ]
+  }
+ ]
+}

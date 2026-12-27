@@ -1,0 +1,331 @@
+{
+ "printed": "en-IN",
+ "language": "bn-IN",
+ "text": "Terms in Bengali:\nmedium = মাধ্যম\nglass, crown = ক্রাউন গ্লাস\nglass, flint = ফ্লিন্ট গ্লাস\nmagnesium fluoride = ম্যাগনেসিয়াম ফ্লোরাইড\npolystyrene = পলিস্টাইরিন\nplexiglas = প্লেক্সিগ্লাস\nquartz, crystalline = ক্রিস্টালাইন কোয়ার্টজ\nquartz, fused = ফিউজড কোয়ার্টজ\nsodium chloride = সোডিয়াম ক্লোরাইড\nzircon = জিরকন\nindex of refraction = প্রতিসরাঙ্ক\nspeed of light in matter = পদার্থের মধ্যে আলোকবেগের গতি\nstrategy = কৌশল\nsolution = সমাধান\ndiscussion = আলোচনা\n\n<table><tr><td>Medium</td><td>n</td></tr><tr><td>Glass, crown</td><td>1.52</td></tr><tr><td>Glass, flint</td><td>1.66</td></tr><tr><td>Ice at 0°C</td><td>1.309</td></tr><tr><td>Magnesium Fluoride</td><td>1.38</td></tr><tr><td>Polystyrene</td><td>1.49</td></tr><tr><td>Plexiglas</td><td>1.51</td></tr><tr><td>Quartz, crystalline</td><td>1.544</td></tr><tr><td>Quartz, fused</td><td>1.458</td></tr><tr><td>Sodium chloride</td><td>1.544</td></tr><tr><td>Zircon</td><td>1.923</td></tr></table>\nTABLE 25.1 Index of Refraction in Various Media\n\n# EXAMPLE 25.1\n\n# Speed of Light in Matter\nCalculate the speed of light in zircon, a material used in jewelry to imitate diamond.\n\n# Strategy\nThe speed of light in a material, v, can be calculated from the index of refraction n of the material using the equation n = c/v.\n\n# Solution\nThe equation for index of refraction states that n = c/v. Rearranging this to determine v gives\nv = c/n. (25.5)\nThe index of refraction for zircon is given as 1.923 in Table 25.1, and c is given in the equation for speed of light. Entering these values in the last expression gives\nv = (3.00 × 10⁸ m/s)/1.923\n= 1.56 × 10⁸ m/s. (25.6)\n\n# Discussion\nThis speed is slightly larger than half the speed of light in a vacuum and is still high compared with speeds we normally experience. The only substance listed in Table 25.1 that has a greater index of refraction than zircon is diamond. We shall see later that the large index of refraction for zircon makes it sparkle more than glass, but less than diamond.",
+ "parts": [
+  {
+   "kind": "table",
+   "text": "<table><tr><td>Medium</td><td>n</td></tr><tr><td>Glass, crown</td><td>1.52</td></tr><tr><td>Glass, flint</td><td>1.66</td></tr><tr><td>Ice at 0°C</td><td>1.309</td></tr><tr><td>Magnesium Fluoride</td><td>1.38</td></tr><tr><td>Polystyrene</td><td>1.49</td></tr><tr><td>Plexiglas</td><td>1.51</td></tr><tr><td>Quartz, crystalline</td><td>1.544</td></tr><tr><td>Quartz, fused</td><td>1.458</td></tr><tr><td>Sodium chloride</td><td>1.544</td></tr><tr><td>Zircon</td><td>1.923</td></tr></table>",
+   "box": [
+    0.3762,
+    0.0748,
+    0.6231,
+    0.4249
+   ],
+   "spoken": "এই সারণিতে বিভিন্ন মাধ্যমে প্রতিসরাঙ্কের মান দেওয়া হয়েছে। এর প্রথম স্তম্ভে মাধ্যমের নাম এবং দ্বিতীয় স্তম্ভে তার সংশ্লিষ্ট প্রতিসরাঙ্ক রয়েছে।\nমাধ্যম: গ্লাস, ক্রাউন; n: 1.52.\nমাধ্যম: গ্লাস, ফ্লিন্ট; n: 1.66.\nমাধ্যম: 0°C তাপমাত্রায় বরফ; n: 1.309.\nমাধ্যম: ম্যাগনেসিয়াম ফ্লোরাইড; n: 1.38.\nমাধ্যম: পলিস্টাইরিন; n: 1.49.\nমাধ্যম: প্লেক্সিগ্লাস; n: 1.51.\nমাধ্যম: ক্রিস্টালাইন কোয়ার্টজ; n: 1.544.\nমাধ্যম: কোয়ার্টজ, ফিউজড; n: 1.458.\nমাধ্যম: সোডিয়াম ক্লোরাইড; n: 1.544.\nমাধ্যম: জিরকন; n: 1.923.",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "এই সারণিতে বিভিন্ন মাধ্যমে প্রতিসরাঙ্কের মান দেওয়া হয়েছে।",
+     "audio": "/samples/pages/speed-of-light/01.mp3"
+    },
+    {
+     "text": "এর প্রথম স্তম্ভে মাধ্যমের নাম এবং দ্বিতীয় স্তম্ভে তার সংশ্লিষ্ট প্রতিসরাঙ্ক রয়েছে।",
+     "audio": "/samples/pages/speed-of-light/02.mp3"
+    },
+    {
+     "text": "মাধ্যম: গ্লাস, ক্রাউন; n: 1.52.",
+     "audio": "/samples/pages/speed-of-light/03.mp3"
+    },
+    {
+     "text": "মাধ্যম: গ্লাস, ফ্লিন্ট; n: 1.66.",
+     "audio": "/samples/pages/speed-of-light/04.mp3"
+    },
+    {
+     "text": "মাধ্যম: 0°C তাপমাত্রায় বরফ; n: 1.309.",
+     "audio": "/samples/pages/speed-of-light/05.mp3"
+    },
+    {
+     "text": "মাধ্যম: ম্যাগনেসিয়াম ফ্লোরাইড; n: 1.38.",
+     "audio": "/samples/pages/speed-of-light/06.mp3"
+    },
+    {
+     "text": "মাধ্যম: পলিস্টাইরিন; n: 1.49.",
+     "audio": "/samples/pages/speed-of-light/07.mp3"
+    },
+    {
+     "text": "মাধ্যম: প্লেক্সিগ্লাস; n: 1.51.",
+     "audio": "/samples/pages/speed-of-light/08.mp3"
+    },
+    {
+     "text": "মাধ্যম: ক্রিস্টালাইন কোয়ার্টজ; n: 1.544.",
+     "audio": "/samples/pages/speed-of-light/09.mp3"
+    },
+    {
+     "text": "মাধ্যম: কোয়ার্টজ, ফিউজড; n: 1.458.",
+     "audio": "/samples/pages/speed-of-light/10.mp3"
+    },
+    {
+     "text": "মাধ্যম: সোডিয়াম ক্লোরাইড; n: 1.544.",
+     "audio": "/samples/pages/speed-of-light/11.mp3"
+    },
+    {
+     "text": "মাধ্যম: জিরকন; n: 1.923.",
+     "audio": "/samples/pages/speed-of-light/12.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "TABLE 25.1 Index of Refraction in Various Media",
+   "box": [
+    0.375,
+    0.4283,
+    0.6231,
+    0.4529
+   ],
+   "spoken": "টেবিল ২৫.১ বিভিন্ন মাধ্যমে প্রতিসরাঙ্ক",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "টেবিল ২৫.১ বিভিন্ন মাধ্যমে প্রতিসরাঙ্ক",
+     "audio": "/samples/pages/speed-of-light/13.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "text": "EXAMPLE 25.1",
+   "box": [
+    0.1625,
+    0.4727,
+    0.3056,
+    0.4887
+   ],
+   "spoken": "উদাহরণ 25.1",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "উদাহরণ 25.1",
+     "audio": "/samples/pages/speed-of-light/14.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "text": "Speed of Light in Matter",
+   "box": [
+    0.1144,
+    0.5027,
+    0.3169,
+    0.5191
+   ],
+   "spoken": "পদার্থের মধ্যে আলোকবেগের গতি",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "পদার্থের মধ্যে আলোকবেগের গতি",
+     "audio": "/samples/pages/speed-of-light/15.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "Calculate the speed of light in zircon, a material used in jewelry to imitate diamond.",
+   "box": [
+    0.1138,
+    0.5225,
+    0.6656,
+    0.5379
+   ],
+   "spoken": "জিরকন, যা গয়না তৈরিতে হীরের অনুকরণ করতে ব্যবহৃত একটি পদার্থ, তার মধ্যে আলোকবেগের গতি গণনা করুন।",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "জিরকন, যা গয়না তৈরিতে হীরের অনুকরণ করতে ব্যবহৃত একটি পদার্থ, তার মধ্যে আলোকবেগের গতি গণনা করুন।",
+     "audio": "/samples/pages/speed-of-light/16.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "text": "Strategy",
+   "box": [
+    0.1144,
+    0.5471,
+    0.1787,
+    0.5616
+   ],
+   "spoken": "কৌশল",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "কৌশল",
+     "audio": "/samples/pages/speed-of-light/17.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "The speed of light in a material, v, can be calculated from the index of refraction n of the material using the equation n = c/v.",
+   "box": [
+    0.1131,
+    0.5712,
+    0.8825,
+    0.6012
+   ],
+   "spoken": "কোনো পদার্থের মধ্যে আলোকবেগের গতি, v, পদার্থের প্রতিসরাঙ্ক n থেকে n = c/v সমীকরণ ব্যবহার করে নির্ণয় করা যেতে পারে।",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "কোনো পদার্থের মধ্যে আলোকবেগের গতি, v, পদার্থের প্রতিসরাঙ্ক n থেকে n = c/v সমীকরণ ব্যবহার করে নির্ণয় করা যেতে পারে।",
+     "audio": "/samples/pages/speed-of-light/18.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "text": "Solution",
+   "box": [
+    0.1144,
+    0.6118,
+    0.1775,
+    0.6253
+   ],
+   "spoken": "সমাধান",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "সমাধান",
+     "audio": "/samples/pages/speed-of-light/19.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "The equation for index of refraction states that n = c/v. Rearranging this to determine v gives",
+   "box": [
+    0.1131,
+    0.6359,
+    0.7325,
+    0.6509
+   ],
+   "spoken": "প্রতিসরাঙ্কের সমীকরণ থেকে বোঝা যায় যে n = c/v। v-এর মান বের করার জন্য এটিকে পুনর্বিন্যাস করলে পাওয়া যায়",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "প্রতিসরাঙ্কের সমীকরণ থেকে বোঝা যায় যে n = c/v।",
+     "audio": "/samples/pages/speed-of-light/20.mp3"
+    },
+    {
+     "text": "v-এর মান বের করার জন্য এটিকে পুনর্বিন্যাস করলে পাওয়া যায়",
+     "audio": "/samples/pages/speed-of-light/21.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "formula",
+   "text": "v = c/n. (25.5)",
+   "box": [
+    0.4713,
+    0.6577,
+    0.525,
+    0.6857
+   ],
+   "spoken": "v = c/n. (25.5)",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "v = c/n.",
+     "audio": "/samples/pages/speed-of-light/22.mp3"
+    },
+    {
+     "text": "(25.5)",
+     "audio": "/samples/pages/speed-of-light/23.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "The index of refraction for zircon is given as 1.923 in Table 25.1, and c is given in the equation for speed of light. Entering these values in the last expression gives",
+   "box": [
+    0.1144,
+    0.6924,
+    0.8512,
+    0.7243
+   ],
+   "spoken": "জিরকনের প্রতিসরাঙ্ক সারণি ২৫.১-এ ১.৯২৩ দেওয়া হয়েছে, এবং আলোকবেগের সমীকরণে c দেওয়া আছে। এই মানগুলি শেষ রাশিটিতে বসালে পাওয়া যায়",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "জিরকনের প্রতিসরাঙ্ক সারণি ২৫.১-এ ১.৯২৩ দেওয়া হয়েছে, এবং আলোকবেগের সমীকরণে c দেওয়া আছে।",
+     "audio": "/samples/pages/speed-of-light/24.mp3"
+    },
+    {
+     "text": "এই মানগুলি শেষ রাশিটিতে বসালে পাওয়া যায়",
+     "audio": "/samples/pages/speed-of-light/25.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "formula",
+   "text": "v = (3.00 × 10⁸ m/s)/1.923\n= 1.56 × 10⁸ m/s. (25.6)",
+   "box": [
+    0.4181,
+    0.7315,
+    0.58,
+    0.7774
+   ],
+   "spoken": "v = (3.00 × 10⁸ m/s)/1.923\n= 1.56 × 10⁸ m/s. (25.6)",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "v = (3.00 × 10⁸ m/s)/1.923",
+     "audio": "/samples/pages/speed-of-light/26.mp3"
+    },
+    {
+     "text": "= 1.56 × 10⁸ m/s.",
+     "audio": "/samples/pages/speed-of-light/27.mp3"
+    },
+    {
+     "text": "(25.6)",
+     "audio": "/samples/pages/speed-of-light/28.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "heading",
+   "text": "Discussion",
+   "box": [
+    0.1138,
+    0.7851,
+    0.1944,
+    0.7996
+   ],
+   "spoken": "আলোচনা",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "আলোচনা",
+     "audio": "/samples/pages/speed-of-light/29.mp3"
+    }
+   ]
+  },
+  {
+   "kind": "text",
+   "text": "This speed is slightly larger than half the speed of light in a vacuum and is still high compared with speeds we normally experience. The only substance listed in Table 25.1 that has a greater index of refraction than zircon is diamond. We shall see later that the large index of refraction for zircon makes it sparkle more than glass, but less than diamond.",
+   "box": [
+    0.1131,
+    0.8098,
+    0.8625,
+    0.8725
+   ],
+   "spoken": "এই গতি শূন্যস্থানে আলোর গতির অর্ধেকের চেয়ে সামান্য বেশি এবং আমরা সাধারণত যে গতি অনুভব করি তার তুলনায় এটি এখনও বেশি। সারণি 25.1-এ তালিকাভুক্ত একমাত্র পদার্থ যার প্রতিসরাঙ্ক জিরকনের চেয়ে বেশি, তা হলো হীরা। আমরা পরে দেখব যে জিরকনের বড় প্রতিসরাঙ্কের কারণে এটি কাচের চেয়ে বেশি, কিন্তু হীরার চেয়ে কম চকচক করে।",
+   "checked": [],
+   "pieces": [
+    {
+     "text": "এই গতি শূন্যস্থানে আলোর গতির অর্ধেকের চেয়ে সামান্য বেশি এবং আমরা সাধারণত যে গতি অনুভব করি তার তুলনায় এটি এখনও বেশি।",
+     "audio": "/samples/pages/speed-of-light/30.mp3"
+    },
+    {
+     "text": "সারণি 25.1-এ তালিকাভুক্ত একমাত্র পদার্থ যার প্রতিসরাঙ্ক জিরকনের চেয়ে বেশি, তা হলো হীরা।",
+     "audio": "/samples/pages/speed-of-light/31.mp3"
+    },
+    {
+     "text": "আমরা পরে দেখব যে জিরকনের বড় প্রতিসরাঙ্কের কারণে এটি কাচের চেয়ে বেশি, কিন্তু হীরার চেয়ে কম চকচক করে।",
+     "audio": "/samples/pages/speed-of-light/32.mp3"
+    }
+   ]
+  }
+ ]
+}
