@@ -7,3 +7,7 @@ out
 bench
 deploy
 tests
+cloudflare
+samples/**/*.b64
+samples/lec[0-9][0-9]-*/*.mp3
+samples/lecture-[0-9][0-9].mp4

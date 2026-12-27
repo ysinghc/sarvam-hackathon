@@ -22,7 +22,7 @@ import httpx
 import imageio_ffmpeg
 from dotenv import load_dotenv
 from fastapi import FastAPI, Form, HTTPException, Query, Request, UploadFile
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps, UnidentifiedImageError
 
@@ -65,7 +65,7 @@ AGENT = tuple(filter(None, os.environ.get("DRISHYA_AGENT", "").split("/")))
 AGENT_URL = "https://apps.sarvam.ai/api/app-runtime/orgs/{}/workspaces/{}/apps/{}/url"
 UNHEARD = "I could not hear anything. Please try again."
 SHARE = 5  # one visitor may use a fifth of each
-CREDIT_LIMIT = int(os.environ.get("SARVAM_CREDIT_LIMIT", "100"))
+CREDIT_LIMIT = int(os.environ.get("SARVAM_CREDIT_LIMIT", "100"))  # a day, for everyone together
 CREDIT_COST = {
     "questions": 3,
     "practice": 3,
@@ -76,27 +76,33 @@ CREDIT_COST = {
     "speech": 1,
     "calls": 1,
 }
+# Where the big sound and video files of the lecture library are, for a host with a small upload limit.
+LIBRARY = os.environ.get("DRISHYA_LIBRARY", "").rstrip("/")
 LIMIT_MESSAGE = "API usage limit set for abuse protection has been reached. Please try again later."
-credits = {"used": 0}
+credits = Counter()  # by day
 credits_lock = threading.Lock()
+
+
+def today() -> str:
+    return time.strftime("%Y-%m-%d")
 
 
 def credit_status() -> dict:
     with credits_lock:
-        used = credits["used"]
+        used = credits[today()]
     return {"limit": CREDIT_LIMIT, "used": used, "remaining": max(0, CREDIT_LIMIT - used)}
 
 
 def reserve_credits(cost: int) -> None:
     with credits_lock:
-        if credits["used"] + cost > CREDIT_LIMIT:
+        if credits[today()] + cost > CREDIT_LIMIT:
             raise HTTPException(402, LIMIT_MESSAGE)
-        credits["used"] += cost
+        credits[today()] += cost
 
 
 def refund_credits(cost: int) -> None:
     with credits_lock:
-        credits["used"] = max(0, credits["used"] - cost)
+        credits[today()] = max(0, credits[today()] - cost)
 
 
 @dataclass
@@ -198,8 +204,8 @@ def visitor(request: Request) -> str:
 
 def spend(kind: str, who: str) -> list[tuple]:
     """Count one use for today, for everyone and for this visitor. Returns the counts, so they can be given back."""
-    today = time.strftime("%Y-%m-%d")
-    everyone, one = (today, kind), (today, kind, who)
+    day = today()
+    everyone, one = (day, kind), (day, kind, who)
     with lock:
         if used[everyone] >= DAILY[kind]:
             raise HTTPException(429, f"Today's limit for new {kind} is used up. The samples still work.")
@@ -306,9 +312,16 @@ def get_lecture(lecture_id: str) -> dict:
     return find(lecture_id).public()
 
 
+def stored(file: Path, media_type: str | None = None) -> Response:
+    """A file from here, or from the library's storage when this copy was deployed without it."""
+    if LIBRARY and not file.exists() and file.is_relative_to(SAMPLES):
+        return RedirectResponse(f"{LIBRARY}/samples/{file.relative_to(SAMPLES).as_posix()}")
+    return FileResponse(file, media_type=media_type)
+
+
 @app.get("/api/lectures/{lecture_id}/video")
-def get_video(lecture_id: str) -> FileResponse:
-    return FileResponse(find(lecture_id).video, media_type="video/mp4")
+def get_video(lecture_id: str) -> Response:
+    return stored(find(lecture_id).video, "video/mp4")
 
 
 def find_moment(lecture_id: str, index: int) -> tuple[Lecture, dict]:
@@ -319,17 +332,17 @@ def find_moment(lecture_id: str, index: int) -> tuple[Lecture, dict]:
 
 
 @app.get("/api/lectures/{lecture_id}/moments/{index}/audio")
-def get_narration(lecture_id: str, index: int) -> FileResponse:
+def get_narration(lecture_id: str, index: int) -> Response:
     lecture, moment = find_moment(lecture_id, index)
-    return FileResponse(lecture.folder / moment["audio"])
+    return stored(lecture.folder / moment["audio"])
 
 
 @app.get("/api/lectures/{lecture_id}/moments/{index}/audio/{part}")
-def get_extra(lecture_id: str, index: int, part: str) -> FileResponse:
+def get_extra(lecture_id: str, index: int, part: str) -> Response:
     lecture, moment = find_moment(lecture_id, index)
     if part not in ("teacher", "practice") or part not in moment:
         raise HTTPException(404, "There is no such sound.")
-    return FileResponse(lecture.folder / moment[part]["audio"])
+    return stored(lecture.folder / moment[part]["audio"])
 
 
 @app.get("/api/chime")

@@ -10,7 +10,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rozha+One&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add("js");</script>
+<script>
+document.documentElement.classList.add("js");
+// Links shared before the site had several pages.
+if (location.hash.startsWith("#charts-")) location.replace(`watch.html?lecture=${location.hash.slice(1)}`);
+else if (location.hash.startsWith("#demo")) location.replace(`demos.html${location.hash}`);
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

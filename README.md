@@ -6,11 +6,11 @@ A screen reader can read the text of a textbook. It goes silent at the diagram, 
 
 Built for the Sarvam Year-End Hackathon (25–30 December 2026).
 
-**[Read a page](https://drishya.ysinghc.in/read.html)**: open a sample page or send your own photo or PDF. Press K to listen, Q to ask about the page, T to talk through it with the Voice Agent.
+**[Read a page](https://drishya.lothnic.dev/read.html)**: open a sample page or send your own photo or PDF. Press K to listen, Q to ask about the page, T to talk through it with the Voice Agent.
 
-**[Try the lecture demo](https://drishya.ysinghc.in/watch.html)**: choose one of 20 MIT OCW lectures and a language, press K to play, and press Q after a graph to ask about it.
+**[Try the lecture demo](https://drishya.lothnic.dev/watch.html)**: choose one of 20 MIT OCW lectures and a language, press K to play, and press Q after a graph to ask about it.
 
-**[Watch the demos](https://drishya.ysinghc.in/demos.html)**: 47 seconds of reading two textbook pages, and the two-minute lecture demo plus three short clips.
+**[Watch the demos](https://drishya.lothnic.dev/demos.html)**: 47 seconds of reading two textbook pages, and the two-minute lecture demo plus three short clips.
 
 ## Reading a page
 
@@ -54,6 +54,8 @@ If the student does not follow English, `--dub` first dubs the whole lecture wit
 
 It can describe in 11 languages: Bengali, English, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu. The web app has the same lecture ready to play in all ten Indian languages, without spending credits. No native speakers have checked them yet.
 
+Hear the same graph in each: [Hindi](https://drishya.lothnic.dev/watch.html?lecture=charts-hindi) · [Bengali](https://drishya.lothnic.dev/watch.html?lecture=charts-bengali) · [Gujarati](https://drishya.lothnic.dev/watch.html?lecture=charts-gujarati) · [Kannada](https://drishya.lothnic.dev/watch.html?lecture=charts-kannada) · [Malayalam](https://drishya.lothnic.dev/watch.html?lecture=charts-malayalam) · [Marathi](https://drishya.lothnic.dev/watch.html?lecture=charts-marathi) · [Odia](https://drishya.lothnic.dev/watch.html?lecture=charts-odia) · [Punjabi](https://drishya.lothnic.dev/watch.html?lecture=charts-punjabi) · [Tamil](https://drishya.lothnic.dev/watch.html?lecture=charts-tamil) · [Telugu](https://drishya.lothnic.dev/watch.html?lecture=charts-telugu)
+
 ![The web app offering the same lecture in ten Indian languages, and once more with the teacher dubbed into Hindi](demo/languages.png)
 
 ## Status
@@ -69,7 +71,7 @@ Day 3. Everything above works on our test pages and test clip.
 - [x] Practice questions, notes and the teacher's words
 - [x] Samples in all ten Indian languages
 - [x] Dub the whole lecture
-- [x] Put the [web app](https://drishya.ysinghc.in) online, with the samples and live questions
+- [x] Put the [web app](https://drishya.lothnic.dev) online, with the samples and live questions
 - [x] Host on Cloudflare Workers with R2 storage, a 100-credit global cap and rate limits
 - [x] Pre-process 20 MIT OCW lectures locally in ten Indian languages and store them in R2
 - [x] Read textbook pages from photos and PDFs, with tables, formulas and pictures
@@ -134,9 +136,9 @@ In a lecture, K plays and pauses, R repeats a description, N goes to the next gr
 
 To add the call button to your own copy, create a Voice Agent with the input variables `page`, `part` and `language`. Then set `DRISHYA_AGENT` to `organisation/workspace/agent` and `SARVAM_AGENT_KEY` to a Voice Agents key, which is not the same as the usual Sarvam key.
 
-The public site runs on Cloudflare Workers, with the pre-processed lectures, samples and page-reader samples stored in R2. It offers a curated library of 20 MIT OpenCourseWare 14.310x lectures in ten Indian languages (Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu) and does not take new videos. All 20 lectures were pre-processed locally: `cloudflare/preprocess_lectures.py` cuts clips, finds the graphs and runs the Drishya pipeline; `cloudflare/preprocess_languages.py` adds the other nine languages, reusing the shared transcript, decisions, frames and Document AI readings. Lecture 23 also has a Hindi dub. Picking a lecture opens a streaming-style player with custom controls, graph markers on the timeline, jump-to-time, a listening HUD while the microphone is open, and a Gemini-style lecture companion beside the video. The new `read.html` page reader has its own UI: large adjustable text with the sentence being read lit up, the printed page with a box that follows the text, sentence-by-sentence read-aloud, a listening HUD for spoken questions, and a call panel with live state and transcript. The page reader's live endpoints are forwarded by the Worker to the same app's existing deployment, with the credits and rate limits applied before forwarding. Only spoken questions, practice answers, notes and page-reader operations call the Sarvam API live.
+The [main site](https://drishya.lothnic.dev) runs this app on Vercel. A [second copy](https://drishya.ysinghc.in) runs on Cloudflare Workers, with the pre-processed lectures, samples and page-reader samples stored in R2. It offers a curated library of 20 MIT OpenCourseWare 14.310x lectures in ten Indian languages (Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu) and does not take new videos. All 20 lectures were pre-processed locally: `cloudflare/preprocess_lectures.py` cuts clips, finds the graphs and runs the Drishya pipeline; `cloudflare/preprocess_languages.py` adds the other nine languages, reusing the shared transcript, decisions, frames and Document AI readings. Lecture 23 also has a Hindi dub. To host the app where uploads are small, leave out the library's sound and video files and set `DRISHYA_LIBRARY` to a site that has them, as the main site does. Picking a lecture opens a streaming-style player with custom controls, graph markers on the timeline, jump-to-time, a listening HUD while the microphone is open, and a Gemini-style lecture companion beside the video. The new `read.html` page reader has its own UI: large adjustable text with the sentence being read lit up, the printed page with a box that follows the text, sentence-by-sentence read-aloud, a listening HUD for spoken questions, and a call panel with live state and transcript. The page reader's live endpoints are forwarded by the Worker to the same app's existing deployment, with the credits and rate limits applied before forwarding. Only spoken questions, practice answers, notes and page-reader operations call the Sarvam API live.
 
-Abuse protection is built in: the site has a hard global budget of 100 Sarvam credits (`SARVAM_CREDIT_LIMIT`, change it in the Cloudflare Worker's environment variables), per-visitor rate limits (120 requests/min, 5 live requests per 10 minutes, 15 per day), a global daily live cap and a daily API request cap. This budget applies to people using the website; offline pre-processing uses the Sarvam key directly and is not counted against it. When the budget is reached the page shows a toast saying the API usage limit set for abuse protection has been reached. Worker invocations, Durable Object calls and R2 reads are bounded well below Cloudflare's free-plan limits. The Worker source is in `cloudflare/worker.js`.
+The app counts its own usage points, and `SARVAM_CREDIT_LIMIT` caps them for each day (100 unless you set it). On the Cloudflare copy the cap is 100 points in total (change `SARVAM_CREDIT_LIMIT` in the Worker's environment variables), with per-visitor rate limits (120 requests/min, 5 live requests per 10 minutes, 15 per day), a global daily live cap and a daily API request cap. This budget applies to people using the website; offline pre-processing uses the Sarvam key directly and is not counted against it. When the budget is reached the page shows a toast saying the API usage limit set for abuse protection has been reached. Worker invocations, Durable Object calls and R2 reads are bounded well below Cloudflare's free-plan limits. The Worker source is in `cloudflare/worker.js`.
 
 Run the tests with `uv run pytest`. They need no key.
 

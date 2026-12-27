@@ -97,7 +97,7 @@ def test_notes_come_back_as_text(talk):
 
 def test_credit_limit_is_hard(monkeypatch):
     monkeypatch.setattr(server, "CREDIT_LIMIT", 5)
-    monkeypatch.setattr(server, "credits", {"used": 0})
+    monkeypatch.setattr(server, "credits", server.Counter())
     server.reserve_credits(3)
     with pytest.raises(server.HTTPException) as error:
         server.reserve_credits(3)
@@ -106,6 +106,20 @@ def test_credit_limit_is_hard(monkeypatch):
     assert server.credit_status()["remaining"] == 2
     server.refund_credits(3)
     assert server.credit_status() == {"limit": 5, "used": 0, "remaining": 5}
+    server.reserve_credits(5)
+    monkeypatch.setattr(server, "today", lambda: "tomorrow")
+    assert server.credit_status()["remaining"] == 5  # a new day starts afresh
+
+
+def test_missing_library_files_come_from_the_storage(monkeypatch):
+    here = "/api/lectures/lec01-tamil/moments/0/audio"
+    assert client.get(here).headers["content-type"] == "audio/mpeg"
+    monkeypatch.setattr(server, "LIBRARY", "https://library.example")
+    assert client.get(here, follow_redirects=False).status_code == 200  # the file is here, so no detour
+    monkeypatch.setattr(server.Path, "exists", lambda self: False)
+    reply = client.get(here, follow_redirects=False)
+    assert reply.status_code == 307
+    assert reply.headers["location"] == "https://library.example/samples/lec01-tamil/00.mp3"
 
 
 def test_a_call_needs_our_own_agent(monkeypatch):
