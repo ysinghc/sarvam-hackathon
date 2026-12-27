@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Drishya · Read pages and lectures aloud in Indian languages</title>
 <meta name="description" content="Drishya reads textbook pages and lecture graphs aloud in Indian languages, with the pictures, tables and formulas in words.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23050f0c'/><path d='M6 24 13 15l5 4 8-11' fill='none' stroke='%23ffd447' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2313121e'/><path d='M6 24 13 15l5 4 8-11' fill='none' stroke='%236a88e2' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rozha+One&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script>
 document.documentElement.classList.add("js");
+try { const s = localStorage.getItem("drishya-theme"); const d = s === "dark" || s === "light" ? s : (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.dataset.theme = d; } catch (e) {}
 // Links shared before the site had several pages.
 if (location.hash.startsWith("#charts-")) location.replace(`watch.html?lecture=${location.hash.slice(1)}`);
 else if (location.hash.startsWith("#demo")) location.replace(`demos.html${location.hash}`);
@@ -36,6 +37,10 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
       <a href="demos.html">Demos</a>
       <a href="languages.html">Languages</a>
       <a class="nav-cta" href="read.html">Read a page</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.4 8.4 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
     </nav>
   </div>
 </header>
@@ -48,18 +53,10 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
       <div class="hero-copy">
         <p class="pill reveal">Sarvam Year-End Hackathon · 2026</p>
         <h1 class="hero-title reveal" style="--i:1">Every graph and every page, <span class="mark">read aloud</span> in your language.</h1>
-        <p class="lead reveal" style="--i:2">Teachers say “as you can see here” and move on — and screen readers go silent at the diagram, table and formula. Drishya pauses a lecture at each graph and explains it, and reads whole textbook pages, pictures included, in Indian languages — for blind and low-vision students.</p>
-        <div class="hero-actions reveal" style="--i:3">
+        <div class="hero-actions reveal" style="--i:2">
           <a class="btn btn-primary" href="read.html">Read a page <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn" href="watch.html">Try the lecture demo</a>
-          <a class="btn" href="demos.html">Watch the demos</a>
         </div>
-        <ul class="hero-facts reveal" style="--i:4">
-          <li>No sign-up</li>
-          <li>Photos &amp; PDFs</li>
-          <li>10 Indian languages</li>
-          <li>Samples play free</li>
-        </ul>
       </div>
       <div class="hero-visual reveal" style="--i:2">
         <span class="halo" aria-hidden="true"></span>
@@ -73,14 +70,14 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
             <svg class="chalk-svg" viewBox="0 0 460 240" role="img" aria-label="A line chart being described aloud">
               <defs>
                 <linearGradient id="barFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#ffd447" stop-opacity=".75"/>
-                  <stop offset="1" stop-color="#ffd447" stop-opacity=".08"/>
+                  <stop offset="0" stop-color="#6a88e2" stop-opacity=".85"/>
+                  <stop offset="1" stop-color="#6a88e2" stop-opacity=".08"/>
                 </linearGradient>
               </defs>
-              <g fill="none" stroke="#a8c3b8" stroke-opacity=".22" stroke-width="1.5">
+              <g fill="none" stroke="#a5bbfc" stroke-opacity=".35" stroke-width="1.5">
                 <path d="M56 40 H430 M56 86 H430 M56 132 H430 M56 178 H430"/>
               </g>
-              <g fill="none" stroke="#a8c3b8" stroke-opacity=".55" stroke-width="2" stroke-linecap="round">
+              <g fill="none" stroke="#6a88e2" stroke-opacity=".5" stroke-width="2" stroke-linecap="round">
                 <path d="M56 212 H436"/>
               </g>
               <g fill="url(#barFill)">
@@ -90,9 +87,9 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
                 <rect class="bar" x="296" y="100" width="34" height="112" rx="5"/>
                 <rect class="bar" x="364" y="72" width="34" height="140" rx="5"/>
               </g>
-              <path class="chalk-line" pathLength="1" d="M109 152 C150 132 176 122 194 128 S245 144 262 136 S320 104 348 88 S392 68 416 58" fill="none" stroke="#ffd447" stroke-width="5" stroke-linecap="round"/>
-              <circle class="chalk-ring" cx="416" cy="58" r="8" fill="none" stroke="#ffd447" stroke-width="2"/>
-              <circle class="chalk-dot" cx="416" cy="58" r="7" fill="#ffd447"/>
+              <path class="chalk-line" pathLength="1" d="M109 152 C150 132 176 122 194 128 S245 144 262 136 S320 104 348 88 S392 68 416 58" fill="none" stroke="#f38858" stroke-width="5" stroke-linecap="round"/>
+              <circle class="chalk-ring" cx="416" cy="58" r="8" fill="none" stroke="#f38858" stroke-width="2"/>
+              <circle class="chalk-dot" cx="416" cy="58" r="7" fill="#f38858"/>
             </svg>
           </div>
           <div class="mock-caption">
@@ -111,36 +108,36 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
         <span class="float-chip float-b"><kbd>Q</kbd> Ask about this graph</span>
       </div>
     </div>
-  </section>
 
-  <section class="strip" aria-label="Built with Sarvam AI">
-    <div class="wrap strip-row">
-      <p class="strip-label">Built with Sarvam AI</p>
-      <div class="strip-marquee">
-        <div class="strip-track">
-          <div class="strip-group">
-            <span class="strip-chip">Saaras v4 · speech to text</span>
-            <span class="strip-chip">Bulbul v4 Flash · voice</span>
-            <span class="strip-chip">Gemma 4 · reads graphs &amp; pictures</span>
-            <span class="strip-chip">Document AI · slides &amp; pages</span>
-            <span class="strip-chip">Sarvam 105B · reasoning</span>
-            <span class="strip-chip">Sarvam Translate</span>
-            <span class="strip-chip">Content Studio · dubbing</span>
-            <span class="strip-chip">Voice Agents · calls</span>
-          </div>
-          <div class="strip-group" aria-hidden="true">
-            <span class="strip-chip">Saaras v4 · speech to text</span>
-            <span class="strip-chip">Bulbul v4 Flash · voice</span>
-            <span class="strip-chip">Gemma 4 · reads graphs &amp; pictures</span>
-            <span class="strip-chip">Document AI · slides &amp; pages</span>
-            <span class="strip-chip">Sarvam 105B · reasoning</span>
-            <span class="strip-chip">Sarvam Translate</span>
-            <span class="strip-chip">Content Studio · dubbing</span>
-            <span class="strip-chip">Voice Agents · calls</span>
+    <section class="strip" aria-label="Built with Sarvam AI">
+      <div class="wrap strip-row">
+        <p class="strip-label">Built with Sarvam AI</p>
+        <div class="strip-marquee">
+          <div class="strip-track">
+            <div class="strip-group">
+              <span class="strip-chip">Saaras v4 · speech to text</span>
+              <span class="strip-chip">Bulbul v4 Flash · voice</span>
+              <span class="strip-chip">Gemma 4 · reads graphs &amp; pictures</span>
+              <span class="strip-chip">Document AI · slides &amp; pages</span>
+              <span class="strip-chip">Sarvam 105B · reasoning</span>
+              <span class="strip-chip">Sarvam Translate</span>
+              <span class="strip-chip">Content Studio · dubbing</span>
+              <span class="strip-chip">Voice Agents · calls</span>
+            </div>
+            <div class="strip-group" aria-hidden="true">
+              <span class="strip-chip">Saaras v4 · speech to text</span>
+              <span class="strip-chip">Bulbul v4 Flash · voice</span>
+              <span class="strip-chip">Gemma 4 · reads graphs &amp; pictures</span>
+              <span class="strip-chip">Document AI · slides &amp; pages</span>
+              <span class="strip-chip">Sarvam 105B · reasoning</span>
+              <span class="strip-chip">Sarvam Translate</span>
+              <span class="strip-chip">Content Studio · dubbing</span>
+              <span class="strip-chip">Voice Agents · calls</span>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   </section>
 
   <section class="stats-band" aria-label="Drishya in numbers">
