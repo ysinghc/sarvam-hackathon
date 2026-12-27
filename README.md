@@ -56,7 +56,7 @@ It can describe in 11 languages: Bengali, English, Gujarati, Hindi, Kannada, Mal
 
 Hear the same graph in each: [Hindi](https://drishya.lothnic.dev/watch.html?lecture=charts-hindi) · [Bengali](https://drishya.lothnic.dev/watch.html?lecture=charts-bengali) · [Gujarati](https://drishya.lothnic.dev/watch.html?lecture=charts-gujarati) · [Kannada](https://drishya.lothnic.dev/watch.html?lecture=charts-kannada) · [Malayalam](https://drishya.lothnic.dev/watch.html?lecture=charts-malayalam) · [Marathi](https://drishya.lothnic.dev/watch.html?lecture=charts-marathi) · [Odia](https://drishya.lothnic.dev/watch.html?lecture=charts-odia) · [Punjabi](https://drishya.lothnic.dev/watch.html?lecture=charts-punjabi) · [Tamil](https://drishya.lothnic.dev/watch.html?lecture=charts-tamil) · [Telugu](https://drishya.lothnic.dev/watch.html?lecture=charts-telugu)
 
-![The language picker, with the same lecture ready to play in ten Indian languages](demo/languages.png)
+![The language picker on the home page, with a graph described in Tamil](demo/languages.png)
 
 ## Status
 
