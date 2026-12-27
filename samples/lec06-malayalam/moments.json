@@ -1,0 +1,99 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 51.5
+    },
+    "pause_at": 1.2850000000000001,
+    "decider": "clef",
+    "probability": 0.9713473306904065,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Draw the line for x equals y. So this is the line here, x equals y. This is part of the support of the joint PDF. I didn't draw the entire support. I could have continued and drawn the whole thing, but the rest of it was irrelevant for this probability question. So I only drew part of the support. And basically, The um what I want to do is integrate over this slice because this slice is the part, it's the sort of intersection between the values where x is greater than y. So all the values sort of southeast of this line are values such that x is greater than y. And it's the intersection between those and the support. Okay? So is that clear? Okay, so once I",
+    "checked": [
+      {
+        "text": "ഇതൊരു ഗണിതശാസ്ത്ര ചിത്രവും ഗ്രാഫും ആണ്.",
+        "probability": 0.943
+      },
+      {
+        "text": "x-axis ഉം y-axis ഉം അടയാളപ്പെടുത്തിയിട്ടുണ്ട്.",
+        "probability": 0.963
+      },
+      {
+        "text": "y=x എന്ന നേർരേഖയും y=x^2 എന്ന വക്രരേഖയും (1,1) എന്ന ബിന്ദുവിൽ കൂട്ടിമുട്ടുന്നു.",
+        "probability": 0.96
+      },
+      {
+        "text": "ഈ രണ്ട് രേഖകൾക്കും ഇടയിലുള്ള ഭാഗം ഷേഡ് ചെയ്തിരിക്കുന്നു.",
+        "probability": 0.957
+      }
+    ],
+    "kind": "hand-drawn graph with mathematical text",
+    "facts": [
+      "Title: Probability---example",
+      "Equation: f_XY(x,y) = (21/4)x^2y for x^2 <= y <= 1, 0 otherwise",
+      "Question: What is P(X>Y)?",
+      "x-axis and y-axis are labeled",
+      "A straight line labeled y=x",
+      "A curve labeled y=x^2",
+      "Intersection point (1,1)",
+      "Shaded region between y=x and y=x^2"
+    ],
+    "narration": "ഇതൊരു ഗണിതശാസ്ത്ര ചിത്രവും ഗ്രാഫും ആണ്. x-axis ഉം y-axis ഉം അടയാളപ്പെടുത്തിയിട്ടുണ്ട്. y=x എന്ന നേർരേഖയും y=x^2 എന്ന വക്രരേഖയും (1,1) എന്ന ബിന്ദുവിൽ കൂട്ടിമുട്ടുന്നു. ഈ രണ്ട് രേഖകൾക്കും ഇടയിലുള്ള ഭാഗം ഷേഡ് ചെയ്തിരിക്കുന്നു.",
+    "readings": [],
+    "teacher": {
+      "text": "x = y ആകുമ്പോൾ ഒരു വര വരയ്ക്കുക. അപ്പോൾ ഇതാണ് ഇവിടുത്തെ വര, x = y. ഇത് ജോയിന്റ് PDF-ൻ്റെ സപ്പോർട്ടിൻ്റെ ഭാഗമാണ്. ഞാൻ മുഴുവൻ സപ്പോർട്ടും വരച്ചില്ല. എനിക്ക് ഇത് തുടർന്ന് മുഴുവനും വരയ്ക്കാമായിരുന്നു, പക്ഷേ ബാക്കിയുള്ളവ ഈ പ്രോബബിലിറ്റി ചോദ്യത്തിന് അപ്രസക്തമായിരുന്നു. അതിനാൽ ഞാൻ സപ്പോർട്ടിന്റെ ഒരു ഭാഗം മാത്രമേ വരച്ചുള്ളൂ. അടിസ്ഥാനപരമായി, എനിക്ക് ഈ സ്ലൈസിൽ ഇന്റഗ്രേറ്റ് ചെയ്യാനാണ് താല്പര്യം, കാരണം ഈ സ്ലൈസ് ഒരു ഭാഗമാണ്, ഇത് x, y-യെക്കാൾ വലുതായ മൂല്യങ്ങൾക്കിടയിലുള്ള ഒരു ഇന്റർസെക്ഷനാണ്. അതിനാൽ ഈ വരയുടെ തെക്കുകിഴക്ക് ഭാഗത്തുള്ള എല്ലാ മൂല്യങ്ങളും x, y-യെക്കാൾ വലുതായ മൂല്യങ്ങളാണ്. ഇത് അവയ്ക്കും സപ്പോർട്ടിനുമിടയിലുള്ള ഇന്റർസെക്ഷനാണ്. മനസ്സിലായോ? അത് വ്യക്തമാണോ? ശരി, ഞാൻ ഒന്നു കഴിഞ്ഞാൽ...",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "മിത്രമേ, y=x എന്ന നേർരേഖയും y=x^2 എന്ന വക്രരേഖയും ഏത് ബിന്ദുവിലാണ് കൂട്ടിമുട്ടുന്നത്?",
+      "answer": "അവ (1,1) എന്ന ബിന്ദുവിൽ കൂട്ടിമുട്ടുന്നു.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 51.5,
+      "end": 72.0
+    },
+    "pause_at": 54.885,
+    "decider": "clef",
+    "probability": 0.9740426428022031,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "Okay? So is that clear? Okay, so once I know, once I've sort of identified what region we need to integrate over, then all we have to do is just remember our multivariable calculus and and figure out how to set the limits of integration, do the integral, and we're all done. Okay.",
+    "checked": [
+      {
+        "text": "ചിത്രത്തിന് മുകളിൽ Probability---example എന്നും, f_XY(x,y) എന്ന ഫങ്ക്ഷനും, What is P(X>Y)?",
+        "probability": 0.964
+      },
+      {
+        "text": "എന്ന ചോദ്യവും നൽകിയിട്ടുണ്ട്.",
+        "probability": 0.944
+      },
+      {
+        "text": "ഗ്രാഫിന് താഴെ, ഇത് joint PDF-ന്റെ support-ഉം x > y എന്ന half-plane-ഉം തമ്മിലുള്ള intersection ആണെന്ന് എഴുതിയിരിക്കുന്നു.",
+        "probability": 0.968
+      }
+    ],
+    "kind": "educational slide",
+    "facts": [
+      "Title: Probability---example",
+      "Function: f_XY(x,y) = (21/4)x^2y for x^2 <= y <= 1, 0 otherwise",
+      "Question: What is P(X>Y)?",
+      "Caption: This is the intersection between the support of the joint PDF and the half-plane where x > y.",
+      "Graph: x and y axes, line y=x, curve y=x^2, intersection at (1,1), shaded region between the two curves."
+    ],
+    "narration": "ചിത്രത്തിന് മുകളിൽ Probability---example എന്നും, f_XY(x,y) എന്ന ഫങ്ക്ഷനും, What is P(X>Y)? എന്ന ചോദ്യവും നൽകിയിട്ടുണ്ട്. ഗ്രാഫിന് താഴെ, ഇത് joint PDF-ന്റെ support-ഉം x > y എന്ന half-plane-ഉം തമ്മിലുള്ള intersection ആണെന്ന് എഴുതിയിരിക്കുന്നു.",
+    "readings": [],
+    "teacher": {
+      "text": "ശരിയാണോ? അപ്പോൾ അത് വ്യക്തമായോ? ശരി, നമ്മൾ ഏത് മേഖലയിലാണ് ഇന്റഗ്രേറ്റ് ചെയ്യേണ്ടതെന്ന് കണ്ടെത്തിക്കഴിഞ്ഞാൽ, നമ്മുടെ മൾട്ടിവേരിയബിൾ കാൽക്കുലസ് ഓർക്കുകയും ഇന്റഗ്രേഷന്റെ ലിമിറ്റുകൾ എങ്ങനെ സജ്ജീകരിക്കാമെന്ന് കണ്ടെത്തുകയും ചെയ്യണം. ഇന്റഗ്രൽ ചെയ്താൽ എല്ലാം പൂർത്തിയായി. ശരി.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "പ്രിയ വിദ്യാർത്ഥി, joint PDF-ന്റെ support-ഉം x > y എന്ന half-plane-ഉം തമ്മിലുള്ള overlap-ൽ, രണ്ട് പ്രദേശങ്ങളും കൂടിച്ചേരുമ്പോൾ ഗ്രാഫ് എന്താണ് സൂചിപ്പിക്കുന്നത്?",
+      "answer": "ഇത് joint PDF-ന്റെ support-ഉം x > y എന്ന half-plane-ഉം തമ്മിലുള്ള intersection ആണ്.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

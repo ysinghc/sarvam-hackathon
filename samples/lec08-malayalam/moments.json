@@ -1,0 +1,201 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 12.0
+    },
+    "pause_at": 5.49,
+    "decider": "clef",
+    "probability": 0.9722043774187549,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "So, uh whatever, uh whatever point is the point at which the integral below is equal to 1/2 and above is equal to 1/2 is the median of the distribution.",
+    "checked": [
+      {
+        "text": "മൂന്ന് PDF ഗ്രാഫുകൾ ഇവിടെയുണ്ട്.",
+        "probability": 0.93
+      },
+      {
+        "text": "ഓരോന്നിനും x-അക്ഷവും y-അക്ഷവും ഉണ്ട്.",
+        "probability": 0.939
+      },
+      {
+        "text": "മുകളിലെ ഗ്രാഫിൽ, കറുത്ത വര y-അക്ഷത്തിൽ നിന്ന് തുടങ്ങി x-അക്ഷത്തിലേക്ക് താഴുന്നു.",
+        "probability": 0.94
+      },
+      {
+        "text": "താഴെ ഇടത്തുള്ള ഗ്രാഫിൽ, വര ഒറിജിനിൽ നിന്ന് ഉയർന്ന് ഒരു പീക്കിലെത്തിയ ശേഷം സാവധാനം താഴുന്നു.",
+        "probability": 0.938
+      },
+      {
+        "text": "താഴെ വലത്തുള്ള ഗ്രാഫിൽ, വര ഉയർന്ന് ഒരു പീക്കിലെത്തി പിന്നീട് താഴുന്നു.",
+        "probability": 0.945
+      },
+      {
+        "text": "മുകളിലെ ഗ്രാഫ് തുടർച്ചയായി താഴുന്നു, എന്നാൽ മറ്റുള്ളവ ഉയർന്ന് താഴുന്നവയാണ്.",
+        "probability": 0.937
+      }
+    ],
+    "kind": "Probability density function graphs",
+    "facts": [
+      "Title: Probability---moments of a distribution",
+      "Text: The median is the point above and below which the integral of the PDF is equal to 1/2.",
+      "Three panels, each with a vertical y-axis and a horizontal x-axis.",
+      "Top panel: a black curve falls from the y-axis and asymptotically approaches the x-axis.",
+      "Bottom left panel: a black line rises from the origin to a peak, then falls gradually.",
+      "Bottom right panel: a black line rises to a peak and then falls.",
+      "The word 'median' is written with red arrows pointing to a specific point on each of the three curves."
+    ],
+    "narration": "മൂന്ന് PDF ഗ്രാഫുകൾ ഇവിടെയുണ്ട്. ഓരോന്നിനും x-അക്ഷവും y-അക്ഷവും ഉണ്ട്. മുകളിലെ ഗ്രാഫിൽ, കറുത്ത വര y-അക്ഷത്തിൽ നിന്ന് തുടങ്ങി x-അക്ഷത്തിലേക്ക് താഴുന്നു. താഴെ ഇടത്തുള്ള ഗ്രാഫിൽ, വര ഒറിജിനിൽ നിന്ന് ഉയർന്ന് ഒരു പീക്കിലെത്തിയ ശേഷം സാവധാനം താഴുന്നു. താഴെ വലത്തുള്ള ഗ്രാഫിൽ, വര ഉയർന്ന് ഒരു പീക്കിലെത്തി പിന്നീട് താഴുന്നു. മുകളിലെ ഗ്രാഫ് തുടർച്ചയായി താഴുന്നു, എന്നാൽ മറ്റുള്ളവ ഉയർന്ന് താഴുന്നവയാണ്.",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "black curve",
+            "values": {},
+            "trend": "falls from the y-axis and asymptotically approaches the x-axis"
+          },
+          {
+            "style": "red straight line",
+            "values": {},
+            "trend": "falls from left to right, crossing the x-axis"
+          },
+          {
+            "style": "red arrow",
+            "values": {},
+            "trend": "points from the left towards the black curve"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "black line",
+            "values": {},
+            "trend": "rises from the origin to a peak, then falls gradually"
+          }
+        ]
+      },
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "hand-drawn black line",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "അതുകൊണ്ട്, ഏതായാലും, ഏത് പോയിന്റിലാണോ താഴെയുള്ള ഇന്റഗ്രൽ 1/2 ന് തുല്യവും മുകളിലുള്ളത് 1/2 ന് തുല്യവുമായിരിക്കുന്നത്, അതാണ് ഡിസ്ട്രിബ്യൂഷന്റെ മീഡിയൻ.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "മുകളിലെ ഗ്രാഫിലെ വരയും താഴെ ഇടത്തുള്ള ഗ്രാഫിലെ വരയും തമ്മിലുള്ള ചലന വ്യത്യാസം എങ്ങനെയെന്ന് പറയാമോ?",
+      "answer": "മുകളിലെ ഗ്രാഫിൽ തുടർച്ചയായി താഴുന്ന വരയാണുള്ളത്, താഴെ ഇടത്തുള്ള ഗ്രാഫിൽ ഒറിജിനിൽ നിന്ന് ഉയർന്ന് പീക്കിലെത്തിയ ശേഷം താഴുന്ന വരയാണുള്ളത്.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 12.0,
+      "end": 39.5
+    },
+    "pause_at": 13.546000000000001,
+    "decider": "clef",
+    "probability": 0.9685006196975565,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "1/2 and above is equal to 1/2 is the median of the distribution. And then the mean, also known as the expectation or expected value, the distribution, is defined in this way. I'll give you a sort of a geometric interpretation of it in just a second. But, um, basically the way we define the mean of the distribution or the expectation is just the integral over the support of the distribution of uh X times the PDF of X. Okay.",
+    "checked": [
+      {
+        "text": "മൂന്ന് PDF ഗ്രാഫുകൾ ഇവിടെയുണ്ട്.",
+        "probability": 0.916
+      },
+      {
+        "text": "ഓരോന്നിനും x-അക്ഷവും y-അക്ഷവും ഉണ്ട്.",
+        "probability": 0.93
+      },
+      {
+        "text": "മുകളിലെ ഗ്രാഫിൽ കറുത്ത വര താഴുന്നു, ഇതിലെ ഒരു പോയിന്റിലേക്ക് 'mean' എന്ന് അടയാളപ്പെടുത്തിയ ചുവന്ന അമ്പ് ചൂണ്ടുന്നു.",
+        "probability": 0.898
+      },
+      {
+        "text": "താഴെ ഇടത്തുള്ള ഗ്രാഫിൽ വര ഉയർന്ന് ഒരു പീക്കിലെത്തിയ ശേഷം താഴുന്നു, ഈ പീക്കിലേക്ക് 'mean' എന്ന് അടയാളപ്പെടുത്തിയ ചുവന്ന അമ്പ് ചൂണ്ടുന്നു.",
+        "probability": 0.6
+      },
+      {
+        "text": "താഴെ വലത്തുള്ള ഗ്രാഫിൽ വര ഉയർന്ന് ഒരു പീക്കിലെത്തി പിന്നീട് താഴുന്നു, ഈ പീക്കിലേക്ക് 'mean' എന്ന് അടയാളപ്പെടുത്തിയ ചുവന്ന അമ്പ് ചൂണ്ടുന്നു.",
+        "probability": 0.72
+      },
+      {
+        "text": "മുകളിലെ ഗ്രാഫിൽ വര തുടർച്ചയായി താഴുന്നു, എന്നാൽ മറ്റുള്ളവ ഉയർന്ന് താഴുന്നവയാണ്.",
+        "probability": 0.917
+      }
+    ],
+    "kind": "Probability distribution graphs",
+    "facts": [
+      "Title: Probability---moments of a distribution",
+      "Formula: E(X) = ∫x f_X(x) dx",
+      "Three graphs with x and y axes",
+      "Top graph: Black curve falls from the y-axis to the x-axis; a red arrow points to a point on the curve labeled 'mean'",
+      "Bottom left graph: Black curve rises to a peak and then falls; a red arrow points to the peak labeled 'mean'",
+      "Bottom right graph: Black curve rises to a peak and then falls symmetrically; a red arrow points to the peak labeled 'mean'"
+    ],
+    "narration": "മൂന്ന് PDF ഗ്രാഫുകൾ ഇവിടെയുണ്ട്. ഓരോന്നിനും x-അക്ഷവും y-അക്ഷവും ഉണ്ട്. മുകളിലെ ഗ്രാഫിൽ കറുത്ത വര താഴുന്നു, ഇതിലെ ഒരു പോയിന്റിലേക്ക് 'mean' എന്ന് അടയാളപ്പെടുത്തിയ ചുവന്ന അമ്പ് ചൂണ്ടുന്നു. താഴെ ഇടത്തുള്ള ഗ്രാഫിൽ വര ഉയർന്ന് ഒരു പീക്കിലെത്തിയ ശേഷം താഴുന്നു, ഈ പീക്കിലേക്ക് 'mean' എന്ന് അടയാളപ്പെടുത്തിയ ചുവന്ന അമ്പ് ചൂണ്ടുന്നു. താഴെ വലത്തുള്ള ഗ്രാഫിൽ വര ഉയർന്ന് ഒരു പീക്കിലെത്തി പിന്നീട് താഴുന്നു, ഈ പീക്കിലേക്ക് 'mean' എന്ന് അടയാളപ്പെടുത്തിയ ചുവന്ന അമ്പ് ചൂണ്ടുന്നു. മുകളിലെ ഗ്രാഫിൽ വര തുടർച്ചയായി താഴുന്നു, എന്നാൽ മറ്റുള്ളവ ഉയർന്ന് താഴുന്നവയാണ്.",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "black curved line",
+            "values": {},
+            "trend": "falls"
+          },
+          {
+            "style": "upper red straight line",
+            "values": {},
+            "trend": "falls"
+          },
+          {
+            "style": "lower red straight line",
+            "values": {},
+            "trend": "falls"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "black curve",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "hand-drawn black line",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "1/2 ഉം അതിനു മുകളിലുള്ളതും 1/2 ന് തുല്യമാണ്, ഇത് വിതരണത്തിന്റെ മീഡിയനാണ്. തുടർന്ന് ശരാശരി, പ്രതീക്ഷിക്കുക അല്ലെങ്കിൽ പ്രതീക്ഷിക്കുന്ന മൂല്യം എന്നും അറിയപ്പെടുന്നു, വിതരണം ഇങ്ങനെയാണ് നിർവചിച്ചിരിക്കുന്നത്. ഇതിന്റെ ഒരു ജ്യാമിതീയ വ്യാഖ്യാനം ഞാൻ ഉടൻ നൽകാം. എന്നാൽ, അടിസ്ഥാനപരമായി വിതരണത്തിന്റെ ശരാശരി അല്ലെങ്കിൽ പ്രതീക്ഷിക്കുന്നതിനെ നമ്മൾ നിർവചിക്കുന്നത് X-ന്റെ പിഡിഎഫിന്റെ X ഗുണനത്തിന്റെ വിതരണത്തിന്റെ പിന്തുണയിലുള്ള ഇന്റഗ്രൽ മാത്രമാണ്. ശരി.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "പ്രിയ വിദ്യാർത്ഥി, ഈ മൂന്ന് PDF ഗ്രാഫുകളിലും മുകളിലെ ഗ്രാഫിലെ വരയുടെ പ്രവണതയും താഴെ ഇടത്തും വലത്തും ഗ്രാഫുകളിലെ വരയുടെ പ്രവണതയും തമ്മിലുള്ള വ്യത്യാസം എന്താണ്?",
+      "answer": "മുകളിലെ ഗ്രാഫിൽ വര തുടർച്ചയായി താഴുന്നു, എന്നാൽ മറ്റുള്ള ഗ്രാഫുകളിൽ അത് ഉയർന്ന് താഴുന്നു.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

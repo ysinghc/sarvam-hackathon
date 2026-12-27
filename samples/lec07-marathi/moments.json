@@ -1,0 +1,52 @@
+[
+  {
+    "shot": {
+      "start": 6.5,
+      "end": 22.5
+    },
+    "pause_at": 7.864,
+    "decider": "clef",
+    "probability": 0.9718859428738872,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Yeah. The uniform random variable, right? So let me draw a picture to convince you of that, right? So, does everyone recognize this as the CDF of a uniform 0 1 random variable? So remember the PDF of a uniform",
+    "checked": [
+      {
+        "text": "हा एक हाताने काढलेला आलेख आहे.",
+        "probability": 0.939
+      },
+      {
+        "text": "उभ्या अक्षाला Fy आणि आडव्या अक्षाला y म्हटले आहे, जो 0 पासून सुरू होतो.",
+        "probability": 0.944
+      },
+      {
+        "text": "आलेखाची रेषा y-अक्षावर 0 पासून 1 पर्यंत रेषीयपणे वाढते.",
+        "probability": 0.868
+      },
+      {
+        "text": "1 नंतर, ही रेषा आडवी होते.",
+        "probability": 0.929
+      }
+    ],
+    "kind": "hand-drawn graph",
+    "facts": [
+      "Title: Probability---probability integral transformatn",
+      "Vertical axis: Fy",
+      "Horizontal axis: y",
+      "Origin marked as 0",
+      "Value 1 marked on the y-axis",
+      "The line increases linearly from 0 to 1 and then remains constant as a horizontal line"
+    ],
+    "narration": "हा एक हाताने काढलेला आलेख आहे. उभ्या अक्षाला Fy आणि आडव्या अक्षाला y म्हटले आहे, जो 0 पासून सुरू होतो. आलेखाची रेषा y-अक्षावर 0 पासून 1 पर्यंत रेषीयपणे वाढते. 1 नंतर, ही रेषा आडवी होते.",
+    "readings": [],
+    "teacher": {
+      "text": "हो. युनिफॉर्म रँडम व्हेरिएबल, बरोबर? तर मी तुला समजावण्यासाठी एक चित्र काढते, बरोबर? तर, सगळ्यांना हे युनिफॉर्म 0 1 रँडम व्हेरिएबलचे CDF म्हणून ओळखता येतंय का? तर युनिफॉर्मचा PDF लक्षात ठेव.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "मित्रा, y ची किंमत 0 पासून 1 पर्यंत वाढते तेव्हा आलेखाची रेषा कशी वागते आणि 1 नंतर ती कशी राहते?",
+      "answer": "0 पासून 1 पर्यंत ती रेषीयपणे वाढते आणि 1 नंतर ती आडवी होते.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

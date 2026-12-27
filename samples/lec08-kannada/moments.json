@@ -1,0 +1,197 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 12.0
+    },
+    "pause_at": 5.49,
+    "decider": "clef",
+    "probability": 0.9722043774187549,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "So, uh whatever, uh whatever point is the point at which the integral below is equal to 1/2 and above is equal to 1/2 is the median of the distribution.",
+    "checked": [
+      {
+        "text": "ಇಲ್ಲಿ ಮೂರು PDF ಗ್ರಾಫ್‌ಗಳಿವೆ.",
+        "probability": 0.912
+      },
+      {
+        "text": "ಅಕ್ಷಗಳು ಲಂಬವಾದ y-ಅಕ್ಷ ಮತ್ತು ಸಮತಲವಾದ x-ಅಕ್ಷಗಳಾಗಿವೆ.",
+        "probability": 0.905
+      },
+      {
+        "text": "ಮೇಲಿನ ಗ್ರಾಫ್‌ನ ಕಪ್ಪು ರೇಖೆಯು y-ಅಕ್ಷದಿಂದ x-ಅಕ್ಷದ ಕಡೆಗೆ ಇಳಿಯುತ್ತದೆ.",
+        "probability": 0.933
+      },
+      {
+        "text": "ಕೆಳಗಿನ ಎಡಗಿನ ಗ್ರಾಫ್‌ನ ಕಪ್ಪು ರೇಖೆಯು ಶಿಖರಕ್ಕೆ ಏರಿ ನಂತರ ಕ್ರಮೇಣ ಇಳಿಯುತ್ತದೆ.",
+        "probability": 0.93
+      },
+      {
+        "text": "ಕೆಳಗಿನ ಬಲಭಾಗದ ಗ್ರಾಫ್‌ನ ಕಪ್ಪು ರೇಖೆಯು ಶಿಖರಕ್ಕೆ ಏರಿ ನಂತರ ಇಳಿಯುತ್ತದೆ.",
+        "probability": 0.935
+      },
+      {
+        "text": "ಮೇಲಿನ ಗ್ರಾಫ್ವು ಕೇವಲ ಇಳಿಕೆಯಾಗಿದ್ದರೆ, ಉಳಿದವುಗಳು ಏರಿ ನಂತರ ಇಳಿಯುತ್ತವೆ.",
+        "probability": 0.931
+      }
+    ],
+    "kind": "Probability Density Function (PDF) graphs",
+    "facts": [
+      "Title: Probability---moments of a distribution",
+      "Text: The median is the point above and below which the integral of the PDF is equal to 1/2.",
+      "Three panels, each with a vertical y-axis and a horizontal x-axis.",
+      "Top panel: Black curve falls from the y-axis and asymptotically approaches the x-axis.",
+      "Bottom left panel: Black curve rises from the origin to a peak, then falls gradually.",
+      "Bottom right panel: Black curve rises to a peak and then falls.",
+      "The word 'median' is connected by red lines to a point on each of the three curves."
+    ],
+    "narration": "ಇಲ್ಲಿ ಮೂರು PDF ಗ್ರಾಫ್‌ಗಳಿವೆ. ಅಕ್ಷಗಳು ಲಂಬವಾದ y-ಅಕ್ಷ ಮತ್ತು ಸಮತಲವಾದ x-ಅಕ್ಷಗಳಾಗಿವೆ. ಮೇಲಿನ ಗ್ರಾಫ್‌ನ ಕಪ್ಪು ರೇಖೆಯು y-ಅಕ್ಷದಿಂದ x-ಅಕ್ಷದ ಕಡೆಗೆ ಇಳಿಯುತ್ತದೆ. ಕೆಳಗಿನ ಎಡಗಿನ ಗ್ರಾಫ್‌ನ ಕಪ್ಪು ರೇಖೆಯು ಶಿಖರಕ್ಕೆ ಏರಿ ನಂತರ ಕ್ರಮೇಣ ಇಳಿಯುತ್ತದೆ. ಕೆಳಗಿನ ಬಲಭಾಗದ ಗ್ರಾಫ್‌ನ ಕಪ್ಪು ರೇಖೆಯು ಶಿಖರಕ್ಕೆ ಏರಿ ನಂತರ ಇಳಿಯುತ್ತದೆ. ಮೇಲಿನ ಗ್ರಾಫ್ವು ಕೇವಲ ಇಳಿಕೆಯಾಗಿದ್ದರೆ, ಉಳಿದವುಗಳು ಏರಿ ನಂತರ ಇಳಿಯುತ್ತವೆ.",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "black curve",
+            "values": {},
+            "trend": "falls from the y-axis and asymptotically approaches the x-axis"
+          },
+          {
+            "style": "red straight line",
+            "values": {},
+            "trend": "falls from left to right, crossing the x-axis"
+          },
+          {
+            "style": "red arrow",
+            "values": {},
+            "trend": "points from the left towards the black curve"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "black line",
+            "values": {},
+            "trend": "rises from the origin to a peak, then falls gradually"
+          }
+        ]
+      },
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "hand-drawn black line",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "ಹಾಗಾದರೆ, ಯಾವ ಅಂಶದಲ್ಲಿ ಕೆಳಗಿನ ಸಮಗ್ರವು 1/2 ಕ್ಕೆ ಸಮನಾಗಿರುತ್ತದೆಯೋ ಮತ್ತು ಮೇಲಿನದು 1/2 ಕ್ಕೆ ಸಮನಾಗಿರುತ್ತದೆಯೋ, ಅದು ವಿತರಣೆಯ ಮಧ್ಯಂಕವಾಗಿರುತ್ತದೆ.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಮೇಲಿನ ಗ್ರಾಫ್‌ನ ರೇಖೆಯು ಕೆಳಗಿನ ಗ್ರಾಫ್‌ಗಳ ರೇಖೆಗಳಿಗಿಂತ ಹೇಗೆ ಭಿನ್ನವಾಗಿದೆ?",
+      "answer": "ಮೇಲಿನ ಗ್ರಾಫ್‌ನ ರೇಖೆಯು ಕೇವಲ ಇಳಿಯುತ್ತದೆ, ಆದರೆ ಕೆಳಗಿನ ಗ್ರಾಫ್‌ಗಳ ರೇಖೆಗಳು ಶಿಖರಕ್ಕೆ ಏರಿ ನಂತರ ಇಳಿಯುತ್ತವೆ.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 12.0,
+      "end": 39.5
+    },
+    "pause_at": 13.546000000000001,
+    "decider": "clef",
+    "probability": 0.9685006196975565,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "1/2 and above is equal to 1/2 is the median of the distribution. And then the mean, also known as the expectation or expected value, the distribution, is defined in this way. I'll give you a sort of a geometric interpretation of it in just a second. But, um, basically the way we define the mean of the distribution or the expectation is just the integral over the support of the distribution of uh X times the PDF of X. Okay.",
+    "checked": [
+      {
+        "text": "ಇಲ್ಲಿ ಮೂರು PDF ಗ್ರಾಫ್‌ಗಳಿವೆ, ಇವುಗಳು ಲಂಬವಾದ y-ಅಕ್ಷ ಮತ್ತು ಸಮತಲವಾದ x-ಅಕ್ಷಗಳನ್ನು ಹೊಂದಿವೆ.",
+        "probability": 0.883
+      },
+      {
+        "text": "ಮೇಲಿನ ಗ್ರಾಫ್‌ನಲ್ಲಿ, ಕಪ್ಪು ರೇಖೆಯು ಇಳಿಯುತ್ತದೆ ಮತ್ತು ಒಂದು ಕೆಂಪು ಬಾಣವು ರೇಖೆಯ ಮೇಲಿನ ಬಿಂದುವನ್ನು mean ಎಂದು ಗುರುತಿಸುತ್ತದೆ.",
+        "probability": 0.831
+      },
+      {
+        "text": "ಕೆಳಗಿನ ಎಡಗಿನ ಗ್ರಾಫ್‌ನಲ್ಲಿ, ಕಪ್ಪು ರೇಖೆಯು ಶಿಖರಕ್ಕೆ ಏರಿ ನಂತರ ಇಳಿಯುತ್ತದೆ ಮತ್ತು ಕೆಂಪು ಬಾಣವು ಶಿಖರವನ್ನು mean ಎಂದು ಗುರುತಿಸುತ್ತದೆ.",
+        "probability": 0.397
+      },
+      {
+        "text": "ಕೆಳಗಿನ ಬಲಭಾಗದ ಗ್ರಾಫ್‌ನಲ್ಲಿ, ಕಪ್ಪು ರೇಖೆಯು ಶಿಖರಕ್ಕೆ ಏರಿ ನಂತರ ಇಳಿಯುತ್ತದೆ ಮತ್ತು ಕೆಂಪು ಬಾಣವು ಶಿಖರವನ್ನು mean ಎಂದು ಗುರುತಿಸುತ್ತದೆ.",
+        "probability": 0.575
+      },
+      {
+        "text": "ಮೇಲಿನ ಗ್ರಾಫ್‌ನಲ್ಲಿ mean ರೇಖೆಯ ಇಳಿಕೆಯಲ್ಲಿದ್ದರೆ, ಉಳಿದ ಎರಡು ಗ್ರಾಫ್‌ಗಳಲ್ಲಿ ಅದು ಶಿಖರದಲ್ಲಿದೆ.",
+        "probability": 0.606
+      }
+    ],
+    "kind": "PDF graphs",
+    "facts": [
+      "Title: Probability---moments of a distribution",
+      "Text: The mean, or expectation, or expected value, is defined as E(X) = ∫x f_X(x) dx",
+      "Axes: Vertical y-axis and horizontal x-axis",
+      "Top Graph: Black line falls from the y-axis toward the x-axis; a red arrow points to a point on the curve labeled mean",
+      "Bottom Left Graph: Black line rises to a peak and then falls; a red arrow points to the peak labeled mean",
+      "Bottom Right Graph: Black line rises to a peak and then falls; a red arrow points to the peak labeled mean"
+    ],
+    "narration": "ಇಲ್ಲಿ ಮೂರು PDF ಗ್ರಾಫ್‌ಗಳಿವೆ, ಇವುಗಳು ಲಂಬವಾದ y-ಅಕ್ಷ ಮತ್ತು ಸಮತಲವಾದ x-ಅಕ್ಷಗಳನ್ನು ಹೊಂದಿವೆ. ಮೇಲಿನ ಗ್ರಾಫ್‌ನಲ್ಲಿ, ಕಪ್ಪು ರೇಖೆಯು ಇಳಿಯುತ್ತದೆ ಮತ್ತು ಒಂದು ಕೆಂಪು ಬಾಣವು ರೇಖೆಯ ಮೇಲಿನ ಬಿಂದುವನ್ನು mean ಎಂದು ಗುರುತಿಸುತ್ತದೆ. ಕೆಳಗಿನ ಬಲಭಾಗದ ಗ್ರಾಫ್‌ನಲ್ಲಿ, ಕಪ್ಪು ರೇಖೆಯು ಶಿಖರಕ್ಕೆ ಏರಿ ನಂತರ ಇಳಿಯುತ್ತದೆ ಮತ್ತು ಕೆಂಪು ಬಾಣವು ಶಿಖರವನ್ನು mean ಎಂದು ಗುರುತಿಸುತ್ತದೆ. ಮೇಲಿನ ಗ್ರಾಫ್‌ನಲ್ಲಿ mean ರೇಖೆಯ ಇಳಿಕೆಯಲ್ಲಿದ್ದರೆ, ಉಳಿದ ಎರಡು ಗ್ರಾಫ್‌ಗಳಲ್ಲಿ ಅದು ಶಿಖರದಲ್ಲಿದೆ.",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "black curved line",
+            "values": {},
+            "trend": "falls"
+          },
+          {
+            "style": "upper red straight line",
+            "values": {},
+            "trend": "falls"
+          },
+          {
+            "style": "lower red straight line",
+            "values": {},
+            "trend": "falls"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "black curve",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "hand-drawn black line",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "1/2 ಮತ್ತು ಅದಕ್ಕಿಂತ ಹೆಚ್ಚಿನದು 1/2 ಕ್ಕೆ ಸಮಾನವಾಗಿರುತ್ತದೆ, ಇದು ವಿತರಣೆಯ ಮಧ್ಯಂಕವಾಗಿದೆ. ತದನಂತರ ಸರಾಸರಿ, ನಿರೀಕ್ಷೆ ಅಥವಾ ನಿರೀಕ್ಷಿತ ಮೌಲ್ಯ ಎಂದೂ ಕರೆಯಲ್ಪಡುತ್ತದೆ, ವಿತರಣೆಯನ್ನು ಈ ರೀತಿ ವ್ಯಾಖ್ಯಾನಿಸಲಾಗಿದೆ. ನಾನು ನಿಮಗೆ ಒಂದು ಕ್ಷಣದಲ್ಲಿ ಜ್ಯಾಮಿತೀಯ ವಿವರಣೆಯನ್ನು ನೀಡುತ್ತೇನೆ. ಆದರೆ, ಮೂಲಭೂತವಾಗಿ ನಾವು ವಿತರಣೆಯ ಸರಾಸರಿ ಅಥವಾ ನಿರೀಕ್ಷೆಯನ್ನು ವ್ಯಾಖ್ಯಾನಿಸುವ ವಿಧಾನವೆಂದರೆ X ನ PDF ಅನ್ನು X ನ ಬೆಂಬಲದ ಮೇಲೆ ಸಮಗ್ರಗೊಳಿಸುವುದು. ಸರಿ.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಮೇಲಿನ ಗ್ರಾಫ್‌ನಲ್ಲಿ mean ರೇಖೆಯ ಇಳಿಯುವ ಭಾಗದಲ್ಲಿದ್ದರೆ, ಉಳಿದ ಎರಡು ಗ್ರಾಫ್‌ಗಳಲ್ಲಿ mean ಯಾವ ಸ್ಥಾನದಲ್ಲಿದೆ?",
+      "answer": "ಉಳಿದ ಎರಡು ಗ್ರಾಫ್‌ಗಳಲ್ಲಿ mean ಶಿಖರದಲ್ಲಿದೆ.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

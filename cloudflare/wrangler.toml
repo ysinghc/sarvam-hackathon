@@ -1,0 +1,27 @@
+name = "drishya"
+main = "worker.js"
+compatibility_date = "2026-12-27"
+
+[vars]
+SARVAM_CREDIT_LIMIT = "100"
+GLOBAL_DAILY_API_REQUESTS = "20000"
+GLOBAL_DAILY_LIVE_OPS = "80"
+RATE_LIMIT_PER_MIN = "120"
+LIVE_PER_10_MIN = "5"
+LIVE_PER_DAY = "15"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "drishya"
+
+[[durable_objects.bindings]]
+name = "USAGE"
+class_name = "Usage"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Usage"]
+
+routes = [
+  { pattern = "drishya.ysinghc.in", custom_domain = true }
+]

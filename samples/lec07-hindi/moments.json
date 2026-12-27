@@ -1,0 +1,51 @@
+[
+  {
+    "shot": {
+      "start": 6.5,
+      "end": 22.5
+    },
+    "pause_at": 7.864,
+    "decider": "clef",
+    "probability": 0.9718859428738872,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Yeah. The uniform random variable, right? So let me draw a picture to convince you of that, right? So, does everyone recognize this as the CDF of a uniform 0 1 random variable? So remember the PDF of a uniform",
+    "checked": [
+      {
+        "text": "यह एक हाथ से बना ग्राफ है।",
+        "probability": 0.955
+      },
+      {
+        "text": "वर्टिकल एक्सिस Fy है और हॉरिजॉन्टल एक्सिस y है, जो 0 से शुरू होता है।",
+        "probability": 0.952
+      },
+      {
+        "text": "एक लाइन 0 से शुरू होकर y=1 तक लीनियरली बढ़ती है।",
+        "probability": 0.887
+      },
+      {
+        "text": "y=1 के बाद, यह लाइन हॉरिजॉन्टल हो जाती है।",
+        "probability": 0.948
+      }
+    ],
+    "kind": "hand-drawn graph",
+    "facts": [
+      "Title: Probability---probability integral transformatn",
+      "Vertical axis: Fy",
+      "Horizontal axis: y",
+      "Horizontal axis values: 0 at the origin and 1 to the right",
+      "Trend: A line starts at 0, increases linearly until y=1, and then continues as a horizontal line"
+    ],
+    "narration": "यह एक हाथ से बना ग्राफ है। वर्टिकल एक्सिस Fy है और हॉरिजॉन्टल एक्सिस y है, जो 0 से शुरू होता है। एक लाइन 0 से शुरू होकर y=1 तक लीनियरली बढ़ती है। y=1 के बाद, यह लाइन हॉरिजॉन्टल हो जाती है।",
+    "readings": [],
+    "teacher": {
+      "text": "हाँ। यूनिफ़ॉर्म रैंडम वेरिएबल, ठीक है? तो मुझे तुम्हें समझाने के लिए एक चित्र बनाने दो, ठीक है? तो, क्या हर कोई इसे 0 1 यूनिफ़ॉर्म रैंडम वेरिएबल के CDF के रूप में पहचानता है? तो यूनिफ़ॉर्म का PDF याद रखना।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "अच्छा, y=1 से पहले और y=1 के बाद Fy के व्यवहार में क्या अंतर है?",
+      "answer": "y=1 से पहले Fy लीनियरली बढ़ता है और y=1 के बाद यह हॉरिजॉन्टल हो जाता है।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

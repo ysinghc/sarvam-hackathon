@@ -1,0 +1,241 @@
+[
+  {
+    "shot": {
+      "start": 3.5,
+      "end": 10.0
+    },
+    "pause_at": 7.268,
+    "decider": "clef",
+    "probability": 0.8860265358862826,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "In to the function for the estimator, then basically what we're doing is we're getting some realization from this distribution. So, it's it depending",
+    "checked": [
+      {
+        "text": "ଏହା ଦୁଇଟି ନର୍ମାଲ୍ ଡିଷ୍ଟ୍ରିବ୍ୟୁସନ୍ କର୍ଭର ଏକ ଚିତ୍ର ।",
+        "probability": 0.795
+      },
+      {
+        "text": "ଏହାର x-axis ରେ ମ୍ୟୁ ଚିହ୍ନଟି ଲେଖା ଅଛି ।",
+        "probability": 0.121
+      },
+      {
+        "text": "ଗୋଟିଏ କର୍ଭ ଉଚ୍ଚ ଏବଂ ସଂକୀର୍ଣ୍ଣ, ଏବଂ ଅନ୍ୟଟି ଛୋଟ ଏବଂ ଚଉଡ଼ା ।",
+        "probability": 0.919
+      },
+      {
+        "text": "ଚଉଡ଼ା କର୍ଭ ଉପରେ ଏକ ଆୟତକାର ଚିତ୍ର ଅଛି ।",
+        "probability": 0.806
+      }
+    ],
+    "kind": "statistical diagram",
+    "facts": [
+      "x-axis labeled with μ",
+      "two bell-shaped curves",
+      "one curve is taller and narrower",
+      "one curve is shorter and wider",
+      "a rectangle is drawn over the wider curve"
+    ],
+    "narration": "ଏହା ଦୁଇଟି ନର୍ମାଲ୍ ଡିଷ୍ଟ୍ରିବ୍ୟୁସନ୍ କର୍ଭର ଏକ ଚିତ୍ର । ଗୋଟିଏ କର୍ଭ ଉଚ୍ଚ ଏବଂ ସଂକୀର୍ଣ୍ଣ, ଏବଂ ଅନ୍ୟଟି ଛୋଟ ଏବଂ ଚଉଡ଼ା । ଚଉଡ଼ା କର୍ଭ ଉପରେ ଏକ ଆୟତକାର ଚିତ୍ର ଅଛି ।",
+    "readings": [],
+    "teacher": {
+      "text": "ଆକଳନକାରୀଙ୍କ ପାଇଁ ଫଙ୍କସନ୍ ଭିତରକୁ, ତା'ପରେ ମୂଳତଃ ଆମେ ଯାହା କରୁଛୁ ତାହା ହେଉଛି ଆମେ ଏହି ବଣ୍ଟନରୁ କିଛି ଅନୁଭବ ପାଉଛୁ। ତେଣୁ, ଏହା ନିର୍ଭର କରେ।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ଏହି ଦୁଇଟି ନର୍ମାଲ୍ ଡିଷ୍ଟ୍ରିବ୍ୟୁସନ୍ କର୍ଭର ଆକାର ତୁଳନା କଲେ, ଗୋଟିଏ ଉଚ୍ଚ ଏବଂ ସଂକୀର୍ଣ୍ଣ ହୋଇଥିବା ବେଳେ ଅନ୍ୟଟି କିପରି?",
+      "answer": "ଅନ୍ୟଟି ଛୋଟ ଏବଂ ଚଉଡ଼ା।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 10.0,
+      "end": 19.5
+    },
+    "pause_at": 19.0,
+    "decider": "clef",
+    "probability": 0.8860265358862826,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "some realization from this distribution. So, it's it depending on how tightly distributed it is around the the the population mean, it could be, you know, it could be very close to this with high probability.",
+    "checked": [
+      {
+        "text": "ଏହା ସେହି ପୂର୍ବ ଚିତ୍ର ।",
+        "probability": 0.257
+      },
+      {
+        "text": "ଶିକ୍ଷୟିତ୍ରୀ ହୋରିଜୋଣ୍ଟାଲ୍ ଆକ୍ସିସର ମଝିରେ ପଏଣ୍ଟ କରୁଛନ୍ତି ।",
+        "probability": 0.799
+      },
+      {
+        "text": "ସେହି ସ୍ଥାନରେ ଏକ ଛୋଟ ସିମ୍ବଲ ଲେଖା ଅଛି ।",
+        "probability": 0.502
+      }
+    ],
+    "kind": "diagram",
+    "facts": [
+      "Two normal distribution curves",
+      "One tall and narrow, one short and wide",
+      "A rectangle over the wider curve",
+      "A symbol at the center of the horizontal axis",
+      "No axis labels or values"
+    ],
+    "narration": "ଶିକ୍ଷୟିତ୍ରୀ ହୋରିଜୋଣ୍ଟାଲ୍ ଆକ୍ସିସର ମଝିରେ ପଏଣ୍ଟ କରୁଛନ୍ତି । ସେହି ସ୍ଥାନରେ ଏକ ଛୋଟ ସିମ୍ବଲ ଲେଖା ଅଛି ।",
+    "readings": [],
+    "teacher": {
+      "text": "ଏହି ବଣ୍ଟନରୁ କିଛି ଅନୁଭବ ମିଳିଥାଏ। ତେଣୁ, ଏହା ଜନସଂଖ୍ୟା ମାଧ୍ୟମରେ କେତେ କଡ଼ାକଡ଼ି ଭାବରେ ବଣ୍ଟନ ହୋଇଛି ତାହା ଉପରେ ନିର୍ଭର କରେ, ଏହା ହୋଇପାରେ, ଆପଣ ଜାଣନ୍ତି, ଏହା ଅଧିକ ସମ୍ଭାବନା ସହିତ ଏହାକୁ ଅତି ନିକଟତର ହୋଇପାରେ।",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ହୋରିଜୋଣ୍ଟାଲ୍ ଆକ୍ସିସର ବାମ ପଟ ଓ ଡାହାଣ ପଟ ମଧ୍ୟରେ ସେହି ଛୋଟ ସିମ୍ବଲଟି କେଉଁଠି ଅଛି?",
+      "answer": "ଏହା ମଝିରେ ଅଛି।",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 32.0,
+      "end": 35.0
+    },
+    "pause_at": 33.241,
+    "decider": "clef",
+    "probability": 0.7405498035298201,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "So these are just 2 sort of useful facts that we'll refer to uh in the future.",
+    "checked": [
+      {
+        "text": "ଏହା ଦୁଇଟି ବେଲ୍-ଆକୃତିର କର୍ଭ ଥିବା ଏକ ଗ୍ରାଫ୍ ।",
+        "probability": 0.587
+      },
+      {
+        "text": "ହୋରିଜୋଣ୍ଟାଲ୍ ଆକ୍ସିସର ମଝିରେ μ ସିମ୍ବଲଟି ଅଛି ।",
+        "probability": 0.876
+      },
+      {
+        "text": "ଏକ କର୍ଭ ଉଚ୍ଚ ଏବଂ ସଂକୀର୍ଣ୍ଣ ଅଛି ।",
+        "probability": 0.749
+      },
+      {
+        "text": "ଅନ୍ୟଟି ଛୋଟ ଏବଂ ପରିସରରେ ବ୍ୟାପକ ଅଛି ।",
+        "probability": 0.652
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Horizontal axis",
+      "Symbol μ at the center of the horizontal axis",
+      "Two bell-shaped curves",
+      "One curve is taller and narrower",
+      "One curve is shorter and wider"
+    ],
+    "narration": "ଏହା ଦୁଇଟି ବେଲ୍-ଆକୃତିର କର୍ଭ ଥିବା ଏକ ଗ୍ରାଫ୍ । ହୋରିଜୋଣ୍ଟାଲ୍ ଆକ୍ସିସର ମଝିରେ μ ସିମ୍ବଲଟି ଅଛି । ଏକ କର୍ଭ ଉଚ୍ଚ ଏବଂ ସଂକୀର୍ଣ୍ଣ ଅଛି । ଅନ୍ୟଟି ଛୋଟ ଏବଂ ପରିସରରେ ବ୍ୟାପକ ଅଛି ।",
+    "readings": [],
+    "teacher": {
+      "text": "ତେଣୁ ଏଗୁଡ଼ିକ କେବଳ 2ଟି ଉପଯୋଗୀ ତଥ୍ୟ ଯାହାକୁ ଆମେ ଭବିଷ୍ୟତରେ ଉଲ୍ଲେଖ କରିବା।",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "ଏହି ଗ୍ରାଫରେ ଥିବା ଦୁଇଟି ବେଲ୍-ଆକୃତିର କର୍ଭ ମଧ୍ୟରୁ ତୁମେ କହିପାରିବ କି କେଉଁଟିର ପରିସର ଅଧିକ ବ୍ୟାପକ?",
+      "answer": "ଛୋଟ ଓ ପରିସରରେ ବ୍ୟାପକ ଥିବା ବେଲ୍-ଆକୃତିର କର୍ଭର ବିସ୍ତାର ଅଧିକ।",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 63.0,
+      "end": 69.5
+    },
+    "pause_at": 69.0,
+    "decider": "clef",
+    "probability": 0.6548947290421275,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "estimator that has a very diffuse distribution, and that estimator, even if its expectation is is the the um parameter that we're trying to estimate, even if that's its expectation, in",
+    "checked": [
+      {
+        "text": "ଏହା ଏକ ଶ୍ରେଣୀଗୃହର ଦୃଶ୍ୟ ।",
+        "probability": 0.934
+      },
+      {
+        "text": "ଶିକ୍ଷୟିତ୍ରୀ ବ୍ଲାକବୋର୍ଡ ସାମ୍ନାରେ ଠିଆ ହୋଇଛନ୍ତି ।",
+        "probability": 0.955
+      },
+      {
+        "text": "ବ୍ଲାକବୋର୍ଡରେ ଥିବା ଗ୍ରାଫରେ ଏବେ କେବଳ μ କେନ୍ଦ୍ରିତ ଏକ ବ୍ୟାପକ ବେଲ୍-ଆକୃତିର କର୍ଭ ଅଛି ।",
+        "probability": 0.112
+      },
+      {
+        "text": "ଡାହାଣ ପାଖରେ ଏକ ଟେବୁଲ ଉପରେ ଲାପଟପ୍ ଏବଂ ଏକ ପାନୀୟ ରଖାଯାଇଛି ।",
+        "probability": 0.949
+      }
+    ],
+    "kind": "classroom scene",
+    "facts": [
+      "Blackboard with a graph",
+      "Horizontal axis labeled with μ in the center",
+      "One wide bell-shaped curve",
+      "Teacher standing in front of the blackboard",
+      "Table with a laptop and a drink on the right"
+    ],
+    "narration": "ଏହା ଏକ ଶ୍ରେଣୀଗୃହର ଦୃଶ୍ୟ । ଶିକ୍ଷୟିତ୍ରୀ ବ୍ଲାକବୋର୍ଡ ସାମ୍ନାରେ ଠିଆ ହୋଇଛନ୍ତି । ଡାହାଣ ପାଖରେ ଏକ ଟେବୁଲ ଉପରେ ଲାପଟପ୍ ଏବଂ ଏକ ପାନୀୟ ରଖାଯାଇଛି ।",
+    "readings": [],
+    "teacher": {
+      "text": "ଅତି ବିସ୍ତାରିତ ବଣ୍ଟନ ଥିବା ଆକଳନକାରୀ, ଏବଂ ସେହି ଆକଳନକାରୀ, ଯଦିଓ ଏହାର ଆଶା ହେଉଛି ଉମ୍ ପାରାମିଟର ଯାହାକୁ ଆମେ ଆକଳନ କରିବାକୁ ଚେଷ୍ଟା କରୁଛୁ, ଯଦିଓ ତାହା ଏହାର ଆଶା, ତେବେ।",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "ତୁମେ କହିପାରିବ କି, ବ୍ଲାକବୋର୍ଡ ସାମ୍ନାରେ ଠିଆ ହୋଇଥିବା ଶିକ୍ଷୟିତ୍ରୀଙ୍କ ସ୍ଥାନ ତୁଳନାରେ ଟେବୁଲଟି କେଉଁ ଦିଗରେ ଅବସ୍ଥିତ?",
+      "answer": "ଟେବୁଲଟି ଡାହାଣ ପାଖରେ ଅଛି।",
+      "audio": "03-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 69.5,
+      "end": 72.0
+    },
+    "pause_at": 71.149,
+    "decider": "clef",
+    "probability": 0.6495786194168923,
+    "audio": "04.mp3",
+    "frame": "04.jpg",
+    "said": "is is the the um parameter that we're trying to estimate, even if that's its expectation, in other words, even if it's unbiased, might not",
+    "checked": [
+      {
+        "text": "ବ୍ଲାକବୋର୍ଡରେ ଏକ ଗ୍ରାଫ୍ ଅଛି ।",
+        "probability": 0.948
+      },
+      {
+        "text": "ଏହାର x-axis କୁ μ ସହିତ ଲେବଲ୍ କରାଯାଇଛି ।",
+        "probability": 0.88
+      },
+      {
+        "text": "ଏହା ଏକ ବେଲ୍ କର୍ଭ ଆକାରର ।",
+        "probability": 0.91
+      },
+      {
+        "text": "କର୍ଭଟି ମଝିରେ ସବୁଠାରୁ ଉଚ୍ଚରେ ଥାଏ ଏବଂ ଦୁଇ ପାଖରେ ତଳକୁ ନମିଥାଏ ।",
+        "probability": 0.95
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis label: μ",
+      "shape: bell curve",
+      "trend: rises to a peak in the center and falls on both sides"
+    ],
+    "narration": "ବ୍ଲାକବୋର୍ଡରେ ଏକ ଗ୍ରାଫ୍ ଅଛି । ଏହାର x-axis କୁ μ ସହିତ ଲେବଲ୍ କରାଯାଇଛି । ଏହା ଏକ ବେଲ୍ କର୍ଭ ଆକାରର । କର୍ଭଟି ମଝିରେ ସବୁଠାରୁ ଉଚ୍ଚରେ ଥାଏ ଏବଂ ଦୁଇ ପାଖରେ ତଳକୁ ନମିଥାଏ ।",
+    "readings": [],
+    "teacher": {
+      "text": "is ହେଉଛି ସେହି um ପାରାମିଟର ଯାହାକୁ ଆମେ ଆକଳନ କରିବାକୁ ଚେଷ୍ଟା କରୁଛୁ, ଯଦିଓ ତାହା ଏହାର ଆଶା, ଅନ୍ୟ ଅର୍ଥରେ, ଯଦିଓ ଏହା ନିରପେକ୍ଷ, ହୋଇନପାରେ |",
+      "audio": "04-teacher.mp3"
+    },
+    "practice": {
+      "question": "ବେଲ୍ କର୍ଭର ଉଚ୍ଚତା ମଝିରୁ ଦୁଇ ପାଖକୁ ଗଲେ କିପରି ବଦଳେ?",
+      "answer": "କର୍ଭଟି ମଝିରେ ସବୁଠାରୁ ଉଚ୍ଚରେ ଥାଏ ଏବଂ ଦୁଇ ପାଖରେ ତଳକୁ ନମିଥାଏ।",
+      "audio": "04-practice.mp3"
+    }
+  }
+]

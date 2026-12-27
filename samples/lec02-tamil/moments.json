@@ -1,0 +1,86 @@
+[
+  {
+    "shot": {
+      "start": 18.5,
+      "end": 20.5
+    },
+    "pause_at": 20.0,
+    "decider": "clef",
+    "probability": 0.9571177628369031,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "and we know that B occurred. Okay, so basically we're going to be conditioning on B.",
+    "checked": [
+      {
+        "text": "இது கரும்பலகையில் வரையப்பட்ட ஒரு வென் வரைபடம்.",
+        "probability": 0.951
+      },
+      {
+        "text": "ஒரு பெரிய செவ்வகப் பெட்டி S என்று குறிக்கப்பட்டுள்ளது.",
+        "probability": 0.952
+      },
+      {
+        "text": "அந்தச் செவ்வகத்திற்குள் ஒன்றையொன்று வெட்டிக்கொள்ளும் இரண்டு வட்டங்கள் உள்ளன.",
+        "probability": 0.972
+      },
+      {
+        "text": "இடதுபுற வட்டம் A என்றும் வலதுபுற வட்டம் B என்றும் குறிக்கப்பட்டுள்ளது.",
+        "probability": 0.957
+      }
+    ],
+    "kind": "Venn diagram",
+    "facts": [
+      "Rectangle labeled S",
+      "Circle labeled A",
+      "Circle labeled B",
+      "Circles A and B overlap"
+    ],
+    "narration": "இது கரும்பலகையில் வரையப்பட்ட ஒரு வென் வரைபடம். ஒரு பெரிய செவ்வகப் பெட்டி S என்று குறிக்கப்பட்டுள்ளது. அந்தச் செவ்வகத்திற்குள் ஒன்றையொன்று வெட்டிக்கொள்ளும் இரண்டு வட்டங்கள் உள்ளன. இடதுபுற வட்டம் A என்றும் வலதுபுற வட்டம் B என்றும் குறிக்கப்பட்டுள்ளது.",
+    "readings": [],
+    "teacher": {
+      "text": "மேலும் B நிகழ்ந்தது என்று எங்களுக்குத் தெரியும். சரி, அடிப்படையில் நாங்கள் B-ஐ நிபந்தனையாக்கப் போகிறோம்.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "அன்பே, இந்த வென் வரைபடத்தில் A-வட்டம் எந்தப் பக்கத்திலும் B-வட்டம் எந்தப் பக்கத்திலும் அமைந்துள்ளன?",
+      "answer": "A-வட்டம் இடதுபுறமும் B-வட்டம் வலதுபுறமும் அமைந்துள்ளன.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 34.0,
+      "end": 36.0
+    },
+    "pause_at": 35.5,
+    "decider": "clef",
+    "probability": 0.969670743015721,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "The intersection. Actually, I could have drawn that bit, colored that in better. Okay. That's the only part of A that's relevant. The",
+    "checked": [
+      {
+        "text": "இப்போது வட்டங்கள் A மற்றும் B ஒன்றையொன்று வெட்டிக்கொள்ளும் பகுதி நிழலிடப்பட்டுள்ளது.",
+        "probability": 0.984
+      }
+    ],
+    "kind": "Venn diagram",
+    "facts": [
+      "Rectangle labeled S",
+      "Circle labeled A",
+      "Circle labeled B",
+      "Intersection of A and B is shaded"
+    ],
+    "narration": "இப்போது வட்டங்கள் A மற்றும் B ஒன்றையொன்று வெட்டிக்கொள்ளும் பகுதி நிழலிடப்பட்டுள்ளது.",
+    "readings": [],
+    "teacher": {
+      "text": "சந்திப்பு. உண்மையில், அந்த பகுதியை நான் வரைந்திருக்கலாம், அதை இன்னும் நன்றாக வண்ணம் தீட்டியிருக்கலாம். சரி. A-வில் அது மட்டும் தான் பொருத்தமான பகுதி.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "அன்பே, வட்டங்கள் A மற்றும் B-யின் எந்தப் பகுதி நிழலிடப்பட்டுள்ளது, அவற்றின் ஒன்றுடன் ஒன்று வெட்டிக்கொள்ளும் பகுதியா அல்லது தனித்தனிப் பகுதிகளா?",
+      "answer": "வட்டங்கள் A மற்றும் B ஒன்றையொன்று வெட்டிக்கொள்ளும் பகுதி நிழலிடப்பட்டுள்ளது.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

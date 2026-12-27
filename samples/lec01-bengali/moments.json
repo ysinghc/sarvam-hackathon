@@ -1,0 +1,53 @@
+[
+  {
+    "shot": {
+      "start": 1.5,
+      "end": 72.0
+    },
+    "pause_at": 7.119,
+    "decider": "clef",
+    "probability": 0.9828232909876817,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "is zoom in. So we could zoom in geographically, but I'm now going to represent different visualization of the data where I'm zooming in in the 2 dimensional plane of data where I'm looking at the the green north of the Huai River boundary. So negative means it's in the south, and then positive is in the north. And we are going closer and closer and closer to the river. And we are drawing just simple, each of these bubble is simple and it's it's a simple average of the data around different points of the degree with the the size of the circle in proportion to the population in those in each of these locations. So again, there is a lot in that in a graph. uh, there's a lot of data represented very nicely in that graph. We have the river, which is the vertical line. We have the the average concentration at each point, which is each of the bubbles. And then they also draw a nice line on each side. You can see that they're not trying to impose any particular",
+    "checked": [
+      {
+        "text": "এটি একটি স্ক্যাটার প্লট।",
+        "probability": 0.849
+      },
+      {
+        "text": "X-অক্ষটি -২০ থেকে ২০ পর্যন্ত Degrees North of the Huai River Boundary এবং Y-অক্ষটি ৪০ থেকে ১৬০ পর্যন্ত PM10(µg/m3)।",
+        "probability": 0.943
+      },
+      {
+        "text": "PM10 in South-এর জন্য Local Linear Regression লাইনটি রিভার বাউন্ডারির দিকে বৃদ্ধি পায়।",
+        "probability": 0.947
+      },
+      {
+        "text": "PM10 in North-এর জন্য লাইনটি প্রথমে বৃদ্ধি পায় এবং তারপর হ্রাস পায়।",
+        "probability": 0.349
+      }
+    ],
+    "kind": "scatter plot",
+    "facts": [
+      "Title: Figure 2 Particulate Matter Levels (PM10) South and North of the Huai River Boundary",
+      "Y-axis: PM10(µg/m3), ranging from 40 to 160",
+      "X-axis: Degrees North of the Huai River Boundary, ranging from -20 to 20",
+      "Legend: Blue circles for PM10 in South, green circles for PM10 in North, and a grey line for Local Linear Regression",
+      "A vertical line marks the boundary at 0 on the x-axis",
+      "The Local Linear Regression line rises from x = -10 to x = 0, then rises and falls for x > 0",
+      "Annotation: The estimated change in PM10 just north of the Huai River is 41.6 µg/m3 (95% CI: 11.6, 71.6)"
+    ],
+    "narration": "এটি একটি স্ক্যাটার প্লট। X-অক্ষটি -২০ থেকে ২০ পর্যন্ত Degrees North of the Huai River Boundary এবং Y-অক্ষটি ৪০ থেকে ১৬০ পর্যন্ত PM10(µg/m3)। PM10 in South-এর জন্য Local Linear Regression লাইনটি রিভার বাউন্ডারির দিকে বৃদ্ধি পায়।",
+    "readings": [],
+    "teacher": {
+      "text": "জুম ইন করা হচ্ছে। তাই আমরা ভৌগোলিকভাবে জুম ইন করতে পারতাম, কিন্তু আমি এখন ডেটার বিভিন্ন ভিজ্যুয়ালাইজেশন উপস্থাপন করতে যাচ্ছি যেখানে আমি ডেটার দ্বিমাত্রিক প্লেনে জুম ইন করছি, যেখানে আমি হুয়াই নদীর সীমানার উত্তরে সবুজ অংশটি দেখছি। সুতরাং নেগেটিভ মানে এটি দক্ষিণে, এবং পজিটিভ মানে উত্তরে। এবং আমরা নদীর আরও কাছে, আরও কাছে, আরও কাছে যাচ্ছি। এবং আমরা কেবল সরলভাবে আঁকছি, এই প্রতিটি বুদবুদ সরল এবং এটি প্রতিটি অবস্থানের জনসংখ্যার অনুপাতে বৃত্তের আকারের সাথে ডিগ্রির বিভিন্ন পয়েন্টের চারপাশে ডেটার একটি সরল গড়। সুতরাং আবারও, একটি গ্রাফে অনেক কিছু আছে। উম, সেই গ্রাফে খুব সুন্দরভাবে অনেক ডেটা উপস্থাপন করা হয়েছে। আমাদের কাছে নদী আছে, যা উল্লম্ব রেখা। আমাদের কাছে প্রতিটি পয়েন্টে গড় ঘনত্ব আছে, যা প্রতিটি বুদবুদ।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "বন্ধু, দক্ষিণের PM10-এর Local Linear Regression লাইনটি Huai River Boundary-র দিকে এগোলে কী পরিবর্তন ঘটে?",
+      "answer": "এটি বৃদ্ধি পায়।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

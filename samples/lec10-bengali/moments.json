@@ -1,0 +1,200 @@
+[
+  {
+    "shot": {
+      "start": 1.5,
+      "end": 5.0
+    },
+    "pause_at": 3.044,
+    "decider": "clef",
+    "probability": 0.9808759632491112,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "We'll come back to that in a minute. So, Steph Curry, uh, do they follow? So, this",
+    "checked": [
+      {
+        "text": "এটি একটি হিস্টোগ্রাম।",
+        "probability": 0.946
+      },
+      {
+        "text": "y-অক্ষটি ০ থেকে ৮ পর্যন্ত Count হিসেবে চিহ্নিত এবং x-অক্ষটি ০ থেকে ২০ পর্যন্ত বিস্তৃত।",
+        "probability": 0.683
+      },
+      {
+        "text": "বারগুলো বাম দিক থেকে বৃদ্ধি পেয়ে ১০-এর কাছাকাছি সর্বোচ্চ উচ্চতায় পৌঁছায় এবং তারপর ডান দিকে নেমে যায়।",
+        "probability": 0.879
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Does the number of Steph Curry's successful shot follows a binomial distribution?",
+      "Subtitle: Shots made in first 20 attempts (over 56 games)",
+      "Y-axis label: Count",
+      "Y-axis range: 0 to 8",
+      "X-axis range: 0 to 20",
+      "Trend: The bars increase in height from left to right, peak around 10, and then decrease."
+    ],
+    "narration": "এটি একটি হিস্টোগ্রাম। y-অক্ষটি ০ থেকে ৮ পর্যন্ত Count হিসেবে চিহ্নিত এবং x-অক্ষটি ০ থেকে ২০ পর্যন্ত বিস্তৃত। বারগুলো বাম দিক থেকে বৃদ্ধি পেয়ে ১০-এর কাছাকাছি সর্বোচ্চ উচ্চতায় পৌঁছায় এবং তারপর ডান দিকে নেমে যায়।",
+    "readings": [],
+    "teacher": {
+      "text": "আমরা একটু পরে সেই প্রসঙ্গে ফিরে আসব। তাহলে, স্টেফ কারি, উম, তারা কি অনুসরণ করে? তাহলে, এই",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "এই হিস্টোগ্রামের বারগুলো বাম দিক থেকে বৃদ্ধি পেয়ে কখন সর্বোচ্চ উচ্চতায় পৌঁছায় এবং তারপর ডান দিকে কীভাবে পরিবর্তিত হয়?",
+      "answer": "বারগুলো ১০-এর কাছাকাছি সর্বোচ্চ উচ্চতায় পৌঁছানোর পর ডান দিকে নেমে যায়।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 5.0,
+      "end": 7.0
+    },
+    "pause_at": 6.5,
+    "decider": "clef",
+    "probability": 0.983596967483837,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "We'll come back to that in a minute. So, Steph Curry, uh, do they follow? So, this is how binomial looks like. So, and this",
+    "checked": [
+      {
+        "text": "এটি একটি হিস্টোগ্রাম যার শিরোনাম Binomial।",
+        "probability": 0.936
+      },
+      {
+        "text": "x-অক্ষটি ০ থেকে ৪০ এবং y-অক্ষটি ০.০ থেকে ০.২ পর্যন্ত।",
+        "probability": 0.955
+      },
+      {
+        "text": "এখানে p = ০.২ এর জন্য নীল এবং p = ০.৫ এর জন্য কমলা রঙের বার রয়েছে।",
+        "probability": 0.969
+      },
+      {
+        "text": "নীল বারগুলো ৮-এর কাছাকাছি সর্বোচ্চ উচ্চতায় পৌঁছায় এবং কমলা বারগুলো ২০-এর কাছাকাছি সর্বোচ্চ হয়।",
+        "probability": 0.954
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Binomial",
+      "X-axis: 0 to 40",
+      "Y-axis: 0.0 to 0.2",
+      "Legend: p = 0.2 is blue, p = 0.5 is orange",
+      "Blue bars peak around 8",
+      "Orange bars peak around 20"
+    ],
+    "narration": "এটি একটি হিস্টোগ্রাম যার শিরোনাম Binomial। x-অক্ষটি ০ থেকে ৪০ এবং y-অক্ষটি ০.০ থেকে ০.২ পর্যন্ত। এখানে p = ০.২ এর জন্য নীল এবং p = ০.৫ এর জন্য কমলা রঙের বার রয়েছে। নীল বারগুলো ৮-এর কাছাকাছি সর্বোচ্চ উচ্চতায় পৌঁছায় এবং কমলা বারগুলো ২০-এর কাছাকাছি সর্বোচ্চ হয়।",
+    "readings": [],
+    "teacher": {
+      "text": "আমরা একটু পরে সেই প্রসঙ্গে ফিরে আসব। তো, স্টেফ কারি, উম, তারা কি অনুসরণ করে? তো, বাইনমিয়াল দেখতে এইরকম। তো, এবং এই",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "বন্ধু, p এর মান ০.২ থেকে ০.৫ বাড়লে হিস্টোগ্রামের সর্বোচ্চ উচ্চতার বারগুলোর অবস্থান কোন দিকে সরে যায়?",
+      "answer": "সর্বোচ্চ উচ্চতার বারগুলো ৮-এর কাছাকাছি থেকে ২০-এর কাছাকাছি সরে যায়।",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 50.0,
+      "end": 68.0
+    },
+    "pause_at": 58.57299999999999,
+    "decider": "clef",
+    "probability": 0.983342959990771,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "Bernoulli, or of course a sum of sum of binomial as long as they have the same p. But the success is made of the success of the 3-point shots and the success of the 3-point shots. And this is how the 3-point shot looks like. A success on the 3-point shot looks like, and it's definitely quite skewed.",
+    "checked": [
+      {
+        "text": "এটি একটি হিস্টোগ্রাম।",
+        "probability": 0.938
+      },
+      {
+        "text": "x-অক্ষটি ০ থেকে ১০ পর্যন্ত Number of shots made এবং y-অক্ষটি ০ থেকে ১৫ পর্যন্ত Count নির্দেশ করে।",
+        "probability": 0.943
+      },
+      {
+        "text": "এখানে লাল রঙের বার রয়েছে যার মধ্যে ২ এবং ৩-এর মাঝের বারটি সবচেয়ে উঁচু।",
+        "probability": 0.947
+      },
+      {
+        "text": "শটের সংখ্যা বাড়ার সাথে সাথে বারগুলোর উচ্চতা সাধারণত কমছে।",
+        "probability": 0.055
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: But it is not likely–3pt success",
+      "Subtitle: Three-point shots made in first 10 attempts (over 56 games)",
+      "X-axis: Number of shots made, ranging from 0 to 10",
+      "Y-axis: Count, ranging from 0 to 15",
+      "The bars are red",
+      "The highest bar is located between 2 and 3 on the x-axis",
+      "The distribution is right-skewed"
+    ],
+    "narration": "এটি একটি হিস্টোগ্রাম। x-অক্ষটি ০ থেকে ১০ পর্যন্ত Number of shots made এবং y-অক্ষটি ০ থেকে ১৫ পর্যন্ত Count নির্দেশ করে। এখানে লাল রঙের বার রয়েছে যার মধ্যে ২ এবং ৩-এর মাঝের বারটি সবচেয়ে উঁচু।",
+    "readings": [],
+    "teacher": {
+      "text": "বার্নোলি, অথবা অবশ্যই দ্বিপদীর সমষ্টি যতক্ষণ না তাদের একই p থাকে। কিন্তু সাফল্য 3-পয়েন্ট শটের সাফল্য এবং 3-পয়েন্ট শটের সাফল্য থেকে তৈরি হয়। এবং 3-পয়েন্ট শট দেখতে এইরকম। 3-পয়েন্ট শটে একটি সাফল্য দেখতে এইরকম, এবং এটি অবশ্যই বেশ বাঁকা।",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "এই হিস্টোগ্রামে ২ এবং ৩-এর মাঝের বারের উচ্চতা বাকি বারগুলোর তুলনায় কেমন?",
+      "answer": "২ এবং ৩-এর মাঝের বারটি সবচেয়ে উঁচু।",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 68.0,
+      "end": 72.0
+    },
+    "pause_at": 71.12599999999999,
+    "decider": "clef",
+    "probability": 0.9843363512883317,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "success on the 3-point shot looks like, and it's definitely quite skewed. And this is a 2-point which is skewed the other way. So this is",
+    "checked": [
+      {
+        "text": "এটি একটি হিস্টোগ্রাম।",
+        "probability": 0.908
+      },
+      {
+        "text": "x-অক্ষটি ০ থেকে ১০ পর্যন্ত Number of shots made এবং y-অক্ষটি ০ থেকে ১৪ পর্যন্ত Count নির্দেশ করে।",
+        "probability": 0.944
+      },
+      {
+        "text": "এখানে নীল রঙের বার রয়েছে যার মধ্যে ৪ এবং ৫-এর মাঝের বারটি সবচেয়ে উঁচু।",
+        "probability": 0.921
+      },
+      {
+        "text": "৫-এর পর বারগুলো ক্রমশ ছোট হয়ে আসছে।",
+        "probability": 0.624
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: But it is not likely-2pt success",
+      "Subtitle: Two-point shots made in first 10 attempts (over 56 games)",
+      "X-axis: Number of shots made, from 0 to 10",
+      "Y-axis: Count, from 0 to 14",
+      "Bars are blue",
+      "The highest bar is between 4 and 5",
+      "The lowest non-zero bar is between 8 and 9"
+    ],
+    "narration": "এটি একটি হিস্টোগ্রাম। x-অক্ষটি ০ থেকে ১০ পর্যন্ত Number of shots made এবং y-অক্ষটি ০ থেকে ১৪ পর্যন্ত Count নির্দেশ করে। এখানে নীল রঙের বার রয়েছে যার মধ্যে ৪ এবং ৫-এর মাঝের বারটি সবচেয়ে উঁচু। ৫-এর পর বারগুলো ক্রমশ ছোট হয়ে আসছে।",
+    "readings": [],
+    "teacher": {
+      "text": "থ্রি-পয়েন্ট শটে সাফল্যটা দেখতে অনেকটা এরকম, এবং এটা নিশ্চিতভাবে বেশ বাঁকা। আর এটা একটা টু-পয়েন্ট যেটা অন্য দিকে বাঁকা। সুতরাং এটা হল",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "আচ্ছা, হিস্টোগ্রামে ৪ এবং ৫-এর মাঝের বারের তুলনায় ৫-এর পরের বারগুলোর উচ্চতা কীভাবে পরিবর্তিত হচ্ছে?",
+      "answer": "৫-এর পর বারগুলো ক্রমশ ছোট হয়ে আসছে।",
+      "audio": "03-practice.mp3"
+    }
+  }
+]

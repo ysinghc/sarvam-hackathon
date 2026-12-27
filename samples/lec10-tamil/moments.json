@@ -1,0 +1,204 @@
+[
+  {
+    "shot": {
+      "start": 1.5,
+      "end": 5.0
+    },
+    "pause_at": 3.044,
+    "decider": "clef",
+    "probability": 0.9808759632491112,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "We'll come back to that in a minute. So, Steph Curry, uh, do they follow? So, this",
+    "checked": [
+      {
+        "text": "இது ஒரு ஹிஸ்டோகிராம்.",
+        "probability": 0.932
+      },
+      {
+        "text": "Y-அச்சு 0 முதல் 8 வரை Count என்றும், X-அச்சு 0 முதல் 20 வரை உள்ளது.",
+        "probability": 0.57
+      },
+      {
+        "text": "பார்கள் உயர்ந்து 10-க்கு அருகில் உச்சத்தை அடைகின்றன.",
+        "probability": 0.307
+      },
+      {
+        "text": "அதன் பிறகு, பார்களின் உயரம் குறைகிறது.",
+        "probability": 0.86
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Does the number of Steph Curry's successful shot follows a binomial distribution?",
+      "Subtitle: Shots made in first 20 attempts (over 56 games)",
+      "Y-axis label: Count",
+      "Y-axis range: 0 to 8",
+      "X-axis range: 0 to 20",
+      "The bars increase in height, peak near 10, and then decrease."
+    ],
+    "narration": "இது ஒரு ஹிஸ்டோகிராம். Y-அச்சு 0 முதல் 8 வரை Count என்றும், X-அச்சு 0 முதல் 20 வரை உள்ளது. அதன் பிறகு, பார்களின் உயரம் குறைகிறது.",
+    "readings": [],
+    "teacher": {
+      "text": "நாங்கள் ஒரு நிமிடத்தில் அதைப்பற்றி மீண்டும் வருவோம். அப்படியானால், ஸ்டெஃப் கறி, அவர்கள் பின்பற்றுகிறார்களா? அப்படியானால், இது",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "நண்பரே, X-அச்சின் மதிப்பு 0 முதல் 20 வரை அதிகரிக்கும்போது, பார்களின் உயரம் எந்தப் போக்கில் மாறுகிறது?",
+      "answer": "பார்களின் உயரம் குறைகிறது.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 5.0,
+      "end": 7.0
+    },
+    "pause_at": 6.5,
+    "decider": "clef",
+    "probability": 0.983596967483837,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "We'll come back to that in a minute. So, Steph Curry, uh, do they follow? So, this is how binomial looks like. So, and this",
+    "checked": [
+      {
+        "text": "இது Binomial என்ற தலைப்பிலான ஹிஸ்டோகிராம்.",
+        "probability": 0.948
+      },
+      {
+        "text": "X-அச்சு 0 முதல் 40 வரையிலும், Y-அச்சு 0.0 முதல் 0.2 வரையிலும் உள்ளது.",
+        "probability": 0.936
+      },
+      {
+        "text": "p = 0.2 க்கான நீல நிற பார்கள் 8 முதல் 10 வரை உச்சத்தை அடைகின்றன.",
+        "probability": 0.854
+      },
+      {
+        "text": "p = 0.5 க்கான ஆரஞ்சு நிற பார்கள் 20-இல் உச்சத்தை அடைகின்றன.",
+        "probability": 0.956
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Binomial",
+      "X-axis: 0 to 40",
+      "Y-axis: 0.0 to 0.2",
+      "Legend: p = 0.2 (blue bars), p = 0.5 (orange bars)",
+      "Blue bars peak between 8 and 10",
+      "Orange bars peak around 20"
+    ],
+    "narration": "இது Binomial என்ற தலைப்பிலான ஹிஸ்டோகிராம். X-அச்சு 0 முதல் 40 வரையிலும், Y-அச்சு 0.0 முதல் 0.2 வரையிலும் உள்ளது. p = 0.2 க்கான நீல நிற பார்கள் 8 முதல் 10 வரை உச்சத்தை அடைகின்றன. p = 0.5 க்கான ஆரஞ்சு நிற பார்கள் 20-இல் உச்சத்தை அடைகின்றன.",
+    "readings": [],
+    "teacher": {
+      "text": "ஒரு நிமிஷத்தில் அதுக்கு வருவோம். அப்போ, ஸ்டெஃப் கறி, அவங்க ஃபாலோ பண்றாங்களா? அப்போ, பைனாமியல் இப்படித்தான் இருக்கும். அப்போ, இது.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "நண்பரே, p = 0.2 மற்றும் p = 0.5 ஆகிய மதிப்புகளுக்கு பார்கள் உச்சத்தை அடையும் எண்களில் உள்ள வேறுபாடு என்ன?",
+      "answer": "p = 0.2 க்கான பார்களின் உச்சம் 8 முதல் 10 வரையிலும், p = 0.5 க்கான பார்களின் உச்சம் 20-லும் அமைந்துள்ளது.",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 50.0,
+      "end": 68.0
+    },
+    "pause_at": 58.57299999999999,
+    "decider": "clef",
+    "probability": 0.983342959990771,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "Bernoulli, or of course a sum of sum of binomial as long as they have the same p. But the success is made of the success of the 3-point shots and the success of the 3-point shots. And this is how the 3-point shot looks like. A success on the 3-point shot looks like, and it's definitely quite skewed.",
+    "checked": [
+      {
+        "text": "இது ஒரு ஹிஸ்டோகிராம்.",
+        "probability": 0.918
+      },
+      {
+        "text": "X-அச்சு 0 முதல் 10 வரையிலும், Y-அச்சு 0 முதல் 15 வரையிலும் உள்ளது.",
+        "probability": 0.838
+      },
+      {
+        "text": "சிவப்பு நிற பார்களில், 2-இல் மிக உயர்ந்த பார் உள்ளது, மேலும் 5-இல் மற்றொரு உச்சம் உள்ளது.",
+        "probability": 0.883
+      },
+      {
+        "text": "இந்த வரைபடம் வலதுபுறமாக சாய்ந்துள்ளது.",
+        "probability": 0.442
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: But it is not likely-3pt success",
+      "Subtitle: Three-point shots made in first 10 attempts (over 56 games)",
+      "X-axis: Number of shots made, range 0 to 10",
+      "Y-axis: Count, range 0 to 15",
+      "The bars are red",
+      "The highest bar is at 2 on the x-axis",
+      "There is a second peak at 5 on the x-axis",
+      "The distribution is skewed to the right"
+    ],
+    "narration": "இது ஒரு ஹிஸ்டோகிராம். X-அச்சு 0 முதல் 10 வரையிலும், Y-அச்சு 0 முதல் 15 வரையிலும் உள்ளது. சிவப்பு நிற பார்களில், 2-இல் மிக உயர்ந்த பார் உள்ளது, மேலும் 5-இல் மற்றொரு உச்சம் உள்ளது.",
+    "readings": [],
+    "teacher": {
+      "text": "பெர்னௌலி, அல்லது நிச்சயமாக இருபடியின் கூட்டுத்தொகை, அவை ஒரே p ஐக் கொண்டிருக்கும் வரை. ஆனால் வெற்றி என்பது 3-புள்ளி ஷாட்களின் வெற்றியையும், 3-புள்ளி ஷாட்களின் வெற்றியையும் உள்ளடக்கியது. 3-புள்ளி ஷாட் இப்படித்தான் இருக்கும். 3-புள்ளி ஷாட்டில் ஒரு வெற்றி இப்படித்தான் இருக்கும், மேலும் இது நிச்சயமாக மிகவும் கோணலாக இருக்கும்.",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "அன்பே, இந்த ஹிஸ்டோகிராமில் 2-இல் உள்ள பாரின் உயரமும் 5-இல் உள்ள பாரின் உயரமும் ஒப்பிடுகையில், எது அதிகமானது?",
+      "answer": "2-இல் உள்ள பார் 5-இல் உள்ள பாரை விட அதிகமானது.",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 68.0,
+      "end": 72.0
+    },
+    "pause_at": 71.12599999999999,
+    "decider": "clef",
+    "probability": 0.9843363512883317,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "success on the 3-point shot looks like, and it's definitely quite skewed. And this is a 2-point which is skewed the other way. So this is",
+    "checked": [
+      {
+        "text": "இது ஒரு ஹிஸ்டோகிராம்.",
+        "probability": 0.936
+      },
+      {
+        "text": "X-அச்சு 0 முதல் 10 வரையிலும், Y-அச்சு 0 முதல் 14 வரையிலும் உள்ளது.",
+        "probability": 0.957
+      },
+      {
+        "text": "4 மற்றும் 5-க்கு இடைப்பட்ட பார் மிக உயர்ந்ததாக உள்ளது.",
+        "probability": 0.943
+      },
+      {
+        "text": "10-ஐ நோக்கிச் செல்லும்போது பார்கள் குறைகின்றன, 8 மற்றும் 9-க்கு இடைப்பட்ட பார் மிகக் குறைவாக உள்ளது.",
+        "probability": 0.804
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: But it is not likely-2pt success",
+      "Subtitle: Two-point shots made in first 10 attempts (over 56 games)",
+      "X-axis: Number of shots made, from 0 to 10",
+      "Y-axis: Count, from 0 to 14",
+      "The highest bar is between 4 and 5",
+      "The lowest non-zero bar is between 8 and 9"
+    ],
+    "narration": "இது ஒரு ஹிஸ்டோகிராம். X-அச்சு 0 முதல் 10 வரையிலும், Y-அச்சு 0 முதல் 14 வரையிலும் உள்ளது. 4 மற்றும் 5-க்கு இடைப்பட்ட பார் மிக உயர்ந்ததாக உள்ளது. 10-ஐ நோக்கிச் செல்லும்போது பார்கள் குறைகின்றன, 8 மற்றும் 9-க்கு இடைப்பட்ட பார் மிகக் குறைவாக உள்ளது.",
+    "readings": [],
+    "teacher": {
+      "text": "3-புள்ளி ஷாட்டில் வெற்றி பெறுவது இப்படித் தெரிகிறது, மேலும் இது நிச்சயமாக மிகவும் கோணலாக உள்ளது. இது 2-புள்ளி, இது வேறு வழியில் கோணலாக உள்ளது. எனவே இது",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "இந்த ஹிஸ்டோகிராமில், 4 முதல் 5-க்கு இடைப்பட்ட பார் எந்த வகையில் 8 முதல் 9-க்கு இடைப்பட்ட பாரிலிருந்து வேறுபடுகிறது?",
+      "answer": "4 முதல் 5-க்கு இடைப்பட்ட பார் மிக உயர்ந்ததாகவும், 8 முதல் 9-க்கு இடைப்பட்ட பார் மிகக் குறைவாகவும் உள்ளது.",
+      "audio": "03-practice.mp3"
+    }
+  }
+]

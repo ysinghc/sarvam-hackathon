@@ -1,0 +1,111 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 35.0
+    },
+    "pause_at": 3.3659999999999997,
+    "decider": "clef",
+    "probability": 0.982889110788156,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "An example of a histogram that comes from data, that GIBAL data set, uh from an experiment we did on uh in Bihar. And this is uh female height. So you can see that we've decided we have a certain number of of of bins, and the number of bins tells us, in this case, uh the density, so the fraction of observation that fits into. This bin. The height of the, the height of each bar is a fraction of observation that fit into each bin. Okay? uh, so this was generated in R. uh,",
+    "checked": [
+      {
+        "text": "ਇਹ ਬਿਹਾਰ ਵਿੱਚ ਬਾਲਗ ਮਹਿਲਾਵਾਂ ਦੀ ਉਚਾਈ ਨੂੰ ਦਰਸਾਉਂਦਾ ਇੱਕ ਹਿਸਟੋਗ੍ਰਾਮ ਹੈ।",
+        "probability": 0.952
+      },
+      {
+        "text": "ਐਕਸ-ਐਕਸਿਸ 'Height in cm' ਹੈ, ਜੋ 120 ਤੋਂ 200 ਤੱਕ ਹੈ।",
+        "probability": 0.96
+      },
+      {
+        "text": "ਵਾਈ-ਐਕਸਿਸ 'Density' ਹੈ, ਜੋ 0.00 ਤੋਂ 0.07 ਤੱਕ ਹੈ।",
+        "probability": 0.959
+      },
+      {
+        "text": "ਬਾਰਾਂ ਦੀ ਉਚਾਈ 150 ਅਤੇ 160 ਸੈਂਟੀਮੀਟਰ ਦੇ ਵਿਚਕਾਰ ਸਭ ਤੋਂ ਵੱਧ ਹੈ ਅਤੇ ਫਿਰ ਘਟਦੀ ਹੈ।",
+        "probability": 0.909
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Example: Women's height in Bihar",
+      "Subtitle: Adult female height in Bihar",
+      "Source: Double Fortified Salt Baseline Data",
+      "Y-axis label: Density",
+      "Y-axis range: 0.00 to 0.07",
+      "X-axis label: Height in cm",
+      "X-axis range: 120 to 200",
+      "Trend: The bars form a bell shape, peaking between 150 and 160 cm"
+    ],
+    "narration": "ਇਹ ਬਿਹਾਰ ਵਿੱਚ ਬਾਲਗ ਮਹਿਲਾਵਾਂ ਦੀ ਉਚਾਈ ਨੂੰ ਦਰਸਾਉਂਦਾ ਇੱਕ ਹਿਸਟੋਗ੍ਰਾਮ ਹੈ। ਐਕਸ-ਐਕਸਿਸ 'Height in cm' ਹੈ, ਜੋ 120 ਤੋਂ 200 ਤੱਕ ਹੈ। ਵਾਈ-ਐਕਸਿਸ 'Density' ਹੈ, ਜੋ 0.00 ਤੋਂ 0.07 ਤੱਕ ਹੈ। ਬਾਰਾਂ ਦੀ ਉਚਾਈ 150 ਅਤੇ 160 ਸੈਂਟੀਮੀਟਰ ਦੇ ਵਿਚਕਾਰ ਸਭ ਤੋਂ ਵੱਧ ਹੈ ਅਤੇ ਫਿਰ ਘਟਦੀ ਹੈ।",
+    "readings": [],
+    "teacher": {
+      "text": "ਇੱਕ ਹਿਸਟੋਗ੍ਰਾਮ ਦੀ ਉਦਾਹਰਣ ਜੋ ਡੇਟਾ ਤੋਂ ਆਉਂਦੀ ਹੈ, ਉਹ GIBAL ਡੇਟਾ ਸੈੱਟ, ਅਹ, ਬਿਹਾਰ ਵਿੱਚ ਕੀਤੇ ਗਏ ਇੱਕ ਪ੍ਰਯੋਗ ਤੋਂ। ਅਤੇ ਇਹ ਅਹ ਔਰਤ ਦੀ ਉੱਚਾਈ ਹੈ। ਤਾਂ ਤੁਸੀਂ ਵੇਖ ਸਕਦੇ ਹੋ ਕਿ ਅਸੀਂ ਫੈਸਲਾ ਕੀਤਾ ਹੈ ਕਿ ਸਾਡੇ ਕੋਲ ਬਿਨਾਂ ਦੀ ਇੱਕ ਨਿਸ਼ਚਿਤ ਸੰਖਿਆ ਹੈ, ਅਤੇ ਬਿਨਾਂ ਦੀ ਸੰਖਿਆ ਸਾਨੂੰ ਦੱਸਦੀ ਹੈ, ਇਸ ਸਥਿਤੀ ਵਿੱਚ, ਅਹ ਘਣਤਾ, ਇਸ ਲਈ ਨਿਰੀਖਣ ਦਾ ਉਹ ਹਿੱਸਾ ਜੋ ਇਸ ਬਿਨ ਵਿੱਚ ਫਿੱਟ ਹੁੰਦਾ ਹੈ। ਹਰੇਕ ਬਾਰ ਦੀ ਉੱਚਾਈ, ਹਰੇਕ ਬਾਰ ਦੀ ਉੱਚਾਈ ਨਿਰੀਖਣ ਦਾ ਉਹ ਹਿੱਸਾ ਹੈ ਜੋ ਹਰੇਕ ਬਿਨ ਵਿੱਚ ਫਿੱਟ ਹੁੰਦਾ ਹੈ। ਠੀਕ ਹੈ? ਅਹ, ਇਸ ਲਈ ਇਹ R ਵਿੱਚ ਤਿਆਰ ਕੀਤਾ ਗਿਆ ਸੀ। ਅਹ,",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਬੱਚੇ, ਇਸ ਹਿਸਟੋਗ੍ਰਾਮ ਵਿੱਚ 150 ਤੋਂ 160 ਸੈਂਟੀਮੀਟਰ ਦੇ ਅੰਤਰਾਲ ਦੀ ਡੈਂਸਿਟੀ, ਉਸ ਤੋਂ ਬਾਅਦ ਵਾਲੇ ਅੰਤਰਾਲਾਂ ਦੀ ਡੈਂਸਿਟੀ ਨਾਲੋਂ ਕਿਵੇਂ ਵੱਖਰੀ ਹੈ?",
+      "answer": "150 ਤੋਂ 160 ਸੈਂਟੀਮੀਟਰ ਦੇ ਅੰਤਰਾਲ ਵਿੱਚ ਡੈਂਸਿਟੀ ਸਭ ਤੋਂ ਵੱਧ ਹੈ ਅਤੇ ਉਸ ਤੋਂ ਬਾਅਦ ਘਟਦੀ ਹੈ।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 62.5,
+      "end": 72.0
+    },
+    "pause_at": 64.728,
+    "decider": "clef",
+    "probability": 0.9825575152637948,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "be this PDF file and then we want to plot a histogram. And if we do that, well it's not that nice. It's kind of really ugly even. By default you're not going to have the number of bins that you like, the color is ugly, etc.",
+    "checked": [
+      {
+        "text": "ਇਹ ਇੱਕ ਹਿਸਟੋਗ੍ਰਾਮ ਹੈ।",
+        "probability": 0.938
+      },
+      {
+        "text": "ਐਕਸ-ਐਕਸਿਸ 'bihar_adult_females$height_cm' ਹੈ, ਜੋ 0 ਤੋਂ 200 ਤੱਕ ਹੈ।",
+        "probability": 0.94
+      },
+      {
+        "text": "ਵਾਈ-ਐਕਸਿਸ 'Frequency' ਹੈ, ਜੋ 0 ਤੋਂ 5000 ਤੱਕ ਹੈ।",
+        "probability": 0.94
+      },
+      {
+        "text": "ਸਭ ਤੋਂ ਉੱਚੀ ਬਾਰ 150 ਤੋਂ ਪਹਿਲਾਂ ਹੈ, ਅਤੇ ਉਸਦੇ ਨਾਲ ਵਾਲੀ ਬਾਰ ਥੋੜ੍ਹੀ ਨੀਵੀਂ ਹੈ।",
+        "probability": 0.876
+      },
+      {
+        "text": "ਬਾਕੀ ਸਾਰੀਆਂ ਬਾਰਾਂ ਬਹੁਤ ਨੀਵੀਆਂ ਹਨ।",
+        "probability": 0.923
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Mmmmm..Not too pretty",
+      "Subtitle: Histogram of bihar_adult_females$height_cm",
+      "X-axis label: bihar_adult_females$height_cm",
+      "X-axis range: 0 to 200",
+      "Y-axis label: Frequency",
+      "Y-axis range: 0 to 5000",
+      "The highest bar is located just before 150 on the x-axis",
+      "The bar immediately to the right of the peak is slightly lower",
+      "Most other bars are very low, near the x-axis"
+    ],
+    "narration": "ਇਹ ਇੱਕ ਹਿਸਟੋਗ੍ਰਾਮ ਹੈ। ਐਕਸ-ਐਕਸਿਸ 'bihar_adult_females$height_cm' ਹੈ, ਜੋ 0 ਤੋਂ 200 ਤੱਕ ਹੈ। ਵਾਈ-ਐਕਸਿਸ 'Frequency' ਹੈ, ਜੋ 0 ਤੋਂ 5000 ਤੱਕ ਹੈ। ਸਭ ਤੋਂ ਉੱਚੀ ਬਾਰ 150 ਤੋਂ ਪਹਿਲਾਂ ਹੈ, ਅਤੇ ਉਸਦੇ ਨਾਲ ਵਾਲੀ ਬਾਰ ਥੋੜ੍ਹੀ ਨੀਵੀਂ ਹੈ। ਬਾਕੀ ਸਾਰੀਆਂ ਬਾਰਾਂ ਬਹੁਤ ਨੀਵੀਆਂ ਹਨ।",
+    "readings": [],
+    "teacher": {
+      "text": "ਇਹ PDF ਫਾਈਲ ਹੋਵੇ ਅਤੇ ਫਿਰ ਅਸੀਂ ਇੱਕ ਹਿਸਟੋਗ੍ਰਾਮ ਪਲਾਟ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹਾਂ। ਅਤੇ ਜੇ ਅਸੀਂ ਅਜਿਹਾ ਕਰਦੇ ਹਾਂ, ਤਾਂ ਇਹ ਓਨਾ ਵਧੀਆ ਨਹੀਂ ਹੈ। ਇਹ ਅਸਲ ਵਿੱਚ ਬਹੁਤ ਭੈੜਾ ਵੀ ਹੈ। ਮੂਲ ਰੂਪ ਵਿੱਚ ਤੁਹਾਡੇ ਕੋਲ ਬਿਨਾਂ ਦੀ ਗਿਣਤੀ ਨਹੀਂ ਹੋਵੇਗੀ ਜੋ ਤੁਸੀਂ ਚਾਹੁੰਦੇ ਹੋ, ਰੰਗ ਭੈੜਾ ਹੈ, ਆਦਿ।",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਇਸ ਹਿਸਟੋਗ੍ਰਾਮ ਵਿੱਚ 150 ਤੋਂ ਪਹਿਲਾਂ ਵਾਲੀ ਬਾਰ ਅਤੇ ਉਸਦੇ ਨਾਲ ਵਾਲੀ ਬਾਰ ਦੀ ਫ੍ਰੀਕੁਐਂਸੀ ਵਿੱਚ ਕੀ ਫ਼ਰਕ ਹੈ?",
+      "answer": "150 ਤੋਂ ਪਹਿਲਾਂ ਵਾਲੀ ਬਾਰ ਸਭ ਤੋਂ ਉੱਚੀ ਹੈ ਅਤੇ ਉਸਦੇ ਨਾਲ ਵਾਲੀ ਬਾਰ ਥੋੜ੍ਹੀ ਨੀਵੀਂ ਹੈ।",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

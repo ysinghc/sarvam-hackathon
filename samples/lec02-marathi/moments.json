@@ -1,0 +1,92 @@
+[
+  {
+    "shot": {
+      "start": 18.5,
+      "end": 20.5
+    },
+    "pause_at": 20.0,
+    "decider": "clef",
+    "probability": 0.9571177628369031,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "and we know that B occurred. Okay, so basically we're going to be conditioning on B.",
+    "checked": [
+      {
+        "text": "हे एक वेन डायग्राम आहे.",
+        "probability": 0.945
+      },
+      {
+        "text": "येथे एक आयत आहे ज्याला 'S' असे लेबल दिले आहे, जो युनिव्हर्सल सेट दर्शवतो.",
+        "probability": 0.95
+      },
+      {
+        "text": "आयतामध्ये 'A' आणि 'B' असे लेबल असलेले दोन एकमेकांना छेदणारे वर्तुळ आहेत.",
+        "probability": 0.968
+      },
+      {
+        "text": "वर्तुळ A डावीकडे आणि वर्तुळ B उजवीकडे आहे.",
+        "probability": 0.96
+      }
+    ],
+    "kind": "Venn diagram",
+    "facts": [
+      "Universal set labeled S",
+      "Set A represented by a circle",
+      "Set B represented by a circle",
+      "Circles A and B overlap",
+      "All elements are inside a rectangle"
+    ],
+    "narration": "हे एक वेन डायग्राम आहे. येथे एक आयत आहे ज्याला 'S' असे लेबल दिले आहे, जो युनिव्हर्सल सेट दर्शवतो. आयतामध्ये 'A' आणि 'B' असे लेबल असलेले दोन एकमेकांना छेदणारे वर्तुळ आहेत. वर्तुळ A डावीकडे आणि वर्तुळ B उजवीकडे आहे.",
+    "readings": [],
+    "teacher": {
+      "text": "आणि आपल्याला माहित आहे की B घडले. ठीक आहे, तर मुळात आपण B वर अवलंबून असणार आहोत.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "वेन डायग्राममधील वर्तुळ A आणि वर्तुळ B यांच्या स्थानांमध्ये काय तुलनात्मक फरक आहे?",
+      "answer": "वर्तुळ A डावीकडे तर वर्तुळ B उजवीकडे आहे.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 34.0,
+      "end": 36.0
+    },
+    "pause_at": 35.5,
+    "decider": "clef",
+    "probability": 0.969670743015721,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "The intersection. Actually, I could have drawn that bit, colored that in better. Okay. That's the only part of A that's relevant. The",
+    "checked": [
+      {
+        "text": "हे तेच वेन डायग्राम आहे.",
+        "probability": 0.871
+      },
+      {
+        "text": "आता, वर्तुळ A आणि B मधील सामायिक भाग, म्हणजेच intersection, शेडेड केला आहे.",
+        "probability": 0.968
+      }
+    ],
+    "kind": "Venn diagram",
+    "facts": [
+      "Universal set S",
+      "Rectangle",
+      "Circle A",
+      "Circle B",
+      "Shaded intersection of A and B"
+    ],
+    "narration": "हे तेच वेन डायग्राम आहे. आता, वर्तुळ A आणि B मधील सामायिक भाग, म्हणजेच intersection, शेडेड केला आहे.",
+    "readings": [],
+    "teacher": {
+      "text": "तो चौक. खरं तर, मी तो भाग काढू शकले असते, तो अधिक चांगल्या प्रकारे रंगवू शकले असते. ठीक आहे. A चा तोच भाग महत्त्वाचा आहे.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "चला, या वेन डायग्राममध्ये वर्तुळ A आणि B मधील सामायिक भाग इतर भागांच्या तुलनेत कसा वेगळा आहे?",
+      "answer": "सामायिक भाग, म्हणजेच intersection, शेडेड केला आहे.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

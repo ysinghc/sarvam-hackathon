@@ -1,0 +1,90 @@
+[
+  {
+    "shot": {
+      "start": 11.5,
+      "end": 66.0
+    },
+    "pause_at": 12.905000000000001,
+    "decider": "clef",
+    "probability": 0.9502265513945876,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "on both tails of the distribution. And I'll I have pictures for that as well. Okay. So, it's putting bounds on both tails of the distribution and those bounds are a function of the variance. Okay. So basically if you have a uh, if you have a um a random variable with an expectation and you know whose expectation and variance exists, basically if you look more than t away from the expectation on in both tails, and you sort of add up that probability that's more than t away from the expectation in both tails, that probability is going to be bounded above by the variance of x over t squared. We use 2 Markov inequalities to sort of define like an asymmetric Chebyshev. uh, I believe that is true. So the Chebyshev inequality can be derived from the Markov inequality. So",
+    "checked": [
+      {
+        "text": "இரண்டு probability distribution வரைபடங்கள் உள்ளன.",
+        "probability": 0.903
+      },
+      {
+        "text": "x-அச்சு E(x) மதிப்பைக் குறிக்கிறது.",
+        "probability": 0.827
+      },
+      {
+        "text": "முதல் வரைபடத்தில், ஒரு திடமான வளைகோடு இடமிருந்து வலமாக தோராயமாக உயர்ந்து பின் செங்குத்தாகக் குறைகிறது.",
+        "probability": 0.571
+      },
+      {
+        "text": "இரண்டாவது வரைபடத்தில், ஒரு திடமான கோடு இடமிருந்து வலமாக தோராயமாக உயர்கிறது.",
+        "probability": 0.588
+      },
+      {
+        "text": "முதல் வரைபடத்தில் செவ்வகங்கள் உள்ளன, ஆனால் இரண்டாவது வரைபடத்தில் bell-shaped curve உள்ளது.",
+        "probability": 0.929
+      }
+    ],
+    "kind": "probability distribution plots",
+    "facts": [
+      "Title: Probability---inequalities, Chebyshev Inequality",
+      "Formula: P(|X-E(X)| >= t) <= Var(X)/t²",
+      "X-axis: E(x)",
+      "Panel 1: Solid curved line rises from left to right, then drops vertically. Four rectangles, outer two are hatched.",
+      "Panel 2: Bell-shaped curve peaks at E(x). Solid line rises from left to right."
+    ],
+    "narration": "இரண்டு probability distribution வரைபடங்கள் உள்ளன. x-அச்சு E(x) மதிப்பைக் குறிக்கிறது. முதல் வரைபடத்தில், ஒரு திடமான வளைகோடு இடமிருந்து வலமாக தோராயமாக உயர்ந்து பின் செங்குத்தாகக் குறைகிறது. இரண்டாவது வரைபடத்தில், ஒரு திடமான கோடு இடமிருந்து வலமாக தோராயமாக உயர்கிறது. முதல் வரைபடத்தில் செவ்வகங்கள் உள்ளன, ஆனால் இரண்டாவது வரைபடத்தில் bell-shaped curve உள்ளது.",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "solid curved line",
+            "values": {},
+            "trend": "rises from left to right, then drops vertically"
+          },
+          {
+            "style": "four adjacent rectangles, with the leftmost and rightmost being hatched",
+            "values": {},
+            "trend": "constant height"
+          }
+        ]
+      },
+      {
+        "title": "Hand-drawn distribution plot",
+        "data": [
+          {
+            "style": "bell-shaped curve",
+            "values": {
+              "E(x)": "peak"
+            },
+            "trend": "rises to a peak at E(x) and then falls"
+          },
+          {
+            "style": "solid line",
+            "values": {
+              "E(x)": "intermediate value"
+            },
+            "trend": "rises from left to right"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "விநியோகத்தின் இரண்டு வால்களிலும். அதற்கும் என்னிடம் படங்கள் இருக்கும். சரி. எனவே, இது விநியோகத்தின் இரண்டு வால்களிலும் எல்லைகளை வைக்கிறது, மேலும் அந்த எல்லைகள் மாறுபாட்டின் ஒரு சார்பு ஆகும். சரி. எனவே அடிப்படையில் உங்களிடம் ஒரு, உங்களிடம் ஒரு எதிர்பார்ப்புடன் ஒரு சீரற்ற மாறி இருந்தால், யாருடைய எதிர்பார்ப்பு மற்றும் மாறுபாடு உள்ளது என்று உங்களுக்குத் தெரியும், அடிப்படையில் நீங்கள் இரண்டு வால்களிலும் எதிர்பார்ப்பிலிருந்து t தூரத்திற்கு மேல் பார்த்தால், மேலும் இரண்டு வால்களிலும் எதிர்பார்ப்பிலிருந்து t தூரத்திற்கு அதிகமான அந்த நிகழ்தகவை நீங்கள் சேர்த்தால், அந்த நிகழ்தகவு x இன் மாறுபாட்டால் t வர்க்கத்திற்கு மேல் வரம்புக்குட்பட்டதாக இருக்கும். ஒரு சமச்சீரற்ற செபிஷேவ்வைப் போல வரையறுக்க 2 மார்கோவ் சமத்துவமின்மைகளைப் பயன்படுத்துகிறோம். அது உண்மை என்று நான் நம்புகிறேன். எனவே செபிஷேவ் சமத்துவமின்மையை மார்கோவ் சமத்துவமின்மையிலிருந்து பெறலாம். எனவே",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "நண்பரே, இரண்டு probability distribution வரைபடங்களில் முதல் வரைபடத்தில் திடமான வளைகோடு இடமிருந்து வலமாக தோராயமாக உயர்ந்து பின் செங்குத்தாகக் குறைகிறது; இரண்டாவது வரைபடத்தில் திடமான கோடு இடமிருந்து வலமாக தோராயமாக உயர்கிறது. இந்த இரண்டு வரைபடங்களின் வளைகோடுகளின் போக்கு எவ்வாறு வேறுபடுகிறது?",
+      "answer": "முதல் வரைபடத்தில் திடமான வளைகோடு உயர்ந்து செங்குத்தாகக் குறைகிறது, இரண்டாவது வரைபடத்தில் திடமான கோடு இடமிருந்து வலமாக தோராயமாக உயர்கிறது.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

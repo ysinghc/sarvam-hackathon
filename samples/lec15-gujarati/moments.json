@@ -1,0 +1,57 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 2.9269999999999996,
+    "decider": "clef",
+    "probability": 0.9828232909876817,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "potential outcome if not treated, so that gives us y 0. uh, this is some covariates that we also have that we are going to ignore. uh, and this is what we are actually observing, 350, 401. So now we can say, okay, this is the actual thing that we observed. What's the difference between treatment and control? uh, it's the average uh absolute value of the difference is 1. Turns out, when we take the difference between 3 plus 5 plus 0 minus 4, uh that's 8, uh 4 and 1, uh 6, that's 2 divided by by 3, the one. Yeah. Oh, so this is that? This is that, we are going to ignore it. Because we have random assignment, we are going to focus and we could do something with it, which we are not going to do for now. We are going to do nothing with covariate, so ignore that. All we are looking at is the severity of the cough before the treatment. You write what we can say instead of being interested in the severity of the cough after the treatment, I could be, I could compute the difference and be interested in that as my my outcome. uh and of course I would also, I would",
+    "checked": [
+      {
+        "text": "આ એક ટેબલ છે જે ખાંસીની આવૃત્તિના પ્રથમ 6 અવલોકનો દર્શાવે છે.",
+        "probability": 0.962
+      },
+      {
+        "text": "તેમાં Unit, Potential Outcomes Y_i(0) અને Y_i(1), અને Observed Variables W_i, X_i(cfp), અને Y_i^obs(cfa) ની કોલમ છે.",
+        "probability": 0.973
+      },
+      {
+        "text": "યુનિટ 1 થી 3 માટે W_i ની કિંમત 1 છે, જ્યારે યુનિટ 4 થી 6 માટે તે 0 છે.",
+        "probability": 0.974
+      },
+      {
+        "text": "નીચે એક સંદર્ભ અને સમીકરણ T^obs = 8/3 - 5/3 = 1 આપેલું છે.",
+        "probability": 0.972
+      }
+    ],
+    "kind": "table",
+    "facts": [
+      "Title: the first 6 observations",
+      "Table 5.4: FIRST SIX OBSERVATIONS ON COUGH FREQUENCY FROM HONEY STUD",
+      "Columns: Unit, Potential Outcomes (Y_i(0), Y_i(1)), Observed Variables (W_i, X_i(cfp), Y_i^obs(cfa))",
+      "Unit 1: Y_i(0)=?, Y_i(1)=3, W_i=1, X_i(cfp)=4, Y_i^obs(cfa)=3",
+      "Unit 2: Y_i(0)=?, Y_i(1)=5, W_i=1, X_i(cfp)=6, Y_i^obs(cfa)=5",
+      "Unit 3: Y_i(0)=?, Y_i(1)=0, W_i=1, X_i(cfp)=4, Y_i^obs(cfa)=0",
+      "Unit 4: Y_i(0)=4, Y_i(1)=?, W_i=0, X_i(cfp)=4, Y_i^obs(cfa)=4",
+      "Unit 5: Y_i(0)=0, Y_i(1)=?, W_i=0, X_i(cfp)=1, Y_i^obs(cfa)=0",
+      "Unit 6: Y_i(0)=1, Y_i(1)=?, W_i=0, X_i(cfp)=5, Y_i^obs(cfa)=1",
+      "Reference: Imbens and Rubin \"Causal inference for statistics, social and biomedical sciences\"",
+      "Equation: T^obs = 8/3 - 5/3 = 1"
+    ],
+    "narration": "આ એક ટેબલ છે જે ખાંસીની આવૃત્તિના પ્રથમ 6 અવલોકનો દર્શાવે છે. તેમાં Unit, Potential Outcomes Y_i(0) અને Y_i(1), અને Observed Variables W_i, X_i(cfp), અને Y_i^obs(cfa) ની કોલમ છે. યુનિટ 1 થી 3 માટે W_i ની કિંમત 1 છે, જ્યારે યુનિટ 4 થી 6 માટે તે 0 છે. નીચે એક સંદર્ભ અને સમીકરણ T^obs = 8/3 - 5/3 = 1 આપેલું છે.",
+    "readings": [],
+    "teacher": {
+      "text": "જો સારવાર ન કરવામાં આવે તો સંભવિત પરિણામ, તેથી તે આપણને y 0 આપે છે. અહ, આ કેટલાક સહચલિતો છે જે આપણી પાસે પણ છે જેને આપણે અવગણવા જઈ રહ્યા છીએ. અહ, અને આ તે છે જે આપણે ખરેખર અવલોકન કરી રહ્યા છીએ, 350, 401. તો હવે આપણે કહી શકીએ કે, ઠીક છે, આ તે વાસ્તવિક વસ્તુ છે જે આપણે અવલોકન કરી છે. સારવાર અને નિયંત્રણ વચ્ચે શું તફાવત છે? અહ, તે સરેરાશ છે અહ તફાવતનું સંપૂર્ણ મૂલ્ય 1 છે. બહાર આવ્યું છે કે, જ્યારે આપણે 3 વત્તા 5 વત્તા 0 ઓછા 4 વચ્ચેનો તફાવત લઈએ છીએ, અહ તે 8 છે, અહ 4 અને 1, અહ 6, તે 2 ભાગ્યા 3 છે, એક. હા. ઓહ, તો આ તે છે? આ તે છે, આપણે તેને અવગણવા જઈ રહ્યા છીએ. કારણ કે આપણી પાસે રેન્ડમ સોંપણી છે, આપણે ધ્યાન કેન્દ્રિત કરવા જઈ રહ્યા છીએ અને આપણે તેની સાથે કંઈક કરી શકીએ છીએ, જે આપણે અત્યારે કરવાના નથી. આપણે સહચલિત સાથે કંઈ કરવાના નથી, તેથી તેને અવગણવાનું છે. આપણે ફક્ત સારવાર પહેલાં ઉધરસની તીવ્રતા જોઈ રહ્યા છીએ.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ચાલો, યુનિટ 1 થી 3 અને યુનિટ 4 થી 6 વચ્ચે W_i ની કિંમતોમાં શું તફાવત છે?",
+      "answer": "યુનિટ 1 થી 3 માટે W_i ની કિંમત 1 છે અને યુનિટ 4 થી 6 માટે તે 0 છે.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

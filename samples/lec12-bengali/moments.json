@@ -1,0 +1,224 @@
+[
+  {
+    "shot": {
+      "start": 3.5,
+      "end": 10.0
+    },
+    "pause_at": 7.268,
+    "decider": "clef",
+    "probability": 0.8860265358862826,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "In to the function for the estimator, then basically what we're doing is we're getting some realization from this distribution. So, it's it depending",
+    "checked": [
+      {
+        "text": "এটি ব্ল্যাকবোর্ডে একটি ডায়াগ্রাম।",
+        "probability": 0.907
+      },
+      {
+        "text": "x-অক্ষটি μ চিহ্ন দিয়ে চিহ্নিত করা হয়েছে।",
+        "probability": 0.33
+      },
+      {
+        "text": "এখানে দুটি বেল-আকৃতির কার্ভ আছে।",
+        "probability": 0.823
+      },
+      {
+        "text": "একটি কার্ভ লম্বা এবং সরু, আর অন্যটি ছোট এবং প্রশস্ত।",
+        "probability": 0.736
+      },
+      {
+        "text": "কার্ভগুলোর নিচের অংশে একটি আয়তক্ষেত্র আঁকা আছে।",
+        "probability": 0.774
+      }
+    ],
+    "kind": "diagram",
+    "facts": [
+      "X-axis label: μ",
+      "Two bell-shaped curves",
+      "One curve is taller and narrower",
+      "One curve is shorter and wider",
+      "A rectangle is drawn around the base of the curves"
+    ],
+    "narration": "এটি ব্ল্যাকবোর্ডে একটি ডায়াগ্রাম। এখানে দুটি বেল-আকৃতির কার্ভ আছে। একটি কার্ভ লম্বা এবং সরু, আর অন্যটি ছোট এবং প্রশস্ত। কার্ভগুলোর নিচের অংশে একটি আয়তক্ষেত্র আঁকা আছে।",
+    "readings": [],
+    "teacher": {
+      "text": "অনুমানকারীর জন্য ফাংশনে, তাহলে মূলত আমরা যা করছি তা হল আমরা এই বিতরণ থেকে কিছু উপলব্ধি পাচ্ছি। সুতরাং, এটা নির্ভর করে।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "আচ্ছা, দুটি বেল-আকৃতির কার্ভের মধ্যে কোনটি বেশি প্রশস্ত এবং কোনটি বেশি লম্বা?",
+      "answer": "একটি কার্ভ লম্বা এবং সরু, অন্যটি ছোট এবং প্রশস্ত।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 10.0,
+      "end": 19.5
+    },
+    "pause_at": 19.0,
+    "decider": "clef",
+    "probability": 0.8860265358862826,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "some realization from this distribution. So, it's it depending on how tightly distributed it is around the the the population mean, it could be, you know, it could be very close to this with high probability.",
+    "checked": [
+      {
+        "text": "এটি আগের সেই একই ডায়াগ্রাম।",
+        "probability": 0.49
+      },
+      {
+        "text": "শিক্ষিকা এখন অনুভূমিক অক্ষের ঠিক মাঝখানের বিন্দুটির দিকে নির্দেশ করছেন।",
+        "probability": 0.704
+      },
+      {
+        "text": "তার ডান হাতটি ওই বিন্দুর খুব কাছে রয়েছে।",
+        "probability": 0.78
+      }
+    ],
+    "kind": "diagram",
+    "facts": [
+      "Two bell-shaped curves",
+      "One curve is tall and narrow",
+      "One curve is short and wide",
+      "A rectangle is drawn beneath the curves",
+      "A horizontal axis with a center tick mark"
+    ],
+    "narration": "শিক্ষিকা এখন অনুভূমিক অক্ষের ঠিক মাঝখানের বিন্দুটির দিকে নির্দেশ করছেন। তার ডান হাতটি ওই বিন্দুর খুব কাছে রয়েছে।",
+    "readings": [],
+    "teacher": {
+      "text": "এই বিতরণ থেকে কিছু উপলব্ধি। সুতরাং, এটি জনসংখ্যার গড়ের চারপাশে কতটা দৃঢ়ভাবে বিতরণ করা হয়েছে তার উপর নির্ভর করে, এটি হতে পারে, আপনি জানেন, উচ্চ সম্ভাবনার সাথে এটির খুব কাছাকাছি হতে পারে।",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "বন্ধুরা, অনুভূমিক অক্ষের ঠিক মাঝখানের বিন্দুটির তুলনায় শিক্ষিকার ডান হাতের অবস্থান কেমন ছিল?",
+      "answer": "ওই বিন্দুর খুব কাছে ছিল।",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 32.0,
+      "end": 35.0
+    },
+    "pause_at": 33.241,
+    "decider": "clef",
+    "probability": 0.7405498035298201,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "So these are just 2 sort of useful facts that we'll refer to uh in the future.",
+    "checked": [
+      {
+        "text": "শিক্ষিকা এখন আর গ্রাফের দিকে নির্দেশ করছেন না।",
+        "probability": 0.809
+      },
+      {
+        "text": "তিনি নিচের দিকে তাকিয়ে ল্যাপটপ দেখছেন।",
+        "probability": 0.869
+      },
+      {
+        "text": "ব্ল্যাকবোর্ডের গ্রাফটি আগের মতোই আছে।",
+        "probability": 0.879
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Horizontal axis with label mu",
+      "Two bell-shaped curves",
+      "One curve centered at mu",
+      "One curve shifted to the left"
+    ],
+    "narration": "শিক্ষিকা এখন আর গ্রাফের দিকে নির্দেশ করছেন না। তিনি নিচের দিকে তাকিয়ে ল্যাপটপ দেখছেন। ব্ল্যাকবোর্ডের গ্রাফটি আগের মতোই আছে।",
+    "readings": [],
+    "teacher": {
+      "text": "সুতরাং, এইগুলো কেবল 2 ধরণের দরকারি তথ্য যা আমরা ভবিষ্যতে উল্লেখ করব।",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "ব্ল্যাকবোর্ডের গ্রাফটি এখন আগের অবস্থার তুলনায় কেমন?",
+      "answer": "ব্ল্যাকবোর্ডের গ্রাফটি আগের মতোই আছে।",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 63.0,
+      "end": 69.5
+    },
+    "pause_at": 69.0,
+    "decider": "clef",
+    "probability": 0.6548947290421275,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "estimator that has a very diffuse distribution, and that estimator, even if its expectation is is the the um parameter that we're trying to estimate, even if that's its expectation, in",
+    "checked": [
+      {
+        "text": "শিক্ষিকা এখন ল্যাপটপের দিকে না তাকিয়ে সামনে তাকিয়ে কথা বলছেন।",
+        "probability": 0.827
+      },
+      {
+        "text": "তিনি হাত জোড় করে ইশারা করছেন।",
+        "probability": 0.839
+      },
+      {
+        "text": "ব্ল্যাকবোর্ডের বেল কার্ভ গ্রাফটি আগের মতোই আছে যার অনুভূমিক অক্ষ μ দিয়ে চিহ্নিত।",
+        "probability": 0.887
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Horizontal axis labeled μ",
+      "Symmetric bell curve centered at μ"
+    ],
+    "narration": "শিক্ষিকা এখন ল্যাপটপের দিকে না তাকিয়ে সামনে তাকিয়ে কথা বলছেন। তিনি হাত জোড় করে ইশারা করছেন। ব্ল্যাকবোর্ডের বেল কার্ভ গ্রাফটি আগের মতোই আছে যার অনুভূমিক অক্ষ μ দিয়ে চিহ্নিত।",
+    "readings": [],
+    "teacher": {
+      "text": "যে প্রাক্কলকটির একটি খুব বিস্তৃত বিস্তার রয়েছে, এবং সেই প্রাক্কলকটি, এমনকি যদি তার প্রত্যাশা সেই ইউএম প্যারামিটার হয় যা আমরা অনুমান করার চেষ্টা করছি, এমনকি যদি সেটাই তার প্রত্যাশা হয়, তবে...",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "ব্ল্যাকবোর্ডের বেল কার্ভ গ্রাফটি আগেরটির তুলনায় কেমন অবস্থায় আছে?",
+      "answer": "এটি আগের মতোই আছে।",
+      "audio": "03-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 69.5,
+      "end": 72.0
+    },
+    "pause_at": 71.149,
+    "decider": "clef",
+    "probability": 0.6495786194168923,
+    "audio": "04.mp3",
+    "frame": "04.jpg",
+    "said": "is is the the um parameter that we're trying to estimate, even if that's its expectation, in other words, even if it's unbiased, might not",
+    "checked": [
+      {
+        "text": "ব্ল্যাকবোর্ডের বেল কার্ভ গ্রাফটি আগের মতোই আছে।",
+        "probability": 0.894
+      },
+      {
+        "text": "শিক্ষিকা এখন দুই হাত তুলে ইশারা করছেন।",
+        "probability": 0.957
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Bell curve graph",
+      "Horizontal axis labeled μ"
+    ],
+    "narration": "ব্ল্যাকবোর্ডের বেল কার্ভ গ্রাফটি আগের মতোই আছে। শিক্ষিকা এখন দুই হাত তুলে ইশারা করছেন।",
+    "readings": [],
+    "teacher": {
+      "text": "is হল সেই um প্যারামিটার যা আমরা অনুমান করার চেষ্টা করছি, এমনকি যদি এটি প্রত্যাশিতও হয়, অন্য কথায়, এমনকি যদি এটি পক্ষপাতদুষ্ট নাও হয়।",
+      "audio": "04-teacher.mp3"
+    },
+    "practice": {
+      "question": "বন্ধুরা, আগের বারের তুলনায় ব্ল্যাকবোর্ডের বেল কার্ভ গ্রাফটি এখন কী অবস্থায় আছে?",
+      "answer": "আগের মতোই আছে।",
+      "audio": "04-practice.mp3"
+    }
+  }
+]

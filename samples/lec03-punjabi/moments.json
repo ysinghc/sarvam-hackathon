@@ -1,0 +1,51 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 34.5
+    },
+    "pause_at": 2.903,
+    "decider": "clef",
+    "probability": 0.9772842436755209,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "The probabilities with which a continuous random variable is in various regions, okay? And that function is called a density. um, so all of you have seen lots of examples of densities. The there over on the left is a normal density. This is a triangular density. These are examples of log beta densities. So, you've all seen examples of them, and we will sort of see many. Additional examples and sort of learn how to manipulate them in various ways. um,",
+    "checked": [
+      {
+        "text": "ਇਹ ਇੱਕ ਸਲਾਈਡ ਹੈ ਜਿਸ ਵਿੱਚ ਟੈਕਸਟ ਅਤੇ ਕਈ ਗ੍ਰਾਫ ਹਨ।",
+        "probability": 0.963
+      },
+      {
+        "text": "ਪਹਿਲਾ ਗ੍ਰਾਫ Standard Normal density function ਹੈ ਜਿਸਦੀ x-axis -4 ਤੋਂ 4 ਤੱਕ ਅਤੇ y-axis 0.0 ਤੋਂ 0.4 ਤੱਕ ਹੈ, ਜੋ ਇੱਕ ਘੰਟੀ ਵਰਗਾ ਆਕਾਰ ਦਿਖਾਉਂਦਾ ਹੈ।",
+        "probability": 0.95
+      },
+      {
+        "text": "ਦੂਜਾ ਗ੍ਰਾਫ ਇੱਕ triangular density function ਹੈ ਜਿਸਦੀ x-axis 0 ਤੋਂ 3 ਤੱਕ ਅਤੇ y-axis 0 ਤੋਂ 1 ਤੱਕ ਹੈ, ਜੋ x=1 'ਤੇ ਸਭ ਤੋਂ ਉੱਚਾ ਹੈ।",
+        "probability": 0.927
+      },
+      {
+        "text": "ਸੱਜੇ ਪਾਸੇ, ਵੱਖ-ਵੱਖ ਆਕਾਰਾਂ ਵਾਲੇ ਚਾਰ Log Beta density functions ਹਨ।",
+        "probability": 0.777
+      }
+    ],
+    "kind": "educational slide",
+    "facts": [
+      "Title: Probability---random variables",
+      "Text: For continuous random variables, we rarely start with a verbal description that we use to calculate probabilities. Instead, we are typically given a function, called a density, that describes the probability that the random variable is in various regions. You've seen these.",
+      "Standard Normal density function plot: x-axis from -4 to 4, y-axis labeled 'density' from 0.0 to 0.4, bell-shaped curve peaking at x=0",
+      "Triangular density function plot: x-axis from 0 to 3, y-axis from 0 to 1, peak at x=1 labeled rho(x)",
+      "Four Log Beta Probability Density Functions plots: showing skewed right, skewed left, decreasing, and increasing shapes"
+    ],
+    "narration": "ਇਹ ਇੱਕ ਸਲਾਈਡ ਹੈ ਜਿਸ ਵਿੱਚ ਟੈਕਸਟ ਅਤੇ ਕਈ ਗ੍ਰਾਫ ਹਨ। ਪਹਿਲਾ ਗ੍ਰਾਫ Standard Normal density function ਹੈ ਜਿਸਦੀ x-axis -4 ਤੋਂ 4 ਤੱਕ ਅਤੇ y-axis 0.0 ਤੋਂ 0.4 ਤੱਕ ਹੈ, ਜੋ ਇੱਕ ਘੰਟੀ ਵਰਗਾ ਆਕਾਰ ਦਿਖਾਉਂਦਾ ਹੈ। ਦੂਜਾ ਗ੍ਰਾਫ ਇੱਕ triangular density function ਹੈ ਜਿਸਦੀ x-axis 0 ਤੋਂ 3 ਤੱਕ ਅਤੇ y-axis 0 ਤੋਂ 1 ਤੱਕ ਹੈ, ਜੋ x=1 'ਤੇ ਸਭ ਤੋਂ ਉੱਚਾ ਹੈ। ਸੱਜੇ ਪਾਸੇ, ਵੱਖ-ਵੱਖ ਆਕਾਰਾਂ ਵਾਲੇ ਚਾਰ Log Beta density functions ਹਨ।",
+    "readings": [],
+    "teacher": {
+      "text": "ਇੱਕ ਨਿਰੰਤਰ ਰੈਂਡਮ ਵੇਰੀਏਬਲ ਵੱਖ-ਵੱਖ ਖੇਤਰਾਂ ਵਿੱਚ ਕਿੰਨੀ ਸੰਭਾਵਨਾ ਨਾਲ ਹੁੰਦੀ ਹੈ, ਠੀਕ ਹੈ? ਅਤੇ ਉਸ ਫੰਕਸ਼ਨ ਨੂੰ ਡੈਨਸਿਟੀ ਕਿਹਾ ਜਾਂਦਾ ਹੈ। ਅਮ, ਤਾਂ ਤੁਸੀਂ ਸਾਰੀਆਂ ਨੇ ਡੈਨਸਿਟੀ ਦੀਆਂ ਬਹੁਤ ਸਾਰੀਆਂ ਉਦਾਹਰਣਾਂ ਵੇਖੀਆਂ ਹਨ। ਖੱਬੇ ਪਾਸੇ ਉੱਥੇ ਇੱਕ ਨਾਰਮਲ ਡੈਨਸਿਟੀ ਹੈ। ਇਹ ਇੱਕ ਤਿਕੋਣੀ ਡੈਨਸਿਟੀ ਹੈ। ਇਹ ਲੌਗ ਬੀਟਾ ਡੈਨਸਿਟੀ ਦੀਆਂ ਉਦਾਹਰਣਾਂ ਹਨ। ਇਸ ਲਈ, ਤੁਸੀਂ ਸਾਰੀਆਂ ਨੇ ਉਨ੍ਹਾਂ ਦੀਆਂ ਉਦਾਹਰਣਾਂ ਵੇਖੀਆਂ ਹਨ, ਅਤੇ ਅਸੀਂ ਕਈ ਤਰ੍ਹਾਂ ਦੇਖਾਂਗੇ। ਵਾਧੂ ਉਦਾਹਰਣਾਂ ਅਤੇ ਕਈ ਤਰੀਕਿਆਂ ਨਾਲ ਉਹਨਾਂ ਨੂੰ ਕਿਵੇਂ ਹੇਰਾਫੇਰੀ ਕਰਨਾ ਹੈ, ਇਹ ਸਿੱਖਾਂਗੇ। ਅਮ,",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਹੁਣ ਦੱਸੋ, Standard Normal density function ਅਤੇ triangular density function ਦੀਆਂ ਵੱਧ ਤੋਂ ਵੱਧ ਉਚਾਈਆਂ ਵਿੱਚ ਕੀ ਤੁਲਨਾ ਹੈ?",
+      "answer": "Standard Normal density function ਦੀ ਵੱਧ ਤੋਂ ਵੱਧ ਉਚਾਈ 0.4 ਹੈ ਜਦਕਿ triangular density function ਦੀ 1.0 ਹੈ।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

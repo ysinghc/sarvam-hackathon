@@ -1,0 +1,90 @@
+[
+  {
+    "shot": {
+      "start": 18.5,
+      "end": 20.5
+    },
+    "pause_at": 20.0,
+    "decider": "clef",
+    "probability": 0.9571177628369031,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "and we know that B occurred. Okay, so basically we're going to be conditioning on B.",
+    "checked": [
+      {
+        "text": "ଏହା ଏକ ଭେନ୍ ଡାୟାଗ୍ରାମ।",
+        "probability": 0.954
+      },
+      {
+        "text": "ଏଥିରେ ଏକ ଆୟତକାର ଚିତ୍ର ଅଛି ଯାହାକୁ 'S' ଭାବରେ ଲେଖାଯାଇଛି।",
+        "probability": 0.954
+      },
+      {
+        "text": "ଆୟତକାର ଚିତ୍ର ଭିତରେ 'A' ଏବଂ 'B' ନାମକ ଦୁଇଟି ପରସ୍ପର ସହ ଛେଦ କରୁଥିବା ବୃତ୍ତ ଅଛି।",
+        "probability": 0.965
+      }
+    ],
+    "kind": "Venn diagram",
+    "facts": [
+      "Rectangle labeled S",
+      "Circle labeled A",
+      "Circle labeled B",
+      "Circles A and B overlap"
+    ],
+    "narration": "ଏହା ଏକ ଭେନ୍ ଡାୟାଗ୍ରାମ। ଏଥିରେ ଏକ ଆୟତକାର ଚିତ୍ର ଅଛି ଯାହାକୁ 'S' ଭାବରେ ଲେଖାଯାଇଛି। ଆୟତକାର ଚିତ୍ର ଭିତରେ 'A' ଏବଂ 'B' ନାମକ ଦୁଇଟି ପରସ୍ପର ସହ ଛେଦ କରୁଥିବା ବୃତ୍ତ ଅଛି।",
+    "readings": [],
+    "teacher": {
+      "text": "ଏବଂ ଆମେ ଜାଣୁ ଯେ B ଘଟିଥିଲା। ଠିକ୍ ଅଛି, ତେଣୁ ମୂଳତଃ ଆମେ B ଉପରେ ସର୍ତ୍ତ ରଖିବାକୁ ଯାଉଛୁ।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ଏହି ଭେନ୍ ଡାୟାଗ୍ରାମରେ ଆୟତକାର 'S' ଭିତରେ ଥିବା ବୃତ୍ତ 'A' ଓ 'B' ପରସ୍ପର ସହ କଣ କରୁଛନ୍ତି?",
+      "answer": "ସେଗୁଡ଼ିକ ପରସ୍ପର ସହ ଛେଦ କରୁଛନ୍ତି।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 34.0,
+      "end": 36.0
+    },
+    "pause_at": 35.5,
+    "decider": "clef",
+    "probability": 0.969670743015721,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "The intersection. Actually, I could have drawn that bit, colored that in better. Okay. That's the only part of A that's relevant. The",
+    "checked": [
+      {
+        "text": "ଏହି ଭେନ୍ ଡାୟାଗ୍ରାମରେ ଏବେ ଏକ ପରିବର୍ତ୍ତନ ଅଛି।",
+        "probability": 0.648
+      },
+      {
+        "text": "ବୃତ୍ତ A ଏବଂ B ର intersection ଅଞ୍ଚଳକୁ ଛାଇ ଦିଆଯାଇଛି।",
+        "probability": 0.963
+      },
+      {
+        "text": "ଏହି ଛାଇ ଦିଆଯାଇଥିବା ଅଂଶଟି ଦୁଇଟି ବୃତ୍ତର ମିଳିତ ଅଂଶକୁ ଦର୍ଶାଉଛି।",
+        "probability": 0.029
+      }
+    ],
+    "kind": "Venn diagram",
+    "facts": [
+      "Rectangle labeled S",
+      "Circle labeled A",
+      "Circle labeled B",
+      "The intersection area of circles A and B is shaded"
+    ],
+    "narration": "ଏହି ଭେନ୍ ଡାୟାଗ୍ରାମରେ ଏବେ ଏକ ପରିବର୍ତ୍ତନ ଅଛି। ବୃତ୍ତ A ଏବଂ B ର intersection ଅଞ୍ଚଳକୁ ଛାଇ ଦିଆଯାଇଛି।",
+    "readings": [],
+    "teacher": {
+      "text": "ଛକ। ପ୍ରକୃତରେ, ମୁଁ ସେହି ଅଂଶଟିକୁ ଆଙ୍କି ପାରିଥାନ୍ତି, ତାହାକୁ ଆହୁରି ଭଲ ଭାବରେ ରଙ୍ଗ କରି ପାରିଥାନ୍ତି। ଠିକ୍ ଅଛି। A ର କେବଳ ସେହି ଅଂଶଟି ପ୍ରାସଙ୍ଗିକ ଅଟେ।",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ଏହି ଭେନ୍ ଡାୟାଗ୍ରାମରେ ବୃତ୍ତ A ଓ ବୃତ୍ତ B ର intersection ଅଞ୍ଚଳରେ କଣ ପରିବର୍ତ୍ତନ ହୋଇଛି, ଟିକେ କହିବ କି?",
+      "answer": "ବୃତ୍ତ A ଏବଂ B ର intersection ଅଞ୍ଚଳକୁ ଛାଇ ଦିଆଯାଇଛି।",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

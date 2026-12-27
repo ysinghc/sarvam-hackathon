@@ -1,0 +1,55 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 1.44,
+    "decider": "clef",
+    "probability": 0.9674102552339746,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "And mean 0, okay? Because under the null, the mean is equal to 0. And then this is the distribution of the test statistic under the alternative. So it looks exactly the same, but it's shifted over 1. It has mean 1. Okay? So this is an important point. Is everyone on board with these two different distributions and where they came from? Okay. So I've drawn the distribution of the test statistic under the null and under the alternative. So the probability, so we set some k here, okay, and we accept the null for values of our test statistic less than k. And so this red shaded part here is the probability of accepting a false null. How did we get that? This means this is how the test statistic is distributed if the null is false. Okay? And so this is the probability that our test statistic is less than k under that presumption. Okay? What's the probability that we reject a true null? Well, the true null means that our test statistic is distributed this way.",
+    "checked": [
+      {
+        "text": "ఇది టెక్స్ట్‌తో కూడిన ఒక స్టాటిస్టికల్ గ్రాఫ్.",
+        "probability": 0.865
+      },
+      {
+        "text": "క్షితిజ సమాంతర అక్షంపై beta, 0, k, 1, మరియు alpha అనే లేబుల్స్ ఉన్నాయి.",
+        "probability": 0.927
+      },
+      {
+        "text": "f_X-bar under H_0 మరియు f_X-bar under H_A అని లేబుల్ చేయబడిన రెండు బెల్ కర్వ్‌లు ఉన్నాయి.",
+        "probability": 0.939
+      },
+      {
+        "text": "k వద్ద ఒక నిలువు గీత ఉంది, దాని కుడి వైపున H_0 కింద నీలం రంగులో మరియు ఎడమ వైపున H_A కింద ఎరుపు రంగులో షేడ్ చేయబడింది.",
+        "probability": 0.128
+      }
+    ],
+    "kind": "statistical graph with text",
+    "facts": [
+      "Title: Statistics---example",
+      "Text: So we'll base our testing procedure on the test statistic T = X-bar and reject for 'large' values.",
+      "Text: In other words, critical region C will take the form X-bar > k for some k yet to be determined.",
+      "Text: How do we choose k? Trade off two types of error.",
+      "Two bell curves labeled f_X-bar under H_0 and f_X-bar under H_A.",
+      "Horizontal axis labels from left to right: beta, 0, k, 1, alpha.",
+      "A vertical line is drawn at k.",
+      "The area under the f_X-bar under H_0 curve to the right of k is shaded blue.",
+      "The area under the f_X-bar under H_A curve to the left of k is shaded red."
+    ],
+    "narration": "ఇది టెక్స్ట్‌తో కూడిన ఒక స్టాటిస్టికల్ గ్రాఫ్. క్షితిజ సమాంతర అక్షంపై beta, 0, k, 1, మరియు alpha అనే లేబుల్స్ ఉన్నాయి. f_X-bar under H_0 మరియు f_X-bar under H_A అని లేబుల్ చేయబడిన రెండు బెల్ కర్వ్‌లు ఉన్నాయి.",
+    "readings": [],
+    "teacher": {
+      "text": "మరియు సగటు 0 అని అర్థం, సరేనా? ఎందుకంటే శూన్యం కింద, సగటు 0 కి సమానం. ఆపై ఇది ప్రత్యామ్నాయం కింద పరీక్ష గణాంకాల పంపిణీ. కాబట్టి ఇది ఖచ్చితంగా ఒకేలా కనిపిస్తుంది, కానీ ఇది 1 పైకి మార్చబడింది. దీని సగటు 1. సరేనా? కాబట్టి ఇది ఒక ముఖ్యమైన విషయం. ఈ రెండు వేర్వేరు పంపిణీలతో మరియు అవి ఎక్కడ నుండి వచ్చాయో అందరూ అంగీకరిస్తున్నారా? సరే. కాబట్టి నేను శూన్యం మరియు ప్రత్యామ్నాయం కింద పరీక్ష గణాంకాల పంపిణీని గీసాను. కాబట్టి సంభావ్యత, కాబట్టి మనం ఇక్కడ కొంత k ని సెట్ చేస్తాము, సరే, మరియు k కంటే తక్కువగా ఉన్న మన పరీక్ష గణాంకాల విలువలకు మేము శూన్యాన్ని అంగీకరిస్తాము. కాబట్టి ఇక్కడ ఈ ఎరుపు రంగు నీడ భాగం తప్పుడు శూన్యాన్ని అంగీకరించే సంభావ్యత. అది మనకు ఎలా వచ్చింది? అంటే శూన్యం తప్పు అయితే పరీక్ష గణాంకం ఎలా పంపిణీ చేయబడుతుందో ఇది. సరేనా? కాబట్టి ఆ ఊహ కింద మన పరీక్ష గణాంకం k కంటే తక్కువగా ఉండే సంభావ్యత ఇది. సరేనా? మనం నిజమైన శూన్యాన్ని తిరస్కరించే సంభావ్యత ఎంత?",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "హలో, ఈ గ్రాఫ్‌లో f_X-bar under H_0 మరియు f_X-bar under H_A అనే రెండు బెల్ కర్వ్‌ల మధ్య ఉన్న తేడా ఏమిటో తెలుసా?",
+      "answer": "ఒకటి f_X-bar under H_0 కింద, మరొకటి f_X-bar under H_A కింద లేబుల్ చేయబడింది.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

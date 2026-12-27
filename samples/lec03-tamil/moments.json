@@ -1,0 +1,57 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 34.5
+    },
+    "pause_at": 2.903,
+    "decider": "clef",
+    "probability": 0.9772842436755209,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "The probabilities with which a continuous random variable is in various regions, okay? And that function is called a density. um, so all of you have seen lots of examples of densities. The there over on the left is a normal density. This is a triangular density. These are examples of log beta densities. So, you've all seen examples of them, and we will sort of see many. Additional examples and sort of learn how to manipulate them in various ways. um,",
+    "checked": [
+      {
+        "text": "இது உரை மற்றும் பல வரைபடங்களைக் கொண்ட ஒரு ஸ்லைடு.",
+        "probability": 0.961
+      },
+      {
+        "text": "முதல் வரைபடம் Standard Normal density function, இதன் x-அச்சு -4 முதல் 4 வரையிலும், density அச்சு 0.0 முதல் 0.4 வரையிலும் உள்ளது, இது 0-இல் உச்சத்தை அடையும் மணி வடிவத்தைக் கொண்டுள்ளது.",
+        "probability": 0.955
+      },
+      {
+        "text": "இரண்டாவது வரைபடம் ஒரு முக்கோண வடிவ density, இதன் x-அச்சு 0 முதல் 3 வரையிலும், p-அச்சு 0 முதல் 1 வரையிலும் உள்ளது, இது x=1-இல் உச்சத்தை அடைகிறது.",
+        "probability": 0.927
+      },
+      {
+        "text": "வலதுபுறத்தில், வெவ்வேறு வடிவங்களைக் கொண்ட நான்கு சிறிய Log Beta Probability Density Functions உள்ளன.",
+        "probability": 0.847
+      }
+    ],
+    "kind": "educational slide",
+    "facts": [
+      "Title: Probability---random variables",
+      "Text: For continuous random variables, we rarely start with a verbal description that we use to calculate probabilities. Instead, we are typically given a function, called a density, that describes the probability that the random variable is in various regions. You've seen these.",
+      "Plot 1 title: Standard Normal density function",
+      "Plot 1 y-axis: density, values 0.0, 0.1, 0.2, 0.3, 0.4",
+      "Plot 1 x-axis: x, values -4, -2, 0, 2, 4",
+      "Plot 1 trend: Bell-shaped curve peaking at x=0",
+      "Plot 2 y-axis: p, values 0, 0.5, 1",
+      "Plot 2 x-axis: x, values 0, 0.5, 1, 1.5, 2, 2.5, 3",
+      "Plot 2 trend: Triangular shape peaking at x=1 and returning to 0 at x=2",
+      "Plot 3 group title: Log Beta Probability Density Functions",
+      "Plot 3 group: Four small graphs showing various density shapes including bell-shaped, decreasing, and increasing curves"
+    ],
+    "narration": "இது உரை மற்றும் பல வரைபடங்களைக் கொண்ட ஒரு ஸ்லைடு. முதல் வரைபடம் Standard Normal density function, இதன் x-அச்சு -4 முதல் 4 வரையிலும், density அச்சு 0.0 முதல் 0.4 வரையிலும் உள்ளது, இது 0-இல் உச்சத்தை அடையும் மணி வடிவத்தைக் கொண்டுள்ளது. இரண்டாவது வரைபடம் ஒரு முக்கோண வடிவ density, இதன் x-அச்சு 0 முதல் 3 வரையிலும், p-அச்சு 0 முதல் 1 வரையிலும் உள்ளது, இது x=1-இல் உச்சத்தை அடைகிறது. வலதுபுறத்தில், வெவ்வேறு வடிவங்களைக் கொண்ட நான்கு சிறிய Log Beta Probability Density Functions உள்ளன.",
+    "readings": [],
+    "teacher": {
+      "text": "ஒரு தொடர்ச்சியான சமவாய்ப்பு மாறி பல்வேறு பகுதிகளில் இருக்கும் நிகழ்தகவுகள், சரியா? அந்தச் சார்பு அடர்த்தி என்று அழைக்கப்படுகிறது. உம், உங்களில் எல்லோரும் அடர்த்திக்கான நிறைய உதாரணங்களைப் பார்த்திருப்பீர்கள். இடதுபுறத்தில் இருப்பது ஒரு இயல்பு அடர்த்தி. இது ஒரு முக்கோண அடர்த்தி. இவை மடக்கை பீட்டா அடர்த்திக்கான உதாரணங்கள். எனவே, நீங்கள் அனைவரும் அவற்றின் உதாரணங்களைப் பார்த்திருக்கிறீர்கள், மேலும் நாம் நிறைய உதாரணங்களைப் பார்ப்போம். கூடுதல் உதாரணங்களையும், அவற்றை பல்வேறு வழிகளில் எவ்வாறு கையாள்வது என்பதையும் கற்றுக்கொள்வோம். உம்.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "Standard Normal density function-இன் உச்சமும், முக்கோண வடிவ density-இன் உச்சமும் எந்த மதிப்புகளில் அமைந்துள்ளன?",
+      "answer": "Standard Normal density function-இன் உச்சம் 0-இல் உள்ளது, முக்கோண வடிவ density-இன் உச்சம் 1-இல் உள்ளது.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

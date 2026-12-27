@@ -1,0 +1,89 @@
+[
+  {
+    "shot": {
+      "start": 11.5,
+      "end": 66.0
+    },
+    "pause_at": 12.905000000000001,
+    "decider": "clef",
+    "probability": 0.9502265513945876,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "on both tails of the distribution. And I'll I have pictures for that as well. Okay. So, it's putting bounds on both tails of the distribution and those bounds are a function of the variance. Okay. So basically if you have a uh, if you have a um a random variable with an expectation and you know whose expectation and variance exists, basically if you look more than t away from the expectation on in both tails, and you sort of add up that probability that's more than t away from the expectation in both tails, that probability is going to be bounded above by the variance of x over t squared. We use 2 Markov inequalities to sort of define like an asymmetric Chebyshev. uh, I believe that is true. So the Chebyshev inequality can be derived from the Markov inequality. So",
+    "checked": [
+      {
+        "text": "এখানে দুটি প্রবাবিলিটি ডিস্ট্রিবিউশন প্লট আছে।",
+        "probability": 0.771
+      },
+      {
+        "text": "উভয় প্লটের x-অক্ষে মাঝখানে E(x) এবং তার দুই পাশে t দূরত্ব চিহ্নিত করা হয়েছে।",
+        "probability": 0.947
+      },
+      {
+        "text": "প্রথম প্লটে একটি সলিড কার্ভ বাম থেকে ডানে উঠে গিয়ে খাড়াভাবে নিচে নেমেছে এবং নিচে চারটি আয়তক্ষেত্রের মধ্যে দুই প্রান্তের দুটি শেডেড।",
+        "probability": 0.527
+      },
+      {
+        "text": "দ্বিতীয় প্লটে একটি বেল-শেপড কার্ভ E(x)-এ সর্বোচ্চ উচ্চতায় পৌঁছে আবার নিচে নেমে গেছে।",
+        "probability": 0.957
+      },
+      {
+        "text": "প্রথমটি একটি হিস্টোগ্রামের মতো কিন্তু দ্বিতীয়টি একটি মসৃণ বেল কার্ভ।",
+        "probability": 0.897
+      }
+    ],
+    "kind": "Probability distribution plots",
+    "facts": [
+      "Title: Probability---inequalities, Chebyshev Inequality",
+      "Text: X is a random variable for which Var(X) exists. Then for any t>0, P(|X-E(X)| >= t) <= Var(X)/t²",
+      "Panel 1: X-axis labeled E(x) with distance t on both sides. A solid curved line rises and then drops vertically. Four rectangles, outer two are hatched. Label <= Var(x)/t²",
+      "Panel 2: X-axis labeled E(x) with distance t on both sides. A bell-shaped curve peaks at E(x). Label <= Var(x)/t²"
+    ],
+    "narration": "এখানে দুটি প্রবাবিলিটি ডিস্ট্রিবিউশন প্লট আছে। উভয় প্লটের x-অক্ষে মাঝখানে E(x) এবং তার দুই পাশে t দূরত্ব চিহ্নিত করা হয়েছে। প্রথম প্লটে একটি সলিড কার্ভ বাম থেকে ডানে উঠে গিয়ে খাড়াভাবে নিচে নেমেছে এবং নিচে চারটি আয়তক্ষেত্রের মধ্যে দুই প্রান্তের দুটি শেডেড। দ্বিতীয় প্লটে একটি বেল-শেপড কার্ভ E(x)-এ সর্বোচ্চ উচ্চতায় পৌঁছে আবার নিচে নেমে গেছে। প্রথমটি একটি হিস্টোগ্রামের মতো কিন্তু দ্বিতীয়টি একটি মসৃণ বেল কার্ভ।",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "solid curved line",
+            "values": {},
+            "trend": "rises from left to right, then drops vertically"
+          },
+          {
+            "style": "four adjacent rectangles, with the leftmost and rightmost being hatched",
+            "values": {},
+            "trend": "constant height"
+          }
+        ]
+      },
+      {
+        "title": "Hand-drawn distribution plot",
+        "data": [
+          {
+            "style": "bell-shaped curve",
+            "values": {
+              "E(x)": "peak"
+            },
+            "trend": "rises to a peak at E(x) and then falls"
+          },
+          {
+            "style": "solid line",
+            "values": {
+              "E(x)": "intermediate value"
+            },
+            "trend": "rises from left to right"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "বিতরণের উভয় প্রান্তের উপর। এবং আমার কাছে সেগুলোর ছবিও থাকবে। ঠিক আছে। সুতরাং, এটি বিতরণের উভয় প্রান্তের উপর সীমা আরোপ করছে এবং সেই সীমাগুলো ভ্যারিয়েন্সের একটি ফাংশন। ঠিক আছে। সুতরাং মূলত, যদি আপনার একটি, যদি আপনার একটি, যদি আপনার একটি প্রত্যাশা সহ একটি দৈব চলক থাকে এবং আপনি জানেন যার প্রত্যাশা এবং ভ্যারিয়েন্স বিদ্যমান, মূলত আপনি যদি উভয় প্রান্তে প্রত্যাশা থেকে t এর বেশি দূরে দেখেন, এবং আপনি যদি সেই সম্ভাবনা যোগ করেন যা উভয় প্রান্তে প্রত্যাশা থেকে t এর বেশি দূরে, সেই সম্ভাবনাটি x এর ভ্যারিয়েন্স বাই t স্কয়ার দ্বারা উপরে সীমাবদ্ধ হবে। আমরা একটি অপ্রতিসম চেবিশেভকে সংজ্ঞায়িত করার জন্য 2টি মার্কভ অসমতা ব্যবহার করি। হ্যাঁ, আমি বিশ্বাস করি এটা সত্য। সুতরাং মার্কভ অসমতা থেকে চেবিশেভ অসমতা উদ্ভূত হতে পারে। সুতরাং",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "বন্ধুরা, প্রথম প্লটের হিস্টোগ্রাম-সদৃশ সলিড কার্ভের তুলনায় দ্বিতীয় প্লটের মসৃণ বেল কার্ভটি E(x)-এ কীভাবে আচরণ করে?",
+      "answer": "দ্বিতীয় প্লটের বেল-শেপড কার্ভটি E(x)-এ সর্বোচ্চ উচ্চতায় পৌঁছে আবার নিচে নেমে যায়।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

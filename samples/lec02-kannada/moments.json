@@ -1,0 +1,90 @@
+[
+  {
+    "shot": {
+      "start": 18.5,
+      "end": 20.5
+    },
+    "pause_at": 20.0,
+    "decider": "clef",
+    "probability": 0.9571177628369031,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "and we know that B occurred. Okay, so basically we're going to be conditioning on B.",
+    "checked": [
+      {
+        "text": "ಇದು ಕಪ್ಪು ಹಲಗೆಯ ಮೇಲಿರುವ ವೆನ್ ಚಿತ್ರವಾಗಿದೆ.",
+        "probability": 0.894
+      },
+      {
+        "text": "ಇಲ್ಲಿ 'S' ಎಂದು ಗುರುತಿಸಲಾದ ಒಂದು ಆಯತವಿದೆ.",
+        "probability": 0.934
+      },
+      {
+        "text": "ಆಯತದ ಒಳಗೆ, 'A' ಮತ್ತು 'B' ಎಂದು ಗುರುತಿಸಲಾದ ಎರಡು ಪರಸ್ಪರ ಅತಿಕ್ರಮಿಸುವ ವೃತ್ತಗಳಿವೆ.",
+        "probability": 0.951
+      },
+      {
+        "text": "ವೃತ್ತ A ಎಡಭಾಗದಲ್ಲಿದೆ ಮತ್ತು ವೃತ್ತ B ಬಲಭಾಗದಲ್ಲಿದೆ.",
+        "probability": 0.949
+      }
+    ],
+    "kind": "Venn diagram",
+    "facts": [
+      "Rectangle labeled S",
+      "Circle labeled A",
+      "Circle labeled B",
+      "Circles A and B overlap"
+    ],
+    "narration": "ಇದು ಕಪ್ಪು ಹಲಗೆಯ ಮೇಲಿರುವ ವೆನ್ ಚಿತ್ರವಾಗಿದೆ. ಇಲ್ಲಿ 'S' ಎಂದು ಗುರುತಿಸಲಾದ ಒಂದು ಆಯತವಿದೆ. ಆಯತದ ಒಳಗೆ, 'A' ಮತ್ತು 'B' ಎಂದು ಗುರುತಿಸಲಾದ ಎರಡು ಪರಸ್ಪರ ಅತಿಕ್ರಮಿಸುವ ವೃತ್ತಗಳಿವೆ. ವೃತ್ತ A ಎಡಭಾಗದಲ್ಲಿದೆ ಮತ್ತು ವೃತ್ತ B ಬಲಭಾಗದಲ್ಲಿದೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ಮತ್ತು B ಸಂಭವಿಸಿದೆ ಎಂದು ನಮಗೆ ತಿಳಿದಿದೆ. ಸರಿ, ಮೂಲಭೂತವಾಗಿ ನಾವು B ಮೇಲೆ ಕಂಡೀಷನಿಂಗ್ ಮಾಡುತ್ತಿದ್ದೇವೆ.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ವೆನ್ ಚಿತ್ರದಲ್ಲಿ ವೃತ್ತ A ಎಡಭಾಗದಲ್ಲಿದ್ದು, ವೃತ್ತ B ಯಾವ ಭಾಗದಲ್ಲಿದೆ ಎಂದು ಹೇಳಬಹುದೇ?",
+      "answer": "ವೃತ್ತ B ಬಲಭಾಗದಲ್ಲಿದೆ.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 34.0,
+      "end": 36.0
+    },
+    "pause_at": 35.5,
+    "decider": "clef",
+    "probability": 0.969670743015721,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "The intersection. Actually, I could have drawn that bit, colored that in better. Okay. That's the only part of A that's relevant. The",
+    "checked": [
+      {
+        "text": "ಈಗ ಚಿತ್ರದಲ್ಲಿ ಬದಲಾವಣೆಯಾಗಿದೆ.",
+        "probability": 0.449
+      },
+      {
+        "text": "ವೃತ್ತ A ಮತ್ತು B ಪರಸ್ಪರ ಅತಿಕ್ರಮಿಸುವ intersection ಭಾಗವನ್ನು ನೆರಳು ಮಾಡಲಾಗಿದೆ.",
+        "probability": 0.966
+      }
+    ],
+    "kind": "Venn diagram",
+    "facts": [
+      "Universal set S",
+      "Set A",
+      "Set B",
+      "Intersection of A and B is shaded"
+    ],
+    "narration": "ವೃತ್ತ A ಮತ್ತು B ಪರಸ್ಪರ ಅತಿಕ್ರಮಿಸುವ intersection ಭಾಗವನ್ನು ನೆರಳು ಮಾಡಲಾಗಿದೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ಛೇದಕ. ನಿಜವಾಗಿ ಹೇಳಬೇಕೆಂದರೆ, ನಾನು ಆ ಭಾಗವನ್ನು ಚಿತ್ರಿಸಬಹುದಿತ್ತು, ಅದನ್ನು ಚೆನ್ನಾಗಿ ಬಣ್ಣಿಸಬಹುದಿತ್ತು. ಸರಿ. A ಯಲ್ಲಿ ಅದು ಮಾತ್ರ ಸಂಬಂಧಿತ ಭಾಗ.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ವೃತ್ತ A ಮತ್ತು ವೃತ್ತ B ಗಳ ನಡುವೆ ನೆರಳು ಮಾಡಲ್ಪಟ್ಟಿರುವುದು ಅವುಗಳ ಸಂಬಂಧದಲ್ಲಿ ಯಾವ ಭಾಗವನ್ನು ಸೂಚಿಸುತ್ತದೆ?",
+      "answer": "ವೃತ್ತ A ಮತ್ತು B ಪರಸ್ಪರ ಅತಿಕ್ರಮಿಸುವ intersection ಭಾಗವನ್ನು ನೆರಳು ಮಾಡಲಾಗಿದೆ.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

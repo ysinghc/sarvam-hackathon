@@ -1,0 +1,56 @@
+[
+  {
+    "shot": {
+      "start": 1.5,
+      "end": 72.0
+    },
+    "pause_at": 7.119,
+    "decider": "clef",
+    "probability": 0.9828232909876817,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "is zoom in. So we could zoom in geographically, but I'm now going to represent different visualization of the data where I'm zooming in in the 2 dimensional plane of data where I'm looking at the the green north of the Huai River boundary. So negative means it's in the south, and then positive is in the north. And we are going closer and closer and closer to the river. And we are drawing just simple, each of these bubble is simple and it's it's a simple average of the data around different points of the degree with the the size of the circle in proportion to the population in those in each of these locations. So again, there is a lot in that in a graph. uh, there's a lot of data represented very nicely in that graph. We have the river, which is the vertical line. We have the the average concentration at each point, which is each of the bubbles. And then they also draw a nice line on each side. You can see that they're not trying to impose any particular",
+    "checked": [
+      {
+        "text": "यह एक स्कैटर प्लॉट है।",
+        "probability": 0.839
+      },
+      {
+        "text": "X-अक्ष -20 से 20 तक Degrees North of the Huai River Boundary है और Y-अक्ष 40 से 160 तक PM10 (µg/m³) है।",
+        "probability": 0.963
+      },
+      {
+        "text": "दक्षिण में नीले घेरे और उनकी रिग्रेशन लाइन केंद्र रेखा की ओर ऊपर बढ़ते हैं।",
+        "probability": 0.954
+      },
+      {
+        "text": "उत्तर में हरे घेरे अधिक ऊंचाई से शुरू होते हैं और सामान्यतः नीचे की ओर जाते हैं।",
+        "probability": 0.91
+      }
+    ],
+    "kind": "scatter plot",
+    "facts": [
+      "Title: Figure 2 Particulate Matter Levels (PM10) South and North of the Huai River Boundary",
+      "Y-axis: PM10 (µg/m³), ranging from 40 to 160",
+      "X-axis: Degrees North of the Huai River Boundary, ranging from -20 to 20",
+      "A vertical line is at 0 on the X-axis",
+      "Blue circles represent PM10 in South",
+      "Green circles represent PM10 in North",
+      "Grey lines represent Local Linear Regression",
+      "The blue circles and their regression line rise from left to right towards the vertical line",
+      "The green circles and their regression line start higher at the vertical line and generally trend downwards to the right",
+      "An annotation box states the estimated change just north of the Huai River is 41.6 µg/m³ (95% CI: 11.6, 71.6)"
+    ],
+    "narration": "यह एक स्कैटर प्लॉट है। X-अक्ष -20 से 20 तक Degrees North of the Huai River Boundary है और Y-अक्ष 40 से 160 तक PM10 (µg/m³) है। दक्षिण में नीले घेरे और उनकी रिग्रेशन लाइन केंद्र रेखा की ओर ऊपर बढ़ते हैं। उत्तर में हरे घेरे अधिक ऊंचाई से शुरू होते हैं और सामान्यतः नीचे की ओर जाते हैं।",
+    "readings": [],
+    "teacher": {
+      "text": "ज़ूम इन है। तो हम भौगोलिक रूप से ज़ूम इन कर सकते थे, लेकिन अब मैं डेटा के विभिन्न विज़ुअलाइज़ेशन को दर्शाने जा रही हूँ जहाँ मैं डेटा के 2 आयामी तल में ज़ूम इन कर रही हूँ जहाँ मैं हुआई नदी की सीमा के उत्तर में हरी रंग देख रही हूँ। तो नकारात्मक का मतलब है कि यह दक्षिण में है, और फिर सकारात्मक उत्तर में है। और हम नदी के करीब और करीब और करीब जा रहे हैं। और हम सिर्फ सरल रेखाएँ खींच रहे हैं, इनमें से प्रत्येक बुलबुला सरल है और यह डिग्री के विभिन्न बिंदुओं के आसपास के डेटा का एक सरल औसत है, जिसमें प्रत्येक स्थान में जनसंख्या के अनुपात में वृत्त का आकार है। तो फिर, ग्राफ में बहुत कुछ है। उह, उस ग्राफ में बहुत सारा डेटा बहुत अच्छी तरह से दर्शाया गया है। हमारे पास नदी है, जो ऊर्ध्वाधर रेखा है। हमारे पास प्रत्येक बिंदु पर औसत सांद्रता है, जो प्रत्येक बुलबुला है।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "स्कैटर प्लॉट में दक्षिण की ओर रिग्रेशन लाइन केंद्र रेखा की ओर PM10 में ऊपर बढ़ती है या नीचे, और उत्तर की ओर बिंदु सामान्यतः किस दिशा में चलते हैं?",
+      "answer": "दक्षिण में रिग्रेशन लाइन केंद्र रेखा की ओर PM10 में ऊपर बढ़ती है और उत्तर में बिंदु सामान्यतः नीचे की ओर जाते हैं।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

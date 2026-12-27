@@ -1,0 +1,203 @@
+[
+  {
+    "shot": {
+      "start": 1.5,
+      "end": 5.0
+    },
+    "pause_at": 3.044,
+    "decider": "clef",
+    "probability": 0.9808759632491112,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "We'll come back to that in a minute. So, Steph Curry, uh, do they follow? So, this",
+    "checked": [
+      {
+        "text": "આ એક હિસ્ટોગ્રામ છે.",
+        "probability": 0.934
+      },
+      {
+        "text": "y-axis 'Count' છે જે 0 થી 8 સુધી છે, અને x-axis 0 થી 20 સુધી છે.",
+        "probability": 0.613
+      },
+      {
+        "text": "બાર 9 ની આસપાસ ટોચ પર પહોંચે છે અને પછી નીચે ઉતરે છે.",
+        "probability": 0.748
+      },
+      {
+        "text": "સૌથી ઊંચો બાર x-axis પર 10 ની નજીક છે.",
+        "probability": 0.778
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Does the number of Steph Curry's successful shot follows a binomial distribution?",
+      "Subtitle: Shots made in first 20 attempts (over 56 games)",
+      "Y-axis label: Count",
+      "Y-axis range: 0 to 8",
+      "X-axis range: 0 to 20",
+      "The bars rise to a peak around 9 and then fall."
+    ],
+    "narration": "આ એક હિસ્ટોગ્રામ છે. y-axis 'Count' છે જે 0 થી 8 સુધી છે, અને x-axis 0 થી 20 સુધી છે. બાર 9 ની આસપાસ ટોચ પર પહોંચે છે અને પછી નીચે ઉતરે છે. સૌથી ઊંચો બાર x-axis પર 10 ની નજીક છે.",
+    "readings": [],
+    "teacher": {
+      "text": "અમે એક મિનિટમાં તેના પર પાછા આવીશું. તો, સ્ટેફ કરી, અહ, શું તેઓ અનુસરે છે? તો, આ",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "9 ની આસપાસ ટોચ પછી બારની ઊંચાઈ કઈ રીતે બદલાય છે?",
+      "answer": "બાર નીચે ઉતરે છે.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 5.0,
+      "end": 7.0
+    },
+    "pause_at": 6.5,
+    "decider": "clef",
+    "probability": 0.983596967483837,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "We'll come back to that in a minute. So, Steph Curry, uh, do they follow? So, this is how binomial looks like. So, and this",
+    "checked": [
+      {
+        "text": "આ એક Binomial distribution ગ્રાફ છે.",
+        "probability": 0.96
+      },
+      {
+        "text": "x-axis 0 થી 40 સુધી છે અને y-axis 0.0 થી 0.2 સુધી છે.",
+        "probability": 0.925
+      },
+      {
+        "text": "p = 0.2 માટે વાદળી રંગના બાર 8 થી 10 ની આસપાસ સૌથી ઊંચા છે.",
+        "probability": 0.883
+      },
+      {
+        "text": "p = 0.5 માટે નારંગી રંગના બાર 20 ની આસપાસ ટોચ પર છે.",
+        "probability": 0.962
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Binomial",
+      "X-axis: 0 to 40",
+      "Y-axis: 0.0 to 0.2",
+      "Legend: Blue bars for p = 0.2, Orange bars for p = 0.5",
+      "Blue bars peak around 8 to 10",
+      "Orange bars peak around 20"
+    ],
+    "narration": "આ એક Binomial distribution ગ્રાફ છે. x-axis 0 થી 40 સુધી છે અને y-axis 0.0 થી 0.2 સુધી છે. p = 0.2 માટે વાદળી રંગના બાર 8 થી 10 ની આસપાસ સૌથી ઊંચા છે. p = 0.5 માટે નારંગી રંગના બાર 20 ની આસપાસ ટોચ પર છે.",
+    "readings": [],
+    "teacher": {
+      "text": "અમે એક મિનિટમાં તેના પર પાછા આવીશું. તો, સ્ટેફ કરી, અહ, શું તેઓ અનુસરે છે? તો, દ્વિપદી આ રીતે દેખાય છે. તો, અને આ",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ચાલો, Binomial distribution ના આ ગ્રાફમાં p = 0.2 અને p = 0.5 માટે સૌથી ઊંચા બારની સ્થિતિ વચ્ચે શું સરખામણી છે?",
+      "answer": "p = 0.2 માટે સૌથી ઊંચા બાર 8 થી 10 ની આસપાસ છે જ્યારે p = 0.5 માટે તે 20 ની આસપાસ છે.",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 50.0,
+      "end": 68.0
+    },
+    "pause_at": 58.57299999999999,
+    "decider": "clef",
+    "probability": 0.983342959990771,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "Bernoulli, or of course a sum of sum of binomial as long as they have the same p. But the success is made of the success of the 3-point shots and the success of the 3-point shots. And this is how the 3-point shot looks like. A success on the 3-point shot looks like, and it's definitely quite skewed.",
+    "checked": [
+      {
+        "text": "આ એક histogram છે.",
+        "probability": 0.932
+      },
+      {
+        "text": "x-axis Number of shots made 0 થી 10 સુધી છે અને y-axis Count 0 થી 15 સુધી છે.",
+        "probability": 0.914
+      },
+      {
+        "text": "લાલ રંગના બારમાં, x-axis પર 2 ની કિંમત પરનો બાર સૌથી ઊંચો છે.",
+        "probability": 0.833
+      },
+      {
+        "text": "આ ડેટા જમણી બાજુ તરફ skewed છે.",
+        "probability": 0.646
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: But it is not likely—3pt success",
+      "Subtitle: Three-point shots made in first 10 attempts (over 56 games)",
+      "X-axis: Number of shots made, ranging from 0 to 10",
+      "Y-axis: Count, ranging from 0 to 15",
+      "The bars are red",
+      "The highest bar is at 2 on the x-axis",
+      "The distribution is skewed to the right"
+    ],
+    "narration": "આ એક histogram છે. x-axis Number of shots made 0 થી 10 સુધી છે અને y-axis Count 0 થી 15 સુધી છે. લાલ રંગના બારમાં, x-axis પર 2 ની કિંમત પરનો બાર સૌથી ઊંચો છે. આ ડેટા જમણી બાજુ તરફ skewed છે.",
+    "readings": [],
+    "teacher": {
+      "text": "બર્નોલી, અથવા અલબત્ત દ્વિપદીનો સરવાળો જ્યાં સુધી તેમની પાસે સમાન p હોય. પરંતુ સફળતા 3-પોઇન્ટ શૉટ્સની સફળતા અને 3-પોઇન્ટ શૉટ્સની સફળતાથી બનેલી છે. અને આ રીતે 3-પોઇન્ટ શૉટ દેખાય છે. 3-પોઇન્ટ શૉટ પરની સફળતા દેખાય છે, અને તે ચોક્કસપણે તદ્દન ત્રાંસી છે.",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "મિત્ર, આ histogram માં 2 ની કિંમત પરનો બાર બીજા બારની સરખામણીમાં શું છે?",
+      "answer": "તે સૌથી ઊંચો છે.",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 68.0,
+      "end": 72.0
+    },
+    "pause_at": 71.12599999999999,
+    "decider": "clef",
+    "probability": 0.9843363512883317,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "success on the 3-point shot looks like, and it's definitely quite skewed. And this is a 2-point which is skewed the other way. So this is",
+    "checked": [
+      {
+        "text": "આ એક histogram છે.",
+        "probability": 0.901
+      },
+      {
+        "text": "x-axis Number of shots made 0 થી 10 સુધી છે અને y-axis Count 0 થી 14 સુધી છે.",
+        "probability": 0.92
+      },
+      {
+        "text": "x-axis પર 4 થી 5 ની વચ્ચેનો બાર સૌથી ઊંચો છે.",
+        "probability": 0.897
+      },
+      {
+        "text": "આ ડેટા ડાબી બાજુ તરફ skewed છે.",
+        "probability": 0.488
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: But it is not likely-2pt success",
+      "Subtitle: Two-point shots made in first 10 attempts (over 56 games)",
+      "X-axis: Number of shots made, from 0 to 10",
+      "Y-axis: Count, from 0 to 14",
+      "The highest bar is between 4 and 5 on the x-axis",
+      "The data is skewed to the left"
+    ],
+    "narration": "આ એક histogram છે. x-axis Number of shots made 0 થી 10 સુધી છે અને y-axis Count 0 થી 14 સુધી છે. x-axis પર 4 થી 5 ની વચ્ચેનો બાર સૌથી ઊંચો છે.",
+    "readings": [],
+    "teacher": {
+      "text": "3-પોઇન્ટ શૉટ પર સફળતા જેવી લાગે છે, અને તે ચોક્કસપણે તદ્દન ત્રાંસી છે. અને આ 2-પોઇન્ટ છે જે બીજી રીતે ત્રાંસી છે. તેથી આ છે",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "હવે એક નાનો પ્રશ્ન: આ histogram માં, 4 થી 5 shots made ની વચ્ચેનો bar અન્ય range ના bar કરતા કઈ રીતે અલગ છે?",
+      "answer": "તે સૌથી ઊંચો છે.",
+      "audio": "03-practice.mp3"
+    }
+  }
+]

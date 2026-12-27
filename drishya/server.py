@@ -27,6 +27,7 @@ from fastapi.staticfiles import StaticFiles
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 from . import page as pages
+from .catalog import lectures as ocw_lectures
 from .decide import Clef, default_decider
 from .describe import LANGUAGES, answer
 from .pipeline import VOICES, narrate
@@ -64,6 +65,38 @@ AGENT = tuple(filter(None, os.environ.get("DRISHYA_AGENT", "").split("/")))
 AGENT_URL = "https://apps.sarvam.ai/api/app-runtime/orgs/{}/workspaces/{}/apps/{}/url"
 UNHEARD = "I could not hear anything. Please try again."
 SHARE = 5  # one visitor may use a fifth of each
+CREDIT_LIMIT = int(os.environ.get("SARVAM_CREDIT_LIMIT", "100"))
+CREDIT_COST = {
+    "questions": 3,
+    "practice": 3,
+    "notes": 1,
+    "pages": 4,
+    "parts": 2,
+    "page_questions": 3,
+    "speech": 1,
+    "calls": 1,
+}
+LIMIT_MESSAGE = "API usage limit set for abuse protection has been reached. Please try again later."
+credits = {"used": 0}
+credits_lock = threading.Lock()
+
+
+def credit_status() -> dict:
+    with credits_lock:
+        used = credits["used"]
+    return {"limit": CREDIT_LIMIT, "used": used, "remaining": max(0, CREDIT_LIMIT - used)}
+
+
+def reserve_credits(cost: int) -> None:
+    with credits_lock:
+        if credits["used"] + cost > CREDIT_LIMIT:
+            raise HTTPException(402, LIMIT_MESSAGE)
+        credits["used"] += cost
+
+
+def refund_credits(cost: int) -> None:
+    with credits_lock:
+        credits["used"] = max(0, credits["used"] - cost)
 
 
 @dataclass
@@ -113,8 +146,7 @@ class BodyLimit:
     async def __call__(self, scope, receive, send):
         path = scope.get("path", "")
         recording, of_page = "/moments/" in path, "/pages" in path
-        limit = MAX_QUESTION_BYTES if recording else MAX_PAGE_BYTES if of_page else MAX_BYTES
-        limit += 10_000  # room for the form around the file
+        limit = (MAX_QUESTION_BYTES if recording else MAX_PAGE_BYTES if of_page else MAX_BYTES) + 10_000
         seen = 0
 
         async def counted():
@@ -145,7 +177,7 @@ for sample in about["lectures"]:
         sample["id"],
         folder,
         sample["language"],
-        about["title"],
+        sample.get("title", about["title"]),
         "ready",
         "",
         json.loads((folder / "moments.json").read_text()),
@@ -238,11 +270,18 @@ def start() -> dict:
             {"id": s, "title": lectures[s].title, "language": lectures[s].language, "dubbed": lectures[s].dubbed}
             for s in samples
         ],
+        "lectures": ocw_lectures(),
         "max_seconds": MAX_SECONDS,
         "uploads": UPLOADS,
         "pages": page_samples,
         "agent": dict(zip(("org_id", "workspace_id", "app_id"), AGENT)) if len(AGENT) == 3 else None,
+        "credits": credit_status(),
     }
+
+
+@app.get("/api/credits")
+def get_credits() -> dict:
+    return credit_status()
 
 
 @app.post("/api/lectures")
@@ -323,19 +362,25 @@ def speak_answer(sarvam: Sarvam, text: str, language: str) -> str:
 @app.post("/api/lectures/{lecture_id}/moments/{index}/questions")
 def ask(request: Request, lecture_id: str, index: int, audio: UploadFile) -> dict:
     lecture, moment = find_moment(lecture_id, index)
-    wav, sarvam = recorded(request, audio), Sarvam()
-    question = heard(sarvam, wav)
-    frame = Image.open(lecture.folder / moment["frame"])
-    text = answer(
-        sarvam,
-        frame,
-        lecture.language,
-        question,
-        moment["facts"],
-        moment["said"],
-        readings=moment.get("readings"),
-    )
-    return {"question": question, "answer": text, "audio": speak_answer(sarvam, text, lecture.language)}
+    cost = CREDIT_COST["questions"]
+    reserve_credits(cost)
+    try:
+        wav, sarvam = recorded(request, audio), Sarvam()
+        question = heard(sarvam, wav)
+        frame = Image.open(lecture.folder / moment["frame"])
+        text = answer(
+            sarvam,
+            frame,
+            lecture.language,
+            question,
+            moment["facts"],
+            moment["said"],
+            readings=moment.get("readings"),
+        )
+        return {"question": question, "answer": text, "audio": speak_answer(sarvam, text, lecture.language)}
+    except Exception:
+        refund_credits(cost)
+        raise
 
 
 @app.post("/api/lectures/{lecture_id}/moments/{index}/practice")
@@ -343,22 +388,34 @@ def mark_practice(request: Request, lecture_id: str, index: int, audio: UploadFi
     lecture, moment = find_moment(lecture_id, index)
     if "practice" not in moment:
         raise HTTPException(404, "There is no practice question for this graph.")
-    wav, sarvam = recorded(request, audio), Sarvam()
-    said = heard(sarvam, wav)
-    asked = {key: moment["practice"][key] for key in ("question", "answer")}
-    marked = mark(sarvam, moment["narration"], asked, said, lecture.language)
-    return {"said": said, **marked, "audio": speak_answer(sarvam, marked["reply"], lecture.language)}
+    cost = CREDIT_COST["practice"]
+    reserve_credits(cost)
+    try:
+        wav, sarvam = recorded(request, audio), Sarvam()
+        said = heard(sarvam, wav)
+        asked = {key: moment["practice"][key] for key in ("question", "answer")}
+        marked = mark(sarvam, moment["narration"], asked, said, lecture.language)
+        return {"said": said, **marked, "audio": speak_answer(sarvam, marked["reply"], lecture.language)}
+    except Exception:
+        refund_credits(cost)
+        raise
 
 
 @app.post("/api/lectures/{lecture_id}/moments/{index}/notes")
 def write_note(request: Request, lecture_id: str, index: int, audio: UploadFile) -> dict:
     """Clean up a spoken note. It goes back to the student's browser and is not kept here."""
     _, moment = find_moment(lecture_id, index)
-    wav = recorded(request, audio)
-    text = note(Sarvam(), wav, moment)
-    if not text:
-        raise HTTPException(422, UNHEARD)
-    return {"note": text}
+    cost = CREDIT_COST["notes"]
+    reserve_credits(cost)
+    try:
+        wav = recorded(request, audio)
+        text = note(Sarvam(), wav, moment)
+        if not text:
+            raise HTTPException(422, UNHEARD)
+        return {"note": text}
+    except Exception:
+        refund_credits(cost)
+        raise
 
 
 def seal(language: str, text: str) -> str:
@@ -392,7 +449,13 @@ def speech(language: str, text: str, seal_: str = Query(alias="seal")) -> Respon
     """One sentence as sound. The address holds everything, so browsers and the CDN can keep it."""
     if language not in LANGUAGES or not hmac.compare_digest(seal_, seal(language, text)):
         raise HTTPException(403, "This sound was not made by Drishya.")
-    sound = Sarvam().speak(text, language, VOICES[language], "mp3")
+    cost = CREDIT_COST["speech"]
+    reserve_credits(cost)
+    try:
+        sound = Sarvam().speak(text, language, VOICES[language], "mp3")
+    except Exception:
+        refund_credits(cost)
+        raise
     keep = "public, max-age=86400, s-maxage=604800, immutable"
     return Response(sound, media_type="audio/mpeg", headers={"cache-control": keep})
 
@@ -404,26 +467,31 @@ def read_a_page(request: Request, image: UploadFile, language: str = Form("")) -
         raise HTTPException(422, "Choose one of the listed languages.")
     picture = picture_of(image)
     spend("pages", visitor(request))
+    cost = CREDIT_COST["pages"]
+    reserve_credits(cost)
     try:
-        parts, printed = pages.read(Sarvam(), picture)
-    except pages.BadPhoto as problem:
-        raise HTTPException(422, str(problem)) from None
-    language = language or printed
-    text = pages.page_text(parts)
-    if language != printed:
-        text = pages.with_terms(Sarvam(), text, printed, language)
-    ready = {"heading", "text", "formula"} if language == printed else {"formula"}
-    return {
-        "printed": printed,
-        "language": language,
-        "text": text,
-        # A part without pieces has to be explained or translated first.
-        "parts": [
-            {"kind": p.kind, "text": p.text, "box": p.box}
-            | ({"pieces": spoken(p.spoken, language)} if p.kind in ready else {})
-            for p in parts
-        ],
-    }
+        try:
+            parts, printed = pages.read(Sarvam(), picture)
+        except pages.BadPhoto as problem:
+            raise HTTPException(422, str(problem)) from None
+        language = language or printed
+        text = pages.page_text(parts)
+        if language != printed:
+            text = pages.with_terms(Sarvam(), text, printed, language)
+        ready = {"heading", "text", "formula"} if language == printed else {"formula"}
+        return {
+            "printed": printed,
+            "language": language,
+            "text": text,
+            "parts": [
+                {"kind": p.kind, "text": p.text, "box": p.box}
+                | ({"pieces": spoken(p.spoken, language)} if p.kind in ready else {})
+                for p in parts
+            ],
+        }
+    except Exception:
+        refund_credits(cost)
+        raise
 
 
 @app.post("/api/pages/parts")
@@ -439,12 +507,18 @@ def explain_part(
     if language not in LANGUAGES:
         raise HTTPException(422, "Choose one of the listed languages.")
     spend("explanations", visitor(request))
-    sarvam, part = Sarvam(), pages.Part(kind, text, [0, 0, 1, 1])
+    cost = CREDIT_COST["parts"]
+    reserve_credits(cost)
     try:
-        pages.explain(sarvam, Clef(sarvam), part, page, language, picture_of(image) if image else None)
-    except pages.Unsure:
-        return {"pieces": [], "checked": []}
-    return {"pieces": spoken(part.spoken, language), "checked": part.checked}
+        sarvam, part = Sarvam(), pages.Part(kind, text, [0, 0, 1, 1])
+        try:
+            pages.explain(sarvam, Clef(sarvam), part, page, language, picture_of(image) if image else None)
+        except pages.Unsure:
+            return {"pieces": [], "checked": []}
+        return {"pieces": spoken(part.spoken, language), "checked": part.checked}
+    except Exception:
+        refund_credits(cost)
+        raise
 
 
 @app.post("/api/pages/questions")
@@ -464,10 +538,16 @@ def ask_page(
         earlier = [str(line) for line in json.loads(before)]
     except (ValueError, TypeError):
         raise HTTPException(422, "The earlier questions could not be read.") from None
-    wav, sarvam = recorded(request, audio), Sarvam()
-    question = heard(sarvam, wav)
-    text = pages.answer(sarvam, picture, page, part, earlier, question, language)
-    return {"question": question, "answer": text, "pieces": spoken(text, language)}
+    cost = CREDIT_COST["page_questions"]
+    reserve_credits(cost)
+    try:
+        wav, sarvam = recorded(request, audio), Sarvam()
+        question = heard(sarvam, wav)
+        text = pages.answer(sarvam, picture, page, part, earlier, question, language)
+        return {"question": question, "answer": text, "pieces": spoken(text, language)}
+    except Exception:
+        refund_credits(cost)
+        raise
 
 
 @app.get("/api/talk/orgs/{org}/workspaces/{workspace}/apps/{agent}/url")
@@ -475,8 +555,11 @@ def start_a_call(request: Request, org: str, workspace: str, agent: str) -> dict
     """A single-use address for one call with our Voice Agent, so that its key stays on the server."""
     if len(AGENT) != 3 or (org, workspace, agent) != AGENT:
         raise HTTPException(404, "There is no such agent here.")
-    spent = spend("calls", visitor(request))
+    cost = CREDIT_COST["calls"]
+    reserve_credits(cost)
+    spent = None
     try:
+        spent = spend("calls", visitor(request))
         reply = httpx.get(
             AGENT_URL.format(*AGENT),
             params={"interaction_type": "call"},
@@ -485,12 +568,20 @@ def start_a_call(request: Request, org: str, workspace: str, agent: str) -> dict
         )
         reply.raise_for_status()
         return reply.json()
+    except HTTPException:
+        if spent:
+            with lock:
+                used.subtract(spent)
+        refund_credits(cost)
+        raise
     except (httpx.HTTPError, ValueError) as problem:
+        refund_credits(cost)
+        if spent:
+            with lock:
+                used.subtract(spent)
         log.exception("A call could not start")
-        with lock:
-            used.subtract(spent)  # it cost nothing
         if isinstance(problem, httpx.HTTPStatusError) and problem.response.status_code == 429:
-            raise HTTPException(429, "All the lines are busy.") from None  # the plan allows four calls at once
+            raise HTTPException(429, "All the lines are busy.") from None
         raise HTTPException(502, "The call could not start. Please try again.") from None
 
 

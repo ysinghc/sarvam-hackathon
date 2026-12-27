@@ -1,0 +1,60 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 3.8019999999999996,
+    "decider": "clef",
+    "probability": 0.9649873730532592,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "moved up because suppose the effects are, you know, kind of take 2 years to fully develop. Then, uh, when you're comparing uh these guys, when you're looking at these guys, they are actually less treated than these guys. They are still treated, but less than these guys and uh. um, and this one is uh is still a comparison and then in the in the 3rd year you don't have everybody anymore but people got treated in different ways. So you can deal with that with with the analysis but it's a little but it become a little bit messy. uh another thing that uh another problem with this kind of design is that um. Typically it's pretty clear what's going to happen, so you inform people of when they are going to be treated, and in some cases the anticipation of being treated in the future could change your behavior. um, so for example, uh, if you anticipate to receive a loan in the future, because microcredit is coming to your village, you might decide that. You know, you're going to postpone some investment project until the loan comes. Or on the contrary, you're going to start a company, like a little business, because you know that you'll have loans in the future.",
+    "checked": [
+      {
+        "text": "ਇਹ ਇੱਕ ਸਲਾਈਡ ਹੈ ਜਿਸ ਵਿੱਚ ਇੱਕ ਟੇਬਲ ਹੈ।",
+        "probability": 0.943
+      },
+      {
+        "text": "ਸਲਾਈਡ ਦਾ ਸਿਰਲੇਖ Randomized phase-in ਹੈ ਅਤੇ ਟੇਬਲ ਵਿੱਚ Year, Group A, Group B, ਅਤੇ Group C ਦੇ ਕਾਲਮ ਹਨ।",
+        "probability": 0.953
+      },
+      {
+        "text": "Year 1 ਵਿੱਚ, Group A Treatment group ਹੈ ਅਤੇ Group B ਅਤੇ C Comparison group ਹਨ।",
+        "probability": 0.958
+      },
+      {
+        "text": "Year 2 ਵਿੱਚ, Group A ਅਤੇ B Treatment group ਹਨ, ਅਤੇ Group C Comparison group ਹੈ।",
+        "probability": 0.956
+      },
+      {
+        "text": "Year 3 ਵਿੱਚ, ਤਿੰਨੋਂ ਗਰੁੱਪਾਂ ਦੇ ਹੇਠਾਂ ਆਈਕਨ ਬਣੇ ਹੋਏ ਹਨ।",
+        "probability": 0.806
+      }
+    ],
+    "kind": "slide",
+    "facts": [
+      "Title: Randomized phase-in",
+      "Bullet 1: Choose target individuals or communities to be covered over several years",
+      "Bullet 2: Randomize the order in which they are phased in",
+      "Bullet 3: Those not yet phased in are the comparison",
+      "Table columns: Year, Group A, Group B, Group C",
+      "Year 1: Group A is Treatment group, Group B is Comparison group, Group C is Comparison group",
+      "Year 2: Group A is Treatment group, Group B is Treatment group, Group C is Comparison group",
+      "Year 3: Group A, Group B, and Group C each have an icon",
+      "Footer: © Glennerster and Takavarasha “Running randomized evaluations”",
+      "Page number: 6 / 40"
+    ],
+    "narration": "ਇਹ ਇੱਕ ਸਲਾਈਡ ਹੈ ਜਿਸ ਵਿੱਚ ਇੱਕ ਟੇਬਲ ਹੈ। ਸਲਾਈਡ ਦਾ ਸਿਰਲੇਖ Randomized phase-in ਹੈ ਅਤੇ ਟੇਬਲ ਵਿੱਚ Year, Group A, Group B, ਅਤੇ Group C ਦੇ ਕਾਲਮ ਹਨ। Year 1 ਵਿੱਚ, Group A Treatment group ਹੈ ਅਤੇ Group B ਅਤੇ C Comparison group ਹਨ। Year 2 ਵਿੱਚ, Group A ਅਤੇ B Treatment group ਹਨ, ਅਤੇ Group C Comparison group ਹੈ। Year 3 ਵਿੱਚ, ਤਿੰਨੋਂ ਗਰੁੱਪਾਂ ਦੇ ਹੇਠਾਂ ਆਈਕਨ ਬਣੇ ਹੋਏ ਹਨ।",
+    "readings": [],
+    "teacher": {
+      "text": "ਉੱਪਰ ਚਲੀ ਗਈ ਕਿਉਂਕਿ ਮੰਨ ਲਓ ਕਿ ਅਸਰ ਪੂਰੀ ਤਰ੍ਹਾਂ ਵਿਕਸਤ ਹੋਣ ਵਿੱਚ, ਤੁਹਾਨੂੰ ਪਤਾ ਹੈ, 2 ਸਾਲ ਲੱਗਦੇ ਹਨ। ਫਿਰ, ਅਹ, ਜਦੋਂ ਤੁਸੀਂ ਇਨ੍ਹਾਂ ਲੋਕਾਂ ਦੀ ਤੁਲਨਾ ਕਰ ਰਹੇ ਹੋ, ਜਦੋਂ ਤੁਸੀਂ ਇਨ੍ਹਾਂ ਲੋਕਾਂ ਨੂੰ ਦੇਖ ਰਹੇ ਹੋ, ਤਾਂ ਉਨ੍ਹਾਂ ਨਾਲ ਅਸਲ ਵਿੱਚ ਇਨ੍ਹਾਂ ਲੋਕਾਂ ਨਾਲੋਂ ਘੱਟ ਸਲੂਕ ਕੀਤਾ ਜਾਂਦਾ ਹੈ। ਉਨ੍ਹਾਂ ਨਾਲ ਅਜੇ ਵੀ ਸਲੂਕ ਕੀਤਾ ਜਾਂਦਾ ਹੈ, ਪਰ ਇਨ੍ਹਾਂ ਲੋਕਾਂ ਨਾਲੋਂ ਘੱਟ ਅਤੇ ਅਹ। ਅਮ, ਅਤੇ ਇਹ ਇੱਕ ਅਹ ਅਜੇ ਵੀ ਇੱਕ ਤੁਲਨਾ ਹੈ ਅਤੇ ਫਿਰ ਤੀਜੇ ਸਾਲ ਵਿੱਚ ਤੁਹਾਡੇ ਕੋਲ ਹੁਣ ਹਰ ਕੋਈ ਨਹੀਂ ਹੁੰਦਾ ਪਰ ਲੋਕਾਂ ਨਾਲ ਵੱਖ-ਵੱਖ ਤਰੀਕਿਆਂ ਨਾਲ ਸਲੂਕ ਕੀਤਾ ਗਿਆ। ਇਸ ਲਈ ਤੁਸੀਂ ਵਿਸ਼ਲੇਸ਼ਣ ਨਾਲ ਇਸ ਨਾਲ ਨਜਿੱਠ ਸਕਦੇ ਹੋ ਪਰ ਇਹ ਥੋੜਾ ਜਿਹਾ ਹੈ ਪਰ ਇਹ ਥੋੜਾ ਜਿਹਾ ਗੜਬੜ ਵਾਲਾ ਹੋ ਜਾਂਦਾ ਹੈ। ਅਹ ਇੱਕ ਹੋਰ ਗੱਲ ਜੋ ਕਿ ਅਹ ਇਸ ਕਿਸਮ ਦੇ ਡਿਜ਼ਾਈਨ ਨਾਲ ਇੱਕ ਹੋਰ ਸਮੱਸਿਆ ਇਹ ਹੈ ਕਿ ਅਹ। ਆਮ ਤੌਰ 'ਤੇ ਇਹ ਬਹੁਤ ਸਪੱਸ਼ਟ ਹੁੰਦਾ ਹੈ ਕਿ ਕੀ ਹੋਣ ਵਾਲਾ ਹੈ, ਇਸ ਲਈ ਤੁਸੀਂ ਲੋਕਾਂ ਨੂੰ ਸੂਚਿਤ ਕਰਦੇ ਹੋ ਕਿ ਉਨ੍ਹਾਂ ਦਾ ਕਦੋਂ ਇਲਾਜ ਕੀਤਾ ਜਾਵੇਗਾ, ਅਤੇ ਕੁਝ ਮਾਮਲਿਆਂ ਵਿੱਚ ਭਵਿੱਖ ਵਿੱਚ ਇਲਾਜ ਕੀਤੇ ਜਾਣ ਦੀ ਉਮੀਦ ਤੁਹਾਡੇ ਵਿਵਹਾਰ ਨੂੰ ਬਦਲ ਸਕਦੀ ਹੈ।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "Year 1 ਅਤੇ Year 2 ਦੇ ਵਿਚਕਾਰ Group B ਦੇ ਗਰੁੱਪ ਵਿੱਚ ਕੀ ਫ਼ਰਕ ਆਇਆ?",
+      "answer": "Year 1 ਵਿੱਚ Group B Comparison group ਸੀ ਅਤੇ Year 2 ਵਿੱਚ Treatment group ਬਣ ਗਈ।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

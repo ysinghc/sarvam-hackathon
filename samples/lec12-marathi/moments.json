@@ -1,0 +1,234 @@
+[
+  {
+    "shot": {
+      "start": 3.5,
+      "end": 10.0
+    },
+    "pause_at": 7.268,
+    "decider": "clef",
+    "probability": 0.8860265358862826,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "In to the function for the estimator, then basically what we're doing is we're getting some realization from this distribution. So, it's it depending",
+    "checked": [
+      {
+        "text": "ब्लॅकबोर्डवर दोन बेल कर्व्हची आकृती आहे.",
+        "probability": 0.787
+      },
+      {
+        "text": "x-अक्षावर μ हे चिन्ह आहे.",
+        "probability": 0.379
+      },
+      {
+        "text": "एक कर्व्ह उंच आणि अरुंद आहे, तर दुसरा कर्व्ह कमी उंच आणि रुंद आहे.",
+        "probability": 0.931
+      },
+      {
+        "text": "रुंद कर्व्हच्या वर एक आडवी रेघ काढलेली आहे.",
+        "probability": 0.591
+      }
+    ],
+    "kind": "diagram",
+    "facts": [
+      "x-axis label: μ",
+      "two bell-shaped curves",
+      "one curve is taller and narrower",
+      "one curve is shorter and wider",
+      "a horizontal line segment is drawn across the wider curve"
+    ],
+    "narration": "ब्लॅकबोर्डवर दोन बेल कर्व्हची आकृती आहे. एक कर्व्ह उंच आणि अरुंद आहे, तर दुसरा कर्व्ह कमी उंच आणि रुंद आहे. रुंद कर्व्हच्या वर एक आडवी रेघ काढलेली आहे.",
+    "readings": [],
+    "teacher": {
+      "text": "अंदाजकारणासाठी फंक्शनमध्ये, तर मुळात आपण जे करत आहोत ते म्हणजे आपल्याला या वितरणातून काहीतरी आकलन मिळत आहे. त्यामुळे, हे अवलंबून आहे.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "मित्रा, दोन बेल कर्व्हच्या आकारातील फरक कसा आहे?",
+      "answer": "एक कर्व्ह उंच आणि अरुंद आहे, तर दुसरा कमी उंच आणि रुंद आहे.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 10.0,
+      "end": 19.5
+    },
+    "pause_at": 19.0,
+    "decider": "clef",
+    "probability": 0.8860265358862826,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "some realization from this distribution. So, it's it depending on how tightly distributed it is around the the the population mean, it could be, you know, it could be very close to this with high probability.",
+    "checked": [
+      {
+        "text": "ही तीच बेल कर्व्हची आकृती आहे.",
+        "probability": 0.832
+      },
+      {
+        "text": "शिक्षिका आता दोन्ही कर्व्हच्या तळाशी असलेल्या मध्य बिंदूवर बोट दाखवत आहेत.",
+        "probability": 0.812
+      },
+      {
+        "text": "त्या या बिंदूचा संदर्भ देत आहेत.",
+        "probability": 0.769
+      }
+    ],
+    "kind": "diagram",
+    "facts": [
+      "Two bell curves",
+      "One tall and narrow",
+      "One short and wide",
+      "Horizontal line across the wider curve",
+      "Teacher pointing to the center of the curves"
+    ],
+    "narration": "ही तीच बेल कर्व्हची आकृती आहे. शिक्षिका आता दोन्ही कर्व्हच्या तळाशी असलेल्या मध्य बिंदूवर बोट दाखवत आहेत. त्या या बिंदूचा संदर्भ देत आहेत.",
+    "readings": [],
+    "teacher": {
+      "text": "या वितरणातून काहीतरी आकलन. त्यामुळे, लोकसंख्येच्या सरासरीच्या आसपास ते किती घट्टपणे वितरीत केले आहे यावर अवलंबून असते, ते, तुम्हाला माहीत आहे, उच्च संभाव्यतेसह याच्या अगदी जवळ असू शकते.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "मित्रा, या दोन बेल कर्व्हच्या तळाशी असलेल्या मध्य बिंदूमध्ये काय साम्य आहे?",
+      "answer": "दोन्ही कर्व्हच्या तळाशी असलेल्या मध्य बिंदूवर शिक्षिका बोट दाखवत आहेत.",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 32.0,
+      "end": 35.0
+    },
+    "pause_at": 33.241,
+    "decider": "clef",
+    "probability": 0.7405498035298201,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "So these are just 2 sort of useful facts that we'll refer to uh in the future.",
+    "checked": [
+      {
+        "text": "ही तीच आकृती आहे.",
+        "probability": 0.399
+      },
+      {
+        "text": "शिक्षिका आता बोर्डवरून बाजूला सरकल्या आहेत.",
+        "probability": 0.542
+      },
+      {
+        "text": "त्या आता त्यांच्या समोर असलेल्या लॅपटॉपकडे पाहत आहेत.",
+        "probability": 0.838
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Two bell curves on a blackboard",
+      "X-axis labeled with the Greek letter mu",
+      "One curve is taller and narrower",
+      "One curve is shorter and wider"
+    ],
+    "narration": "शिक्षिका आता बोर्डवरून बाजूला सरकल्या आहेत. त्या आता त्यांच्या समोर असलेल्या लॅपटॉपकडे पाहत आहेत.",
+    "readings": [],
+    "teacher": {
+      "text": "म्हणून, ह्या फक्त 2 प्रकारच्या उपयुक्त गोष्टी आहेत ज्यांचा संदर्भ आपण भविष्यात घेऊ.",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "ग्राफमध्ये बोर्डवरून बाजूला सरकणे आणि लॅपटॉपसमोर असणे या दोन टप्प्यांमध्ये कोणता बदल दिसून येतो?",
+      "answer": "शिक्षिका बोर्डवरून बाजूला सरकल्या आहेत आणि लॅपटॉपकडे पाहत आहेत.",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 63.0,
+      "end": 69.5
+    },
+    "pause_at": 69.0,
+    "decider": "clef",
+    "probability": 0.6548947290421275,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "estimator that has a very diffuse distribution, and that estimator, even if its expectation is is the the um parameter that we're trying to estimate, even if that's its expectation, in",
+    "checked": [
+      {
+        "text": "बोर्डवर एक आलेख आहे.",
+        "probability": 0.913
+      },
+      {
+        "text": "त्याच्या आडव्या अक्षावर ग्रीक अक्षर mu आहे.",
+        "probability": 0.777
+      },
+      {
+        "text": "mu च्या मध्यभागी एक बेल-शेप्ड कर्व आहे.",
+        "probability": 0.869
+      },
+      {
+        "text": "हा कर्व mu जवळ सर्वोच्च बिंदूवर पोहोचतो आणि दोन्ही बाजूंना समानपणे खाली येतो.",
+        "probability": 0.867
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Bell curve graph on a blackboard",
+      "Horizontal axis labeled with the Greek letter μ",
+      "The curve is symmetrical and peaks at μ"
+    ],
+    "narration": "बोर्डवर एक आलेख आहे. त्याच्या आडव्या अक्षावर ग्रीक अक्षर mu आहे. mu च्या मध्यभागी एक बेल-शेप्ड कर्व आहे. हा कर्व mu जवळ सर्वोच्च बिंदूवर पोहोचतो आणि दोन्ही बाजूंना समानपणे खाली येतो.",
+    "readings": [],
+    "teacher": {
+      "text": "अंदाजकार जी खूप विखुरलेली वितरण आहे, आणि ती अंदाजकार, जरी तिची अपेक्षा ही त्या पॅरामीटरसारखी असली जी आपण अंदाजण्याचा प्रयत्न करत आहोत, जरी ती अपेक्षा असली तरी,",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "मित्रा, बेल-शेप्ड कर्व mu जवळ सर्वोच्च बिंदूवर पोहोचतो, तर त्या बिंदूपासून दोन्ही बाजूंना कर्व खाली येताना काय तुलना दिसते?",
+      "answer": "दोन्ही बाजूंना कर्व समानपणे खाली येतो.",
+      "audio": "03-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 69.5,
+      "end": 72.0
+    },
+    "pause_at": 71.149,
+    "decider": "clef",
+    "probability": 0.6495786194168923,
+    "audio": "04.mp3",
+    "frame": "04.jpg",
+    "said": "is is the the um parameter that we're trying to estimate, even if that's its expectation, in other words, even if it's unbiased, might not",
+    "checked": [
+      {
+        "text": "तोच आलेख अजूनही बोर्डवर आहे.",
+        "probability": 0.819
+      },
+      {
+        "text": "शिक्षिका आता बोर्डच्या समोर उभ्या आहेत.",
+        "probability": 0.916
+      },
+      {
+        "text": "त्या दोन्ही हातांनी खुणा करत आहेत.",
+        "probability": 0.642
+      },
+      {
+        "text": "त्यांच्या उजव्या बाजूला एक टेबल आहे ज्यावर लॅपटॉप आणि कॉफीचा कप आहे.",
+        "probability": 0.655
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Bell-shaped curve",
+      "x-axis labeled with Greek letter mu",
+      "curve peaks at mu and falls symmetrically on both sides"
+    ],
+    "narration": "तोच आलेख अजूनही बोर्डवर आहे. शिक्षिका आता बोर्डच्या समोर उभ्या आहेत. त्या दोन्ही हातांनी खुणा करत आहेत. त्यांच्या उजव्या बाजूला एक टेबल आहे ज्यावर लॅपटॉप आणि कॉफीचा कप आहे.",
+    "readings": [],
+    "teacher": {
+      "text": "आम्ही ज्या 'is' या 'um' पॅरामीटरचा अंदाज घेण्याचा प्रयत्न करत आहोत, जरी ती अपेक्षित असली तरी, दुसऱ्या शब्दांत, जरी ती निष्पक्ष असली तरी, कदाचित नसेल.",
+      "audio": "04-teacher.mp3"
+    },
+    "practice": {
+      "question": "आलेखाच्या तुलनेत शिक्षिकेच्या स्थितीत काय बदल झाला आहे?",
+      "answer": "शिक्षिका बोर्डच्या समोर उभ्या आहेत, तर आलेख अजूनही बोर्डवरच आहे.",
+      "audio": "04-practice.mp3"
+    }
+  }
+]

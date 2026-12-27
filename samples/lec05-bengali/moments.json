@@ -1,0 +1,131 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 31.0
+    },
+    "pause_at": 2.6119999999999997,
+    "decider": "clef",
+    "probability": 0.9815244057904553,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Skewing to the left maybe, uh but then when I move to a few more bins that starts going away and then even more bins that start going away and then with the most uh bins it starts looking quite symmetrical and not skewed and kind of bell bell bell shaping, bell shapedy. So it seems that we would gain. In our understanding of the distribution of the underlying random variable, if we had a smoother, more continuous way of describing it. And that's",
+    "checked": [
+      {
+        "text": "এখানে ৪টি হিস্টোগ্রাম আছে।",
+        "probability": 0.955
+      },
+      {
+        "text": "X-অক্ষ উচ্চতা সেন্টিমিটারে ১২০ থেকে ২০০ পর্যন্ত এবং Y-অক্ষ ডেনসিটি নির্দেশ করে।",
+        "probability": 0.958
+      },
+      {
+        "text": "10 cm bins চার্টে ডেনসিটি ১৩০ থেকে বেড়ে ১৪০-১৫০ এর মাঝে প্রায় ০.০৫ এ পৌঁছায় এবং ১৮০ এর মধ্যে ০ হয়ে যায়।",
+        "probability": 0.904
+      },
+      {
+        "text": "5 cm bins চার্টে এটি ১৩০ থেকে বেড়ে ১৪৫-১৫০ এর মাঝে প্রায় ০.০৬ এ পৌঁছায় এবং ১৭০ এর মধ্যে ০ হয়ে যায়।",
+        "probability": 0.899
+      },
+      {
+        "text": "2 cm bins চার্টে এটি ১৩০ থেকে বেড়ে ১৫০ এর কাছাকাছি প্রায় ০.০৬ এ পৌঁছায় এবং ১৭০ এর মধ্যে ০ হয়ে যায়।",
+        "probability": 0.903
+      },
+      {
+        "text": "0.5 cm bins চার্টে এটি ১৩০ থেকে বেড়ে ১৫০ এর কাছাকাছি প্রায় ০.০৭ এ পৌঁছায় এবং ১৭০ এর মধ্যে ০ হয়ে যায়।",
+        "probability": 0.834
+      },
+      {
+        "text": "বিনের আকার যত ছোট হচ্ছে, ডিস্ট্রিবিউশন তত বেশি মসৃণ এবং বেল শেপড হয়ে উঠছে।",
+        "probability": 0.915
+      }
+    ],
+    "kind": "histograms",
+    "facts": [
+      "Main title: Playing with the bins",
+      "The figure contains 4 panels showing adult female height in Bihar with different bin sizes.",
+      "X-axis: Height in cm, ranging from 120 to 200.",
+      "Y-axis: Density, ranging from 0 to 0.06.",
+      "Panel 1 (10 cm bins): Density rises from 130, peaks at approximately 0.05 between 140 and 150, and falls to 0 by 180.",
+      "Panel 2 (5 cm bins): Density rises from 130, peaks at approximately 0.06 between 145 and 150, and falls to 0 by 170.",
+      "Panel 3 (2 cm bins): Density rises from 130, peaks at approximately 0.06 around 150, and falls to 0 by 170.",
+      "Panel 4 (0.5 cm bins): Density rises from 130, peaks at approximately 0.07 around 150, and falls to 0 by 170."
+    ],
+    "narration": "এখানে ৪টি হিস্টোগ্রাম আছে। X-অক্ষ উচ্চতা সেন্টিমিটারে ১২০ থেকে ২০০ পর্যন্ত এবং Y-অক্ষ ডেনসিটি নির্দেশ করে। 10 cm bins চার্টে ডেনসিটি ১৩০ থেকে বেড়ে ১৪০-১৫০ এর মাঝে প্রায় ০.০৫ এ পৌঁছায় এবং ১৮০ এর মধ্যে ০ হয়ে যায়। 5 cm bins চার্টে এটি ১৩০ থেকে বেড়ে ১৪৫-১৫০ এর মাঝে প্রায় ০.০৬ এ পৌঁছায় এবং ১৭০ এর মধ্যে ০ হয়ে যায়। 2 cm bins চার্টে এটি ১৩০ থেকে বেড়ে ১৫০ এর কাছাকাছি প্রায় ০.০৬ এ পৌঁছায় এবং ১৭০ এর মধ্যে ০ হয়ে যায়। 0.5 cm bins চার্টে এটি ১৩০ থেকে বেড়ে ১৫০ এর কাছাকাছি প্রায় ০.০৭ এ পৌঁছায় এবং ১৭০ এর মধ্যে ০ হয়ে যায়। বিনের আকার যত ছোট হচ্ছে, ডিস্ট্রিবিউশন তত বেশি মসৃণ এবং বেল শেপড হয়ে উঠছে।",
+    "readings": [
+      {
+        "title": "Adult female height in Bihar, 10 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0",
+              "140": "0.05",
+              "160": "0.003",
+              "180": "0",
+              "200": "0"
+            },
+            "trend": "The density is 0 at 120, rises to approximately 0.005 between 130 and 140, peaks at 0.05 between 140 and 150, falls to approximately 0.043 between 150 and 160, falls to approximately 0.003 between 160 and 170, and returns to 0 by 180."
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 5 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.01 to 0.035",
+              "160": "0.025 to 0.005",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 130, peaks between 145 and 150, and falls until 170"
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 2 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.01",
+              "160": "0.02",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 120 to a peak around 150, then falls to 200"
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 0.5 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.02",
+              "160": "0.01",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 130 to a peak at 150, then falls to 170"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "হয়তো বাম দিকে হেলে যাচ্ছে, কিন্তু যখন আমি আরও কয়েকটা বিনের দিকে যাই, তখন সেটা চলে যেতে শুরু করে, তারপর আরও বেশি বিন চলে যেতে শুরু করে, এবং সবথেকে বেশি বিনের সাথে সাথে এটা বেশ প্রতিসম দেখতে লাগে, বাঁকা নয়, অনেকটা ঘণ্টার মতো, ঘণ্টার মতো আকার ধারণ করে। তাই মনে হচ্ছে আমরা লাভবান হব। অন্তর্নিহিত দৈব চলকের বিতরণের বিষয়ে আমাদের ধারণায়, যদি এর বর্ণনা করার আরও মসৃণ, আরও অবিচ্ছিন্ন উপায় থাকত। এবং সেটাই হল...",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "বিন সাইজ ছোট হওয়ার সাথে সাথে ডিস্ট্রিবিউশনের আকার কীভাবে পরিবর্তিত হয়?",
+      "answer": "বিন সাইজ যত ছোট হচ্ছে, ডিস্ট্রিবিউশন তত বেশি মসৃণ এবং বেল শেপড হয়ে উঠছে।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

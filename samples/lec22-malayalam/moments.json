@@ -1,0 +1,58 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 3.8019999999999996,
+    "decider": "clef",
+    "probability": 0.9649873730532592,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "moved up because suppose the effects are, you know, kind of take 2 years to fully develop. Then, uh, when you're comparing uh these guys, when you're looking at these guys, they are actually less treated than these guys. They are still treated, but less than these guys and uh. um, and this one is uh is still a comparison and then in the in the 3rd year you don't have everybody anymore but people got treated in different ways. So you can deal with that with with the analysis but it's a little but it become a little bit messy. uh another thing that uh another problem with this kind of design is that um. Typically it's pretty clear what's going to happen, so you inform people of when they are going to be treated, and in some cases the anticipation of being treated in the future could change your behavior. um, so for example, uh, if you anticipate to receive a loan in the future, because microcredit is coming to your village, you might decide that. You know, you're going to postpone some investment project until the loan comes. Or on the contrary, you're going to start a company, like a little business, because you know that you'll have loans in the future.",
+    "checked": [
+      {
+        "text": "ഇതൊരു സ്ലൈഡാണ്, ഇതിന്റെ തലക്കെട്ട് Randomized phase-in എന്നാണ്.",
+        "probability": 0.964
+      },
+      {
+        "text": "ഇതിലെ ടേബിളിൽ Year, Group A, Group B, Group C എന്നീ കോളങ്ങൾ ഉണ്ട്.",
+        "probability": 0.967
+      },
+      {
+        "text": "Year 1-ൽ Group A Treatment group ആണ്, Group B-യും C-യും Comparison group ആണ്.",
+        "probability": 0.971
+      },
+      {
+        "text": "Year 2-ൽ Group A-യും B-യും Treatment groups ആണ്, Group C Comparison group ആണ്.",
+        "probability": 0.965
+      },
+      {
+        "text": "Year 3-ൽ മൂന്ന് ഗ്രൂപ്പുകൾക്കും ഐക്കണുകൾ നൽകിയിട്ടുണ്ട്.",
+        "probability": 0.939
+      }
+    ],
+    "kind": "slide",
+    "facts": [
+      "Title: Randomized phase-in",
+      "Bullet 1: Choose target individuals or communities to be covered over several years",
+      "Bullet 2: Randomize the order in which they are phased in",
+      "Bullet 3: Those not yet phased in are the comparison",
+      "Table columns: Year, Group A, Group B, Group C",
+      "Year 1: Group A is Treatment group, Group B and C are Comparison group",
+      "Year 2: Group A and B are Treatment group, Group C is Comparison group",
+      "Year 3: Group A, B, and C all have icons"
+    ],
+    "narration": "ഇതൊരു സ്ലൈഡാണ്, ഇതിന്റെ തലക്കെട്ട് Randomized phase-in എന്നാണ്. ഇതിലെ ടേബിളിൽ Year, Group A, Group B, Group C എന്നീ കോളങ്ങൾ ഉണ്ട്. Year 1-ൽ Group A Treatment group ആണ്, Group B-യും C-യും Comparison group ആണ്. Year 2-ൽ Group A-യും B-യും Treatment groups ആണ്, Group C Comparison group ആണ്. Year 3-ൽ മൂന്ന് ഗ്രൂപ്പുകൾക്കും ഐക്കണുകൾ നൽകിയിട്ടുണ്ട്.",
+    "readings": [],
+    "teacher": {
+      "text": "മുകളിലേക്ക് നീങ്ങി, കാരണം ഫലങ്ങൾ പൂർണ്ണമായി വികസിക്കാൻ ഏകദേശം 2 വർഷമെടുക്കും എന്ന് കരുതുക. എന്നിട്ട്, ഈ ആളുകളെ താരതമ്യം ചെയ്യുമ്പോൾ, ഇവരെ നോക്കുമ്പോൾ, അവരെക്കാൾ കുറഞ്ഞ രീതിയിലാണ് അവരെ പരിഗണിക്കുന്നത്. അവരെ ഇപ്പോഴും പരിഗണിക്കുന്നുണ്ട്, പക്ഷേ അവരെക്കാൾ കുറവാണ്. ഇത് ഇപ്പോളും ഒരു താരതമ്യമാണ്. മൂന്നാമത്തെ വർഷത്തിൽ എല്ലാവരും ഉണ്ടാകില്ല, പക്ഷേ ആളുകൾക്ക് വ്യത്യസ്ത രീതികളിൽ ചികിത്സ ലഭിച്ചു. അതിനാൽ നിങ്ങൾക്ക് വിശകലനം ഉപയോഗിച്ച് അത് കൈകാര്യം ചെയ്യാൻ കഴിയും, പക്ഷേ ഇത് കുറച്ച് കുഴഞ്ഞുമറിയാൻ സാധ്യതയുണ്ട്. ഈ തരത്തിലുള്ള രൂപകൽപ്പനയുടെ മറ്റൊരു പ്രശ്നം എന്തെന്നാൽ, സാധാരണയായി എന്ത് സംഭവിക്കുമെന്ന് വ്യക്തമാണ്, അതിനാൽ ആളുകൾക്ക് എപ്പോഴാണ് ചികിത്സ നൽകാൻ പോകുന്നതെന്ന് നിങ്ങൾ അവരെ അറിയിക്കുന്നു, ചില സാഹചര്യങ്ങളിൽ ഭാവിയിൽ ചികിത്സ ലഭിക്കുമെന്ന പ്രതീക്ഷ നിങ്ങളുടെ പെരുമാറ്റത്തെ മാറ്റിയേക്കാം.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "വർഷം 1-ൽ ഗ്രൂപ്പ് ബി കംപാരിസൺ ഗ്രൂപ്പ് ആയിരുന്ന സ്ഥാനത്ത്, വർഷം 2-ൽ ഗ്രൂപ്പ് ബി ഏത് ഗ്രൂപ്പിനൊപ്പം ട്രീറ്റ്മെന്റ് ഗ്രൂപ്പായി മാറുന്നു?",
+      "answer": "വർഷം 2-ൽ ഗ്രൂപ്പ് എ-യോടൊപ്പം ഗ്രൂപ്പ് ബി-യും ട്രീറ്റ്മെന്റ് ഗ്രൂപ്പായി മാറുന്നു.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

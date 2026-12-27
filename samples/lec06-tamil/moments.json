@@ -1,0 +1,107 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 51.5
+    },
+    "pause_at": 1.2850000000000001,
+    "decider": "clef",
+    "probability": 0.9713473306904065,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Draw the line for x equals y. So this is the line here, x equals y. This is part of the support of the joint PDF. I didn't draw the entire support. I could have continued and drawn the whole thing, but the rest of it was irrelevant for this probability question. So I only drew part of the support. And basically, The um what I want to do is integrate over this slice because this slice is the part, it's the sort of intersection between the values where x is greater than y. So all the values sort of southeast of this line are values such that x is greater than y. And it's the intersection between those and the support. Okay? So is that clear? Okay, so once I",
+    "checked": [
+      {
+        "text": "இது கணித சமன்பாடுகளுடன் கூடிய ஒரு வரைபடம்.",
+        "probability": 0.904
+      },
+      {
+        "text": "இதில் x-அச்சு மற்றும் y-அச்சு காட்டப்பட்டுள்ளன.",
+        "probability": 0.957
+      },
+      {
+        "text": "y=x என்ற நேர்க்கோடும் y=x^2 என்ற வளைகோடும் ஆதிப்புள்ளியில் தொடங்கி (1,1) என்ற புள்ளியில் சந்திக்கின்றன.",
+        "probability": 0.948
+      },
+      {
+        "text": "இந்த இரண்டு கோடுகளுக்கு இடைப்பட்ட பகுதி நிழலிடப்பட்டுள்ளது.",
+        "probability": 0.955
+      }
+    ],
+    "kind": "graph with mathematical text",
+    "facts": [
+      "Title: Probability---example",
+      "Equation: f_XY(x,y) = (21/4)x^2y for x^2 <= y <= 1, and 0 otherwise",
+      "Question: What is P(X>Y)?",
+      "x-axis and y-axis are labeled",
+      "A straight line is labeled y=x",
+      "A curve is labeled y=x^2",
+      "The line and curve intersect at the point (1,1)",
+      "The region between y=x and y=x^2 is shaded"
+    ],
+    "narration": "இது கணித சமன்பாடுகளுடன் கூடிய ஒரு வரைபடம். இதில் x-அச்சு மற்றும் y-அச்சு காட்டப்பட்டுள்ளன. y=x என்ற நேர்க்கோடும் y=x^2 என்ற வளைகோடும் ஆதிப்புள்ளியில் தொடங்கி (1,1) என்ற புள்ளியில் சந்திக்கின்றன. இந்த இரண்டு கோடுகளுக்கு இடைப்பட்ட பகுதி நிழலிடப்பட்டுள்ளது.",
+    "readings": [],
+    "teacher": {
+      "text": "x என்பது y க்கு சமம் என்று கோடு வரையவும். எனவே இது இங்கே கோடு, x என்பது y க்கு சமம். இது கூட்டு PDF இன் ஆதரவின் ஒரு பகுதி. நான் முழு ஆதரவையும் வரையவில்லை. நான் தொடர்ந்து முழுவதையும் வரைந்திருக்க முடியும், ஆனால் மீதமுள்ளவை இந்த நிகழ்தகவு கேள்விக்கு பொருத்தமற்றவை. எனவே நான் ஆதரவின் ஒரு பகுதியை மட்டுமே வரைந்தேன். மேலும் அடிப்படையில், நான் செய்ய விரும்புவது இந்த துண்டின் மீது ஒருங்கிணைப்பதாகும், ஏனெனில் இந்த துண்டு ஒரு பகுதி, இது x ஆனது y ஐ விட அதிகமாக இருக்கும் மதிப்புகளுக்கு இடையிலான ஒருவித வெட்டு. எனவே இந்த கோட்டிற்கு தென்கிழக்கில் உள்ள அனைத்து மதிப்புகளும் x ஆனது y ஐ விட அதிகமாக இருக்கும் மதிப்புகள். மேலும் இது அவற்றுக்கும் ஆதரவுக்கும் இடையிலான வெட்டு. சரி? அது தெளிவாக இருக்கிறதா? சரி, நான் ஒருமுறை...",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "இந்த வரைபடத்தில் y=x என்ற நேர்க்கோடும் y=x^2 என்ற வளைகோடும் ஆதிப்புள்ளியிலிருந்து தொடங்கி எந்தப் புள்ளியில் சந்திக்கின்றன?",
+      "answer": "அவை (1,1) என்ற புள்ளியில் சந்திக்கின்றன.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 51.5,
+      "end": 72.0
+    },
+    "pause_at": 54.885,
+    "decider": "clef",
+    "probability": 0.9740426428022031,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "Okay? So is that clear? Okay, so once I know, once I've sort of identified what region we need to integrate over, then all we have to do is just remember our multivariable calculus and and figure out how to set the limits of integration, do the integral, and we're all done. Okay.",
+    "checked": [
+      {
+        "text": "இந்தத் திரையில் ஒரு நிகழ்தகவு உதாரணம் உள்ளது.",
+        "probability": 0.946
+      },
+      {
+        "text": "இதில் joint PDF சூத்திரம் f_XY(x,y), x^2 <= y <= 1 என்ற நிலையில் (21/4)x^2y என்றும், மற்றபடி 0 என்றும் கொடுக்கப்பட்டுள்ளது.",
+        "probability": 0.941
+      },
+      {
+        "text": "What is P(X>Y)?",
+        "probability": 0.932
+      },
+      {
+        "text": "என்ற கேள்வி கேட்கப்பட்டுள்ளது.",
+        "probability": 0.693
+      },
+      {
+        "text": "வரைபடத்திற்கு கீழே, இது joint PDF-இன் support மற்றும் x > y என்ற half-plane ஆகியவற்றின் வெட்டுப்பகுதி என்று எழுதப்பட்டுள்ளது.",
+        "probability": 0.949
+      }
+    ],
+    "kind": "mathematical problem with a graph",
+    "facts": [
+      "Title: Probability---example",
+      "Equation: f_XY(x,y) = (21/4)x^2y for x^2 <= y <= 1, and 0 otherwise",
+      "Question: What is P(X>Y)?",
+      "Graph: y=x and y=x^2 intersecting at (1,1) with the area between them shaded",
+      "Bottom text: This is the intersection between the support of the joint PDF and the half-plane where x > y."
+    ],
+    "narration": "இந்தத் திரையில் ஒரு நிகழ்தகவு உதாரணம் உள்ளது. இதில் joint PDF சூத்திரம் f_XY(x,y), x^2 <= y <= 1 என்ற நிலையில் (21/4)x^2y என்றும், மற்றபடி 0 என்றும் கொடுக்கப்பட்டுள்ளது. What is P(X>Y)? என்ற கேள்வி கேட்கப்பட்டுள்ளது. வரைபடத்திற்கு கீழே, இது joint PDF-இன் support மற்றும் x > y என்ற half-plane ஆகியவற்றின் வெட்டுப்பகுதி என்று எழுதப்பட்டுள்ளது.",
+    "readings": [],
+    "teacher": {
+      "text": "சரி? அப்போ அது தெளிவா இருக்கா? சரி, எந்தப் பகுதியை ஒருங்கிணைக்க வேண்டும்னு எனக்குத் தெரிஞ்சதும், அதை நான் அடையாளம் கண்டுட்டா, நம்ம மல்டிவேரியபிள் கால்குலஸை ஞாபகம் வெச்சுக்கிட்டு, இன்டக்ரேஷனோட லிமிட்ஸ எப்படி செட் பண்றதுன்னு கண்டுபிடிச்சு, இன்டக்ரேல் பண்ணிட்டா போதும். சரியா?",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "நண்பா, இந்த joint PDF-இன் support-இல் y-இன் கீழ் எல்லை x-ஐச் சார்ந்திருக்கிறதா, அல்லது x-ஐச் சாராமல் நிலையானதா?",
+      "answer": "y-இன் கீழ் எல்லை x^2 என்ற விகிதத்தில் x-உடன் சேர்ந்து வளர்கிறது.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

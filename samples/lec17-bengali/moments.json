@@ -1,0 +1,104 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 31.0
+    },
+    "pause_at": 4.8839999999999995,
+    "decider": "clef",
+    "probability": 0.927099726575378,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Up at the top. But all that means is that we're ruling out a case where all of our observations on X are on a particular value X naught. Okay? And the reason we rule out this case is because this doesn't give us any variation in X that we need to identify the mean of Y as a function of X. Okay? If we're trying to fit a, you know, sort of a regression line, we just have a bunch of observations on a particular point and we can't do it. Okay.",
+    "checked": [
+      {
+        "text": "এটি একটি গ্রাফ এবং কিছু টেক্সট।",
+        "probability": 0.929
+      },
+      {
+        "text": "উল্লম্ব অক্ষটি y এবং অনুভূমিক অক্ষটি x দ্বারা চিহ্নিত।",
+        "probability": 0.96
+      },
+      {
+        "text": "x-অক্ষের উপর একটি নির্দিষ্ট বিন্দু x₀ আছে।",
+        "probability": 0.955
+      },
+      {
+        "text": "x₀ এর ঠিক উপরে একটি উল্লম্ব বিন্দুর সারি রয়েছে।",
+        "probability": 0.909
+      }
+    ],
+    "kind": "graph with text",
+    "facts": [
+      "Title: Statistics---the linear model",
+      "Formula: ii) identification---(1/n)Σ(Xᵢ-X̄)² > 0",
+      "Y-axis labeled y",
+      "X-axis labeled x",
+      "Point x₀ on the x-axis",
+      "A vertical column of dots above x₀",
+      "Text at the bottom: We rule out a case like this because it doesn't give us the variation in X that we need to identify the mean of Y conditional on X."
+    ],
+    "narration": "এটি একটি গ্রাফ এবং কিছু টেক্সট। উল্লম্ব অক্ষটি y এবং অনুভূমিক অক্ষটি x দ্বারা চিহ্নিত। x-অক্ষের উপর একটি নির্দিষ্ট বিন্দু x₀ আছে। x₀ এর ঠিক উপরে একটি উল্লম্ব বিন্দুর সারি রয়েছে।",
+    "readings": [],
+    "teacher": {
+      "text": "উপরে, একেবারে উপরে। কিন্তু এর মানে হল যে আমরা এমন একটি পরিস্থিতি বাতিল করছি যেখানে X-এর উপর আমাদের সমস্ত পর্যবেক্ষণ একটি বিশেষ মান X নটের উপর রয়েছে। ঠিক আছে? এবং আমরা এই পরিস্থিতি বাতিল করার কারণ হল এটি আমাদের X-এর মধ্যে কোনো পরিবর্তন দেয় না যা Y-এর গড়কে X-এর একটি ফাংশন হিসেবে চিহ্নিত করতে প্রয়োজন। ঠিক আছে? যদি আমরা একটি, মানে, এক ধরনের রিগ্রেশন লাইন ফিট করার চেষ্টা করি, তাহলে আমাদের কাছে একটি বিশেষ বিন্দুর উপর অনেক পর্যবেক্ষণ থাকবে এবং আমরা তা করতে পারব না। ঠিক আছে।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "বল তো, x₀ এর ঠিক উপরের বিন্দুগুলোর সারিটি কি অনুভূমিক দিকে বিস্তৃত, নাকি উল্লম্ব দিকে দাঁড়িয়ে আছে?",
+      "answer": "সারিটি উল্লম্ব দিকে দাঁড়িয়ে আছে।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 31.0,
+      "end": 72.0
+    },
+    "pause_at": 35.666,
+    "decider": "clef",
+    "probability": 0.9665370653480092,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "observations on a particular point and we can't do it. Okay. uh the the 3rd um assumption is that the error has a 0 mean. Well, so basically what we rule out, so here I've drawn a picture of an error having a positive mean, okay? And we just rule this out because we don't have any information that would help us separately. You know, sort out whether our error just had a a 0 mean and the uh the regression line was shifted up, or whether the 0 uh whether the error had a positive mean and our regression line was shifted down. Okay.",
+    "checked": [
+      {
+        "text": "এটি একটি গ্রাফ এবং কিছু টেক্সট।",
+        "probability": 0.952
+      },
+      {
+        "text": "উল্লম্ব অক্ষ y এবং অনুভূমিক অক্ষ x।",
+        "probability": 0.964
+      },
+      {
+        "text": "এখানে একটি সরলরেখা এবং তার উপরে কিছু বিন্দু ছড়িয়ে আছে, যার উভয়ই বাম থেকে ডানে উপরের দিকে যাচ্ছে।",
+        "probability": 0.901
+      },
+      {
+        "text": "উপরে Statistics---the linear model এবং নিচে একটি ব্যাখ্যা লেখা আছে।",
+        "probability": 0.961
+      }
+    ],
+    "kind": "slide with a graph and text",
+    "facts": [
+      "Title: Statistics---the linear model",
+      "Point: iii) zero mean---E(εᵢ) = 0",
+      "Vertical axis: y",
+      "Horizontal axis: x",
+      "A straight line trends upwards from left to right",
+      "A set of data points also trend upwards and are mostly located above the line",
+      "Bottom text: We rule out something like this, but we don't have any information that would help us figure out whether the mean was non-zero and the intercept was just different."
+    ],
+    "narration": "এটি একটি গ্রাফ এবং কিছু টেক্সট। উল্লম্ব অক্ষ y এবং অনুভূমিক অক্ষ x। এখানে একটি সরলরেখা এবং তার উপরে কিছু বিন্দু ছড়িয়ে আছে, যার উভয়ই বাম থেকে ডানে উপরের দিকে যাচ্ছে। উপরে Statistics---the linear model এবং নিচে একটি ব্যাখ্যা লেখা আছে।",
+    "readings": [],
+    "teacher": {
+      "text": "একটি নির্দিষ্ট পয়েন্টের উপর কিছু পর্যবেক্ষণ আছে এবং আমরা সেটা করতে পারছি না। ঠিক আছে। আচ্ছা, তৃতীয় অনুমানটি হল ত্রুটির গড় 0। সুতরাং, মূলত আমরা যেটা বাতিল করি, এখানে আমি একটি ত্রুটির ইতিবাচক গড় আছে এমন একটি ছবি এঁকেছি, ঠিক আছে? এবং আমরা এটা বাতিল করি কারণ আমাদের কাছে এমন কোনো তথ্য নেই যা আলাদাভাবে সাহায্য করতে পারে। আপনি জানেন, আমাদের ত্রুটির গড় 0 ছিল কিনা এবং রিগ্রেশন লাইনটি উপরে সরানো হয়েছিল কিনা, নাকি ত্রুটির গড় ইতিবাচক ছিল এবং আমাদের রিগ্রেশন লাইনটি নিচে সরানো হয়েছিল কিনা, সেটা বের করতে হবে। ঠিক আছে।",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "সরলরেখা এবং তার উপরে ছড়িয়ে থাকা বিন্দুগুলো বাম থেকে ডানে যাওয়ার সময় কোন দিকে যাচ্ছে?",
+      "answer": "উভয়ই উপরের দিকে যাচ্ছে।",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

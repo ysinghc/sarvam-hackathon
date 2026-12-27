@@ -1,0 +1,57 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 2.9269999999999996,
+    "decider": "clef",
+    "probability": 0.9828232909876817,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "potential outcome if not treated, so that gives us y 0. uh, this is some covariates that we also have that we are going to ignore. uh, and this is what we are actually observing, 350, 401. So now we can say, okay, this is the actual thing that we observed. What's the difference between treatment and control? uh, it's the average uh absolute value of the difference is 1. Turns out, when we take the difference between 3 plus 5 plus 0 minus 4, uh that's 8, uh 4 and 1, uh 6, that's 2 divided by by 3, the one. Yeah. Oh, so this is that? This is that, we are going to ignore it. Because we have random assignment, we are going to focus and we could do something with it, which we are not going to do for now. We are going to do nothing with covariate, so ignore that. All we are looking at is the severity of the cough before the treatment. You write what we can say instead of being interested in the severity of the cough after the treatment, I could be, I could compute the difference and be interested in that as my my outcome. uh and of course I would also, I would",
+    "checked": [
+      {
+        "text": "हे एक टेबल आहे जे खोकल्याच्या वारंवारतेच्या पहिल्या ६ निरीक्षणांना दर्शवते.",
+        "probability": 0.958
+      },
+      {
+        "text": "यामध्ये Unit, Potential Outcomes Y_i(0) आणि Y_i(1), आणि Observed Variables W_i, X_i(cfp), आणि Y_i^obs(cfa) हे कॉलम्स आहेत.",
+        "probability": 0.972
+      },
+      {
+        "text": "युनिट १ ते ३ साठी Y_i(0) अज्ञात आहे, तर युनिट ४ ते ६ साठी Y_i(1) अज्ञात आहे.",
+        "probability": 0.963
+      },
+      {
+        "text": "खाली Imbens आणि Rubin यांचा संदर्भ आणि T^obs = 8/3 - 5/3 = 1 हे समीकरण दिले आहे.",
+        "probability": 0.965
+      }
+    ],
+    "kind": "table",
+    "facts": [
+      "Title: the first 6 observations",
+      "Table 5.4: FIRST SIX OBSERVATIONS ON COUGH FREQUENCY FROM HONEY STUD",
+      "Columns: Unit, Potential Outcomes (Y_i(0), Y_i(1)), Observed Variables (W_i, X_i(cfp), Y_i^obs(cfa))",
+      "Unit 1: Y_i(0)=?, Y_i(1)=3, W_i=1, X_i(cfp)=4, Y_i^obs(cfa)=3",
+      "Unit 2: Y_i(0)=?, Y_i(1)=5, W_i=1, X_i(cfp)=6, Y_i^obs(cfa)=5",
+      "Unit 3: Y_i(0)=?, Y_i(1)=0, W_i=1, X_i(cfp)=4, Y_i^obs(cfa)=0",
+      "Unit 4: Y_i(0)=4, Y_i(1)=?, W_i=0, X_i(cfp)=4, Y_i^obs(cfa)=4",
+      "Unit 5: Y_i(0)=0, Y_i(1)=?, W_i=0, X_i(cfp)=1, Y_i^obs(cfa)=0",
+      "Unit 6: Y_i(0)=1, Y_i(1)=?, W_i=0, X_i(cfp)=5, Y_i^obs(cfa)=1",
+      "Reference: Imbens and Rubin \"Causal inference for statistics, social and biomedical sciences\"",
+      "Equation: T^obs = 8/3 - 5/3 = 1"
+    ],
+    "narration": "हे एक टेबल आहे जे खोकल्याच्या वारंवारतेच्या पहिल्या ६ निरीक्षणांना दर्शवते. यामध्ये Unit, Potential Outcomes Y_i(0) आणि Y_i(1), आणि Observed Variables W_i, X_i(cfp), आणि Y_i^obs(cfa) हे कॉलम्स आहेत. युनिट १ ते ३ साठी Y_i(0) अज्ञात आहे, तर युनिट ४ ते ६ साठी Y_i(1) अज्ञात आहे. खाली Imbens आणि Rubin यांचा संदर्भ आणि T^obs = 8/3 - 5/3 = 1 हे समीकरण दिले आहे.",
+    "readings": [],
+    "teacher": {
+      "text": "जर उपचार केले नाही तर संभाव्य परिणाम, त्यामुळे आपल्याला y 0 मिळतो. अं, हे काही सहचर घटक आहेत जे आपल्याकडे आहेत ज्याकडे आपण दुर्लक्ष करणार आहोत. अं, आणि हे आपण प्रत्यक्षात पाहत आहोत, 350, 401. तर आता आपण म्हणू शकतो, ठीक आहे, ही वास्तविक गोष्ट आहे जी आपण पाहिली. उपचार आणि नियंत्रणात काय फरक आहे? अं, हे फरकाचे सरासरी निरपेक्ष मूल्य 1 आहे. असे दिसून आले आहे की, जेव्हा आपण 3 अधिक 5 अधिक 0 वजा 4 यांच्यातील फरक घेतो, तेव्हा ते 8 आहे, 4 आणि 1, 6, म्हणजे 2 भागिले 3, एक. हो. अच्छा, तर हे ते आहे? हे ते आहे, आपण याकडे दुर्लक्ष करणार आहोत. कारण आपल्याकडे यादृच्छिक असाइनमेंट आहे, आपण लक्ष केंद्रित करणार आहोत आणि आपण त्यातून काहीतरी करू शकतो, जे आपण सध्या करणार नाही. आपण सहचर घटकासोबत काहीही करणार नाही, म्हणून त्याकडे दुर्लक्ष करा. आपण फक्त उपचारापूर्वीच्या खोकल्याची तीव्रता पाहत आहोत.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "मित्रा, युनिट १ ते ३ मध्ये Y_i(0) अज्ञात असताना, युनिट ४ ते ६ मध्ये Y_i(1) अज्ञात असल्यामुळे, या दोन गटांमधील अज्ञात घटकांमध्ये काय फरक आहे?",
+      "answer": "युनिट १ ते ३ मध्ये Y_i(0) अज्ञात आहे, तर युनिट ४ ते ६ मध्ये Y_i(1) अज्ञात आहे.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

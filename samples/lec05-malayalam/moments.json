@@ -1,0 +1,131 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 31.0
+    },
+    "pause_at": 2.6119999999999997,
+    "decider": "clef",
+    "probability": 0.9815244057904553,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Skewing to the left maybe, uh but then when I move to a few more bins that starts going away and then even more bins that start going away and then with the most uh bins it starts looking quite symmetrical and not skewed and kind of bell bell bell shaping, bell shapedy. So it seems that we would gain. In our understanding of the distribution of the underlying random variable, if we had a smoother, more continuous way of describing it. And that's",
+    "checked": [
+      {
+        "text": "ഇവിടെ നാല് ഹിസ്റ്റോഗ്രാമുകൾ ഉണ്ട്.",
+        "probability": 0.95
+      },
+      {
+        "text": "എല്ലാ ചാർട്ടുകളിലും X-അക്ഷം ഉയരത്തെ സെന്റിമീറ്ററിൽ 120 മുതൽ 200 വരെയും, Y-അക്ഷം ഡെൻസിറ്റിയെ 0.00 മുതൽ 0.06 വരെയും കാണിക്കുന്നു.",
+        "probability": 0.699
+      },
+      {
+        "text": "Adult female height in Bihar, 10 cm bins എന്ന ചാർട്ടിൽ ഡെൻസിറ്റി 120-ൽ തുടങ്ങി 140-നും 150-നും ഇടയിൽ ഏകദേശം 0.05-ൽ എത്തി 180-ൽ അവസാനിക്കുന്നു.",
+        "probability": 0.911
+      },
+      {
+        "text": "Adult female height in Bihar, 5 cm bins എന്ന ചാർട്ടിൽ ഡെൻസിറ്റി 130-ൽ നിന്ന് ഉയർന്ന് 145-നും 150-നും ഇടയിൽ ഏകദേശം 0.06-ൽ എത്തി 170-ൽ താഴുന്നു.",
+        "probability": 0.911
+      },
+      {
+        "text": "Adult female height in Bihar, 2 cm bins എന്ന ചാർട്ടിൽ ഡെൻസിറ്റി 120-ൽ നിന്ന് ഉയർന്ന് 150-ൽ ഏകദേശം 0.06-ൽ എത്തി 200-ൽ അവസാനിക്കുന്നു.",
+        "probability": 0.428
+      },
+      {
+        "text": "Adult female height in Bihar, 0.5 cm bins എന്ന ചാർട്ടിൽ ഡെൻസിറ്റി 130-ൽ നിന്ന് ഉയർന്ന് 150-ൽ ഏകദേശം 0.07-ൽ എത്തി 170-ൽ താഴുന്നു.",
+        "probability": 0.852
+      },
+      {
+        "text": "ബിൻ സൈസ് കുറയുന്നതിനനുസരിച്ച് ബാറുകൾ കൂടുതൽ മെലിഞ്ഞതാകുകയും രൂപം കൂടുതൽ മിനുസമുള്ളതാകുകയും ചെയ്യുന്നു.",
+        "probability": 0.95
+      }
+    ],
+    "kind": "Histograms",
+    "facts": [
+      "Title: Playing with the bins",
+      "Four panels showing adult female height in Bihar with different bin sizes: 10 cm, 5 cm, 2 cm, and 0.5 cm",
+      "X-axis: Height in cm, ranging from 120 to 200",
+      "Y-axis: Density, ranging from 0.00 to 0.06",
+      "10 cm bins: Density starts at 0 at 120, peaks at approximately 0.05 between 140 and 150, and returns to 0 by 180",
+      "5 cm bins: Density rises from 130, peaks at approximately 0.06 between 145 and 150, and falls by 170",
+      "2 cm bins: Density rises from 120, peaks at approximately 0.06 around 150, and falls to 200",
+      "0.5 cm bins: Density rises from 130, peaks at approximately 0.07 around 150, and falls by 170"
+    ],
+    "narration": "ഇവിടെ നാല് ഹിസ്റ്റോഗ്രാമുകൾ ഉണ്ട്. എല്ലാ ചാർട്ടുകളിലും X-അക്ഷം ഉയരത്തെ സെന്റിമീറ്ററിൽ 120 മുതൽ 200 വരെയും, Y-അക്ഷം ഡെൻസിറ്റിയെ 0.00 മുതൽ 0.06 വരെയും കാണിക്കുന്നു. Adult female height in Bihar, 10 cm bins എന്ന ചാർട്ടിൽ ഡെൻസിറ്റി 120-ൽ തുടങ്ങി 140-നും 150-നും ഇടയിൽ ഏകദേശം 0.05-ൽ എത്തി 180-ൽ അവസാനിക്കുന്നു. Adult female height in Bihar, 5 cm bins എന്ന ചാർട്ടിൽ ഡെൻസിറ്റി 130-ൽ നിന്ന് ഉയർന്ന് 145-നും 150-നും ഇടയിൽ ഏകദേശം 0.06-ൽ എത്തി 170-ൽ താഴുന്നു. Adult female height in Bihar, 0.5 cm bins എന്ന ചാർട്ടിൽ ഡെൻസിറ്റി 130-ൽ നിന്ന് ഉയർന്ന് 150-ൽ ഏകദേശം 0.07-ൽ എത്തി 170-ൽ താഴുന്നു. ബിൻ സൈസ് കുറയുന്നതിനനുസരിച്ച് ബാറുകൾ കൂടുതൽ മെലിഞ്ഞതാകുകയും രൂപം കൂടുതൽ മിനുസമുള്ളതാകുകയും ചെയ്യുന്നു.",
+    "readings": [
+      {
+        "title": "Adult female height in Bihar, 10 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0",
+              "140": "0.05",
+              "160": "0.003",
+              "180": "0",
+              "200": "0"
+            },
+            "trend": "The density is 0 at 120, rises to approximately 0.005 between 130 and 140, peaks at 0.05 between 140 and 150, falls to approximately 0.043 between 150 and 160, falls to approximately 0.003 between 160 and 170, and returns to 0 by 180."
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 5 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.01 to 0.035",
+              "160": "0.025 to 0.005",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 130, peaks between 145 and 150, and falls until 170"
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 2 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.01",
+              "160": "0.02",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 120 to a peak around 150, then falls to 200"
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 0.5 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.02",
+              "160": "0.01",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 130 to a peak at 150, then falls to 170"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "ഇടത്തേക്ക് ചരിഞ്ഞുവരുന്നത് ഒരുപക്ഷെ ശരിയായിരിക്കാം, പക്ഷേ കുറച്ചുകൂടി ബിന്നുകളിലേക്ക് മാറുമ്പോൾ അത് മാറാൻ തുടങ്ങും, പിന്നെ കൂടുതൽ ബിന്നുകൾ മാറുമ്പോൾ അത് മാറാൻ തുടങ്ങും, ഏറ്റവും കൂടുതൽ ബിന്നുകൾ വരുമ്പോൾ അത് വളരെ സമമിതിയായി കാണാൻ തുടങ്ങും, ചരിഞ്ഞതല്ല, മറിച്ച് മണി ആകൃതിയിലുള്ളതായിരിക്കും. അതിനാൽ, അടിസ്ഥാനപരമായ റാൻഡം വേരിയബിളിന്റെ വിതരണത്തെക്കുറിച്ചുള്ള നമ്മുടെ ധാരണയിൽ, അതിനെ വിവരിക്കാൻ കൂടുതൽ സുഗമവും തുടർച്ചയായതുമായ ഒരു മാർഗ്ഗം ഉണ്ടായിരുന്നെങ്കിൽ, നമുക്ക് നേട്ടമുണ്ടാകും എന്ന് തോന്നുന്നു.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ബിൻ സൈസ് 10 സെന്റീമീറ്ററിൽ നിന്ന് 0.5 സെന്റീമീറ്ററിലേക്ക് കുറയുമ്പോൾ ഡെൻസിറ്റിയുടെ ഏറ്റവും ഉയർന്ന മൂല്യത്തിൽ എന്ത് പ്രവണതയാണ് ഉള്ളത്?",
+      "answer": "ബിൻ സൈസ് കുറയുന്നതിനനുസരിച്ച് ഡെൻസിറ്റിയുടെ ഏറ്റവും ഉയർന്ന മൂല്യം വർദ്ധിക്കുന്നു.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

@@ -1,0 +1,275 @@
+[
+  {
+    "shot": {
+      "start": 8.0,
+      "end": 10.0
+    },
+    "pause_at": 9.5,
+    "decider": "clef",
+    "probability": 0.9702399060540357,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "kernel regression is taking a weighted, a weighted mean, but there is nothing to the right, so",
+    "checked": [
+      {
+        "text": "ഇതൊരു ബ്ലാക്ക്ബോർഡിലെ ഗ്രാഫാണ്.",
+        "probability": 0.942
+      },
+      {
+        "text": "എക്സ്-ആക്സിസിൽ x0, x1 എന്നീ ലേബലുകൾ ഉണ്ട്.",
+        "probability": 0.956
+      },
+      {
+        "text": "വൈ-ആക്സിസിൽ ലേബലുകൾ ഒന്നുമില്ല.",
+        "probability": 0.924
+      },
+      {
+        "text": "ചില ചതുരശ്ര ബ്ലോക്കുകൾക്ക് മുകളിലൂടെ ഒരു വര ഇടത്തുനിന്ന് വലത്തോട്ട് ഉയർന്നു പോകുന്നു.",
+        "probability": 0.945
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "X-axis labels: x0, x1",
+      "Y-axis: no labels",
+      "Trend: a line generally rises from left to right across a series of rectangular blocks"
+    ],
+    "narration": "ഇതൊരു ബ്ലാക്ക്ബോർഡിലെ ഗ്രാഫാണ്. എക്സ്-ആക്സിസിൽ x0, x1 എന്നീ ലേബലുകൾ ഉണ്ട്. വൈ-ആക്സിസിൽ ലേബലുകൾ ഒന്നുമില്ല. ചില ചതുരശ്ര ബ്ലോക്കുകൾക്ക് മുകളിലൂടെ ഒരു വര ഇടത്തുനിന്ന് വലത്തോട്ട് ഉയർന്നു പോകുന്നു.",
+    "readings": [],
+    "teacher": {
+      "text": "കേർണൽ റിഗ്രഷൻ ഒരു വെയ്റ്റഡ് എടുക്കുന്നു, ഒരു വെയ്റ്റഡ് ശരാശരി, പക്ഷേ വലതുവശത്ത് ഒന്നുമില്ല, അതിനാൽ",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ഈ ഗ്രാഫിൽ ചില ചതുരശ്ര ബ്ലോക്കുകൾക്ക് മുകളിലൂടെ പോകുന്ന വരയുടെ പ്രവണത എന്താണ്?",
+      "answer": "വര ഇടത്തുനിന്ന് വലത്തോട്ട് ഉയർന്നു പോകുന്നു.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 13.5,
+      "end": 15.5
+    },
+    "pause_at": 15.0,
+    "decider": "clef",
+    "probability": 0.9585377272885904,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "nothing to the right, so it only takes the left, and therefore it has a lot of bias at the boundaries.",
+    "checked": [
+      {
+        "text": "ഇത് നേരത്തെ കണ്ട അതേ ഗ്രാഫാണ്.",
+        "probability": 0.545
+      },
+      {
+        "text": "അധ്യാപിക ഗ്രാഫിന് മുന്നിൽ നിൽക്കുന്നു.",
+        "probability": 0.746
+      },
+      {
+        "text": "അവർ കൈകൾ കൊണ്ട് ആംഗ്യങ്ങൾ കാണിക്കുന്നു.",
+        "probability": 0.918
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "X-axis labels: x0, x1",
+      "Y-axis: no labels",
+      "Trend: step function increasing from left to right"
+    ],
+    "narration": "ഇത് നേരത്തെ കണ്ട അതേ ഗ്രാഫാണ്. അധ്യാപിക ഗ്രാഫിന് മുന്നിൽ നിൽക്കുന്നു. അവർ കൈകൾ കൊണ്ട് ആംഗ്യങ്ങൾ കാണിക്കുന്നു.",
+    "readings": [],
+    "teacher": {
+      "text": "വലതുവശത്ത് ഒന്നുമില്ല, അതിനാൽ ഇടത് വശം മാത്രമേ എടുക്കൂ, അതിനാൽ അതിരുകളിൽ ധാരാളം പക്ഷപാതമുണ്ട്.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ഈ ഗ്രാഫും നേരത്തെ കണ്ട ഗ്രാഫും തമ്മിലുള്ള താരതമ്യം എന്താണ്?",
+      "answer": "ഇത് നേരത്തെ കണ്ട അതേ ഗ്രാഫാണ്.",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 20.5,
+      "end": 22.5
+    },
+    "pause_at": 21.830000000000002,
+    "decider": "clef",
+    "probability": 0.9618217257384336,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "So, the regression doesn't have that problem because it's extrapolating. So it is not biased at",
+    "checked": [
+      {
+        "text": "ഇത് നേരത്തെ കണ്ട അതേ ഗ്രാഫാണ്.",
+        "probability": 0.56
+      },
+      {
+        "text": "x-axis-ൽ x0, x1 എന്ന് അടയാളപ്പെടുത്തിയിരിക്കുന്നു.",
+        "probability": 0.948
+      },
+      {
+        "text": "ഇതിൽ ഇടത്തുനിന്ന് വലത്തോട്ട് ഉയരുന്ന ഒരു step function കാണാം.",
+        "probability": 0.892
+      },
+      {
+        "text": "അധ്യാപിക ഇതിന് മുന്നിൽ നിന്ന് ആംഗ്യങ്ങൾ കാണിക്കുന്നു.",
+        "probability": 0.882
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "y-axis: unlabeled",
+      "trend: step function increasing from left to right"
+    ],
+    "narration": "ഇത് നേരത്തെ കണ്ട അതേ ഗ്രാഫാണ്. x-axis-ൽ x0, x1 എന്ന് അടയാളപ്പെടുത്തിയിരിക്കുന്നു. ഇതിൽ ഇടത്തുനിന്ന് വലത്തോട്ട് ഉയരുന്ന ഒരു step function കാണാം. അധ്യാപിക ഇതിന് മുന്നിൽ നിന്ന് ആംഗ്യങ്ങൾ കാണിക്കുന്നു.",
+    "readings": [],
+    "teacher": {
+      "text": "അതുകൊണ്ട്, റിഗ്രഷന് ആ പ്രശ്നമില്ല, കാരണം അത് എക്സ്ട്രാപൊലേറ്റ് ചെയ്യുന്നു. അതിനാൽ അതിന് പക്ഷപാതമില്ല.",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "ഹേയ്, ഈ step function-ന്റെ ഇടത്തുനിന്ന് വലത്തോട്ടുള്ള പ്രവണത എങ്ങനെയാണെന്ന് ഒന്ന് പറയാമോ?",
+      "answer": "അത് ഇടത്തുനിന്ന് വലത്തോട്ട് ഉയരുന്നു.",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 44.0,
+      "end": 46.0
+    },
+    "pause_at": 45.5,
+    "decider": "clef",
+    "probability": 0.96036116089903,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "fine. But one specific example where it's going to matter a lot is one we are going to see in a minute, which is.",
+    "checked": [
+      {
+        "text": "ഇത് നേരത്തെ കണ്ട അതേ ഗ്രാഫാണ്.",
+        "probability": 0.521
+      },
+      {
+        "text": "x-axis-ൽ x0, x1 എന്ന് അടയാളപ്പെടുത്തിയിരിക്കുന്നു.",
+        "probability": 0.952
+      },
+      {
+        "text": "ഇടത്തുനിന്ന് വലത്തോട്ട് ഉയരുന്ന ഒരു step function ആണ് ഇതിൽ കാണുന്നത്.",
+        "probability": 0.875
+      },
+      {
+        "text": "അധ്യാപിക ഇതിന് മുന്നിൽ നിന്ന് സംസാരിക്കുന്നു.",
+        "probability": 0.846
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "y-axis: unlabeled arrow",
+      "trend: step function rising from left to right"
+    ],
+    "narration": "ഇത് നേരത്തെ കണ്ട അതേ ഗ്രാഫാണ്. x-axis-ൽ x0, x1 എന്ന് അടയാളപ്പെടുത്തിയിരിക്കുന്നു. ഇടത്തുനിന്ന് വലത്തോട്ട് ഉയരുന്ന ഒരു step function ആണ് ഇതിൽ കാണുന്നത്. അധ്യാപിക ഇതിന് മുന്നിൽ നിന്ന് സംസാരിക്കുന്നു.",
+    "readings": [],
+    "teacher": {
+      "text": "ശരി. പക്ഷേ ഇത് ഒരുപാട് പ്രധാനമാകാൻ പോകുന്ന ഒരു പ്രത്യേക ഉദാഹരണം നമ്മൾ ഉടൻ കാണാൻ പോകുന്നത് ഇതാണ്.",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "ഹേയ്, ഈ step function ഇടത്തുനിന്ന് വലത്തോട്ട് നീങ്ങുമ്പോൾ ഉയരം എങ്ങനെ മാറുന്നു?",
+      "answer": "അത് മുകളിലേക്ക് ഉയരുന്നു.",
+      "audio": "03-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 67.5,
+      "end": 70.0
+    },
+    "pause_at": 69.5,
+    "decider": "clef",
+    "probability": 0.9319595797274409,
+    "audio": "04.mp3",
+    "frame": "04.jpg",
+    "said": "Latin, strictly depends on a score at an exam. So your probability to be admitted to the school goes from",
+    "checked": [
+      {
+        "text": "അതേ ഗ്രാഫാണ് ഇവിടെയുള്ളത്.",
+        "probability": 0.436
+      },
+      {
+        "text": "അധ്യാപിക ഇപ്പോൾ ഗ്രാഫിലെ x0-നും x1-നും ഇടയിലുള്ള ഭാഗത്തേക്ക് വിരൽ ചൂണ്ടുന്നു.",
+        "probability": 0.82
+      },
+      {
+        "text": "ഇത് രണ്ടാമത്തെ സ്റ്റെപ്പാണ്.",
+        "probability": 0.302
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "trend: step function rising from left to right"
+    ],
+    "narration": "അധ്യാപിക ഇപ്പോൾ ഗ്രാഫിലെ x0-നും x1-നും ഇടയിലുള്ള ഭാഗത്തേക്ക് വിരൽ ചൂണ്ടുന്നു.",
+    "readings": [],
+    "teacher": {
+      "text": "ലാറ്റിൻ, ഒരു പരീക്ഷയിലെ സ്കോറിനെ ആശ്രയിച്ചിരിക്കുന്നു. അതിനാൽ നിങ്ങൾക്ക് സ്കൂളിൽ പ്രവേശനം ലഭിക്കാനുള്ള സാധ്യത ഇങ്ങനെയാണ്.",
+      "audio": "04-teacher.mp3"
+    },
+    "practice": {
+      "question": "ഹേയ്, x0-നും x1-നും ഇടയിൽ ഗ്രാഫിൽ ഇപ്പോൾ എന്താണ് നടക്കുന്നത്?",
+      "answer": "അധ്യാപിക x0-നും x1-നും ഇടയിലുള്ള ഭാഗത്തേക്ക് വിരൽ ചൂണ്ടുന്നു.",
+      "audio": "04-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 70.0,
+      "end": 72.0
+    },
+    "pause_at": 71.5,
+    "decider": "clef",
+    "probability": 0.9543079676184154,
+    "audio": "05.mp3",
+    "frame": "05.jpg",
+    "said": "score at an exam. So your probability to be admitted to the school goes from 0 to uh something positive.",
+    "checked": [
+      {
+        "text": "ഇതൊരു ഗ്രാഫാണ്.",
+        "probability": 0.855
+      },
+      {
+        "text": "x-അക്ഷത്തിൽ x0, x1 എന്നീ അടയാളങ്ങളുണ്ട്.",
+        "probability": 0.919
+      },
+      {
+        "text": "ഇപ്പോൾ x1-ലെ ലംബരേഖയിൽ നിന്ന് വലതുവശത്തേക്ക് ഒരു തിരശ്ചീന രേഖ വരയ്ക്കുന്നു.",
+        "probability": 0.415
+      },
+      {
+        "text": "ഈ രേഖ വക്രരേഖ അവസാനിക്കുന്ന ബിന്ദുവിൽ നിന്ന് തുടങ്ങുന്നു.",
+        "probability": 0.502
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "X-axis labels: x0, x1",
+      "A curve rises from the origin to a vertical line at x1",
+      "A horizontal line is being drawn from the vertical line at x1 to the right"
+    ],
+    "narration": "ഇതൊരു ഗ്രാഫാണ്. x-അക്ഷത്തിൽ x0, x1 എന്നീ അടയാളങ്ങളുണ്ട്. ഈ രേഖ വക്രരേഖ അവസാനിക്കുന്ന ബിന്ദുവിൽ നിന്ന് തുടങ്ങുന്നു.",
+    "readings": [],
+    "teacher": {
+      "text": "ഒരു പരീക്ഷയിൽ സ്കോർ നേടുക. അപ്പോൾ സ്കൂളിൽ പ്രവേശനം നേടാനുള്ള നിങ്ങളുടെ സാധ്യത 0 മുതൽ പോസിറ്റീവ് ആയ എന്തോ ഒന്ന് വരെ പോകുന്നു.",
+      "audio": "05-teacher.mp3"
+    },
+    "practice": {
+      "question": "രേഖ തുടങ്ങുന്ന ബിന്ദു വക്രരേഖ അവസാനിക്കുന്ന ബിന്ദുവിന് മുമ്പാണോ, ശേഷമാണോ, അതോ അതേ ബിന്ദുവിൽ തന്നെയാണോ എന്ന് പറയാമോ?",
+      "answer": "രേഖ തുടങ്ങുന്നത് വക്രരേഖ അവസാനിക്കുന്ന ബിന്ദുവിൽ നിന്നാണ്.",
+      "audio": "05-practice.mp3"
+    }
+  }
+]

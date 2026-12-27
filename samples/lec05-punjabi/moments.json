@@ -1,0 +1,131 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 31.0
+    },
+    "pause_at": 2.6119999999999997,
+    "decider": "clef",
+    "probability": 0.9815244057904553,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Skewing to the left maybe, uh but then when I move to a few more bins that starts going away and then even more bins that start going away and then with the most uh bins it starts looking quite symmetrical and not skewed and kind of bell bell bell shaping, bell shapedy. So it seems that we would gain. In our understanding of the distribution of the underlying random variable, if we had a smoother, more continuous way of describing it. And that's",
+    "checked": [
+      {
+        "text": "ਇਹ ਚਾਰ ਹਿਸਟੋਗ੍ਰਾਮ ਹਨ।",
+        "probability": 0.942
+      },
+      {
+        "text": "ਐਕਸ-ਐਕਸਿਸ 120 ਤੋਂ 200 ਤੱਕ ਸੈਂਟੀਮੀਟਰ ਵਿੱਚ ਉਚਾਈ ਹੈ, ਅਤੇ ਵਾਈ-ਐਕਸਿਸ 0.00 ਤੋਂ 0.06 ਤੱਕ ਡੈਂਸਿਟੀ ਹੈ।",
+        "probability": 0.887
+      },
+      {
+        "text": "10 cm ਬਿਨਸ ਵਾਲੇ ਪੈਨਲ ਵਿੱਚ, ਡੇਟਾ 130 ਤੋਂ ਵਧਦਾ ਹੈ, 140 ਅਤੇ 150 ਦੇ ਵਿਚਕਾਰ ਲਗਭਗ 0.05 'ਤੇ ਪੀਕ ਕਰਦਾ ਹੈ, ਅਤੇ 180 ਤੱਕ 0 ਹੋ ਜਾਂਦਾ ਹੈ।",
+        "probability": 0.886
+      },
+      {
+        "text": "5 cm ਬਿਨਸ ਵਾਲੇ ਪੈਨਲ ਵਿੱਚ, ਇਹ 130 ਤੋਂ ਵਧਦਾ ਹੈ, 145 ਅਤੇ 150 ਦੇ ਵਿਚਕਾਰ ਲਗਭਗ 0.06 'ਤੇ ਪੀਕ ਕਰਦਾ ਹੈ, ਅਤੇ 170 ਤੱਕ 0 ਹੋ ਜਾਂਦਾ ਹੈ।",
+        "probability": 0.866
+      },
+      {
+        "text": "2 cm ਬਿਨਸ ਵਾਲੇ ਪੈਨਲ ਵਿੱਚ, ਇਹ 130 ਤੋਂ ਵਧਦਾ ਹੈ, 150 ਦੇ ਆਸ-ਪਾਸ ਲਗਭਗ 0.06 'ਤੇ ਪੀਕ ਕਰਦਾ ਹੈ, ਅਤੇ 170 ਤੱਕ 0 ਹੋ ਜਾਂਦਾ ਹੈ।",
+        "probability": 0.878
+      },
+      {
+        "text": "0.5 cm ਬਿਨਸ ਵਾਲੇ ਪੈਨਲ ਵਿੱਚ, ਇਹ 130 ਤੋਂ ਵਧਦਾ ਹੈ, 150 ਦੇ ਆਸ-ਪਾਸ ਲਗਭਗ 0.07 'ਤੇ ਪੀਕ ਕਰਦਾ ਹੈ, ਅਤੇ 170 ਤੱਕ 0 ਹੋ ਜਾਂਦਾ ਹੈ।",
+        "probability": 0.817
+      },
+      {
+        "text": "ਸਭ ਤੋਂ ਵੱਡਾ ਅੰਤਰ ਇਹ ਹੈ ਕਿ ਬਿਨ ਦਾ ਸਾਈਜ਼ ਘਟਣ ਨਾਲ ਡਿਸਟ੍ਰੀਬਿਊਸ਼ਨ ਵਧੇਰੇ ਸਮੂਥ ਹੋ ਜਾਂਦਾ ਹੈ।",
+        "probability": 0.725
+      }
+    ],
+    "kind": "histograms",
+    "facts": [
+      "Main title: Playing with the bins",
+      "There are 4 panels showing adult female height in Bihar with different bin sizes: 10 cm, 5 cm, 2 cm, and 0.5 cm.",
+      "X-axis: Height in cm, ranging from 120 to 200.",
+      "Y-axis: Density, ranging from 0.00 to 0.06.",
+      "Adult female height in Bihar, 10 cm bins: rises from 130, peaks at approximately 0.05 between 140 and 150, and falls to 0 by 180.",
+      "Adult female height in Bihar, 5 cm bins: rises from 130, peaks at approximately 0.06 between 145 and 150, and falls to 0 by 170.",
+      "Adult female height in Bihar, 2 cm bins: rises from 130, peaks at approximately 0.06 around 150, and falls to 0 by 170.",
+      "Adult female height in Bihar, 0.5 cm bins: rises from 130, peaks at approximately 0.07 around 150, and falls to 0 by 170."
+    ],
+    "narration": "ਇਹ ਚਾਰ ਹਿਸਟੋਗ੍ਰਾਮ ਹਨ। ਐਕਸ-ਐਕਸਿਸ 120 ਤੋਂ 200 ਤੱਕ ਸੈਂਟੀਮੀਟਰ ਵਿੱਚ ਉਚਾਈ ਹੈ, ਅਤੇ ਵਾਈ-ਐਕਸਿਸ 0.00 ਤੋਂ 0.06 ਤੱਕ ਡੈਂਸਿਟੀ ਹੈ। 10 cm ਬਿਨਸ ਵਾਲੇ ਪੈਨਲ ਵਿੱਚ, ਡੇਟਾ 130 ਤੋਂ ਵਧਦਾ ਹੈ, 140 ਅਤੇ 150 ਦੇ ਵਿਚਕਾਰ ਲਗਭਗ 0.05 'ਤੇ ਪੀਕ ਕਰਦਾ ਹੈ, ਅਤੇ 180 ਤੱਕ 0 ਹੋ ਜਾਂਦਾ ਹੈ। 5 cm ਬਿਨਸ ਵਾਲੇ ਪੈਨਲ ਵਿੱਚ, ਇਹ 130 ਤੋਂ ਵਧਦਾ ਹੈ, 145 ਅਤੇ 150 ਦੇ ਵਿਚਕਾਰ ਲਗਭਗ 0.06 'ਤੇ ਪੀਕ ਕਰਦਾ ਹੈ, ਅਤੇ 170 ਤੱਕ 0 ਹੋ ਜਾਂਦਾ ਹੈ। 2 cm ਬਿਨਸ ਵਾਲੇ ਪੈਨਲ ਵਿੱਚ, ਇਹ 130 ਤੋਂ ਵਧਦਾ ਹੈ, 150 ਦੇ ਆਸ-ਪਾਸ ਲਗਭਗ 0.06 'ਤੇ ਪੀਕ ਕਰਦਾ ਹੈ, ਅਤੇ 170 ਤੱਕ 0 ਹੋ ਜਾਂਦਾ ਹੈ। 0.5 cm ਬਿਨਸ ਵਾਲੇ ਪੈਨਲ ਵਿੱਚ, ਇਹ 130 ਤੋਂ ਵਧਦਾ ਹੈ, 150 ਦੇ ਆਸ-ਪਾਸ ਲਗਭਗ 0.07 'ਤੇ ਪੀਕ ਕਰਦਾ ਹੈ, ਅਤੇ 170 ਤੱਕ 0 ਹੋ ਜਾਂਦਾ ਹੈ। ਸਭ ਤੋਂ ਵੱਡਾ ਅੰਤਰ ਇਹ ਹੈ ਕਿ ਬਿਨ ਦਾ ਸਾਈਜ਼ ਘਟਣ ਨਾਲ ਡਿਸਟ੍ਰੀਬਿਊਸ਼ਨ ਵਧੇਰੇ ਸਮੂਥ ਹੋ ਜਾਂਦਾ ਹੈ।",
+    "readings": [
+      {
+        "title": "Adult female height in Bihar, 10 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0",
+              "140": "0.05",
+              "160": "0.003",
+              "180": "0",
+              "200": "0"
+            },
+            "trend": "The density is 0 at 120, rises to approximately 0.005 between 130 and 140, peaks at 0.05 between 140 and 150, falls to approximately 0.043 between 150 and 160, falls to approximately 0.003 between 160 and 170, and returns to 0 by 180."
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 5 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.01 to 0.035",
+              "160": "0.025 to 0.005",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 130, peaks between 145 and 150, and falls until 170"
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 2 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.01",
+              "160": "0.02",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 120 to a peak around 150, then falls to 200"
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 0.5 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.02",
+              "160": "0.01",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 130 to a peak at 150, then falls to 170"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "ਸ਼ਾਇਦ ਖੱਬੇ ਪਾਸੇ ਝੁਕਣਾ, ਪਰ ਫਿਰ ਜਦੋਂ ਮੈਂ ਕੁਝ ਹੋਰ ਡੱਬਿਆਂ ਵੱਲ ਵਧਦੀ ਹਾਂ ਤਾਂ ਇਹ ਦੂਰ ਹੋਣਾ ਸ਼ੁਰੂ ਹੋ ਜਾਂਦਾ ਹੈ ਅਤੇ ਫਿਰ ਹੋਰ ਵੀ ਡੱਬੇ ਜੋ ਦੂਰ ਹੋਣੇ ਸ਼ੁਰੂ ਹੋ ਜਾਂਦੇ ਹਨ ਅਤੇ ਫਿਰ ਸਭ ਤੋਂ ਵੱਧ ਡੱਬਿਆਂ ਨਾਲ ਇਹ ਕਾਫ਼ੀ ਸਮਮਿਤੀ ਦਿਖਾਈ ਦੇਣ ਲੱਗਦਾ ਹੈ ਅਤੇ ਝੁਕਿਆ ਨਹੀਂ ਹੁੰਦਾ ਅਤੇ ਇੱਕ ਤਰ੍ਹਾਂ ਦੀ ਘੰਟੀ ਦੀ ਸ਼ੇਪਿੰਗ, ਘੰਟੀ ਦੀ ਸ਼ੇਪ ਵਾਲਾ ਹੁੰਦਾ ਹੈ। ਇਸ ਲਈ ਇਹ ਲੱਗਦਾ ਹੈ ਕਿ ਸਾਨੂੰ ਲਾਭ ਹੋਵੇਗਾ। ਅੰਡਰਲਾਈੰਗ ਰੈਂਡਮ ਵੇਰੀਏਬਲ ਦੀ ਵੰਡ ਦੀ ਸਾਡੀ ਸਮਝ ਵਿੱਚ, ਜੇ ਸਾਡੇ ਕੋਲ ਇਸਨੂੰ ਦਰਸਾਉਣ ਦਾ ਇੱਕ ਨਿਰਵਿਘਨ, ਵਧੇਰੇ ਨਿਰੰਤਰ ਤਰੀਕਾ ਹੁੰਦਾ। ਅਤੇ ਇਹ ਹੈ",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਪਿਆਰੇ ਵਿਦਿਆਰਥੀ, ਜਿਵੇਂ-ਜਿਵੇਂ ਬਿਨ ਦਾ ਸਾਈਜ਼ ਘਟਦਾ ਹੈ, ਡਿਸਟ੍ਰੀਬਿਊਸ਼ਨ ਵਿੱਚ ਕੀ ਰੁਝਾਨ ਆਉਂਦਾ ਹੈ?",
+      "answer": "ਬਿਨ ਦਾ ਸਾਈਜ਼ ਘਟਣ ਨਾਲ ਡਿਸਟ੍ਰੀਬਿਊਸ਼ਨ ਵਧੇਰੇ ਸਮੂਥ ਹੋ ਜਾਂਦਾ ਹੈ।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

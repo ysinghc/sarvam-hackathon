@@ -1,0 +1,58 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 3.8019999999999996,
+    "decider": "clef",
+    "probability": 0.9649873730532592,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "moved up because suppose the effects are, you know, kind of take 2 years to fully develop. Then, uh, when you're comparing uh these guys, when you're looking at these guys, they are actually less treated than these guys. They are still treated, but less than these guys and uh. um, and this one is uh is still a comparison and then in the in the 3rd year you don't have everybody anymore but people got treated in different ways. So you can deal with that with with the analysis but it's a little but it become a little bit messy. uh another thing that uh another problem with this kind of design is that um. Typically it's pretty clear what's going to happen, so you inform people of when they are going to be treated, and in some cases the anticipation of being treated in the future could change your behavior. um, so for example, uh, if you anticipate to receive a loan in the future, because microcredit is coming to your village, you might decide that. You know, you're going to postpone some investment project until the loan comes. Or on the contrary, you're going to start a company, like a little business, because you know that you'll have loans in the future.",
+    "checked": [
+      {
+        "text": "এটি একটি স্লাইড যার শিরোনাম Randomized phase-in।",
+        "probability": 0.963
+      },
+      {
+        "text": "এখানে একটি টেবিল আছে যার কলামগুলো হলো Year, Group A, Group B এবং Group C।",
+        "probability": 0.967
+      },
+      {
+        "text": "Year 1-এ Group A হলো Treatment group এবং Group B ও C হলো Comparison group।",
+        "probability": 0.971
+      },
+      {
+        "text": "Year 2-এ Group A এবং B Treatment group এবং Group C Comparison group।",
+        "probability": 0.966
+      },
+      {
+        "text": "Year 3-এ তিনটি গ্রুপেরই Treatment আইকন দেওয়া আছে।",
+        "probability": 0.94
+      }
+    ],
+    "kind": "slide",
+    "facts": [
+      "Title: Randomized phase-in",
+      "Bullet 1: Choose target individuals or communities to be covered over several years",
+      "Bullet 2: Randomize the order in which they are phased in",
+      "Bullet 3: Those not yet phased in are the comparison",
+      "Table columns: Year, Group A, Group B, Group C",
+      "Year 1: Group A is Treatment group, Group B is Comparison group, Group C is Comparison group",
+      "Year 2: Group A is Treatment group, Group B is Treatment group, Group C is Comparison group",
+      "Year 3: Group A, Group B, and Group C all have treatment icons"
+    ],
+    "narration": "এটি একটি স্লাইড যার শিরোনাম Randomized phase-in। এখানে একটি টেবিল আছে যার কলামগুলো হলো Year, Group A, Group B এবং Group C। Year 1-এ Group A হলো Treatment group এবং Group B ও C হলো Comparison group। Year 2-এ Group A এবং B Treatment group এবং Group C Comparison group। Year 3-এ তিনটি গ্রুপেরই Treatment আইকন দেওয়া আছে।",
+    "readings": [],
+    "teacher": {
+      "text": "উপরে সরানো হয়েছে কারণ, ধরুন, প্রভাবগুলো সম্পূর্ণরূপে বিকশিত হতে প্রায় 2 বছর লাগে। তারপর, যখন আপনি এই মেয়েদের তুলনা করছেন, যখন আপনি এই মেয়েদের দিকে তাকিয়ে আছেন, তখন তারা আসলে এই মেয়েদের চেয়ে কম চিকিৎসা পায়। তাদের এখনও চিকিৎসা করা হয়, তবে এই মেয়েদের চেয়ে কম এবং। এবং এটি এখনও একটি তুলনা, এবং তৃতীয় বছরে আর সবাই থাকে না, তবে লোকেরা বিভিন্ন উপায়ে চিকিৎসা পেয়েছে। তাই আপনি বিশ্লেষণের মাধ্যমে এটি মোকাবেলা করতে পারেন, তবে এটি একটু জটিল হয়ে যায়। এই ধরনের নকশার আরেকটি সমস্যা হল, সাধারণত কী ঘটতে চলেছে তা বেশ স্পষ্ট, তাই কখন তাদের চিকিৎসা করা হবে সে সম্পর্কে আপনি মানুষকে জানান, এবং কিছু ক্ষেত্রে ভবিষ্যতে চিকিৎসা পাওয়ার প্রত্যাশা আপনার আচরণ পরিবর্তন করতে পারে।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "চলো, বছর ১ থেকে বছর ২-এ গেলে গ্রুপ বি-র ভূমিকা কীভাবে বদলেছে?",
+      "answer": "গ্রুপ বি কম্পারিজন গ্রুপ থেকে ট্রিটমেন্ট গ্রুপে স্থানান্তরিত হয়েছে।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

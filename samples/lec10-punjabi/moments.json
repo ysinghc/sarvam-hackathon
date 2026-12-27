@@ -1,0 +1,203 @@
+[
+  {
+    "shot": {
+      "start": 1.5,
+      "end": 5.0
+    },
+    "pause_at": 3.044,
+    "decider": "clef",
+    "probability": 0.9808759632491112,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "We'll come back to that in a minute. So, Steph Curry, uh, do they follow? So, this",
+    "checked": [
+      {
+        "text": "ਇਹ ਇੱਕ ਹਿਸਟੋਗ੍ਰਾਮ ਹੈ।",
+        "probability": 0.928
+      },
+      {
+        "text": "Y-ਧੁਰਾ 0 ਤੋਂ 8 ਤੱਕ Count ਦਰਸਾਉਂਦਾ ਹੈ ਅਤੇ X-ਧੁਰਾ 0 ਤੋਂ 20 ਤੱਕ ਹੈ।",
+        "probability": 0.683
+      },
+      {
+        "text": "ਬਾਰਾਂ ਦੀ ਉਚਾਈ ਵਧਦੀ ਹੈ ਅਤੇ 10 ਦੇ ਆਸ-ਪਾਸ ਸਭ ਤੋਂ ਵੱਧ ਹੁੰਦੀ ਹੈ।",
+        "probability": 0.813
+      },
+      {
+        "text": "ਇਸ ਤੋਂ ਬਾਅਦ, ਬਾਰਾਂ ਦੀ ਉਚਾਈ 20 ਵੱਲ ਘਟਦੀ ਹੈ।",
+        "probability": 0.867
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Does the number of Steph Curry's successful shot follows a binomial distribution?",
+      "Subtitle: Shots made in first 20 attempts (over 56 games)",
+      "Y-axis label: Count",
+      "Y-axis range: 0 to 8",
+      "X-axis range: 0 to 20",
+      "The bars increase from left to right, peak around 10, and then decrease."
+    ],
+    "narration": "ਇਹ ਇੱਕ ਹਿਸਟੋਗ੍ਰਾਮ ਹੈ। Y-ਧੁਰਾ 0 ਤੋਂ 8 ਤੱਕ Count ਦਰਸਾਉਂਦਾ ਹੈ ਅਤੇ X-ਧੁਰਾ 0 ਤੋਂ 20 ਤੱਕ ਹੈ। ਬਾਰਾਂ ਦੀ ਉਚਾਈ ਵਧਦੀ ਹੈ ਅਤੇ 10 ਦੇ ਆਸ-ਪਾਸ ਸਭ ਤੋਂ ਵੱਧ ਹੁੰਦੀ ਹੈ। ਇਸ ਤੋਂ ਬਾਅਦ, ਬਾਰਾਂ ਦੀ ਉਚਾਈ 20 ਵੱਲ ਘਟਦੀ ਹੈ।",
+    "readings": [],
+    "teacher": {
+      "text": "ਅਸੀਂ ਇੱਕ ਮਿੰਟ ਵਿੱਚ ਉਸ 'ਤੇ ਵਾਪਸ ਆਵਾਂਗੇ। ਤਾਂ, ਸਟੀਫ ਕਰੀ, ਅਹ, ਕੀ ਉਹ ਫਾਲੋ ਕਰਦੇ ਹਨ? ਤਾਂ, ਇਹ",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਇਸ ਹਿਸਟੋਗ੍ਰਾਮ ਵਿੱਚ ਬਾਰਾਂ ਦੀ ਉਚਾਈ 10 ਦੇ ਆਸ-ਪਾਸ ਸਭ ਤੋਂ ਵੱਧ ਹੋਣ ਤੋਂ ਬਾਅਦ, 20 ਵੱਲ ਕਿਵੇਂ ਬਦਲਦੀ ਹੈ?",
+      "answer": "10 ਤੋਂ ਬਾਅਦ ਬਾਰਾਂ ਦੀ ਉਚਾਈ ਘਟਦੀ ਹੈ।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 5.0,
+      "end": 7.0
+    },
+    "pause_at": 6.5,
+    "decider": "clef",
+    "probability": 0.983596967483837,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "We'll come back to that in a minute. So, Steph Curry, uh, do they follow? So, this is how binomial looks like. So, and this",
+    "checked": [
+      {
+        "text": "ਇਹ Binomial ਨਾਮ ਦਾ ਇੱਕ ਹਿਸਟੋਗ੍ਰਾਮ ਹੈ।",
+        "probability": 0.904
+      },
+      {
+        "text": "X-ਧੁਰਾ 0 ਤੋਂ 40 ਤੱਕ ਹੈ ਅਤੇ Y-ਧੁਰਾ 0.0 ਤੋਂ 0.2 ਤੱਕ ਹੈ।",
+        "probability": 0.931
+      },
+      {
+        "text": "ਇਸ ਵਿੱਚ p = 0.2 ਲਈ ਨੀਲੀਆਂ ਬਾਰਾਂ ਅਤੇ p = 0.5 ਲਈ ਸੰਤਰੀ ਬਾਰਾਂ ਹਨ।",
+        "probability": 0.951
+      },
+      {
+        "text": "ਨੀਲੀਆਂ ਬਾਰਾਂ 8 ਦੇ ਆਸ-ਪਾਸ ਸਭ ਤੋਂ ਉੱਚੀਆਂ ਹਨ ਅਤੇ ਸੰਤਰੀ ਬਾਰਾਂ 20 ਦੇ ਆਸ-ਪਾਸ ਸਭ ਤੋਂ ਉੱਚੀਆਂ ਹਨ।",
+        "probability": 0.941
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Binomial",
+      "X-axis ranges from 0 to 40",
+      "Y-axis ranges from 0.0 to 0.2",
+      "Legend: blue bars for p = 0.2, orange bars for p = 0.5",
+      "Blue bars peak around 8",
+      "Orange bars peak around 20"
+    ],
+    "narration": "ਇਹ Binomial ਨਾਮ ਦਾ ਇੱਕ ਹਿਸਟੋਗ੍ਰਾਮ ਹੈ। X-ਧੁਰਾ 0 ਤੋਂ 40 ਤੱਕ ਹੈ ਅਤੇ Y-ਧੁਰਾ 0.0 ਤੋਂ 0.2 ਤੱਕ ਹੈ। ਇਸ ਵਿੱਚ p = 0.2 ਲਈ ਨੀਲੀਆਂ ਬਾਰਾਂ ਅਤੇ p = 0.5 ਲਈ ਸੰਤਰੀ ਬਾਰਾਂ ਹਨ। ਨੀਲੀਆਂ ਬਾਰਾਂ 8 ਦੇ ਆਸ-ਪਾਸ ਸਭ ਤੋਂ ਉੱਚੀਆਂ ਹਨ ਅਤੇ ਸੰਤਰੀ ਬਾਰਾਂ 20 ਦੇ ਆਸ-ਪਾਸ ਸਭ ਤੋਂ ਉੱਚੀਆਂ ਹਨ।",
+    "readings": [],
+    "teacher": {
+      "text": "ਅਸੀਂ ਇੱਕ ਮਿੰਟ ਵਿੱਚ ਉਸ 'ਤੇ ਵਾਪਸ ਆਵਾਂਗੇ। ਤਾਂ, ਸਟੀਫ ਕਰੀ, ਅਹ, ਕੀ ਉਹ ਫਾਲੋ ਕਰਦੇ ਹਨ? ਤਾਂ, ਇਸ ਤਰ੍ਹਾਂ ਬਾਈਨੋਮੀਅਲ ਦਿਖਾਈ ਦਿੰਦਾ ਹੈ। ਤਾਂ, ਅਤੇ ਇਹ",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "Binomial ਹਿਸਟੋਗ੍ਰਾਮ ਵਿੱਚ p = 0.2 ਅਤੇ p = 0.5 ਲਈ ਬਾਰਾਂ ਦੇ ਸਿਖਰਾਂ ਦੇ ਮੁੱਲ ਕੀ ਹਨ?",
+      "answer": "p = 0.2 ਵਾਲੀਆਂ ਬਾਰਾਂ ਦਾ ਸਿਖਰ 8 ਦੇ ਆਸ-ਪਾਸ ਹੈ ਅਤੇ p = 0.5 ਵਾਲੀਆਂ ਬਾਰਾਂ ਦਾ ਸਿਖਰ 20 ਦੇ ਆਸ-ਪਾਸ ਹੈ।",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 50.0,
+      "end": 68.0
+    },
+    "pause_at": 58.57299999999999,
+    "decider": "clef",
+    "probability": 0.983342959990771,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "Bernoulli, or of course a sum of sum of binomial as long as they have the same p. But the success is made of the success of the 3-point shots and the success of the 3-point shots. And this is how the 3-point shot looks like. A success on the 3-point shot looks like, and it's definitely quite skewed.",
+    "checked": [
+      {
+        "text": "ਇਹ ਇੱਕ ਹਿਸਟੋਗ੍ਰਾਮ ਹੈ।",
+        "probability": 0.931
+      },
+      {
+        "text": "X-ਧੁਰਾ Number of shots made ਹੈ ਜੋ 0 ਤੋਂ 10 ਤੱਕ ਹੈ, ਅਤੇ Y-ਧੁਰਾ Count ਹੈ ਜੋ 0 ਤੋਂ 15 ਤੱਕ ਹੈ।",
+        "probability": 0.919
+      },
+      {
+        "text": "ਲਾਲ ਬਾਰਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਉੱਚੀ ਬਾਰ 2 'ਤੇ ਹੈ।",
+        "probability": 0.775
+      },
+      {
+        "text": "ਬਾਕੀ ਬਾਰਾਂ ਦੀ ਉਚਾਈ ਆਮ ਤੌਰ 'ਤੇ 10 ਵੱਲ ਘਟਦੀ ਹੈ, ਜਿਸ ਨਾਲ ਇਹ skewed ਦਿਖਾਈ ਦਿੰਦਾ ਹੈ।",
+        "probability": 0.814
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: But it is not likely-3pt success",
+      "Subtitle: Three-point shots made in first 10 attempts (over 56 games)",
+      "X-axis: Number of shots made, range 0 to 10",
+      "Y-axis: Count, range 0 to 15",
+      "Bars are red",
+      "The highest bar is at 2 on the x-axis",
+      "The distribution is skewed to the right"
+    ],
+    "narration": "ਇਹ ਇੱਕ ਹਿਸਟੋਗ੍ਰਾਮ ਹੈ। X-ਧੁਰਾ Number of shots made ਹੈ ਜੋ 0 ਤੋਂ 10 ਤੱਕ ਹੈ, ਅਤੇ Y-ਧੁਰਾ Count ਹੈ ਜੋ 0 ਤੋਂ 15 ਤੱਕ ਹੈ। ਲਾਲ ਬਾਰਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਉੱਚੀ ਬਾਰ 2 'ਤੇ ਹੈ। ਬਾਕੀ ਬਾਰਾਂ ਦੀ ਉਚਾਈ ਆਮ ਤੌਰ 'ਤੇ 10 ਵੱਲ ਘਟਦੀ ਹੈ, ਜਿਸ ਨਾਲ ਇਹ skewed ਦਿਖਾਈ ਦਿੰਦਾ ਹੈ।",
+    "readings": [],
+    "teacher": {
+      "text": "ਬਰਨੌਲੀ, ਜਾਂ ਬੇਸ਼ੱਕ ਦੋ-ਪਦਾਂ ਦੇ ਜੋੜ ਦਾ ਜੋੜ ਜਿੰਨਾ ਚਿਰ ਉਹਨਾਂ ਦਾ p ਇੱਕੋ ਜਿਹਾ ਹੈ। ਪਰ ਸਫਲਤਾ 3-ਪੁਆਇੰਟ ਸ਼ਾਟਾਂ ਦੀ ਸਫਲਤਾ ਅਤੇ 3-ਪੁਆਇੰਟ ਸ਼ਾਟਾਂ ਦੀ ਸਫਲਤਾ ਨਾਲ ਬਣੀ ਹੈ। ਅਤੇ ਇਹ ਇਸ ਤਰ੍ਹਾਂ ਹੈ ਕਿ 3-ਪੁਆਇੰਟ ਸ਼ਾਟ ਕਿਹੋ ਜਿਹਾ ਦਿਖਾਈ ਦਿੰਦਾ ਹੈ। 3-ਪੁਆਇੰਟ ਸ਼ਾਟ 'ਤੇ ਇੱਕ ਸਫਲਤਾ ਇਸ ਤਰ੍ਹਾਂ ਦਿਖਾਈ ਦਿੰਦੀ ਹੈ, ਅਤੇ ਇਹ ਨਿਸ਼ਚਤ ਤੌਰ 'ਤੇ ਕਾਫ਼ੀ ਵਿੰਗੀ ਹੈ।",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਦੱਸੋ ਜੀ, ਹਿਸਟੋਗ੍ਰਾਮ ਵਿੱਚ ਜਦੋਂ Number of shots made 2 ਤੋਂ 10 ਵੱਲ ਵਧਦਾ ਹੈ, ਤਾਂ ਬਾਕੀ ਬਾਰਾਂ ਦੀ ਉਚਾਈ ਵਿੱਚ ਕੀ ਰੁਝਾਨ ਹੁੰਦਾ ਹੈ?",
+      "answer": "ਬਾਕੀ ਬਾਰਾਂ ਦੀ ਉਚਾਈ ਆਮ ਤੌਰ 'ਤੇ 10 ਵੱਲ ਘਟਦੀ ਹੈ।",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 68.0,
+      "end": 72.0
+    },
+    "pause_at": 71.12599999999999,
+    "decider": "clef",
+    "probability": 0.9843363512883317,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "success on the 3-point shot looks like, and it's definitely quite skewed. And this is a 2-point which is skewed the other way. So this is",
+    "checked": [
+      {
+        "text": "ਇਹ ਇੱਕ ਹਿਸਟੋਗ੍ਰਾਮ ਹੈ।",
+        "probability": 0.881
+      },
+      {
+        "text": "X-ਧੁਰਾ Number of shots made ਹੈ ਜੋ 0 ਤੋਂ 10 ਤੱਕ ਹੈ, ਅਤੇ Y-ਧੁਰਾ Count ਹੈ ਜੋ 0 ਤੋਂ 14 ਤੱਕ ਹੈ।",
+        "probability": 0.93
+      },
+      {
+        "text": "ਨੀਲੀਆਂ ਬਾਰਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਉੱਚੀ ਬਾਰ 4 ਅਤੇ 5 ਦੇ ਵਿਚਕਾਰ ਹੈ।",
+        "probability": 0.869
+      },
+      {
+        "text": "ਬਾਕੀ ਬਾਰਾਂ ਦੀ ਉਚਾਈ ਇਸ ਦੇ ਦੋਵੇਂ ਪਾਸੇ ਘਟਦੀ ਹੈ, ਜਿਸ ਨਾਲ ਇਹ skewed ਦਿਖਾਈ ਦਿੰਦਾ ਹੈ।",
+        "probability": 0.497
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: But it is not likely–2pt success",
+      "Subtitle: Two-point shots made in first 10 attempts (over 56 games)",
+      "X-axis: Number of shots made, from 0 to 10",
+      "Y-axis: Count, from 0 to 14",
+      "The highest blue bar is located between 4 and 5 on the X-axis",
+      "The bars generally decrease in height on both sides of the peak"
+    ],
+    "narration": "ਇਹ ਇੱਕ ਹਿਸਟੋਗ੍ਰਾਮ ਹੈ। X-ਧੁਰਾ Number of shots made ਹੈ ਜੋ 0 ਤੋਂ 10 ਤੱਕ ਹੈ, ਅਤੇ Y-ਧੁਰਾ Count ਹੈ ਜੋ 0 ਤੋਂ 14 ਤੱਕ ਹੈ। ਨੀਲੀਆਂ ਬਾਰਾਂ ਵਿੱਚੋਂ ਸਭ ਤੋਂ ਉੱਚੀ ਬਾਰ 4 ਅਤੇ 5 ਦੇ ਵਿਚਕਾਰ ਹੈ।",
+    "readings": [],
+    "teacher": {
+      "text": "3-ਪੁਆਇੰਟ ਸ਼ਾਟ 'ਤੇ ਸਫਲਤਾ ਇਸ ਤਰ੍ਹਾਂ ਲੱਗਦੀ ਹੈ, ਅਤੇ ਇਹ ਨਿਸ਼ਚਤ ਤੌਰ 'ਤੇ ਕਾਫ਼ੀ ਵਿੰਗੀ ਹੈ। ਅਤੇ ਇਹ ਇੱਕ 2-ਪੁਆਇੰਟ ਹੈ ਜੋ ਦੂਜੇ ਪਾਸੇ ਵਿੰਗੀ ਹੈ। ਇਸ ਲਈ ਇਹ ਹੈ",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਦੱਸੋ, ਇਸ ਹਿਸਟੋਗ੍ਰਾਮ ਵਿੱਚ 0 ਤੋਂ 10 ਤੱਕ ਦੇ Number of shots made ਦੇ ਵਿਚਕਾਰ ਕਿਹੜੇ ਅੰਤਰਾਲ ਵਿੱਚ Count ਸਭ ਤੋਂ ਵੱਧ ਹੈ?",
+      "answer": "ਸਭ ਤੋਂ ਵੱਧ Count 4 ਅਤੇ 5 ਦੇ ਵਿਚਕਾਰ ਹੈ।",
+      "audio": "03-practice.mp3"
+    }
+  }
+]

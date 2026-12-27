@@ -1,0 +1,202 @@
+[
+  {
+    "shot": {
+      "start": 1.5,
+      "end": 5.0
+    },
+    "pause_at": 3.044,
+    "decider": "clef",
+    "probability": 0.9808759632491112,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "We'll come back to that in a minute. So, Steph Curry, uh, do they follow? So, this",
+    "checked": [
+      {
+        "text": "ଏହା ଏକ ହିଷ୍ଟୋଗ୍ରାମ।",
+        "probability": 0.938
+      },
+      {
+        "text": "Y-ଅକ୍ଷରେ ୦ ରୁ ୮ ପର୍ଯ୍ୟନ୍ତ Count ଏବଂ X-ଅକ୍ଷରେ ୦ ରୁ ୨୦ ପର୍ଯ୍ୟନ୍ତ ସଂଖ୍ୟା ରହିଛି।",
+        "probability": 0.642
+      },
+      {
+        "text": "ବାର୍ ଗୁଡିକ ୦ ରୁ ବଢି ୧୦ ପାଖରେ ସବୁଠାରୁ ଉଚ୍ଚତମ ସ୍ଥାନରେ ପହଞ୍ଚୁଛନ୍ତି ଏବଂ ତା’ପରେ ୧୫ ଆଡକୁ କମି ଯାଉଛନ୍ତି।",
+        "probability": 0.815
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Does the number of Steph Curry's successful shot follows a binomial distribution?",
+      "Subtitle: Shots made in first 20 attempts (over 56 games)",
+      "Y-axis label: Count",
+      "Y-axis range: 0 to 8",
+      "X-axis range: 0 to 20",
+      "The bars increase from 0, peak around 10, and decrease towards 15."
+    ],
+    "narration": "ଏହା ଏକ ହିଷ୍ଟୋଗ୍ରାମ। Y-ଅକ୍ଷରେ ୦ ରୁ ୮ ପର୍ଯ୍ୟନ୍ତ Count ଏବଂ X-ଅକ୍ଷରେ ୦ ରୁ ୨୦ ପର୍ଯ୍ୟନ୍ତ ସଂଖ୍ୟା ରହିଛି। ବାର୍ ଗୁଡିକ ୦ ରୁ ବଢି ୧୦ ପାଖରେ ସବୁଠାରୁ ଉଚ୍ଚତମ ସ୍ଥାନରେ ପହଞ୍ଚୁଛନ୍ତି ଏବଂ ତା’ପରେ ୧୫ ଆଡକୁ କମି ଯାଉଛନ୍ତି।",
+    "readings": [],
+    "teacher": {
+      "text": "ଆମେ ସେ ବିଷୟକୁ ଟିକେ ପରେ ଫେରିବା। ତେଣୁ, ଷ୍ଟିଫ୍ କୁରୀ, ଅଁ, ସେମାନେ ଅନୁସରଣ କରନ୍ତି କି? ତେଣୁ, ଏହା",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ଏହି ହିଷ୍ଟୋଗ୍ରାମରେ ୧୦ ପାଖରେ ସବୁଠାରୁ ଉଚ୍ଚତମ ସ୍ଥାନରେ ପହଞ୍ଚିବା ପରେ ୧୫ ଆଡକୁ ବାର୍ ଗୁଡିକ କିପରି ବଦଳୁଛନ୍ତି?",
+      "answer": "ସେଗୁଡିକ କମୁଛନ୍ତି।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 5.0,
+      "end": 7.0
+    },
+    "pause_at": 6.5,
+    "decider": "clef",
+    "probability": 0.983596967483837,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "We'll come back to that in a minute. So, Steph Curry, uh, do they follow? So, this is how binomial looks like. So, and this",
+    "checked": [
+      {
+        "text": "ଏହା Binomial ଶୀର୍ଷକ ଏକ ହିଷ୍ଟୋଗ୍ରାମ।",
+        "probability": 0.93
+      },
+      {
+        "text": "X-ଅକ୍ଷ ୦ ରୁ ୪୦ ଏବଂ Y-ଅକ୍ଷ ୦.୦ ରୁ ୦.୨ ପର୍ଯ୍ୟନ୍ତ ଅଛି।",
+        "probability": 0.948
+      },
+      {
+        "text": "ଏଥିରେ p = 0.2 ପାଇଁ ନୀଳ ଏବଂ p = 0.5 ପାଇଁ ନାରଙ୍ଗୀ ରଙ୍ଗର ବାର୍ ଅଛି।",
+        "probability": 0.963
+      },
+      {
+        "text": "ନୀଳ ବାର୍ ଗୁଡିକ ୮ ରୁ ୧୦ ପାଖରେ ଏବଂ ନାରଙ୍ଗୀ ବାର୍ ଗୁଡିକ ୨୦ ପାଖରେ ସବୁଠାରୁ ଉଚ୍ଚତମ ଅଟନ୍ତି।",
+        "probability": 0.893
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Binomial",
+      "X-axis: 0 to 40",
+      "Y-axis: 0.0 to 0.2",
+      "Legend: blue bars for p = 0.2, orange bars for p = 0.5",
+      "Blue bars peak between 5 and 10",
+      "Orange bars peak around 20"
+    ],
+    "narration": "ଏହା Binomial ଶୀର୍ଷକ ଏକ ହିଷ୍ଟୋଗ୍ରାମ। X-ଅକ୍ଷ ୦ ରୁ ୪୦ ଏବଂ Y-ଅକ୍ଷ ୦.୦ ରୁ ୦.୨ ପର୍ଯ୍ୟନ୍ତ ଅଛି। ଏଥିରେ p = 0.2 ପାଇଁ ନୀଳ ଏବଂ p = 0.5 ପାଇଁ ନାରଙ୍ଗୀ ରଙ୍ଗର ବାର୍ ଅଛି। ନୀଳ ବାର୍ ଗୁଡିକ ୮ ରୁ ୧୦ ପାଖରେ ଏବଂ ନାରଙ୍ଗୀ ବାର୍ ଗୁଡିକ ୨୦ ପାଖରେ ସବୁଠାରୁ ଉଚ୍ଚତମ ଅଟନ୍ତି।",
+    "readings": [],
+    "teacher": {
+      "text": "ଆମେ ସେ ବିଷୟକୁ ଟିକେ ପରେ ଫେରିବା। ତେଣୁ, ଷ୍ଟିଫ୍ କୁରୀ, ଅଁ, ସେମାନେ ଅନୁସରଣ କରନ୍ତି କି? ତେଣୁ, ଦ୍ୱିପଦ ଏହିଭଳି ଦେଖାଯାଏ। ତେଣୁ, ଏବଂ ଏହା",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ଏହି ହିଷ୍ଟୋଗ୍ରାମରେ p = 0.2 ଓ p = 0.5 ପାଇଁ ବାର୍ ଗୁଡିକର ସର୍ବୋଚ୍ଚ ବିନ୍ଦୁ ମଧ୍ୟରେ ତୁଳନା କଲେ, କେଉଁ p ମୂଲ୍ୟର ସର୍ବୋଚ୍ଚ ବିନ୍ଦୁ ୨୦ ପାଖରେ ଅବସ୍ଥିତ?",
+      "answer": "p = 0.5 ର ସର୍ବୋଚ୍ଚ ବିନ୍ଦୁ ୨୦ ପାଖରେ ଅବସ୍ଥିତ।",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 50.0,
+      "end": 68.0
+    },
+    "pause_at": 58.57299999999999,
+    "decider": "clef",
+    "probability": 0.983342959990771,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "Bernoulli, or of course a sum of sum of binomial as long as they have the same p. But the success is made of the success of the 3-point shots and the success of the 3-point shots. And this is how the 3-point shot looks like. A success on the 3-point shot looks like, and it's definitely quite skewed.",
+    "checked": [
+      {
+        "text": "ଏହା ଏକ ହିଷ୍ଟୋଗ୍ରାମ।",
+        "probability": 0.944
+      },
+      {
+        "text": "X-ଅକ୍ଷ ୦ ରୁ ୧୦ ପର୍ଯ୍ୟନ୍ତ Number of shots made ଏବଂ Y-ଅକ୍ଷ ୦ ରୁ ୧୫ ପର୍ଯ୍ୟନ୍ତ Count ଅଟେ।",
+        "probability": 0.928
+      },
+      {
+        "text": "ଏଥିରେ ଲାଲ ରଙ୍ଗର ବାର୍ ଅଛି, ଯେଉଁଥିରେ ୩ ପାଖରେ ବାର୍ ସବୁଠାରୁ ଉଚ୍ଚତମ ଅଟେ।",
+        "probability": 0.838
+      },
+      {
+        "text": "ଏହି ଗ୍ରାଫ୍ ଡାହାଣ ପଟକୁ skewed ଅଟେ।",
+        "probability": 0.733
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: But it is not likely-3pt success",
+      "Subtitle: Three-point shots made in first 10 attempts (over 56 games)",
+      "X-axis label: Number of shots made",
+      "X-axis range: 0 to 10",
+      "Y-axis label: Count",
+      "Y-axis range: 0 to 15",
+      "Bars are red",
+      "The highest bar is at x = 3",
+      "The distribution is skewed to the right"
+    ],
+    "narration": "ଏହା ଏକ ହିଷ୍ଟୋଗ୍ରାମ। X-ଅକ୍ଷ ୦ ରୁ ୧୦ ପର୍ଯ୍ୟନ୍ତ Number of shots made ଏବଂ Y-ଅକ୍ଷ ୦ ରୁ ୧୫ ପର୍ଯ୍ୟନ୍ତ Count ଅଟେ। ଏଥିରେ ଲାଲ ରଙ୍ଗର ବାର୍ ଅଛି, ଯେଉଁଥିରେ ୩ ପାଖରେ ବାର୍ ସବୁଠାରୁ ଉଚ୍ଚତମ ଅଟେ। ଏହି ଗ୍ରାଫ୍ ଡାହାଣ ପଟକୁ skewed ଅଟେ।",
+    "readings": [],
+    "teacher": {
+      "text": "ବର୍ନୋଲି, କିମ୍ବା ନିଶ୍ଚିତ ଭାବରେ ଦ୍ୱିପଦୀର ସମଷ୍ଟି ଯେପର୍ଯ୍ୟନ୍ତ ସେମାନଙ୍କର ସମାନ p ଅଛି। କିନ୍ତୁ ସଫଳତା 3-ପଏଣ୍ଟ ସଟ୍‌ଗୁଡ଼ିକର ସଫଳତା ଏବଂ 3-ପଏଣ୍ଟ ସଟ୍‌ଗୁଡ଼ିକର ସଫଳତା ଦ୍ୱାରା ଗଠିତ। ଏବଂ ଏହିଭଳି ଭାବରେ 3-ପଏଣ୍ଟ ସଟ୍ ଦେଖାଯାଏ। 3-ପଏଣ୍ଟ ସଟ୍ ଉପରେ ଏକ ସଫଳତା ଦେଖାଯାଏ, ଏବଂ ଏହା ନିଶ୍ଚିତ ଭାବରେ ଅତ୍ୟନ୍ତ ବଙ୍କା ଅଟେ।",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "ଏହି ହିଷ୍ଟୋଗ୍ରାମରେ ୩ ସଟ୍ସ ସଂଖ୍ୟାରେ କାଉଣ୍ଟ ସବୁଠାରୁ ଅଧିକ ଥିବାରୁ, ଅନ୍ୟ ସଟ୍ସ ସଂଖ୍ୟା ତୁଳନାରେ କାଉଣ୍ଟ କିପରି ଅଛି?",
+      "answer": "ଅନ୍ୟ ସଟ୍ସ ସଂଖ୍ୟାରେ କାଉଣ୍ଟ କମ୍ ଅଛି।",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 68.0,
+      "end": 72.0
+    },
+    "pause_at": 71.12599999999999,
+    "decider": "clef",
+    "probability": 0.9843363512883317,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "success on the 3-point shot looks like, and it's definitely quite skewed. And this is a 2-point which is skewed the other way. So this is",
+    "checked": [
+      {
+        "text": "ଏହା ଏକ ହିଷ୍ଟୋଗ୍ରାମ।",
+        "probability": 0.921
+      },
+      {
+        "text": "X-ଅକ୍ଷ ୦ ରୁ ୧୦ ପର୍ଯ୍ୟନ୍ତ Number of shots made ଏବଂ Y-ଅକ୍ଷ ୦ ରୁ ୧୪ ପର୍ଯ୍ୟନ୍ତ Count ଅଟେ।",
+        "probability": 0.939
+      },
+      {
+        "text": "ଏଥିରେ ନୀଳ ରଙ୍ଗର ବାର୍ ଅଛି, ଯେଉଁଥିରେ ୫ ପାଖରେ ବାର୍ ସବୁଠାରୁ ଉଚ୍ଚତମ ଅଟେ।",
+        "probability": 0.299
+      },
+      {
+        "text": "ଏହି ଗ୍ରାଫ୍ ବାମ ପଟକୁ skewed ଅଟେ।",
+        "probability": 0.352
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: But it is not likely-2pt success",
+      "Subtitle: Two-point shots made in first 10 attempts (over 56 games)",
+      "X-axis: Number of shots made, from 0 to 10",
+      "Y-axis: Count, from 0 to 14",
+      "Bars are blue",
+      "The highest bar is at 5",
+      "The graph is skewed to the left"
+    ],
+    "narration": "ଏହା ଏକ ହିଷ୍ଟୋଗ୍ରାମ। X-ଅକ୍ଷ ୦ ରୁ ୧୦ ପର୍ଯ୍ୟନ୍ତ Number of shots made ଏବଂ Y-ଅକ୍ଷ ୦ ରୁ ୧୪ ପର୍ଯ୍ୟନ୍ତ Count ଅଟେ।",
+    "readings": [],
+    "teacher": {
+      "text": "3-ପଏଣ୍ଟ ସଟ୍ ଉପରେ ସଫଳତା ଦେଖିବାକୁ ଏମିତି ଲାଗୁଛି, ଏବଂ ଏହା ନିଶ୍ଚିତ ଭାବରେ ବହୁତ ବଙ୍କା ଅଟେ | ଏବଂ ଏହା ଏକ 2-ପଏଣ୍ଟ ଯାହା ଅନ୍ୟ ଉପାୟରେ ବଙ୍କା ଅଟେ | ତେଣୁ ଏହା ହେଉଛି",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "ଏହି ହିଷ୍ଟୋଗ୍ରାମରେ Number of shots made ର ସର୍ବାଧିକ ମୂଲ୍ୟ ୧୦ ହୋଇଥିବା ବେଳେ Count ର ସର୍ବାଧିକ ମୂଲ୍ୟ ୧୪ ଅଟେ, ତେଣୁ କେଉଁଟିର ସର୍ବାଧିକ ମୂଲ୍ୟ ବଡ଼?",
+      "answer": "Count ର ସର୍ବାଧିକ ମୂଲ୍ୟ ୧୪, ଯାହା Number of shots made ର ସର୍ବାଧିକ ମୂଲ୍ୟ ୧୦ ଠାରୁ ବଡ଼।",
+      "audio": "03-practice.mp3"
+    }
+  }
+]

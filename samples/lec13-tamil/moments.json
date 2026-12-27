@@ -1,0 +1,56 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 1.44,
+    "decider": "clef",
+    "probability": 0.9674102552339746,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "And mean 0, okay? Because under the null, the mean is equal to 0. And then this is the distribution of the test statistic under the alternative. So it looks exactly the same, but it's shifted over 1. It has mean 1. Okay? So this is an important point. Is everyone on board with these two different distributions and where they came from? Okay. So I've drawn the distribution of the test statistic under the null and under the alternative. So the probability, so we set some k here, okay, and we accept the null for values of our test statistic less than k. And so this red shaded part here is the probability of accepting a false null. How did we get that? This means this is how the test statistic is distributed if the null is false. Okay? And so this is the probability that our test statistic is less than k under that presumption. Okay? What's the probability that we reject a true null? Well, the true null means that our test statistic is distributed this way.",
+    "checked": [
+      {
+        "text": "இது உரையும் புள்ளிவிவர வரைபடமும் கொண்ட படம்.",
+        "probability": 0.935
+      },
+      {
+        "text": "கிடைமட்ட அச்சில் beta, 0, k, 1 மற்றும் alpha ஆகிய குறியீடுகள் உள்ளன.",
+        "probability": 0.946
+      },
+      {
+        "text": "0-வில் உச்சமடையும் f_X under H_0 மற்றும் 1-ல் உச்சமடையும் f_X under H_A என இரண்டு மணி வடிவ வளைவுகள் உள்ளன.",
+        "probability": 0.716
+      },
+      {
+        "text": "k-விற்கு வலதுபுறம் H_0 வளைவின் கீழ் உள்ள பகுதி நீல நிறத்திலும், k-விற்கு இடதுபுறம் H_A வளைவின் கீழ் உள்ள பகுதி சிவப்பு நிறத்திலும் நிழலிடப்பட்டுள்ளது.",
+        "probability": 0.684
+      }
+    ],
+    "kind": "statistical graph with text",
+    "facts": [
+      "Title: Statistics---example",
+      "Text: So we'll base our testing procedure on the test statistic T = X-bar and reject for 'large' values.",
+      "Text: In other words, critical region C will take the form X-bar > k for some k yet to be determined.",
+      "Text: How do we choose k? Trade off two types of error.",
+      "Horizontal axis labels: beta, 0, k, 1, alpha",
+      "Left bell curve labeled f_X under H_0 peaks at 0",
+      "Right bell curve labeled f_X under H_A peaks at 1",
+      "Vertical line at k",
+      "Area under f_X under H_0 to the right of k is shaded blue",
+      "Area under f_X under H_A to the left of k is shaded red"
+    ],
+    "narration": "இது உரையும் புள்ளிவிவர வரைபடமும் கொண்ட படம். கிடைமட்ட அச்சில் beta, 0, k, 1 மற்றும் alpha ஆகிய குறியீடுகள் உள்ளன. 0-வில் உச்சமடையும் f_X under H_0 மற்றும் 1-ல் உச்சமடையும் f_X under H_A என இரண்டு மணி வடிவ வளைவுகள் உள்ளன. k-விற்கு வலதுபுறம் H_0 வளைவின் கீழ் உள்ள பகுதி நீல நிறத்திலும், k-விற்கு இடதுபுறம் H_A வளைவின் கீழ் உள்ள பகுதி சிவப்பு நிறத்திலும் நிழலிடப்பட்டுள்ளது.",
+    "readings": [],
+    "teacher": {
+      "text": "சராசரி 0 என்று அர்த்தம், சரியா? ஏனென்றால் பூஜ்யத்தின் கீழ், சராசரி 0-க்கு சமம். பிறகு இது மாற்று அனுமானத்தின் கீழ் சோதனை புள்ளிவிவரத்தின் பரவல். எனவே இது அப்படியே ஒரே மாதிரியாகத் தெரிகிறது, ஆனால் இது 1-க்கு மேல் நகர்த்தப்பட்டுள்ளது. இதன் சராசரி 1. சரியா? எனவே இது ஒரு முக்கியமான விஷயம். இந்த இரண்டு வெவ்வேறு பரவல்களையும், அவை எங்கிருந்து வந்தன என்பதையும் அனைவரும் ஏற்றுக்கொள்கிறீர்களா? சரி. எனவே பூஜ்யத்தின் கீழும் மாற்று அனுமானத்தின் கீழும் சோதனை புள்ளிவிவரத்தின் பரவலை நான் வரைந்துள்ளேன். எனவே நிகழ்தகவு, எனவே இங்கே சில k-வை அமைத்து, k-வை விடக் குறைவான நமது சோதனை புள்ளிவிவரத்தின் மதிப்புகளுக்கு பூஜ்யத்தை ஏற்றுக்கொள்கிறோம். எனவே இங்கே சிவப்பு நிழலிடப்பட்ட பகுதி தவறான பூஜ்யத்தை ஏற்றுக்கொள்வதற்கான நிகழ்தகவு. அது நமக்கு எப்படி கிடைத்தது? பூஜ்யம் தவறாக இருந்தால் சோதனை புள்ளிவிவரம் இப்படித்தான் பரவலும் என்று அர்த்தம். சரியா? எனவே அந்த அனுமானத்தின் கீழ் நமது சோதனை புள்ளிவிவரம் k-வை விடக் குறைவாக இருப்பதற்கான நிகழ்தகவு இதுதான். சரியா? உண்மையான பூஜ்யத்தை நாம் நிராகரிப்பதற்கான நிகழ்தகவு என்ன?",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "நண்பரே, H_0 வளைவின் உச்சம் H_A வளைவின் உச்சத்திற்கு இடதுபுறமா அல்லது வலதுபுறமா அமைந்துள்ளது?",
+      "answer": "H_0 வளைவின் உச்சம் H_A வளைவின் உச்சத்திற்கு இடதுபுறத்தில் உள்ளது.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

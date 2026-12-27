@@ -1,0 +1,104 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 31.0
+    },
+    "pause_at": 4.8839999999999995,
+    "decider": "clef",
+    "probability": 0.927099726575378,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Up at the top. But all that means is that we're ruling out a case where all of our observations on X are on a particular value X naught. Okay? And the reason we rule out this case is because this doesn't give us any variation in X that we need to identify the mean of Y as a function of X. Okay? If we're trying to fit a, you know, sort of a regression line, we just have a bunch of observations on a particular point and we can't do it. Okay.",
+    "checked": [
+      {
+        "text": "ಇದು ಪಠ್ಯದೊಂದಿಗೆ ಇರುವ ಒಂದು ಗ್ರಾಫ್.",
+        "probability": 0.927
+      },
+      {
+        "text": "ಅಡ್ಡ ಅಕ್ಷವನ್ನು x ಎಂದು ಮತ್ತು ಲಂಬ ಅಕ್ಷವನ್ನು y ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ.",
+        "probability": 0.959
+      },
+      {
+        "text": "x-ಅಕ್ಷದ ಮೇಲೆ x₀ ಎಂಬ ಬಿಂದುವಿದೆ.",
+        "probability": 0.954
+      },
+      {
+        "text": "x₀ ನ ಮೇಲೆ ಚುಕ್ಕೆಗಳ ಒಂದು ಲಂಬ ರೇಖೆಯಿದೆ.",
+        "probability": 0.919
+      }
+    ],
+    "kind": "graph with text",
+    "facts": [
+      "Title: Statistics---the linear model",
+      "Formula: ii) identification---(1/n)Σ(Xᵢ-X̄)² > 0",
+      "X-axis labeled x",
+      "Y-axis labeled y",
+      "Point x₀ on the x-axis",
+      "A vertical column of dots above x₀",
+      "Text: We rule out a case like this because it doesn't give us the variation in X that we need to identify the mean of Y conditional on X."
+    ],
+    "narration": "ಇದು ಪಠ್ಯದೊಂದಿಗೆ ಇರುವ ಒಂದು ಗ್ರಾಫ್. ಅಡ್ಡ ಅಕ್ಷವನ್ನು x ಎಂದು ಮತ್ತು ಲಂಬ ಅಕ್ಷವನ್ನು y ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ. x-ಅಕ್ಷದ ಮೇಲೆ x₀ ಎಂಬ ಬಿಂದುವಿದೆ. x₀ ನ ಮೇಲೆ ಚುಕ್ಕೆಗಳ ಒಂದು ಲಂಬ ರೇಖೆಯಿದೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ಮೇಲ್ಭಾಗದಲ್ಲಿ. ಆದರೆ ಅದೆಲ್ಲದರ ಅರ್ಥವೇನೆಂದರೆ, X ಕುರಿತ ನಮ್ಮೆಲ್ಲಾ ಅವಲೋಕನಗಳು ಒಂದು ನಿರ್ದಿಷ್ಟ ಮೌಲ್ಯ X ನಾಟ್‌ನಲ್ಲಿರುವ ಪ್ರಕರಣವನ್ನು ನಾವು ತಳ್ಳಿಹಾಕುತ್ತಿದ್ದೇವೆ. ಸರಿನಾ? ಮತ್ತು ನಾವು ಈ ಪ್ರಕರಣವನ್ನು ತಳ್ಳಿಹಾಕಲು ಕಾರಣವೇನೆಂದರೆ, ಇದು Y ನ ಸರಾಸರಿಯನ್ನು X ನ ಕಾರ್ಯವಾಗಿ ಗುರುತಿಸಲು ನಮಗೆ ಅಗತ್ಯವಿರುವ ಯಾವುದೇ ವ್ಯತ್ಯಾಸವನ್ನು X ನಲ್ಲಿ ನೀಡುವುದಿಲ್ಲ. ಸರಿನಾ? ನಾವು ಒಂದು ರೀತಿಯ ರಿಗ್ರೆಶನ್ ಲೈನ್ ಅನ್ನು ಹೊಂದಿಸಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದ್ದರೆ, ನಮಗೆ ಒಂದು ನಿರ್ದಿಷ್ಟ ಬಿಂದುವಿನ ಮೇಲೆ ಬಹಳಷ್ಟು ಅವಲೋಕನಗಳಿವೆ ಮತ್ತು ನಾವು ಅದನ್ನು ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ಸರಿ.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಪ್ರಿಯ ವಿದ್ಯಾರ್ಥಿಯೇ, x₀ ಬಿಂದುವಿನ ಸ್ಥಾನಕ್ಕೆ ಹೋಲಿಸಿದರೆ ಚುಕ್ಕೆಗಳ ಲಂಬ ರೇಖೆ ಯಾವ ಕಡೆ ಇದೆ?",
+      "answer": "x₀ ನ ಮೇಲೆ ಚುಕ್ಕೆಗಳ ಒಂದು ಲಂಬ ರೇಖೆಯಿದೆ.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 31.0,
+      "end": 72.0
+    },
+    "pause_at": 35.666,
+    "decider": "clef",
+    "probability": 0.9665370653480092,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "observations on a particular point and we can't do it. Okay. uh the the 3rd um assumption is that the error has a 0 mean. Well, so basically what we rule out, so here I've drawn a picture of an error having a positive mean, okay? And we just rule this out because we don't have any information that would help us separately. You know, sort out whether our error just had a a 0 mean and the uh the regression line was shifted up, or whether the 0 uh whether the error had a positive mean and our regression line was shifted down. Okay.",
+    "checked": [
+      {
+        "text": "ಇದು ಒಂದು ಸ್ಕ್ಯಾಟರ್ ಪ್ಲಾಟ್.",
+        "probability": 0.89
+      },
+      {
+        "text": "ಅಡ್ಡ ಅಕ್ಷವನ್ನು 'x' ಎಂದು ಮತ್ತು ಲಂಬ ಅಕ್ಷವನ್ನು 'y' ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ.",
+        "probability": 0.961
+      },
+      {
+        "text": "ಒಂದು ಸರಳ ರೇಖೆಯಾದ regression line ಎಡದಿಂದ ಬಲಕ್ಕೆ ಮೇಲ್ಮುಖವಾಗಿ ಹೋಗುತ್ತಿದೆ.",
+        "probability": 0.948
+      },
+      {
+        "text": "ಎಲ್ಲಾ ದತ್ತಾಂಶ ಬಿಂದುಗಳು ಈ regression line ನ ಮೇಲಿವೆ.",
+        "probability": 0.033
+      }
+    ],
+    "kind": "scatter plot",
+    "facts": [
+      "Title: Statistics---the linear model",
+      "Subtitle: iii) zero mean---E(εᵢ) = 0",
+      "X-axis: x",
+      "Y-axis: y",
+      "A straight regression line trends upwards from left to right",
+      "Data points are all positioned above the regression line",
+      "Text: We rule out something like this, but we don't have any information that would help us figure out whether the mean was non-zero and the intercept was just different."
+    ],
+    "narration": "ಇದು ಒಂದು ಸ್ಕ್ಯಾಟರ್ ಪ್ಲಾಟ್. ಅಡ್ಡ ಅಕ್ಷವನ್ನು 'x' ಎಂದು ಮತ್ತು ಲಂಬ ಅಕ್ಷವನ್ನು 'y' ಎಂದು ಗುರುತಿಸಲಾಗಿದೆ. ಒಂದು ಸರಳ ರೇಖೆಯಾದ regression line ಎಡದಿಂದ ಬಲಕ್ಕೆ ಮೇಲ್ಮುಖವಾಗಿ ಹೋಗುತ್ತಿದೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ಒಂದು ನಿರ್ದಿಷ್ಟ ಬಿಂದುವಿನ ಮೇಲಿನ ಅವಲೋಕನಗಳು ಮತ್ತು ನಾವು ಅದನ್ನು ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ಸರಿ. ಆ, 3 ನೇ ಊಹೆ ಏನೆಂದರೆ ದೋಷವು 0 ಸರಾಸರಿಯನ್ನು ಹೊಂದಿದೆ. ಸರಿ, ಆದ್ದರಿಂದ ಮೂಲಭೂತವಾಗಿ ನಾವು ಏನು ತಳ್ಳಿಹಾಕುತ್ತೇವೆಂದರೆ, ಇಲ್ಲಿ ನಾನು ಧನಾತ್ಮಕ ಸರಾಸರಿಯನ್ನು ಹೊಂದಿರುವ ದೋಷದ ಚಿತ್ರವನ್ನು ಸೆಳೆದಿದ್ದೇನೆ, ಸರಿ? ಮತ್ತು ನಾವು ಇದನ್ನು ತಳ್ಳಿಹಾಕುತ್ತೇವೆ ಏಕೆಂದರೆ ನಮಗೆ ಪ್ರತ್ಯೇಕವಾಗಿ ಸಹಾಯ ಮಾಡುವ ಯಾವುದೇ ಮಾಹಿತಿಯಿಲ್ಲ. ನಿಮಗೆ ಗೊತ್ತಲ್ಲ, ನಮ್ಮ ದೋಷವು ಕೇವಲ 0 ಸರಾಸರಿಯನ್ನು ಹೊಂದಿದೆಯೇ ಮತ್ತು ರಿಗ್ರೆಶನ್ ಲೈನ್ ಅನ್ನು ಮೇಲಕ್ಕೆ ಸರಿಸಲಾಗಿದೆಯೇ ಅಥವಾ ದೋಷವು ಧನಾತ್ಮಕ ಸರಾಸರಿಯನ್ನು ಹೊಂದಿದೆಯೇ ಮತ್ತು ನಮ್ಮ ರಿಗ್ರೆಶನ್ ಲೈನ್ ಅನ್ನು ಕೆಳಕ್ಕೆ ಸರಿಸಲಾಗಿದೆಯೇ ಎಂದು ವಿಂಗಡಿಸಿ. ಸರಿ.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಈ ಸ್ಕ್ಯಾಟರ್ ಪ್ಲಾಟ್‌ನಲ್ಲಿ regression line ಎಡದಿಂದ ಬಲಕ್ಕೆ ಮೇಲ್ಮುಖವಾಗಿ ಸಾಗುತ್ತಿರುವುದರಿಂದ, ಎಡಭಾಗದಿಂದ ಬಲಕ್ಕೆ ಹೋಗುವಾಗ ಮೌಲ್ಯಗಳು ಯಾವ ದಿಕ್ಕಿನಲ್ಲಿ ಚಲಿಸುತ್ತವೆ?",
+      "answer": "ಮೌಲ್ಯಗಳು ಮೇಲ್ಮುಖ ದಿಕ್ಕಿನಲ್ಲಿ ಚಲಿಸುತ್ತವೆ",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

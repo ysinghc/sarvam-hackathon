@@ -1,0 +1,60 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 3.8019999999999996,
+    "decider": "clef",
+    "probability": 0.9649873730532592,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "moved up because suppose the effects are, you know, kind of take 2 years to fully develop. Then, uh, when you're comparing uh these guys, when you're looking at these guys, they are actually less treated than these guys. They are still treated, but less than these guys and uh. um, and this one is uh is still a comparison and then in the in the 3rd year you don't have everybody anymore but people got treated in different ways. So you can deal with that with with the analysis but it's a little but it become a little bit messy. uh another thing that uh another problem with this kind of design is that um. Typically it's pretty clear what's going to happen, so you inform people of when they are going to be treated, and in some cases the anticipation of being treated in the future could change your behavior. um, so for example, uh, if you anticipate to receive a loan in the future, because microcredit is coming to your village, you might decide that. You know, you're going to postpone some investment project until the loan comes. Or on the contrary, you're going to start a company, like a little business, because you know that you'll have loans in the future.",
+    "checked": [
+      {
+        "text": "यह Randomized phase-in शीर्षक वाली एक स्लाइड है जिसमें एक टेबल है।",
+        "probability": 0.954
+      },
+      {
+        "text": "टेबल में Year, Group A, Group B और Group C के कॉलम हैं।",
+        "probability": 0.965
+      },
+      {
+        "text": "Year 1 में, Group A Treatment group है और Group B और C Comparison groups हैं।",
+        "probability": 0.965
+      },
+      {
+        "text": "Year 2 में, Group A और B Treatment groups बन जाते हैं और Group C Comparison group रहता है।",
+        "probability": 0.959
+      },
+      {
+        "text": "Year 3 में, तीनों ग्रुप्स के नीचे एक जार का आइकन है।",
+        "probability": 0.917
+      }
+    ],
+    "kind": "slide with a table",
+    "facts": [
+      "Title: Randomized phase-in",
+      "Bullet 1: Choose target individuals or communities to be covered over several years",
+      "Bullet 2: Randomize the order in which they are phased in",
+      "Bullet 3: Those not yet phased in are the comparison",
+      "Table columns: Year, Group A, Group B, Group C",
+      "Year 1: Group A is Treatment group, Group B is Comparison group, Group C is Comparison group",
+      "Year 2: Group A is Treatment group, Group B is Treatment group, Group C is Comparison group",
+      "Year 3: Group A, Group B, and Group C all contain an icon of a jar",
+      "Footer: © Glennerster and Takavarasha “Running randomized evaluations”",
+      "Slide number: 6 / 40"
+    ],
+    "narration": "यह Randomized phase-in शीर्षक वाली एक स्लाइड है जिसमें एक टेबल है। टेबल में Year, Group A, Group B और Group C के कॉलम हैं। Year 1 में, Group A Treatment group है और Group B और C Comparison groups हैं। Year 2 में, Group A और B Treatment groups बन जाते हैं और Group C Comparison group रहता है। Year 3 में, तीनों ग्रुप्स के नीचे एक जार का आइकन है।",
+    "readings": [],
+    "teacher": {
+      "text": "आगे बढ़ गई क्योंकि मान लीजिए कि प्रभावों को पूरी तरह से विकसित होने में, आप जानते हैं, लगभग 2 साल लगते हैं। फिर, जब आप इन लोगों की तुलना कर रही हैं, जब आप इन लोगों को देख रही हैं, तो उनके साथ वास्तव में इन लोगों की तुलना में कम व्यवहार किया जाता है। उनके साथ अभी भी व्यवहार किया जाता है, लेकिन इन लोगों की तुलना में कम और। और यह अभी भी एक तुलना है और फिर तीसरे वर्ष में आपके पास अब हर कोई नहीं है लेकिन लोगों को अलग-अलग तरीकों से व्यवहार किया गया। तो आप विश्लेषण के साथ इससे निपट सकते हैं लेकिन यह थोड़ा है लेकिन यह थोड़ा गड़बड़ हो जाता है। एक और बात जो इस तरह के डिज़ाइन के साथ एक और समस्या है कि आमतौर पर यह बहुत स्पष्ट है कि क्या होने वाला है, इसलिए आप लोगों को सूचित करते हैं कि उनका इलाज कब किया जाएगा, और कुछ मामलों में भविष्य में इलाज किए जाने की प्रत्याशा आपके व्यवहार को बदल सकती है।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "बताइए, Year 1 और Year 2 के बीच Group B की भूमिका में क्या बदलाव आया?",
+      "answer": "Year 1 में Group B Comparison group था और Year 2 में Group B Treatment group बन गया।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

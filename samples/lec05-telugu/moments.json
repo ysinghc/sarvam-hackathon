@@ -1,0 +1,130 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 31.0
+    },
+    "pause_at": 2.6119999999999997,
+    "decider": "clef",
+    "probability": 0.9815244057904553,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Skewing to the left maybe, uh but then when I move to a few more bins that starts going away and then even more bins that start going away and then with the most uh bins it starts looking quite symmetrical and not skewed and kind of bell bell bell shaping, bell shapedy. So it seems that we would gain. In our understanding of the distribution of the underlying random variable, if we had a smoother, more continuous way of describing it. And that's",
+    "checked": [
+      {
+        "text": "ఇక్కడ నాలుగు హిస్టోగ్రామ్‌లు ఉన్నాయి.",
+        "probability": 0.954
+      },
+      {
+        "text": "X-అక్షం 120 నుండి 200 వరకు Height in cm ను, Y-అక్షం 0.00 నుండి 0.06 వరకు Density ను సూచిస్తాయి.",
+        "probability": 0.898
+      },
+      {
+        "text": "10 cm bins లో, డెన్సిటీ 130 నుండి పెరిగి, 140 మరియు 150 మధ్య సుమారు 0.05 వద్ద గరిష్ట స్థాయికి చేరుకుని, 180 నాటికి 0 కి పడిపోతుంది.",
+        "probability": 0.929
+      },
+      {
+        "text": "5 cm bins లో, డెన్సిటీ 130 నుండి పెరిగి, 145 మరియు 150 మధ్య సుమారు 0.06 వద్ద గరిష్ట స్థాయికి చేరుకుని, 170 వరకు పడిపోతుంది.",
+        "probability": 0.893
+      },
+      {
+        "text": "2 cm bins లో, డెన్సిటీ 130 నుండి పెరిగి, 150 వద్ద సుమారు 0.06 వద్ద గరిష్ట స్థాయికి చేరుకుని, 170 వరకు పడిపోతుంది.",
+        "probability": 0.892
+      },
+      {
+        "text": "0.5 cm bins లో, డెన్సిటీ 130 నుండి పెరిగి, 150 వద్ద సుమారు 0.07 వద్ద గరిష్ట స్థాయికి చేరుకుని, 170 వరకు పడిపోతుంది.",
+        "probability": 0.898
+      },
+      {
+        "text": "బిన్ పరిమాణం తగ్గేకొద్దీ, బార్ల సంఖ్య పెరిగి గ్రాఫ్ మరింత నునుపుగా మారుతుంది.",
+        "probability": 0.927
+      }
+    ],
+    "kind": "histograms",
+    "facts": [
+      "Title: Playing with the bins",
+      "X-axis: Height in cm, ranging from 120 to 200",
+      "Y-axis: Density, ranging from 0.00 to 0.06",
+      "Panel 1: Adult female height in Bihar, 10 cm bins. Density rises from 130, peaks at approximately 0.05 between 140 and 150, and falls to 0 by 180.",
+      "Panel 2: Adult female height in Bihar, 5 cm bins. Density rises from 130, peaks at approximately 0.06 between 145 and 150, and falls until 170.",
+      "Panel 3: Adult female height in Bihar, 2 cm bins. Density rises from 130, peaks at approximately 0.06 around 150, and falls to 170.",
+      "Panel 4: Adult female height in Bihar, 0.5 cm bins. Density rises from 130, peaks at approximately 0.07 at 150, and falls to 170."
+    ],
+    "narration": "ఇక్కడ నాలుగు హిస్టోగ్రామ్‌లు ఉన్నాయి. X-అక్షం 120 నుండి 200 వరకు Height in cm ను, Y-అక్షం 0.00 నుండి 0.06 వరకు Density ను సూచిస్తాయి. 10 cm bins లో, డెన్సిటీ 130 నుండి పెరిగి, 140 మరియు 150 మధ్య సుమారు 0.05 వద్ద గరిష్ట స్థాయికి చేరుకుని, 180 నాటికి 0 కి పడిపోతుంది. 5 cm bins లో, డెన్సిటీ 130 నుండి పెరిగి, 145 మరియు 150 మధ్య సుమారు 0.06 వద్ద గరిష్ట స్థాయికి చేరుకుని, 170 వరకు పడిపోతుంది. 2 cm bins లో, డెన్సిటీ 130 నుండి పెరిగి, 150 వద్ద సుమారు 0.06 వద్ద గరిష్ట స్థాయికి చేరుకుని, 170 వరకు పడిపోతుంది. 0.5 cm bins లో, డెన్సిటీ 130 నుండి పెరిగి, 150 వద్ద సుమారు 0.07 వద్ద గరిష్ట స్థాయికి చేరుకుని, 170 వరకు పడిపోతుంది. బిన్ పరిమాణం తగ్గేకొద్దీ, బార్ల సంఖ్య పెరిగి గ్రాఫ్ మరింత నునుపుగా మారుతుంది.",
+    "readings": [
+      {
+        "title": "Adult female height in Bihar, 10 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0",
+              "140": "0.05",
+              "160": "0.003",
+              "180": "0",
+              "200": "0"
+            },
+            "trend": "The density is 0 at 120, rises to approximately 0.005 between 130 and 140, peaks at 0.05 between 140 and 150, falls to approximately 0.043 between 150 and 160, falls to approximately 0.003 between 160 and 170, and returns to 0 by 180."
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 5 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.01 to 0.035",
+              "160": "0.025 to 0.005",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 130, peaks between 145 and 150, and falls until 170"
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 2 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.01",
+              "160": "0.02",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 120 to a peak around 150, then falls to 200"
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 0.5 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.02",
+              "160": "0.01",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 130 to a peak at 150, then falls to 170"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "ఎడమవైపుకు వంగి ఉండవచ్చు, కానీ నేను కొన్ని బిన్‌లకు వెళ్ళినప్పుడు అది తొలగిపోవడం మొదలవుతుంది, ఆపై మరింత బిన్‌లు తొలగిపోవడం మొదలవుతుంది, ఆపై చాలా బిన్‌లతో అది చాలా సమరూపంగా కనిపిస్తుంది మరియు వంగి ఉండదు మరియు గంట ఆకారంలో ఉంటుంది. కాబట్టి అంతర్లీన యాదృచ్ఛిక వేరియబుల్ యొక్క పంపిణీ గురించి మన అవగాహనలో, మనకు మరింత సున్నితమైన, నిరంతర విధానం ఉంటే మనం పొందుతామని అనిపిస్తుంది.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "మిత్రమా, బిన్ పరిమాణం 10 cm నుండి 0.5 cm కు తగ్గుతున్నప్పుడు, గరిష్ట డెన్సిటీ విలువ ఎలా మారుతుంది?",
+      "answer": "బిన్ పరిమాణం తగ్గేకొద్దీ గరిష్ట డెన్సిటీ విలువ సుమారు 0.05 నుండి 0.07 వరకు పెరుగుతుంది.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "shot": {
+      "start": 11.5,
+      "end": 66.0
+    },
+    "pause_at": 12.905000000000001,
+    "decider": "clef",
+    "probability": 0.9502265513945876,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "on both tails of the distribution. And I'll I have pictures for that as well. Okay. So, it's putting bounds on both tails of the distribution and those bounds are a function of the variance. Okay. So basically if you have a uh, if you have a um a random variable with an expectation and you know whose expectation and variance exists, basically if you look more than t away from the expectation on in both tails, and you sort of add up that probability that's more than t away from the expectation in both tails, that probability is going to be bounded above by the variance of x over t squared. We use 2 Markov inequalities to sort of define like an asymmetric Chebyshev. uh, I believe that is true. So the Chebyshev inequality can be derived from the Markov inequality. So",
+    "checked": [
+      {
+        "text": "రెండు ప్రాబబిలిటీ డిస్ట్రిబ్యూషన్ ప్లాట్లు ఉన్నాయి.",
+        "probability": 0.852
+      },
+      {
+        "text": "x-అక్షం E(x) అని లేబుల్ చేయబడింది.",
+        "probability": 0.389
+      },
+      {
+        "text": "మొదటి ప్లాట్‌లో ఒక వక్రరేఖ ఎడమ నుండి కుడికి పెరుగుతుంది మరియు నాలుగు దీర్ఘచతురస్రాలలో బయటి రెండు షేడ్ చేయబడ్డాయి.",
+        "probability": 0.56
+      },
+      {
+        "text": "హ్యాండ్-డ్రాన్ డిస్ట్రిబ్యూషన్ ప్లాట్‌లో E(x) వద్ద గరిష్టంగా ఉండే బెల్-షేప్డ్ కర్వ్ మరియు ఎడమ నుండి కుడికి పెరుగుతున్న ఒక సరళరేఖ ఉన్నాయి.",
+        "probability": 0.322
+      },
+      {
+        "text": "మొదటి ప్లాట్‌లో దీర్ఘచతురస్రాలు ఉండగా, రెండవ ప్లాట్‌లో బెల్ కర్వ్ ఉంది.",
+        "probability": 0.946
+      }
+    ],
+    "kind": "Probability distribution plots",
+    "facts": [
+      "Title: Probability---inequalities, Chebyshev Inequality",
+      "Text: X is a random variable for which Var(X) exists. Then for any t>0, P(|X-E(X)| >= t) <= Var(X)/t²",
+      "x-axis label: E(x)",
+      "Panel 1: curved line rises from left to right; four adjacent rectangles with leftmost and rightmost hatched",
+      "Panel 2: bell-shaped curve peaks at E(x); solid line rises from left to right"
+    ],
+    "narration": "రెండు ప్రాబబిలిటీ డిస్ట్రిబ్యూషన్ ప్లాట్లు ఉన్నాయి. మొదటి ప్లాట్‌లో ఒక వక్రరేఖ ఎడమ నుండి కుడికి పెరుగుతుంది మరియు నాలుగు దీర్ఘచతురస్రాలలో బయటి రెండు షేడ్ చేయబడ్డాయి. మొదటి ప్లాట్‌లో దీర్ఘచతురస్రాలు ఉండగా, రెండవ ప్లాట్‌లో బెల్ కర్వ్ ఉంది.",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "solid curved line",
+            "values": {},
+            "trend": "rises from left to right, then drops vertically"
+          },
+          {
+            "style": "four adjacent rectangles, with the leftmost and rightmost being hatched",
+            "values": {},
+            "trend": "constant height"
+          }
+        ]
+      },
+      {
+        "title": "Hand-drawn distribution plot",
+        "data": [
+          {
+            "style": "bell-shaped curve",
+            "values": {
+              "E(x)": "peak"
+            },
+            "trend": "rises to a peak at E(x) and then falls"
+          },
+          {
+            "style": "solid line",
+            "values": {
+              "E(x)": "intermediate value"
+            },
+            "trend": "rises from left to right"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "పంపిణీ యొక్క రెండు తోకలపై. మరియు నా దగ్గర దాని కోసం చిత్రాలు కూడా ఉంటాయి. సరే. కాబట్టి, ఇది పంపిణీ యొక్క రెండు తోకలపై పరిమితులను ఉంచుతుంది మరియు ఆ పరిమితులు వ్యత్యాసం యొక్క ఫంక్షన్. సరే. కాబట్టి ప్రాథమికంగా మీకు ఒక యాదృచ్ఛిక వేరియబుల్ ఉంటే, మరియు ఎవరి అంచనా మరియు వ్యత్యాసం ఉందో మీకు తెలుసు, ప్రాథమికంగా మీరు రెండు తోకలపై అంచనా నుండి t కంటే ఎక్కువ దూరం చూస్తే, మరియు మీరు రెండు తోకలపై అంచనా నుండి t కంటే ఎక్కువ దూరంలో ఉన్న సంభావ్యతను జోడిస్తే, ఆ సంభావ్యత x యొక్క వ్యత్యాసం ద్వారా t స్క్వేర్ పైన బంధించబడుతుంది. అసమాన చెబిషెవ్ లాగా నిర్వచించడానికి మేము 2 మార్కోవ్ అసమానతలను ఉపయోగిస్తాము. ఉహ్, అది నిజమని నేను నమ్ముతున్నాను. కాబట్టి చెబిషెవ్ అసమానతను మార్కోవ్ అసమానత నుండి పొందవచ్చు. కాబట్టి",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "మొదటి ప్లాట్‌లో దీర్ఘచతురస్రాలు ఉండగా, రెండవ ప్లాట్‌లోని వక్రరేఖ ఏ రకమైనది?",
+      "answer": "రెండవ ప్లాట్‌లో బెల్ కర్వ్ ఉంది.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

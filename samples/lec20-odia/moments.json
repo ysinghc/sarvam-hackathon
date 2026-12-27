@@ -1,0 +1,252 @@
+[
+  {
+    "shot": {
+      "start": 8.0,
+      "end": 10.0
+    },
+    "pause_at": 9.5,
+    "decider": "clef",
+    "probability": 0.9702399060540357,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "kernel regression is taking a weighted, a weighted mean, but there is nothing to the right, so",
+    "checked": [
+      {
+        "text": "ଏହା ଏକ ବ୍ଲାକବୋର୍ଡରେ ଥିବା ଗ୍ରାଫ୍ ।",
+        "probability": 0.928
+      },
+      {
+        "text": "ଏହାର x-axis ରେ x0 ଏବଂ x1 ଲେଖାଯାଇଛି ଏବଂ y-axis ରେ କୌଣସି ଲେବଲ୍ ନାହିଁ ।",
+        "probability": 0.904
+      },
+      {
+        "text": "ଏକ ରେଖା ବାମରୁ ଡାହାଣକୁ କିଛି ଆୟତକାର ଖଣ୍ଡ ଉପରେ ପାହାଚ ପରି ଉପରକୁ ଯାଉଛି ।",
+        "probability": 0.757
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "y-axis: no labels",
+      "trend: a line rises in steps from left to right over a series of rectangles"
+    ],
+    "narration": "ଏହା ଏକ ବ୍ଲାକବୋର୍ଡରେ ଥିବା ଗ୍ରାଫ୍ । ଏହାର x-axis ରେ x0 ଏବଂ x1 ଲେଖାଯାଇଛି ଏବଂ y-axis ରେ କୌଣସି ଲେବଲ୍ ନାହିଁ । ଏକ ରେଖା ବାମରୁ ଡାହାଣକୁ କିଛି ଆୟତକାର ଖଣ୍ଡ ଉପରେ ପାହାଚ ପରି ଉପରକୁ ଯାଉଛି ।",
+    "readings": [],
+    "teacher": {
+      "text": "କର୍ଣ୍ଣେଲ ରିଗ୍ରେସନ୍ ଏକ ଓଜନିଆ, ଏକ ଓଜନିଆ ମାଧ୍ୟମ ନେଉଛି, କିନ୍ତୁ ଡାହାଣ ପାର୍ଶ୍ୱରେ କିଛି ନାହିଁ, ତେଣୁ",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ବନ୍ଧୁ, ଆୟତକାର ଖଣ୍ଡ ଉପରେ ଥିବା ରେଖାଟି ବାମ ପାର୍ଶ୍ୱରୁ ଡାହାଣ ପାର୍ଶ୍ୱକୁ ଗଲେ, ଉଚ୍ଚତା କିପରି ବଦଳୁଛି?",
+      "answer": "ରେଖାଟି ପାହାଚ ପରି ଉପରକୁ ଯାଉଛି।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 13.5,
+      "end": 15.5
+    },
+    "pause_at": 15.0,
+    "decider": "clef",
+    "probability": 0.9585377272885904,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "nothing to the right, so it only takes the left, and therefore it has a lot of bias at the boundaries.",
+    "checked": [
+      {
+        "text": "ଗ୍ରାଫ୍‌ଟି ପୂର୍ବ ପରି ଅଛି ।",
+        "probability": 0.721
+      },
+      {
+        "text": "ଶିକ୍ଷୟିତ୍ରୀ ଏବେ ଏହାର ସାମ୍ନାରେ ଠିଆ ହୋଇ ହାତରେ ସଙ୍କେତ କରୁଛନ୍ତି ।",
+        "probability": 0.933
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labeled x0 and x1",
+      "y-axis has no label",
+      "step function increasing from left to right"
+    ],
+    "narration": "ଗ୍ରାଫ୍‌ଟି ପୂର୍ବ ପରି ଅଛି । ଶିକ୍ଷୟିତ୍ରୀ ଏବେ ଏହାର ସାମ୍ନାରେ ଠିଆ ହୋଇ ହାତରେ ସଙ୍କେତ କରୁଛନ୍ତି ।",
+    "readings": [],
+    "teacher": {
+      "text": "ଡାହାଣ ପଟେ କିଛି ନାହିଁ, ତେଣୁ ଏହା କେବଳ ବାମ ପଟେ ନେଇଥାଏ, ଏବଂ ସେଥିପାଇଁ ଏହାର ସୀମାରେ ବହୁତ ପକ୍ଷପାତିତା ରହିଛି।",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ବନ୍ଧୁ, ପୂର୍ବ ଗ୍ରାଫ୍ ତୁଳନାରେ ଏହି ଗ୍ରାଫ୍‌ଟି କିପରି ଅଛି?",
+      "answer": "ଏହା ପୂର୍ବ ପରି ଅଛି ।",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 20.5,
+      "end": 22.5
+    },
+    "pause_at": 21.830000000000002,
+    "decider": "clef",
+    "probability": 0.9618217257384336,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "So, the regression doesn't have that problem because it's extrapolating. So it is not biased at",
+    "checked": [
+      {
+        "text": "ଗ୍ରାଫ୍‌ଟି ପୂର୍ବ ପରି ଅଛି ।",
+        "probability": 0.622
+      },
+      {
+        "text": "ଶିକ୍ଷୟିତ୍ରୀ ଏବେ ଉଭୟ ହାତକୁ ଉପରକୁ ଟେକି ସଙ୍କେତ କରୁଛନ୍ତି ।",
+        "probability": 0.82
+      },
+      {
+        "text": "ସେ ବ୍ଲାକବୋର୍ଡ ସାମ୍ନାରେ ଠିଆ ହୋଇ ବୁଝାଉଛନ୍ତି ।",
+        "probability": 0.912
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "X-axis labels: x0, x1",
+      "The graph shows a step-like increasing trend from left to right"
+    ],
+    "narration": "ଗ୍ରାଫ୍‌ଟି ପୂର୍ବ ପରି ଅଛି । ଶିକ୍ଷୟିତ୍ରୀ ଏବେ ଉଭୟ ହାତକୁ ଉପରକୁ ଟେକି ସଙ୍କେତ କରୁଛନ୍ତି । ସେ ବ୍ଲାକବୋର୍ଡ ସାମ୍ନାରେ ଠିଆ ହୋଇ ବୁଝାଉଛନ୍ତି ।",
+    "readings": [],
+    "teacher": {
+      "text": "ତେଣୁ, ରିଗ୍ରେସନ୍‌ର ସେହି ସମସ୍ୟା ନାହିଁ କାରଣ ଏହା ଏକ୍ସଟ୍ରାପୋଲେଟ୍ କରୁଛି। ତେଣୁ ଏହା ପକ୍ଷପାତୀ ନୁହେଁ।",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "ପୂର୍ବ ଗ୍ରାଫ୍ ତୁଳନାରେ ଏହି ଗ୍ରାଫ୍‌ଟି କିପରି ଅଛି?",
+      "answer": "ଗ୍ରାଫ୍‌ଟି ପୂର୍ବ ପରି ଅଛି।",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 44.0,
+      "end": 46.0
+    },
+    "pause_at": 45.5,
+    "decider": "clef",
+    "probability": 0.96036116089903,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "fine. But one specific example where it's going to matter a lot is one we are going to see in a minute, which is.",
+    "checked": [
+      {
+        "text": "ଗ୍ରାଫ୍‌ଟି ପୂର୍ବ ପରି ଅଛି ।",
+        "probability": 0.641
+      },
+      {
+        "text": "ଶିକ୍ଷୟିତ୍ରୀ ଏବେ ତାଙ୍କ ହାତକୁ ତଳକୁ ନେଇ ସଙ୍କେତ କରୁଛନ୍ତି ।",
+        "probability": 0.1
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "trend: step-like increasing function with three plateaus"
+    ],
+    "narration": "ଗ୍ରାଫ୍‌ଟି ପୂର୍ବ ପରି ଅଛି ।",
+    "readings": [],
+    "teacher": {
+      "text": "ଠିକ୍ ଅଛି। କିନ୍ତୁ ଗୋଟିଏ ନିର୍ଦ୍ଦିଷ୍ଟ ଉଦାହରଣ ଯେଉଁଠାରେ ଏହା ବହୁତ ମହତ୍ତ୍ୱପୂର୍ଣ୍ଣ ହେବାକୁ ଯାଉଛି, ତାହା ଆମେ ଏକ ମିନିଟ୍ ମଧ୍ୟରେ ଦେଖିବାକୁ ଯାଉଛୁ, ଯାହାକି...",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "ପୂର୍ବ ଗ୍ରାଫ୍ ସହିତ ତୁଳନା କଲେ ବର୍ତ୍ତମାନ ଗ୍ରାଫ୍‌ଟି କିପରି?",
+      "answer": "ଗ୍ରାଫ୍‌ଟି ପୂର୍ବ ପରି ଅଛି।",
+      "audio": "03-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 67.5,
+      "end": 70.0
+    },
+    "pause_at": 69.5,
+    "decider": "clef",
+    "probability": 0.9319595797274409,
+    "audio": "04.mp3",
+    "frame": "04.jpg",
+    "said": "Latin, strictly depends on a score at an exam. So your probability to be admitted to the school goes from",
+    "checked": [
+      {
+        "text": "ଗ୍ରାଫ୍‌ଟି ପୂର୍ବ ପରି ଅଛି ।",
+        "probability": 0.543
+      },
+      {
+        "text": "ଏହାର x-axis ରେ x0 ଏବଂ x1 ଲେଖା ଅଛି ।",
+        "probability": 0.915
+      },
+      {
+        "text": "ଶିକ୍ଷୟିତ୍ରୀ ଏବେ x0 ରୁ x1 ଆଡକୁ ଉପରକୁ ଯାଉଥିବା ରେଖାଟିକୁ ଦେଖାଉଛନ୍ତି ।",
+        "probability": 0.554
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "y-axis: vertical arrow",
+      "a line rises from x0 to x1",
+      "a vertical line is at x1"
+    ],
+    "narration": "ଗ୍ରାଫ୍‌ଟି ପୂର୍ବ ପରି ଅଛି । ଏହାର x-axis ରେ x0 ଏବଂ x1 ଲେଖା ଅଛି । ଶିକ୍ଷୟିତ୍ରୀ ଏବେ x0 ରୁ x1 ଆଡକୁ ଉପରକୁ ଯାଉଥିବା ରେଖାଟିକୁ ଦେଖାଉଛନ୍ତି ।",
+    "readings": [],
+    "teacher": {
+      "text": "ଲାଟିନ୍, କଠୋର ଭାବରେ ଏକ ପରୀକ୍ଷାରେ ସ୍କୋର୍ ଉପରେ ନିର୍ଭର କରେ | ତେଣୁ ବିଦ୍ୟାଳୟରେ ଆଡମିଶନ ପାଇବାର ସମ୍ଭାବନା ତୁମର",
+      "audio": "04-teacher.mp3"
+    },
+    "practice": {
+      "question": "x0 ରୁ x1 ଆଡକୁ ଗଲାବେଳେ ରେଖାଟି କିପରି ବଦଳୁଛି?",
+      "answer": "ରେଖାଟି ଉପରକୁ ଯାଉଛି।",
+      "audio": "04-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 70.0,
+      "end": 72.0
+    },
+    "pause_at": 71.5,
+    "decider": "clef",
+    "probability": 0.9543079676184154,
+    "audio": "05.mp3",
+    "frame": "05.jpg",
+    "said": "score at an exam. So your probability to be admitted to the school goes from 0 to uh something positive.",
+    "checked": [
+      {
+        "text": "ଗ୍ରାଫ୍‌ଟି ପୂର୍ବ ପରି ଅଛି ।",
+        "probability": 0.644
+      },
+      {
+        "text": "ଏବେ x1 ଠାରେ ଏକ ଲମ୍ବ ରେଖା ଅଙ୍କିତ ହୋଇଛି ।",
+        "probability": 0.838
+      },
+      {
+        "text": "ଶିକ୍ଷୟିତ୍ରୀ ସେହି ବିନ୍ଦୁକୁ ଦେଖାଉଛନ୍ତି ଯେଉଁଠାରେ ଉପରକୁ ଯାଉଥିବା ରେଖାଟି ଏହି ଲମ୍ବ ରେଖାକୁ ଛୁଇଁଛି ।",
+        "probability": 0.81
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "y-axis label: y",
+      "a line rises from x0 to x1",
+      "a vertical line is drawn at x1"
+    ],
+    "narration": "ଗ୍ରାଫ୍‌ଟି ପୂର୍ବ ପରି ଅଛି । ଏବେ x1 ଠାରେ ଏକ ଲମ୍ବ ରେଖା ଅଙ୍କିତ ହୋଇଛି । ଶିକ୍ଷୟିତ୍ରୀ ସେହି ବିନ୍ଦୁକୁ ଦେଖାଉଛନ୍ତି ଯେଉଁଠାରେ ଉପରକୁ ଯାଉଥିବା ରେଖାଟି ଏହି ଲମ୍ବ ରେଖାକୁ ଛୁଇଁଛି ।",
+    "readings": [],
+    "teacher": {
+      "text": "ପରୀକ୍ଷାରେ ସ୍କୋର କର। ତେଣୁ ତୁମର ସ୍କୁଲରେ ଆଡମିଶନ ପାଇବାର ସମ୍ଭାବନା 0 ରୁ କିଛି ସକାରାତ୍ମକ ଆଡ଼କୁ ଯାଏ।",
+      "audio": "05-teacher.mp3"
+    },
+    "practice": {
+      "question": "x1 ଠାରେ ଥିବା ଲମ୍ବ ରେଖାଟି ସେହି ରେଖାକୁ ଛୁଇଁବା ବେଳେ, ରେଖାଟି କେଉଁ ଦିଗରେ ଗତି କରୁଥିଲା?",
+      "answer": "ରେଖାଟି ଉପରକୁ ଗତି କରୁଥିଲା।",
+      "audio": "05-practice.mp3"
+    }
+  }
+]

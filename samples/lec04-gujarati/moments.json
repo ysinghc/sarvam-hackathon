@@ -1,0 +1,95 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 35.0
+    },
+    "pause_at": 3.3659999999999997,
+    "decider": "clef",
+    "probability": 0.982889110788156,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "An example of a histogram that comes from data, that GIBAL data set, uh from an experiment we did on uh in Bihar. And this is uh female height. So you can see that we've decided we have a certain number of of of bins, and the number of bins tells us, in this case, uh the density, so the fraction of observation that fits into. This bin. The height of the, the height of each bar is a fraction of observation that fit into each bin. Okay? uh, so this was generated in R. uh,",
+    "checked": [
+      {
+        "text": "આ બિહારમાં પુખ્ત મહિલાઓની ઊંચાઈનો હિસ્ટોગ્રામ છે.",
+        "probability": 0.953
+      },
+      {
+        "text": "X-axis 'Height in cm' છે જે 120 થી 200 સુધી છે, અને y-axis 'Density' છે જે 0.00 થી 0.07 સુધી છે.",
+        "probability": 0.962
+      },
+      {
+        "text": "ડેટા 150 અને 160 સેમીની વચ્ચે સૌથી વધુ છે અને બંને બાજુ ઘટે છે.",
+        "probability": 0.93
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Example: Women's height in Bihar",
+      "Subtitle: Adult female height in Bihar",
+      "Source: Double Fortified Salt Baseline Data",
+      "Y-axis label: Density",
+      "Y-axis range: 0.00 to 0.07",
+      "X-axis label: Height in cm",
+      "X-axis range: 120 to 200",
+      "Trend: The bars form a bell-shaped curve, peaking between 150 and 160 cm"
+    ],
+    "narration": "આ બિહારમાં પુખ્ત મહિલાઓની ઊંચાઈનો હિસ્ટોગ્રામ છે. X-axis 'Height in cm' છે જે 120 થી 200 સુધી છે, અને y-axis 'Density' છે જે 0.00 થી 0.07 સુધી છે. ડેટા 150 અને 160 સેમીની વચ્ચે સૌથી વધુ છે અને બંને બાજુ ઘટે છે.",
+    "readings": [],
+    "teacher": {
+      "text": "એક હિસ્ટોગ્રામનું ઉદાહરણ જે ડેટામાંથી આવે છે, તે GIBAL ડેટા સેટ, અહ બિહારમાં અમે કરેલા એક પ્રયોગમાંથી. અને આ અહ સ્ત્રીની ઊંચાઈ છે. તો તમે જોઈ શકો છો કે અમે નક્કી કર્યું છે કે અમારી પાસે ચોક્કસ સંખ્યામાં બિન છે, અને બિનની સંખ્યા અમને કહે છે, આ કિસ્સામાં, અહ ઘનતા, તેથી અવલોકનનો ભાગ જે બંધબેસે છે. આ બિનમાં. દરેક બારની ઊંચાઈ એ અવલોકનનો ભાગ છે જે દરેક બિનમાં બંધબેસે છે. ઓકે? અહ, તો આ R માં જનરેટ કરવામાં આવ્યું હતું. અહ,",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "આ હિસ્ટોગ્રામમાં 150 થી 160 સેમીની વચ્ચેની ડેન્સિટી સૌથી વધુ હોવાથી, તેની બંને બાજુ ડેન્સિટીમાં શું ફેરફાર થાય છે?",
+      "answer": "બંને બાજુ ડેન્સિટી ઘટે છે.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 62.5,
+      "end": 72.0
+    },
+    "pause_at": 64.728,
+    "decider": "clef",
+    "probability": 0.9825575152637948,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "be this PDF file and then we want to plot a histogram. And if we do that, well it's not that nice. It's kind of really ugly even. By default you're not going to have the number of bins that you like, the color is ugly, etc.",
+    "checked": [
+      {
+        "text": "આ એક હિસ્ટોગ્રામ છે.",
+        "probability": 0.955
+      },
+      {
+        "text": "X-axis 'bihar_adult_females$height_cm' છે જે 0 થી 200 સુધી છે, અને y-axis 'Frequency' છે જે 0 થી 5000 સુધી છે.",
+        "probability": 0.956
+      },
+      {
+        "text": "ડેટા 150 ની આસપાસ સૌથી વધુ છે અને બાકીના બધા ખૂબ નીચા છે.",
+        "probability": 0.938
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Mmmmm..Not too pretty",
+      "Subtitle: Histogram of bihar_adult_females$height_cm",
+      "X-axis: bihar_adult_females$height_cm, from 0 to 200",
+      "Y-axis: Frequency, from 0 to 5000",
+      "The highest bar is near 150 on the x-axis, reaching nearly 5000 on the y-axis"
+    ],
+    "narration": "આ એક હિસ્ટોગ્રામ છે. X-axis 'bihar_adult_females$height_cm' છે જે 0 થી 200 સુધી છે, અને y-axis 'Frequency' છે જે 0 થી 5000 સુધી છે. ડેટા 150 ની આસપાસ સૌથી વધુ છે અને બાકીના બધા ખૂબ નીચા છે.",
+    "readings": [],
+    "teacher": {
+      "text": "આ PDF ફાઇલ હોય અને પછી આપણે હિસ્ટોગ્રામ પ્લોટ કરવા માંગીએ છીએ. અને જો આપણે તે કરીએ, તો તે એટલું સારું નથી. તે ખરેખર ઘણું ખરાબ પણ છે. મૂળભૂત રીતે તમારી પાસે તમને ગમતા બિનની સંખ્યા નહીં હોય, રંગ ખરાબ છે, વગેરે.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ચાલો, આ હિસ્ટોગ્રામમાં 150 ની આસપાસની ઊંચાઈ માટે Frequency બાકીના બધા મૂલ્યોની સરખામણીમાં કેવી છે?",
+      "answer": "150 ની આસપાસની Frequency સૌથી વધુ છે અને બાકીના બધા ખૂબ નીચા છે.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

@@ -1,0 +1,94 @@
+[
+  {
+    "shot": {
+      "start": 18.5,
+      "end": 20.5
+    },
+    "pause_at": 20.0,
+    "decider": "clef",
+    "probability": 0.9571177628369031,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "and we know that B occurred. Okay, so basically we're going to be conditioning on B.",
+    "checked": [
+      {
+        "text": "આ એક વેન ડાયગ્રામ છે.",
+        "probability": 0.934
+      },
+      {
+        "text": "એક લંબચોરસ છે જેના પર S લખેલું છે.",
+        "probability": 0.869
+      },
+      {
+        "text": "તેની અંદર, A અને B લેબલવાળા બે એકબીજાને છેદતા વર્તુળો છે.",
+        "probability": 0.954
+      },
+      {
+        "text": "વર્તુળ A ડાબી બાજુએ છે અને વર્તુળ B જમણી બાજુએ છે.",
+        "probability": 0.959
+      }
+    ],
+    "kind": "Venn diagram",
+    "facts": [
+      "Universal set labeled S",
+      "Set A represented by a circle on the left",
+      "Set B represented by a circle on the right",
+      "Circles A and B overlap in the center"
+    ],
+    "narration": "આ એક વેન ડાયગ્રામ છે. એક લંબચોરસ છે જેના પર S લખેલું છે. તેની અંદર, A અને B લેબલવાળા બે એકબીજાને છેદતા વર્તુળો છે. વર્તુળ A ડાબી બાજુએ છે અને વર્તુળ B જમણી બાજુએ છે.",
+    "readings": [],
+    "teacher": {
+      "text": "અને આપણે જાણીએ છીએ કે B બન્યું. સારું, તો મૂળભૂત રીતે આપણે B પર કન્ડિશનિંગ કરવા જઈ રહ્યા છીએ.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "મિત્ર, આ વેન ડાયગ્રામમાં વર્તુળ A અને વર્તુળ B ની સ્થિતિ વચ્ચે શું તફાવત છે?",
+      "answer": "વર્તુળ A ડાબી બાજુએ છે અને વર્તુળ B જમણી બાજુએ છે.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 34.0,
+      "end": 36.0
+    },
+    "pause_at": 35.5,
+    "decider": "clef",
+    "probability": 0.969670743015721,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "The intersection. Actually, I could have drawn that bit, colored that in better. Okay. That's the only part of A that's relevant. The",
+    "checked": [
+      {
+        "text": "આ એ જ વેન ડાયગ્રામ છે.",
+        "probability": 0.901
+      },
+      {
+        "text": "હવે, વર્તુળ A અને B જ્યાં એકબીજાને છેદે છે, તે ભાગને શેડ કરવામાં આવ્યો છે.",
+        "probability": 0.964
+      },
+      {
+        "text": "આ શેડેલો વિસ્તાર intersection દર્શાવે છે.",
+        "probability": 0.931
+      }
+    ],
+    "kind": "Venn diagram",
+    "facts": [
+      "Rectangle labeled S",
+      "Circle A",
+      "Circle B",
+      "Shaded intersection area"
+    ],
+    "narration": "આ એ જ વેન ડાયગ્રામ છે. હવે, વર્તુળ A અને B જ્યાં એકબીજાને છેદે છે, તે ભાગને શેડ કરવામાં આવ્યો છે. આ શેડેલો વિસ્તાર intersection દર્શાવે છે.",
+    "readings": [],
+    "teacher": {
+      "text": "ચોકડી. ખરેખર, હું તે ભાગ દોરી શકી હોત, તેને વધુ સારી રીતે રંગી શકી હોત. સારું. A નો તે જ ભાગ સંબંધિત છે.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "મિત્ર, વર્તુળ A અને B જ્યાં એકબીજાને છેદે છે તે ભાગને શેડ કરવામાં આવ્યો છે, તો આ શેડેલા ભાગ અને તેમના બાકીના ભાગો વચ્ચે શું તુલનાત્મક તફાવત છે?",
+      "answer": "આ શેડેલો વિસ્તાર intersection દર્શાવે છે.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

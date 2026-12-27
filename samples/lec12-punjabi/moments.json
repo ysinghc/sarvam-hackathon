@@ -1,0 +1,232 @@
+[
+  {
+    "shot": {
+      "start": 3.5,
+      "end": 10.0
+    },
+    "pause_at": 7.268,
+    "decider": "clef",
+    "probability": 0.8860265358862826,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "In to the function for the estimator, then basically what we're doing is we're getting some realization from this distribution. So, it's it depending",
+    "checked": [
+      {
+        "text": "ਇਹ ਦੋ ਨਾਰਮਲ ਡਿਸਟ੍ਰੀਬਿਊਸ਼ਨ ਕਰਵਾਂ ਦਾ ਇੱਕ ਚਿੱਤਰ ਹੈ।",
+        "probability": 0.684
+      },
+      {
+        "text": "ਐਕਸ-ਐਕਸਿਸ 'ਤੇ ਮਿਊ (μ) ਦਾ ਚਿੰਨ੍ਹ ਲਿਖਿਆ ਹੋਇਆ ਹੈ।",
+        "probability": 0.134
+      },
+      {
+        "text": "ਦੋਵੇਂ ਕਰਵ μ 'ਤੇ ਸਭ ਤੋਂ ਉੱਚੇ ਹਨ।",
+        "probability": 0.606
+      },
+      {
+        "text": "ਇੱਕ ਕਰਵ ਉੱਚਾ ਅਤੇ ਤੰਗ ਹੈ, ਜਦੋਂ ਕਿ ਦੂਜਾ ਛੋਟਾ ਅਤੇ ਚੌੜਾ ਹੈ।",
+        "probability": 0.914
+      },
+      {
+        "text": "ਚੌੜੇ ਕਰਵ ਦੇ ਉੱਪਰ ਇੱਕ ਆਇਤ ਬਣਾਇਆ ਗਿਆ ਹੈ।",
+        "probability": 0.819
+      }
+    ],
+    "kind": "statistical diagram",
+    "facts": [
+      "x-axis label: μ",
+      "two bell-shaped curves",
+      "one curve is taller and narrower",
+      "one curve is shorter and wider",
+      "both curves peak at μ",
+      "a rectangle is drawn over the wider curve"
+    ],
+    "narration": "ਇਹ ਦੋ ਨਾਰਮਲ ਡਿਸਟ੍ਰੀਬਿਊਸ਼ਨ ਕਰਵਾਂ ਦਾ ਇੱਕ ਚਿੱਤਰ ਹੈ। ਦੋਵੇਂ ਕਰਵ μ 'ਤੇ ਸਭ ਤੋਂ ਉੱਚੇ ਹਨ। ਇੱਕ ਕਰਵ ਉੱਚਾ ਅਤੇ ਤੰਗ ਹੈ, ਜਦੋਂ ਕਿ ਦੂਜਾ ਛੋਟਾ ਅਤੇ ਚੌੜਾ ਹੈ। ਚੌੜੇ ਕਰਵ ਦੇ ਉੱਪਰ ਇੱਕ ਆਇਤ ਬਣਾਇਆ ਗਿਆ ਹੈ।",
+    "readings": [],
+    "teacher": {
+      "text": "ਅੰਦਾਜ਼ੇ ਲਗਾਉਣ ਵਾਲੀ ਲਈ ਫੰਕਸ਼ਨ ਵਿੱਚ, ਫਿਰ ਅਸਲ ਵਿੱਚ ਅਸੀਂ ਜੋ ਕਰ ਰਹੇ ਹਾਂ ਉਹ ਇਹ ਹੈ ਕਿ ਅਸੀਂ ਇਸ ਵੰਡ ਤੋਂ ਕੁਝ ਅਹਿਸਾਸ ਪ੍ਰਾਪਤ ਕਰ ਰਹੇ ਹਾਂ। ਇਸ ਲਈ, ਇਹ ਇਸ 'ਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਦੋਵਾਂ ਨਾਰਮਲ ਡਿਸਟ੍ਰੀਬਿਊਸ਼ਨ ਕਰਵਾਂ ਦੀ ਚੌੜਾਈ ਅਤੇ ਉਚਾਈ ਵਿੱਚ ਕੀ ਫ਼ਰਕ ਹੈ?",
+      "answer": "ਇੱਕ ਕਰਵ ਉੱਚਾ ਅਤੇ ਤੰਗ ਹੈ, ਜਦਕਿ ਦੂਜਾ ਛੋਟਾ ਅਤੇ ਚੌੜਾ ਹੈ।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 10.0,
+      "end": 19.5
+    },
+    "pause_at": 19.0,
+    "decider": "clef",
+    "probability": 0.8860265358862826,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "some realization from this distribution. So, it's it depending on how tightly distributed it is around the the the population mean, it could be, you know, it could be very close to this with high probability.",
+    "checked": [
+      {
+        "text": "ਟੀਚਰ ਹੁਣ ਫਰੇਮ ਵਿੱਚ ਹਨ।",
+        "probability": 0.84
+      },
+      {
+        "text": "ਉਹ ਬਲੈਕਬੋਰਡ ਦੇ ਸਾਹਮਣੇ ਖੜ੍ਹੇ ਹਨ।",
+        "probability": 0.901
+      },
+      {
+        "text": "ਉਹ ਕਰਵਾਂ ਦੇ ਕੇਂਦਰ ਵਿੱਚ ਲਿਖੇ μ ਨਿਸ਼ਾਨ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰ ਰਹੇ ਹਨ।",
+        "probability": 0.607
+      }
+    ],
+    "kind": "blackboard drawing",
+    "facts": [
+      "Two normal distribution curves peaking at μ",
+      "One curve is tall and narrow",
+      "One curve is short and wide",
+      "A rectangle is drawn over the wider curve",
+      "Teacher is pointing to the μ symbol"
+    ],
+    "narration": "ਟੀਚਰ ਹੁਣ ਫਰੇਮ ਵਿੱਚ ਹਨ। ਉਹ ਬਲੈਕਬੋਰਡ ਦੇ ਸਾਹਮਣੇ ਖੜ੍ਹੇ ਹਨ। ਉਹ ਕਰਵਾਂ ਦੇ ਕੇਂਦਰ ਵਿੱਚ ਲਿਖੇ μ ਨਿਸ਼ਾਨ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰ ਰਹੇ ਹਨ।",
+    "readings": [],
+    "teacher": {
+      "text": "ਇਸ ਵੰਡ ਤੋਂ ਕੁਝ ਅਹਿਸਾਸ। ਇਸ ਲਈ, ਇਹ ਇਸ ਗੱਲ 'ਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ ਕਿ ਇਹ ਆਬਾਦੀ ਦੇ ਔਸਤ ਦੇ ਆਲੇ ਦੁਆਲੇ ਕਿੰਨੀ ਤੰਗ ਵੰਡੀ ਗਈ ਹੈ, ਇਹ ਹੋ ਸਕਦਾ ਹੈ, ਤੁਹਾਨੂੰ ਪਤਾ ਹੈ, ਇਹ ਉੱਚ ਸੰਭਾਵਨਾ ਦੇ ਨਾਲ ਇਸਦੇ ਬਹੁਤ ਨੇੜੇ ਹੋ ਸਕਦਾ ਹੈ।",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਹੁਣ ਦੱਸੋ, ਕਰਵਾਂ ਦੇ ਮੁਕਾਬਲੇ μ ਨਿਸ਼ਾਨ ਕਿੱਥੇ ਸਥਿਤ ਹੈ?",
+      "answer": "μ ਨਿਸ਼ਾਨ ਕਰਵਾਂ ਦੇ ਕੇਂਦਰ ਵਿੱਚ ਹੈ।",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 32.0,
+      "end": 35.0
+    },
+    "pause_at": 33.241,
+    "decider": "clef",
+    "probability": 0.7405498035298201,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "So these are just 2 sort of useful facts that we'll refer to uh in the future.",
+    "checked": [
+      {
+        "text": "ਗ੍ਰਾਫ ਵਿੱਚ ਕੋਈ ਬਦਲਾਅ ਨਹੀਂ ਹੈ।",
+        "probability": 0.374
+      },
+      {
+        "text": "ਟੀਚਰ ਹੁਣ μ ਵੱਲ ਇਸ਼ਾਰਾ ਨਹੀਂ ਕਰ ਰਹੇ।",
+        "probability": 0.832
+      },
+      {
+        "text": "ਉਹ ਹੇਠਾਂ ਰੱਖੇ ਲੈਪਟਾਪ ਵੱਲ ਦੇਖ ਰਹੇ ਹਨ।",
+        "probability": 0.755
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Two bell-shaped curves centered at μ",
+      "One curve is taller and narrower",
+      "One curve is shorter and wider",
+      "Teacher is looking down at a laptop"
+    ],
+    "narration": "ਟੀਚਰ ਹੁਣ μ ਵੱਲ ਇਸ਼ਾਰਾ ਨਹੀਂ ਕਰ ਰਹੇ। ਉਹ ਹੇਠਾਂ ਰੱਖੇ ਲੈਪਟਾਪ ਵੱਲ ਦੇਖ ਰਹੇ ਹਨ।",
+    "readings": [],
+    "teacher": {
+      "text": "ਇਸ ਲਈ ਇਹ ਸਿਰਫ਼ 2 ਤਰ੍ਹਾਂ ਦੇ ਲਾਭਦਾਇਕ ਤੱਥ ਹਨ ਜਿਨ੍ਹਾਂ ਦਾ ਅਸੀਂ ਭਵਿੱਖ ਵਿੱਚ ਹਵਾਲਾ ਦੇਵਾਂਗੇ।",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "μ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰਨ ਦੇ ਮੁਕਾਬਲੇ ਹੁਣ ਟੀਚਰ ਦਾ ਧਿਆਨ ਕਿੱਥੇ ਹੈ?",
+      "answer": "ਹੁਣ ਟੀਚਰ ਹੇਠਾਂ ਰੱਖੇ ਲੈਪਟਾਪ ਵੱਲ ਧਿਆਨ ਦੇ ਰਹੇ ਹਨ।",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 63.0,
+      "end": 69.5
+    },
+    "pause_at": 69.0,
+    "decider": "clef",
+    "probability": 0.6548947290421275,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "estimator that has a very diffuse distribution, and that estimator, even if its expectation is is the the um parameter that we're trying to estimate, even if that's its expectation, in",
+    "checked": [
+      {
+        "text": "ਇਹ ਇੱਕ ਗ੍ਰਾਫ ਹੈ।",
+        "probability": 0.807
+      },
+      {
+        "text": "ਇਸਦੀ ਹੋਰਿਜ਼ੋਂਟਲ ਐਕਸਿਸ μ ਨਾਲ ਲੇਬਲ ਕੀਤੀ ਗਈ ਹੈ।",
+        "probability": 0.809
+      },
+      {
+        "text": "ਇਸ ਵਿੱਚ ਇੱਕ ਬੈੱਲ ਕਰਵ ਹੈ ਜੋ μ ਉੱਤੇ ਸਭ ਤੋਂ ਉੱਚਾ ਹੈ ਅਤੇ ਦੋਵਾਂ ਪਾਸਿਆਂ ਵੱਲ ਹੇਠਾਂ ਜਾਂਦਾ ਹੈ।",
+        "probability": 0.887
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Bell curve",
+      "Horizontal axis labeled μ",
+      "Symmetrical distribution peaking at μ"
+    ],
+    "narration": "ਇਹ ਇੱਕ ਗ੍ਰਾਫ ਹੈ। ਇਸਦੀ ਹੋਰਿਜ਼ੋਂਟਲ ਐਕਸਿਸ μ ਨਾਲ ਲੇਬਲ ਕੀਤੀ ਗਈ ਹੈ। ਇਸ ਵਿੱਚ ਇੱਕ ਬੈੱਲ ਕਰਵ ਹੈ ਜੋ μ ਉੱਤੇ ਸਭ ਤੋਂ ਉੱਚਾ ਹੈ ਅਤੇ ਦੋਵਾਂ ਪਾਸਿਆਂ ਵੱਲ ਹੇਠਾਂ ਜਾਂਦਾ ਹੈ।",
+    "readings": [],
+    "teacher": {
+      "text": "ਇੱਕ ਅਨੁਮਾਨਕ ਜਿਸਦੀ ਵੰਡ ਬਹੁਤ ਫੈਲੀ ਹੋਈ ਹੈ, ਅਤੇ ਉਹ ਅਨੁਮਾਨਕ, ਭਾਵੇਂ ਇਸਦੀ ਉਮੀਦ ਉਹ ਪੈਰਾਮੀਟਰ ਹੈ ਜਿਸਦਾ ਅਸੀਂ ਅਨੁਮਾਨ ਲਗਾਉਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰ ਰਹੇ ਹਾਂ, ਭਾਵੇਂ ਇਹ ਇਸਦੀ ਉਮੀਦ ਹੈ, ਵਿੱਚ",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਦੱਸੋ, ਜਦੋਂ ਅਸੀਂ ਸਭ ਤੋਂ ਉੱਚੇ ਬਿੰਦੂ ਤੋਂ ਕਿਸੇ ਵੀ ਪਾਸੇ ਵਧਦੇ ਹਾਂ, ਤਾਂ ਬੈੱਲ ਕਰਵ ਦੀਆਂ ਕੀਮਤਾਂ ਦਾ ਕੀ ਰੁਝਾਨ ਹੈ?",
+      "answer": "ਇਹ μ ਉੱਤੇ ਸਭ ਤੋਂ ਉੱਚਾ ਹੈ ਅਤੇ ਦੋਵਾਂ ਪਾਸਿਆਂ ਵੱਲ ਹੇਠਾਂ ਜਾਂਦਾ ਹੈ।",
+      "audio": "03-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 69.5,
+      "end": 72.0
+    },
+    "pause_at": 71.149,
+    "decider": "clef",
+    "probability": 0.6495786194168923,
+    "audio": "04.mp3",
+    "frame": "04.jpg",
+    "said": "is is the the um parameter that we're trying to estimate, even if that's its expectation, in other words, even if it's unbiased, might not",
+    "checked": [
+      {
+        "text": "ਗ੍ਰਾਫ ਉਹੀ ਹੈ।",
+        "probability": 0.409
+      },
+      {
+        "text": "ਟੀਚਰ ਹੁਣ ਇਸਦੇ ਸਾਹਮਣੇ ਖੜ੍ਹੀ ਹੈ।",
+        "probability": 0.53
+      },
+      {
+        "text": "ਉਹ ਆਪਣੇ ਦੋਵਾਂ ਹੱਥਾਂ ਨਾਲ ਇਸ਼ਾਰੇ ਕਰ ਰਹੀ ਹੈ।",
+        "probability": 0.81
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Bell curve",
+      "Horizontal axis labeled μ",
+      "Peak at μ",
+      "Symmetric decrease from the peak"
+    ],
+    "narration": "ਟੀਚਰ ਹੁਣ ਇਸਦੇ ਸਾਹਮਣੇ ਖੜ੍ਹੀ ਹੈ। ਉਹ ਆਪਣੇ ਦੋਵਾਂ ਹੱਥਾਂ ਨਾਲ ਇਸ਼ਾਰੇ ਕਰ ਰਹੀ ਹੈ।",
+    "readings": [],
+    "teacher": {
+      "text": "ਇਹ ਉਹ um ਪੈਰਾਮੀਟਰ ਹੈ ਜਿਸਦਾ ਅਸੀਂ ਅੰਦਾਜ਼ਾ ਲਗਾਉਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰ ਰਹੇ ਹਾਂ, ਭਾਵੇਂ ਕਿ ਇਹ ਇਸਦੀ ਉਮੀਦ ਹੈ, ਦੂਜੇ ਸ਼ਬਦਾਂ ਵਿੱਚ, ਭਾਵੇਂ ਇਹ ਨਿਰਪੱਖ ਹੈ, ਹੋ ਸਕਦਾ ਹੈ ਕਿ ਨਾ ਹੋਵੇ।",
+      "audio": "04-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਗ੍ਰਾਫ਼ ਉੱਤੇ ਦੋ ਰੁਝਾਨਾਂ ਦੀ ਤੁਲਨਾ ਦੱਸਦਿਆਂ ਟੀਚਰ ਨੇ ਕਿਹੜੇ ਦੋ ਅੰਗਾਂ ਨਾਲ ਇਸ਼ਾਰੇ ਕੀਤੇ?",
+      "answer": "ਉਹ ਆਪਣੇ ਦੋਵਾਂ ਹੱਥਾਂ ਨਾਲ ਇਸ਼ਾਰੇ ਕਰ ਰਹੀ ਹੈ।",
+      "audio": "04-practice.mp3"
+    }
+  }
+]

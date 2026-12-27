@@ -1,0 +1,51 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 34.5
+    },
+    "pause_at": 2.903,
+    "decider": "clef",
+    "probability": 0.9772842436755209,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "The probabilities with which a continuous random variable is in various regions, okay? And that function is called a density. um, so all of you have seen lots of examples of densities. The there over on the left is a normal density. This is a triangular density. These are examples of log beta densities. So, you've all seen examples of them, and we will sort of see many. Additional examples and sort of learn how to manipulate them in various ways. um,",
+    "checked": [
+      {
+        "text": "ఇది టెక్స్ట్ మరియు కొన్ని గ్రాఫ్‌లతో కూడిన స్లైడ్.",
+        "probability": 0.958
+      },
+      {
+        "text": "మొదటి గ్రాఫ్ x-అక్షం -4 నుండి 4 వరకు మరియు y-అక్షం 0.0 నుండి 0.4 వరకు ఉండి, గంట ఆకారంలో ఉంది.",
+        "probability": 0.937
+      },
+      {
+        "text": "రెండవ గ్రాఫ్ x-అక్షం 0 నుండి 3 వరకు మరియు y-అక్షం 0 నుండి 1 వరకు ఉండి, x=1.5 వద్ద గరిష్టంగా ఉంది.",
+        "probability": 0.162
+      },
+      {
+        "text": "కుడి వైపున, వేర్వేరు పెరుగుదల మరియు తగ్గుదల ధోరణులతో నాలుగు చిన్న Log Beta density గ్రాఫ్‌లు ఉన్నాయి.",
+        "probability": 0.865
+      }
+    ],
+    "kind": "slide with text and multiple plots",
+    "facts": [
+      "Title: Probability---random variables",
+      "Text: For continuous random variables, we rarely start with a verbal description that we use to calculate probabilities. Instead, we are typically given a function, called a density, that describes the probability that the random variable is in various regions. You've seen these.",
+      "Plot 1: Standard Normal density function, y-axis labeled density(x) from 0.0 to 0.4, x-axis labeled x from -4 to 4, showing a bell-shaped curve peaking at x=0.",
+      "Plot 2: Triangular density function, y-axis labeled p from 0 to 1, x-axis labeled x from 0 to 3, showing a line rising from (0,0) to (1.5, 1) and falling to (2.5, 0).",
+      "Plot 3: Four small plots of Log Beta Probability Density Functions showing two bell-shaped curves, one decreasing curve, and one increasing curve."
+    ],
+    "narration": "ఇది టెక్స్ట్ మరియు కొన్ని గ్రాఫ్‌లతో కూడిన స్లైడ్. మొదటి గ్రాఫ్ x-అక్షం -4 నుండి 4 వరకు మరియు y-అక్షం 0.0 నుండి 0.4 వరకు ఉండి, గంట ఆకారంలో ఉంది. కుడి వైపున, వేర్వేరు పెరుగుదల మరియు తగ్గుదల ధోరణులతో నాలుగు చిన్న Log Beta density గ్రాఫ్‌లు ఉన్నాయి.",
+    "readings": [],
+    "teacher": {
+      "text": "ఒక నిరంతర యాదృచ్ఛిక చరరాశి వివిధ ప్రాంతాలలో ఉండే సంభావ్యతలు, సరేనా? మరియు ఆ ఫంక్షన్‌ను సాంద్రత అంటారు. ఉమ్, మీరందరూ సాంద్రతల యొక్క చాలా ఉదాహరణలను చూశారు. ఎడమవైపున ఉన్నది సాధారణ సాంద్రత. ఇది త్రిభుజాకార సాంద్రత. ఇవి లాగ్ బీటా సాంద్రతల ఉదాహరణలు. కాబట్టి, మీరందరూ వాటి ఉదాహరణలను చూశారు, మరియు మనం చాలా చూస్తాము. అదనపు ఉదాహరణలు మరియు వాటిని వివిధ మార్గాల్లో ఎలా ఉపయోగించాలో నేర్చుకుంటాము. ఉమ్.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "మొదటి గ్రాఫ్ గంట ఆకారంలో ఉండగా, కుడి వైపున ఉన్న నాలుగు Log Beta density గ్రాఫ్‌లలోని ధోరణులను ఎలా చెబుతారు?",
+      "answer": "ఆ నాలుగు Log Beta density గ్రాఫ్‌లలో వేర్వేరు పెరుగుదల మరియు తగ్గుదల ధోరణులు ఉన్నాయి.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

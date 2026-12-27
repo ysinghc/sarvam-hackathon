@@ -1,0 +1,49 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 46.0
+    },
+    "pause_at": 1.846,
+    "decider": "clef",
+    "probability": 0.9263037302939515,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Indonesia, so it's not that they are absent from this trend. So this has become sort of uh much more at least discussed uh ways of of of doing things with people against and for etcetera. But all that to say, it's not just a theoretical construct, it is there. I would hope they are to stay. So that's for policy. And what we are going to do when we talk about experimental design, we're going to talk about a lot about how you design this type of policy experiment to learn what you're interested in, the question, to learn something about the questions you're interested in. Yep. What are the barriers that help you choose your J-Cal sites? Like you have relationships,",
+    "checked": [
+      {
+        "text": "यह एक विश्व मानचित्र है जो J-PAL evaluations को दर्शाता है।",
+        "probability": 0.973
+      },
+      {
+        "text": "शीर्षक है J-PAL 729 (and counting) evaluations in 67 countries।",
+        "probability": 0.975
+      },
+      {
+        "text": "मानचित्र पर अलग-अलग रंगों के बिंदु विभिन्न शोध क्षेत्रों जैसे Agriculture, Education और Health को दर्शाते हैं।",
+        "probability": 0.977
+      },
+      {
+        "text": "इसमें North America, Latin America, Europe, Africa, South Asia और Southeast Asia के क्षेत्रीय केंद्रों और उनके संस्थानों के नाम लिखे हैं।",
+        "probability": 0.958
+      }
+    ],
+    "kind": "world map",
+    "facts": [
+      "Title: J-PAL 729 (and counting) evaluations in 67 countries",
+      "Legend: Agriculture (green), Crime (red), Education (blue), Environment & Energy (teal), Finance & Microfinance (yellow), Health (orange), Labor Markets (brown), Political Economy & Governance (purple)",
+      "Regional Centers: J-PAL North America (MIT, Cambridge, USA), J-PAL Global (MIT, Cambridge, USA), J-PAL Latin America and the Caribbean (Pontificia Universidad Católica de Chile, Santiago, Chile), J-PAL Europe (Paris School of Economics, Paris, France), J-PAL South Asia (IFMR, Chennai and New Delhi, India), J-PAL Southeast Asia (University of Indonesia, Jakarta, Indonesia), J-PAL Africa (University of Cape Town, Cape Town, South Africa)"
+    ],
+    "narration": "यह एक विश्व मानचित्र है जो J-PAL evaluations को दर्शाता है। शीर्षक है J-PAL 729 (and counting) evaluations in 67 countries। मानचित्र पर अलग-अलग रंगों के बिंदु विभिन्न शोध क्षेत्रों जैसे Agriculture, Education और Health को दर्शाते हैं। इसमें North America, Latin America, Europe, Africa, South Asia और Southeast Asia के क्षेत्रीय केंद्रों और उनके संस्थानों के नाम लिखे हैं।",
+    "readings": [],
+    "teacher": {
+      "text": "इंडोनेशिया, तो ऐसा नहीं है कि वे इस प्रवृत्ति से अनुपस्थित हैं। तो यह एक तरह से, कम से कम, लोगों के साथ चीजों को करने के तरीकों पर अधिक चर्चा करने जैसा हो गया है, जैसे कि विरोध और समर्थन इत्यादि। लेकिन यह सब कहने का मतलब यह है कि यह सिर्फ एक सैद्धांतिक रचना नहीं है, यह वहां है। मुझे उम्मीद है कि वे रहेंगी। तो यह नीति के लिए है। और जब हम प्रायोगिक डिजाइन के बारे में बात करने जा रहे हैं, तो हम इस बारे में बहुत कुछ बात करने जा रहे हैं कि आप इस प्रकार के नीति प्रयोग को कैसे डिजाइन करते हैं ताकि यह जान सकें कि आप किसमें रुचि रखते हैं, प्रश्न, उन प्रश्नों के बारे में कुछ जानने के लिए जिनमें आप रुचि रखते हैं। हाँ। वे कौन सी बाधाएं हैं जो आपको अपने जे-कैल साइटों को चुनने में मदद करती हैं? जैसे कि आपके संबंध हैं,",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "J-PAL के मानचित्र पर Agriculture, Education और Health जैसे शोध क्षेत्रों की तुलना में और किस प्रकार की जानकारी मौजूद है?",
+      "answer": "क्षेत्रीय केंद्रों और उनके संस्थानों के नाम लिखे हैं।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 2.9269999999999996,
+    "decider": "clef",
+    "probability": 0.9828232909876817,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "potential outcome if not treated, so that gives us y 0. uh, this is some covariates that we also have that we are going to ignore. uh, and this is what we are actually observing, 350, 401. So now we can say, okay, this is the actual thing that we observed. What's the difference between treatment and control? uh, it's the average uh absolute value of the difference is 1. Turns out, when we take the difference between 3 plus 5 plus 0 minus 4, uh that's 8, uh 4 and 1, uh 6, that's 2 divided by by 3, the one. Yeah. Oh, so this is that? This is that, we are going to ignore it. Because we have random assignment, we are going to focus and we could do something with it, which we are not going to do for now. We are going to do nothing with covariate, so ignore that. All we are looking at is the severity of the cough before the treatment. You write what we can say instead of being interested in the severity of the cough after the treatment, I could be, I could compute the difference and be interested in that as my my outcome. uh and of course I would also, I would",
+    "checked": [
+      {
+        "text": "ଏହା ଏକ ଟେବୁଲ୍ ଯାହାର ଶୀର୍ଷକ the first 6 observations ଏବଂ ଏହା Table 5.4 ର ଅଟେ।",
+        "probability": 0.961
+      },
+      {
+        "text": "ଏଥିରେ Unit, Potential Outcomes Y_i(0) ଏବଂ Y_i(1), ଏବଂ Observed Variables W_i, X_i(cfp), ଏବଂ Y_i^{obs}(cfa) ପାଇଁ କଲମ ଅଛି।",
+        "probability": 0.971
+      },
+      {
+        "text": "Unit 1 ରୁ 3 ପାଇଁ Y_i(0) ଅଜଣା ଏବଂ W_i ର ମୂଲ୍ୟ 1, କିନ୍ତୁ Unit 4 ରୁ 6 ପାଇଁ Y_i(1) ଅଜଣା ଏବଂ W_i ର ମୂଲ୍ୟ 0 ଅଟେ।",
+        "probability": 0.961
+      },
+      {
+        "text": "ତଳେ Imbens ଏବଂ Rubin ଙ୍କ reference ଏବଂ T^{obs} = 8/3 - 5/3 = 1 ସମୀକରଣ ଲେଖାଯାଇଛି।",
+        "probability": 0.962
+      }
+    ],
+    "kind": "table",
+    "facts": [
+      "Title: the first 6 observations",
+      "Table 5.4: FIRST SIX OBSERVATIONS ON COUGH FREQUENCY FROM HONEY STUD",
+      "Columns: Unit, Potential Outcomes (Y_i(0), Y_i(1)), Observed Variables (W_i, X_i(cfp), Y_i^{obs}(cfa))",
+      "Unit 1: Y_i(0)=?, Y_i(1)=3, W_i=1, X_i(cfp)=4, Y_i^{obs}(cfa)=3",
+      "Unit 2: Y_i(0)=?, Y_i(1)=5, W_i=1, X_i(cfp)=6, Y_i^{obs}(cfa)=5",
+      "Unit 3: Y_i(0)=?, Y_i(1)=0, W_i=1, X_i(cfp)=4, Y_i^{obs}(cfa)=0",
+      "Unit 4: Y_i(0)=4, Y_i(1)=?, W_i=0, X_i(cfp)=4, Y_i^{obs}(cfa)=4",
+      "Unit 5: Y_i(0)=0, Y_i(1)=?, W_i=0, X_i(cfp)=1, Y_i^{obs}(cfa)=0",
+      "Unit 6: Y_i(0)=1, Y_i(1)=?, W_i=0, X_i(cfp)=5, Y_i^{obs}(cfa)=1",
+      "Reference: Imbens and Rubin \"Causal inference for statistics, social and biomedical sciences\"",
+      "Equation: T^{obs} = 8/3 - 5/3 = 1"
+    ],
+    "narration": "ଏହା ଏକ ଟେବୁଲ୍ ଯାହାର ଶୀର୍ଷକ the first 6 observations ଏବଂ ଏହା Table 5.4 ର ଅଟେ। ଏଥିରେ Unit, Potential Outcomes Y_i(0) ଏବଂ Y_i(1), ଏବଂ Observed Variables W_i, X_i(cfp), ଏବଂ Y_i^{obs}(cfa) ପାଇଁ କଲମ ଅଛି। Unit 1 ରୁ 3 ପାଇଁ Y_i(0) ଅଜଣା ଏବଂ W_i ର ମୂଲ୍ୟ 1, କିନ୍ତୁ Unit 4 ରୁ 6 ପାଇଁ Y_i(1) ଅଜଣା ଏବଂ W_i ର ମୂଲ୍ୟ 0 ଅଟେ। ତଳେ Imbens ଏବଂ Rubin ଙ୍କ reference ଏବଂ T^{obs} = 8/3 - 5/3 = 1 ସମୀକରଣ ଲେଖାଯାଇଛି।",
+    "readings": [],
+    "teacher": {
+      "text": "ଯଦି ଚିକିତ୍ସା କରାନଯାଏ ତେବେ ସମ୍ଭାବ୍ୟ ଫଳାଫଳ, ତେଣୁ ତାହା ଆମକୁ y 0 ଦେଇଥାଏ। ଅଃ, ଏହା କିଛି କୋଭେରିଏଟ୍ ଯାହା ଆମ ପାଖରେ ମଧ୍ୟ ଅଛି ଯାହାକୁ ଆମେ ଅଣଦେଖା କରିବାକୁ ଯାଉଛୁ। ଅଃ, ଏବଂ ଏହା ହେଉଛି ଆମେ ପ୍ରକୃତରେ ଯାହା ଦେଖୁଛୁ, 350, 401। ତେଣୁ ବର୍ତ୍ତମାନ ଆମେ କହିପାରିବା, ଠିକ୍ ଅଛି, ଏହା ହେଉଛି ପ୍ରକୃତ ଜିନିଷ ଯାହା ଆମେ ଦେଖିଲୁ। ଚିକିତ୍ସା ଏବଂ ନିୟନ୍ତ୍ରଣ ମଧ୍ୟରେ ପାର୍ଥକ୍ୟ କ’ଣ? ଅଃ, ଏହା ହେଉଛି ହାରାହାରି, ପାର୍ଥକ୍ୟର ସମ୍ପୂର୍ଣ୍ଣ ମୂଲ୍ୟ ହେଉଛି 1। ଜଣାପଡ଼ିଲା, ଯେତେବେଳେ ଆମେ 3 ଯୁକ୍ତ 5 ଯୁକ୍ତ 0 ମାଇନସ୍ 4 ମଧ୍ୟରେ ପାର୍ଥକ୍ୟ ନେଉ, ତାହା ହେଉଛି 8, 4 ଏବଂ 1, 6, ତାହା ହେଉଛି 2 କୁ 3 ଦ୍ୱାରା ଭାଗ କରାଯାଇଛି। ହଁ। ଓହୋ, ତେବେ ଏହା ସେଇଟା କି? ଏହା ସେଇଟା, ଆମେ ଏହାକୁ ଅଣଦେଖା କରିବାକୁ ଯାଉଛୁ। କାରଣ ଆମ ପାଖରେ ରେଣ୍ଡମ୍ ଆସାଇନମେଣ୍ଟ ଅଛି, ଆମେ ଧ୍ୟାନ ଦେବାକୁ ଯାଉଛୁ ଏବଂ ଆମେ ଏହା ସହିତ କିଛି କରିପାରିବା, ଯାହା ଆମେ ବର୍ତ୍ତମାନ କରିବାକୁ ଯାଉନାହୁଁ। ଆମେ କୋଭେରିଏଟ୍ ସହିତ କିଛି କରିବାକୁ ଯାଉନାହୁଁ, ତେଣୁ ତାହାକୁ ଅଣଦେଖା କରନ୍ତୁ। ଆମେ କେବଳ ଚିକିତ୍ସା ପୂର୍ବରୁ କାଶର ଗମ୍ଭୀରତାକୁ ଦେଖୁଛୁ।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ତୁମେ କହିପାରିବ କି, Unit 1 ରୁ 3 ରେ Y_i(0) ଅଜଣା ଥିବା W_i ର ମୂଲ୍ୟ Unit 4 ରୁ 6 ରେ Y_i(1) ଅଜଣା ଥିବା W_i ର ମୂଲ୍ୟ ଠାରୁ କିପରି ଅଲଗା?",
+      "answer": "Unit 1 ରୁ 3 ରେ W_i ର ମୂଲ୍ୟ 1 ଏବଂ Unit 4 ରୁ 6 ରେ ଏହା 0 ଅଟେ।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

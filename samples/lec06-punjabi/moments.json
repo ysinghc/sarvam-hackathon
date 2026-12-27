@@ -1,0 +1,104 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 51.5
+    },
+    "pause_at": 1.2850000000000001,
+    "decider": "clef",
+    "probability": 0.9713473306904065,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Draw the line for x equals y. So this is the line here, x equals y. This is part of the support of the joint PDF. I didn't draw the entire support. I could have continued and drawn the whole thing, but the rest of it was irrelevant for this probability question. So I only drew part of the support. And basically, The um what I want to do is integrate over this slice because this slice is the part, it's the sort of intersection between the values where x is greater than y. So all the values sort of southeast of this line are values such that x is greater than y. And it's the intersection between those and the support. Okay? So is that clear? Okay, so once I",
+    "checked": [
+      {
+        "text": "ਇਹ ਇੱਕ ਗ੍ਰਾਫ ਵਾਲੀ ਗਣਿਤ ਦੀ ਸਮੱਸਿਆ ਹੈ।",
+        "probability": 0.927
+      },
+      {
+        "text": "ਇਸ ਵਿੱਚ x ਅਤੇ y ਧੁਰੇ ਹਨ।",
+        "probability": 0.948
+      },
+      {
+        "text": "ਇੱਕ ਸਿੱਧੀ ਰੇਖਾ y=x ਅਤੇ ਇੱਕ ਵਕਰ y=x^2 ਬਿੰਦੂ (1,1) 'ਤੇ ਮਿਲਦੇ ਹਨ।",
+        "probability": 0.952
+      },
+      {
+        "text": "ਇਨ੍ਹਾਂ ਦੋਵਾਂ ਦੇ ਵਿਚਕਾਰਲਾ ਹਿੱਸਾ ਛਾਇਆ ਹੋਇਆ ਹੈ।",
+        "probability": 0.948
+      }
+    ],
+    "kind": "mathematical problem with a graph",
+    "facts": [
+      "Title: Probability---example",
+      "Equation: f_XY(x,y) = (21/4)x^2y for x^2 <= y <= 1, and 0 otherwise",
+      "Question: What is P(X>Y)?",
+      "Graph axes: x-axis and y-axis",
+      "Labels: y=x for a straight line and y=x^2 for a curve",
+      "Intersection point: (1,1)",
+      "Shaded region: Area between y=x and y=x^2"
+    ],
+    "narration": "ਇਹ ਇੱਕ ਗ੍ਰਾਫ ਵਾਲੀ ਗਣਿਤ ਦੀ ਸਮੱਸਿਆ ਹੈ। ਇਸ ਵਿੱਚ x ਅਤੇ y ਧੁਰੇ ਹਨ। ਇੱਕ ਸਿੱਧੀ ਰੇਖਾ y=x ਅਤੇ ਇੱਕ ਵਕਰ y=x^2 ਬਿੰਦੂ (1,1) 'ਤੇ ਮਿਲਦੇ ਹਨ। ਇਨ੍ਹਾਂ ਦੋਵਾਂ ਦੇ ਵਿਚਕਾਰਲਾ ਹਿੱਸਾ ਛਾਇਆ ਹੋਇਆ ਹੈ।",
+    "readings": [],
+    "teacher": {
+      "text": "x ਬਰਾਬਰ y ਲਈ ਲਾਈਨ ਖਿੱਚੋ। ਇਸ ਲਈ ਇਹ ਇੱਥੇ ਲਾਈਨ ਹੈ, x ਬਰਾਬਰ y। ਇਹ ਸਾਂਝੇ PDF ਦੇ ਸਪੋਰਟ ਦਾ ਹਿੱਸਾ ਹੈ। ਮੈਂ ਪੂਰਾ ਸਪੋਰਟ ਨਹੀਂ ਖਿੱਚਿਆ। ਮੈਂ ਜਾਰੀ ਰੱਖ ਸਕਦੀ ਸੀ ਅਤੇ ਸਾਰੀ ਚੀਜ਼ ਖਿੱਚ ਸਕਦੀ ਸੀ, ਪਰ ਇਸ ਸੰਭਾਵਨਾ ਪ੍ਰਸ਼ਨ ਲਈ ਬਾਕੀ ਸਭ ਬੇਲੋੜਾ ਸੀ। ਇਸ ਲਈ ਮੈਂ ਸਿਰਫ਼ ਸਪੋਰਟ ਦਾ ਹਿੱਸਾ ਹੀ ਖਿੱਚਿਆ। ਅਤੇ ਅਸਲ ਵਿੱਚ, ਮੈਂ ਜੋ ਕਰਨਾ ਚਾਹੁੰਦੀ ਹਾਂ ਉਹ ਹੈ ਇਸ ਸਲਾਈਸ ਉੱਤੇ ਇੰਟੀਗਰੇਟ ਕਰਨਾ ਕਿਉਂਕਿ ਇਹ ਸਲਾਈਸ ਉਹ ਹਿੱਸਾ ਹੈ, ਇਹ ਉਹਨਾਂ ਮੁੱਲਾਂ ਵਿਚਕਾਰ ਇੱਕ ਕਿਸਮ ਦਾ ਇੰਟਰਸੈਕਸ਼ਨ ਹੈ ਜਿੱਥੇ x, y ਤੋਂ ਵੱਡਾ ਹੈ। ਇਸ ਲਈ ਇਸ ਲਾਈਨ ਦੇ ਦੱਖਣ-ਪੂਰਬ ਵੱਲ ਦੇ ਸਾਰੇ ਮੁੱਲ ਅਜਿਹੇ ਮੁੱਲ ਹਨ ਜਿਵੇਂ ਕਿ x, y ਤੋਂ ਵੱਡਾ ਹੈ। ਅਤੇ ਇਹ ਉਹਨਾਂ ਅਤੇ ਸਪੋਰਟ ਵਿਚਕਾਰ ਇੰਟਰਸੈਕਸ਼ਨ ਹੈ। ਠੀਕ ਹੈ? ਤਾਂ ਕੀ ਇਹ ਸਪੱਸ਼ਟ ਹੈ? ਠੀਕ ਹੈ, ਇਸ ਲਈ ਇੱਕ ਵਾਰ ਜਦੋਂ ਮੈਂ...",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਦੱਸੋ, ਸਿੱਧੀ ਰੇਖਾ y=x ਅਤੇ ਵਕਰ y=x^2 ਵਿਚਕਾਰ ਕਿਹੜਾ ਬਿੰਦੂ ਸਾਂਝਾ ਹੈ?",
+      "answer": "ਇਹ ਦੋਵੇਂ ਬਿੰਦੂ (1,1) 'ਤੇ ਮਿਲਦੇ ਹਨ।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 51.5,
+      "end": 72.0
+    },
+    "pause_at": 54.885,
+    "decider": "clef",
+    "probability": 0.9740426428022031,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "Okay? So is that clear? Okay, so once I know, once I've sort of identified what region we need to integrate over, then all we have to do is just remember our multivariable calculus and and figure out how to set the limits of integration, do the integral, and we're all done. Okay.",
+    "checked": [
+      {
+        "text": "ਗ੍ਰਾਫ ਦੇ ਉੱਪਰ Probability---example ਲਿਖਿਆ ਹੈ।",
+        "probability": 0.95
+      },
+      {
+        "text": "ਇੱਥੇ ਇੱਕ joint PDF ਫੰਕਸ਼ਨ f_XY(x,y) ਦਿੱਤਾ ਗਿਆ ਹੈ।",
+        "probability": 0.958
+      },
+      {
+        "text": "ਸਵਾਲ ਪੁੱਛਿਆ ਗਿਆ ਹੈ What is P(X>Y)?",
+        "probability": 0.962
+      },
+      {
+        "text": "ਗ੍ਰਾਫ ਦੇ ਹੇਠਾਂ ਲਿਖਿਆ ਹੈ ਕਿ ਇਹ joint PDF ਦੇ support ਅਤੇ half-plane x > y ਦੇ ਵਿਚਕਾਰਲਾ intersection ਹੈ।",
+        "probability": 0.963
+      }
+    ],
+    "kind": "mathematical problem",
+    "facts": [
+      "Title: Probability---example",
+      "Function: f_XY(x,y) = (21/4)x^2y for x^2 <= y <= 1, and 0 otherwise",
+      "Question: What is P(X>Y)?",
+      "Graph axes: x and y",
+      "Graph lines: y=x and y=x^2 intersecting at (1,1)",
+      "Shaded region: Area between y=x and y=x^2",
+      "Bottom text: This is the intersection between the support of the joint PDF and the half-plane where x > y."
+    ],
+    "narration": "ਗ੍ਰਾਫ ਦੇ ਉੱਪਰ Probability---example ਲਿਖਿਆ ਹੈ। ਇੱਥੇ ਇੱਕ joint PDF ਫੰਕਸ਼ਨ f_XY(x,y) ਦਿੱਤਾ ਗਿਆ ਹੈ। ਸਵਾਲ ਪੁੱਛਿਆ ਗਿਆ ਹੈ What is P(X>Y)? ਗ੍ਰਾਫ ਦੇ ਹੇਠਾਂ ਲਿਖਿਆ ਹੈ ਕਿ ਇਹ joint PDF ਦੇ support ਅਤੇ half-plane x > y ਦੇ ਵਿਚਕਾਰਲਾ intersection ਹੈ।",
+    "readings": [],
+    "teacher": {
+      "text": "ਠੀਕ ਐ? ਤਾਂ ਕੀ ਇਹ ਗੱਲ ਸਾਫ਼ ਹੋ ਗਈ? ਠੀਕ ਐ, ਤਾਂ ਇੱਕ ਵਾਰ ਜਦੋਂ ਮੈਨੂੰ ਪਤਾ ਲੱਗ ਜਾਵੇ, ਇੱਕ ਵਾਰ ਜਦੋਂ ਮੈਂ ਇਹ ਪਛਾਣ ਲੈਂਦੀ ਹਾਂ ਕਿ ਸਾਨੂੰ ਕਿਸ ਖੇਤਰ ਵਿੱਚ ਇੰਟੀਗਰੇਟ ਕਰਨ ਦੀ ਲੋੜ ਹੈ, ਤਾਂ ਫਿਰ ਸਾਨੂੰ ਸਿਰਫ਼ ਆਪਣਾ ਮਲਟੀਵੇਰੀਏਬਲ ਕੈਲਕੂਲਸ ਯਾਦ ਰੱਖਣਾ ਹੈ ਅਤੇ ਇਹ ਪਤਾ ਕਰਨਾ ਹੈ ਕਿ ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਦੀਆਂ ਲਿਮਿਟਾਂ ਕਿਵੇਂ ਸੈੱਟ ਕਰਨੀਆਂ ਹਨ, ਇੰਟੀਗਰਲ ਕਿਵੇਂ ਕਰਨਾ ਹੈ, ਅਤੇ ਸਾਡਾ ਸਾਰਾ ਕੰਮ ਹੋ ਗਿਆ। ਠੀਕ ਐ।",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਦੋਸਤ, joint PDF ਦੇ support ਅਤੇ half-plane x > y ਦੇ ਵਿਚਕਾਰਲਾ intersection, support ਦੇ ਬਾਕੀ ਹਿੱਸੇ ਦੇ ਮੁਕਾਬਲੇ ਕਿਸ ਤਰ੍ਹਾਂ ਦਾ ਖੇਤਰ ਹੈ?",
+      "answer": "ਇਹ x > y ਵਾਲੇ ਅੱਧੇ-ਪਲੇਨ ਦੇ ਅੰਦਰ ਸਥਿਤ ਹਿੱਸਾ ਹੈ।",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

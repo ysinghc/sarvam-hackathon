@@ -2,15 +2,15 @@
 
 **Reads textbook pages and lectures aloud in Indian languages, with the pictures, tables and formulas in words. For blind and low-vision students.**
 
-A screen reader can read the text of a textbook. It goes silent at the diagram, runs a table together and drops the small 2 in H₂O. Drishya reads the whole page: the text in order, each table row by row with its headings, each formula sign by sign, and each picture described and checked.
+A screen reader can read the text of a textbook. It goes silent at the diagram, runs a table together and drops the small 2 in H₂O. Drishya reads the whole page: the text in order, each table row by row with its headings, each formula sign by sign, and each picture described and checked. It also pauses a lecture at every graph and describes it aloud.
 
 Built for the Sarvam Year-End Hackathon (25–30 December 2026).
 
-**[Try it online](https://drishya.lothnic.dev)**: open a sample page or send your own photo or PDF. Press K to listen, and Q to ask about the page.
+**[Read a page](https://drishya.ysinghc.in/read.html)**: open a sample page or send your own photo or PDF. Press K to listen, Q to ask about the page, T to talk through it with the Voice Agent.
 
-**[Watch it read two pages](https://drishya.lothnic.dev/#demo-read)** (47 seconds): a biology page printed in English, read in Hindi, and a physics table, read in Bengali.
+**[Try the lecture demo](https://drishya.ysinghc.in/watch.html)**: choose one of 20 MIT OCW lectures and a language, press K to play, and press Q after a graph to ask about it.
 
-![The page reader, with the sentence being read lit up and its place marked on the printed page](demo/read.jpg)
+**[Watch the demos](https://drishya.ysinghc.in/demos.html)**: 47 seconds of reading two textbook pages, and the two-minute lecture demo plus three short clips.
 
 ## Reading a page
 
@@ -18,39 +18,18 @@ The student takes a photo of a page or chooses a PDF, and picks a language. The 
 
 | Step | What runs it |
 |---|---|
-| 1. Check that the photo can be read, and say how to take a better one if not | Gemma 4 on Sarvam Token Factory |
-| 2. Find the text, headings, tables, formulas and pictures, in reading order | Document AI (Sarvam Vision) |
-| 3. If the page is in another language, choose one word for each of its terms, then translate each part with the page in view | Sarvam 105B, with Sarvam Translate as backup |
-| 4. Say each table row as "heading: value" | Our code, with an introduction by Sarvam 105B |
-| 5. Turn every symbol into words, so H₂SO₄ becomes "H 2 S O 4" | Our code |
-| 6. Describe each picture, then drop the sentences it does not support | Gemma 4, then Clef |
-| 7. Speak it | Bulbul v4 Flash |
-| 8. Answer spoken questions about the page | Saaras v4, Gemma 4, Bulbul |
-| 9. Talk through the page on a call, with no keys to press | Sarvam Voice Agents |
+| 1. Check that the photo can be read and give advice if not | Gemma 4 on Sarvam Token Factory |
+| 2. Find the text, headings, tables, formulas and pictures in reading order | Document AI (Sarvam Vision) |
+| 3. Translate each part with the page's own terms in view | Sarvam 105B, with Sarvam Translate as backup |
+| 4. Say each table row as "heading: value"; turn every symbol into words | Our code, with an introduction by Sarvam 105B |
+| 5. Describe each picture, then drop sentences it does not support | Gemma 4, then Clef |
+| 6. Speak it | Bulbul v4 Flash |
+| 7. Answer spoken questions about the page | Saaras v4, Gemma 4, Bulbul |
+| 8. Talk through the page on a call, with no keys to press | Sarvam Voice Agents |
 
-For students with low vision, the sentence being read is lit up, its place is marked on the printed page, and the text can grow until one word fills a phone screen.
-
-| Key | What it does |
-|---|---|
-| K | Play or pause |
-| N, B | Next part, part before |
-| H | Next heading |
-| Q | Ask a question, then send it |
-| T | Start or end a call about the page |
-| J, L | Page before, page after |
-| +, − | Larger or smaller text |
-
-The site does not keep the pages. They stay in the student's browser and are sent to Sarvam AI to be read.
+Keys: K play or pause, B/N part before or next, H next heading, Q ask, T start or end a call, J/L page before or after, +/− text size. For low vision, the sentence being read is lit up, its place is boxed on the printed page, and the text can grow until one word fills a phone screen.
 
 ## Explaining a lecture
-
-Teachers say "as you can see here…" and never say what the graph shows. Drishya finds those moments in a lecture video, pauses it, and describes the graph in the student's own language.
-
-**[Watch the lecture demo](https://drishya.lothnic.dev/#demo)**: two minutes. A student hears a graph described in Hindi, asks a question about it and answers a practice question. Then you hear all ten languages and the dubbed lecture. The English lecture speech is the teacher's own. Drishya, the student and the narrator are AI voices, and the replies are ones the app gave. Waiting times and one description are shortened.
-
-The short clips play on the site too: [a question asked on the live site](https://drishya.lothnic.dev/#demo-question), [a practice question](https://drishya.lothnic.dev/#demo-practice) and [one graph in ten languages](https://drishya.lothnic.dev/#demo-languages).
-
-![The web app, showing a graph, the Hindi description and an answered question](demo/web-app.png)
 
 | Step | What runs it |
 |---|---|
@@ -73,13 +52,7 @@ Then the lecture waits, and the student can stay with the graph. Every control h
 
 If the student does not follow English, `--dub` first dubs the whole lecture with the Content Studio dubbing API, in a stock voice. The teacher's own voice is not cloned.
 
-## Languages
-
-Drishya works in ten Indian languages and English. Each link opens the same lecture, described and spoken in that language:
-
-[Hindi](https://drishya.lothnic.dev/#charts-hindi) · [Bengali](https://drishya.lothnic.dev/#charts-bengali) · [Gujarati](https://drishya.lothnic.dev/#charts-gujarati) · [Kannada](https://drishya.lothnic.dev/#charts-kannada) · [Malayalam](https://drishya.lothnic.dev/#charts-malayalam) · [Marathi](https://drishya.lothnic.dev/#charts-marathi) · [Odia](https://drishya.lothnic.dev/#charts-odia) · [Punjabi](https://drishya.lothnic.dev/#charts-punjabi) · [Tamil](https://drishya.lothnic.dev/#charts-tamil) · [Telugu](https://drishya.lothnic.dev/#charts-telugu)
-
-Pages can be read in all of them too. No native speakers have checked them yet.
+It can describe in 11 languages: Bengali, English, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu. The web app has the same lecture ready to play in all ten Indian languages, without spending credits. No native speakers have checked them yet.
 
 ![The web app offering the same lecture in ten Indian languages, and once more with the teacher dubbed into Hindi](demo/languages.png)
 
@@ -96,7 +69,9 @@ Day 3. Everything above works on our test pages and test clip.
 - [x] Practice questions, notes and the teacher's words
 - [x] Samples in all ten Indian languages
 - [x] Dub the whole lecture
-- [x] Put the [web app](https://drishya.lothnic.dev) online, with the samples and live questions
+- [x] Put the [web app](https://drishya.ysinghc.in) online, with the samples and live questions
+- [x] Host on Cloudflare Workers with R2 storage, a 100-credit global cap and rate limits
+- [x] Pre-process 20 MIT OCW lectures locally in ten Indian languages and store them in R2
 - [x] Read textbook pages from photos and PDFs, with tables, formulas and pictures
 - [x] Spoken questions about a page
 - [x] Calls about a page
@@ -115,12 +90,6 @@ Day 3. Everything above works on our test pages and test clip.
 - Spoken notes were tested with computer speech only. One false start ("the NC line, no, the SS line") was left in.
 
 ## Results so far
-
-**Does the voice say every symbol?** Not on its own. Bulbul left out raised and lowered numbers, so H₂SO₄ was heard as "HSO" and x² as "x". Now our code puts them into words first. We had 15 formulas spoken in English, Hindi and Tamil and written down again by Saaras. All 15 came back whole.
-
-**Can a page be translated sentence by sentence?** Not safely. Sarvam Translate saw one part at a time. On a biology page it turned "nuclear division" into the Tamil word for abortion, and in a physics table it turned the symbol n into the Bengali word for "female". Sarvam 105B gets the whole page and a list of its terms first, and got both right. Our code rejects a translation that loses a number or is much too short or long, and table numbers are never sent to a model.
-
-**Does the picture check help?** In our first run on the four sample pages it scored 23 sentences. The one false sentence got 0.50, a true one got 0.27, and the other 21 got 0.75 or more. We drop everything under 0.6, so now and then a true sentence is lost.
 
 **Which model decides that a frame needs describing?** We sampled 124 frames from five MIT lectures and labelled them by eye before scoring. 11 unclear frames were left out. Of the other 113, 29 show a graph, chart, map or diagram.
 
@@ -155,17 +124,19 @@ uv run drishya lecture.mp4 --language hi-IN --out out
 
 `out/` gets `narrated.mp4`, the lecture with the descriptions added. It also gets `moments.json`, and a picture and a WAV file for each description. Add `--decider clef` to skip Themis, or `--dub` to dub the lecture first (about ₹40 a minute).
 
-To open the web app, with the page reader, at http://localhost:8000:
+To open the web app (page reader and lecture demo) at http://localhost:8000:
 
 ```
 uv run drishya-web
 ```
 
-In a lecture, K plays and pauses, R repeats a description, N goes to the next graph, and Q, P, T and D work as described above. The samples play without using any credits. To make them again, run `samples/make.py` and `samples/make_page.py`.
-
-The public site runs on Vercel. It has the samples, reads new pages, answers spoken questions, marks practice answers and writes notes live. It does not take new videos, because Vercel limits the size of a request and keeps no files between requests. To put up your own copy, add `SARVAM_API_KEY` to the project's environment variables on Vercel and run `vercel deploy --prod`.
+In a lecture, K plays and pauses, R repeats a description, N goes to the next graph, and Q, P, T and D work as described above. In the page reader, K plays, Q asks, T calls, N/B step between parts and H jumps to the next heading. The samples play without using any credits. To make them again, run `samples/make.py` and `samples/make_page.py`.
 
 To add the call button to your own copy, create a Voice Agent with the input variables `page`, `part` and `language`. Then set `DRISHYA_AGENT` to `organisation/workspace/agent` and `SARVAM_AGENT_KEY` to a Voice Agents key, which is not the same as the usual Sarvam key.
+
+The public site runs on Cloudflare Workers, with the pre-processed lectures, samples and page-reader samples stored in R2. It offers a curated library of 20 MIT OpenCourseWare 14.310x lectures in ten Indian languages (Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu) and does not take new videos. All 20 lectures were pre-processed locally: `cloudflare/preprocess_lectures.py` cuts clips, finds the graphs and runs the Drishya pipeline; `cloudflare/preprocess_languages.py` adds the other nine languages, reusing the shared transcript, decisions, frames and Document AI readings. Lecture 23 also has a Hindi dub. Picking a lecture opens a streaming-style player with custom controls, graph markers on the timeline, jump-to-time, a listening HUD while the microphone is open, and a Gemini-style lecture companion beside the video. The new `read.html` page reader has its own UI: large adjustable text with the sentence being read lit up, the printed page with a box that follows the text, sentence-by-sentence read-aloud, a listening HUD for spoken questions, and a call panel with live state and transcript. The page reader's live endpoints are forwarded by the Worker to the same app's existing deployment, with the credits and rate limits applied before forwarding. Only spoken questions, practice answers, notes and page-reader operations call the Sarvam API live.
+
+Abuse protection is built in: the site has a hard global budget of 100 Sarvam credits (`SARVAM_CREDIT_LIMIT`, change it in the Cloudflare Worker's environment variables), per-visitor rate limits (120 requests/min, 5 live requests per 10 minutes, 15 per day), a global daily live cap and a daily API request cap. This budget applies to people using the website; offline pre-processing uses the Sarvam key directly and is not counted against it. When the budget is reached the page shows a toast saying the API usage limit set for abuse protection has been reached. Worker invocations, Durable Object calls and R2 reads are bounded well below Cloudflare's free-plan limits. The Worker source is in `cloudflare/worker.js`.
 
 Run the tests with `uv run pytest`. They need no key.
 

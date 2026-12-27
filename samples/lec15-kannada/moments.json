@@ -1,0 +1,58 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 2.9269999999999996,
+    "decider": "clef",
+    "probability": 0.9828232909876817,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "potential outcome if not treated, so that gives us y 0. uh, this is some covariates that we also have that we are going to ignore. uh, and this is what we are actually observing, 350, 401. So now we can say, okay, this is the actual thing that we observed. What's the difference between treatment and control? uh, it's the average uh absolute value of the difference is 1. Turns out, when we take the difference between 3 plus 5 plus 0 minus 4, uh that's 8, uh 4 and 1, uh 6, that's 2 divided by by 3, the one. Yeah. Oh, so this is that? This is that, we are going to ignore it. Because we have random assignment, we are going to focus and we could do something with it, which we are not going to do for now. We are going to do nothing with covariate, so ignore that. All we are looking at is the severity of the cough before the treatment. You write what we can say instead of being interested in the severity of the cough after the treatment, I could be, I could compute the difference and be interested in that as my my outcome. uh and of course I would also, I would",
+    "checked": [
+      {
+        "text": "ಇದು ಕೆಮ್ಮಿನ ಆವರ್ತನದ ಮೊದಲ 6 ವೀಕ್ಷಣೆಗಳನ್ನು ತೋರಿಸುವ ಕೋಷ್ಟಕವಾಗಿದೆ.",
+        "probability": 0.951
+      },
+      {
+        "text": "ಇದರಲ್ಲಿ Unit, Potential Outcomes Y_i(0) ಮತ್ತು Y_i(1), ಮತ್ತು Observed Variables W_i, X_i(cfp), ಮತ್ತು Y_i^{obs}(cfa) ಎಂಬ ಕಾಲಮ್‌ಗಳಿವೆ.",
+        "probability": 0.965
+      },
+      {
+        "text": "ಯುನಿಟ್ 1 ರಿಂದ 3 ರವರೆಗೆ Y_i(1) ಮತ್ತು W_i=1 ವೀಕ್ಷಿಸಲ್ಪಟ್ಟಿದೆ, ಮತ್ತು ಯುನಿಟ್ 4 ರಿಂದ 6 ರವರೆಗೆ Y_i(0) ಮತ್ತು W_i=0 ವೀಕ್ಷಿಸಲ್ಪಟ್ಟಿದೆ.",
+        "probability": 0.944
+      },
+      {
+        "text": "ಕೆಳಭಾಗದಲ್ಲಿ T^{obs} = 8/3 - 5/3 = 1 ಎಂಬ ಸಮೀಕರಣವಿದೆ.",
+        "probability": 0.953
+      }
+    ],
+    "kind": "table",
+    "facts": [
+      "Title: the first 6 observations",
+      "Table 5.4: FIRST SIX OBSERVATIONS ON COUGH FREQUENCY FROM HONEY STUD",
+      "Columns: Unit, Potential Outcomes (Y_i(0), Y_i(1)), Observed Variables (W_i, X_i(cfp), Y_i^{obs}(cfa))",
+      "Unit 1: Y_i(0)=?, Y_i(1)=3, W_i=1, X_i(cfp)=4, Y_i^{obs}(cfa)=3",
+      "Unit 2: Y_i(0)=?, Y_i(1)=5, W_i=1, X_i(cfp)=6, Y_i^{obs}(cfa)=5",
+      "Unit 3: Y_i(0)=?, Y_i(1)=0, W_i=1, X_i(cfp)=4, Y_i^{obs}(cfa)=0",
+      "Unit 4: Y_i(0)=4, Y_i(1)=?, W_i=0, X_i(cfp)=4, Y_i^{obs}(cfa)=4",
+      "Unit 5: Y_i(0)=0, Y_i(1)=?, W_i=0, X_i(cfp)=1, Y_i^{obs}(cfa)=0",
+      "Unit 6: Y_i(0)=1, Y_i(1)=?, W_i=0, X_i(cfp)=5, Y_i^{obs}(cfa)=1",
+      "Reference: Imbens and Rubin \"Causal inference for statistics, social and biomedical sciences\"",
+      "Equation: T^{obs} = 8/3 - 5/3 = 1",
+      "Page number: 6/29"
+    ],
+    "narration": "ಇದು ಕೆಮ್ಮಿನ ಆವರ್ತನದ ಮೊದಲ 6 ವೀಕ್ಷಣೆಗಳನ್ನು ತೋರಿಸುವ ಕೋಷ್ಟಕವಾಗಿದೆ. ಇದರಲ್ಲಿ Unit, Potential Outcomes Y_i(0) ಮತ್ತು Y_i(1), ಮತ್ತು Observed Variables W_i, X_i(cfp), ಮತ್ತು Y_i^{obs}(cfa) ಎಂಬ ಕಾಲಮ್‌ಗಳಿವೆ. ಯುನಿಟ್ 1 ರಿಂದ 3 ರವರೆಗೆ Y_i(1) ಮತ್ತು W_i=1 ವೀಕ್ಷಿಸಲ್ಪಟ್ಟಿದೆ, ಮತ್ತು ಯುನಿಟ್ 4 ರಿಂದ 6 ರವರೆಗೆ Y_i(0) ಮತ್ತು W_i=0 ವೀಕ್ಷಿಸಲ್ಪಟ್ಟಿದೆ. ಕೆಳಭಾಗದಲ್ಲಿ T^{obs} = 8/3 - 5/3 = 1 ಎಂಬ ಸಮೀಕರಣವಿದೆ.",
+    "readings": [],
+    "teacher": {
+      "text": "ಚಿಕಿತ್ಸೆ ನೀಡದಿದ್ದರೆ ಸಂಭವನೀಯ ಫಲಿತಾಂಶ, ಆದ್ದರಿಂದ ಅದು ನಮಗೆ y 0 ಅನ್ನು ನೀಡುತ್ತದೆ. ಆಹ್, ಇದು ಕೆಲವು ಸಹಚರ ಅಂಶಗಳು (covariates) ನಮ್ಮಲ್ಲಿವೆ, ಅದನ್ನು ನಾವು ನಿರ್ಲಕ್ಷಿಸಲಿದ್ದೇವೆ. ಆಹ್, ಮತ್ತು ನಾವು ನಿಜವಾಗಿ ಗಮನಿಸುತ್ತಿರುವುದು ಇದು, 350, 401. ಆದ್ದರಿಂದ ಈಗ ನಾವು ಹೇಳಬಹುದು, ಸರಿ, ಇದು ನಾವು ಗಮನಿಸಿದ ನಿಜವಾದ ವಿಷಯ. ಚಿಕಿತ್ಸೆ ಮತ್ತು ನಿಯಂತ್ರಣದ ನಡುವಿನ ವ್ಯತ್ಯಾಸವೇನು? ಆಹ್, ಇದು ವ್ಯತ್ಯಾಸದ ಸರಾಸರಿ ಸಂಪೂರ್ಣ ಮೌಲ್ಯ 1. 3 ಪ್ಲಸ್ 5 ಪ್ಲಸ್ 0 ಮೈನಸ್ 4 ರ ನಡುವಿನ ವ್ಯತ್ಯಾಸವನ್ನು ನಾವು ತೆಗೆದುಕೊಂಡಾಗ, ಅದು 8, 4 ಮತ್ತು 1, 6 ಆಗುತ್ತದೆ, ಅದು 2 ಭಾಗಿಸು 3, ಒಂದು. ಹೌದು. ಓಹ್, ಹಾಗಾದರೆ ಇದು ಅದು? ಇದು ಅದು, ನಾವು ಅದನ್ನು ನಿರ್ಲಕ್ಷಿಸಲಿದ್ದೇವೆ. ಏಕೆಂದರೆ ನಾವು ಯಾದೃಚ್ಛಿಕ ನಿಯೋಜನೆಯನ್ನು ಹೊಂದಿದ್ದೇವೆ, ನಾವು ಗಮನಹರಿಸುತ್ತೇವೆ ಮತ್ತು ನಾವು ಅದರೊಂದಿಗೆ ಏನನ್ನಾದರೂ ಮಾಡಬಹುದು, ಅದನ್ನು ನಾವು ಈಗ ಮಾಡಲು ಹೋಗುವುದಿಲ್ಲ. ನಾವು ಸಹಚರ ಅಂಶದೊಂದಿಗೆ ಏನನ್ನೂ ಮಾಡಲು ಹೋಗುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಅದನ್ನು ನಿರ್ಲಕ್ಷಿಸಿ. ನಾವು ನೋಡುತ್ತಿರುವುದು ಚಿಕಿತ್ಸೆಗೆ ಮೊದಲು ಕೆಮ್ಮಿನ ತೀವ್ರತೆ ಮಾತ್ರ.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ಯೂನಿಟ್ 1 ರಿಂದ 3 ರವರೆಗೆ W_i ಯ ಮೌಲ್ಯ ಎಷ್ಟು ಇದೆ ಮತ್ತು ಯೂನಿಟ್ 4 ರಿಂದ 6 ರವರೆಗೆ ಅದು ಹೇಗೆ ಭಿನ್ನವಾಗಿದೆ?",
+      "answer": "ಯೂನಿಟ್ 1 ರಿಂದ 3 ರವರೆಗೆ W_i = 1 ಆಗಿದ್ದು, ಯೂನಿಟ್ 4 ರಿಂದ 6 ರವರೆಗೆ W_i = 0 ಆಗಿದೆ.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

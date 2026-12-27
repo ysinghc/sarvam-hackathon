@@ -1,0 +1,271 @@
+[
+  {
+    "shot": {
+      "start": 8.0,
+      "end": 10.0
+    },
+    "pause_at": 9.5,
+    "decider": "clef",
+    "probability": 0.9702399060540357,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "kernel regression is taking a weighted, a weighted mean, but there is nothing to the right, so",
+    "checked": [
+      {
+        "text": "બ્લેકબોર્ડ પર એક ગ્રાફ છે.",
+        "probability": 0.945
+      },
+      {
+        "text": "x-axis પર x0 અને x1 લખેલું છે.",
+        "probability": 0.934
+      },
+      {
+        "text": "આ ગ્રાફમાં એક લાઇન x0 થી શરૂ થઈને ઉપર જાય છે અને વચ્ચેથી સીધી રહે છે.",
+        "probability": 0.786
+      },
+      {
+        "text": "અંતે તે ફરીથી ઉપર ચઢે છે અને જમણી બાજુએ સૌથી ઊંચા બિંદુ પર પહોંચે છે.",
+        "probability": 0.887
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "y-axis: no labels",
+      "trend: a line connecting the tops of rectangular bins that generally rises from left to right"
+    ],
+    "narration": "બ્લેકબોર્ડ પર એક ગ્રાફ છે. x-axis પર x0 અને x1 લખેલું છે. આ ગ્રાફમાં એક લાઇન x0 થી શરૂ થઈને ઉપર જાય છે અને વચ્ચેથી સીધી રહે છે. અંતે તે ફરીથી ઉપર ચઢે છે અને જમણી બાજુએ સૌથી ઊંચા બિંદુ પર પહોંચે છે.",
+    "readings": [],
+    "teacher": {
+      "text": "કર્નલ રીગ્રેશન એ ભારિત, ભારિત સરેરાશ લઈ રહ્યું છે, પરંતુ જમણી બાજુ કંઈ નથી, તેથી",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ચાલો, x0 થી શરૂ થઈને વચ્ચેના ભાગ સુધી અને વચ્ચેના ભાગથી જમણી બાજુ સુધી રેખાની ઊંચાઈમાં શું વલણ છે?",
+      "answer": "x0 થી વચ્ચેના ભાગ સુધી રેખા ઉપર જાય છે અને વચ્ચેના ભાગથી જમણી બાજુ તે ફરીથી ઉપર ચઢે છે.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 13.5,
+      "end": 15.5
+    },
+    "pause_at": 15.0,
+    "decider": "clef",
+    "probability": 0.9585377272885904,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "nothing to the right, so it only takes the left, and therefore it has a lot of bias at the boundaries.",
+    "checked": [
+      {
+        "text": "ગ્રાફમાં કોઈ ફેરફાર નથી.",
+        "probability": 0.073
+      },
+      {
+        "text": "શિક્ષિકા ગ્રાફની જમણી બાજુએ ઉભા રહીને સમજાવી રહ્યા છે.",
+        "probability": 0.615
+      },
+      {
+        "text": "તેઓ તેમના હાથથી ઈશારા કરી રહ્યા છે.",
+        "probability": 0.922
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "trend: step-like increase from left to right"
+    ],
+    "narration": "શિક્ષિકા ગ્રાફની જમણી બાજુએ ઉભા રહીને સમજાવી રહ્યા છે. તેઓ તેમના હાથથી ઈશારા કરી રહ્યા છે.",
+    "readings": [],
+    "teacher": {
+      "text": "જમણી બાજુએ કંઈ નથી, તેથી તે ફક્ત ડાબી બાજુ લે છે, અને તેથી તેની સીમાઓ પર ઘણો પૂર્વગ્રહ છે.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ગ્રાફની સાપેક્ષે શિક્ષિકા કઈ બાજુએ ઉભા છે, જમણી બાજુએ કે ડાબી બાજુએ?",
+      "answer": "શિક્ષિકા ગ્રાફની જમણી બાજુએ ઉભા છે.",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 20.5,
+      "end": 22.5
+    },
+    "pause_at": 21.830000000000002,
+    "decider": "clef",
+    "probability": 0.9618217257384336,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "So, the regression doesn't have that problem because it's extrapolating. So it is not biased at",
+    "checked": [
+      {
+        "text": "આ એક ગ્રાફ છે.",
+        "probability": 0.893
+      },
+      {
+        "text": "x-axis પર x0 અને x1 લખેલું છે.",
+        "probability": 0.924
+      },
+      {
+        "text": "ગ્રાફમાં એક સ્ટેપ ફંક્શન છે જે ડાબેથી જમણે ઉપર તરફ જાય છે.",
+        "probability": 0.872
+      },
+      {
+        "text": "તેની સાથે એક રિગ્રેશન લાઇન પણ ઉપર તરફ જાય છે.",
+        "probability": 0.766
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "trend: step function increasing from left to right",
+      "trend: a line increasing from left to right passing through the steps"
+    ],
+    "narration": "આ એક ગ્રાફ છે. x-axis પર x0 અને x1 લખેલું છે. ગ્રાફમાં એક સ્ટેપ ફંક્શન છે જે ડાબેથી જમણે ઉપર તરફ જાય છે. તેની સાથે એક રિગ્રેશન લાઇન પણ ઉપર તરફ જાય છે.",
+    "readings": [],
+    "teacher": {
+      "text": "તો, રીગ્રેશનને તે સમસ્યા નથી કારણ કે તે એક્સ્ટ્રાપોલેટ કરી રહ્યું છે. તેથી તે પક્ષપાતી નથી.",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "સ્ટેપ ફંક્શન અને રિગ્રેશન લાઇન બંને ડાબેથી જમણે કઈ દિશામાં આગળ વધે છે?",
+      "answer": "બંને ઉપર તરફ આગળ વધે છે.",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 44.0,
+      "end": 46.0
+    },
+    "pause_at": 45.5,
+    "decider": "clef",
+    "probability": 0.96036116089903,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "fine. But one specific example where it's going to matter a lot is one we are going to see in a minute, which is.",
+    "checked": [
+      {
+        "text": "આ હવે એક લેક્ચર સીન છે જેમાં શિક્ષિકા બોર્ડની સામે ઉભા રહીને સમજાવી રહ્યા છે.",
+        "probability": 0.89
+      },
+      {
+        "text": "તેમની સામે ટેબલ પર એક લેપટોપ રાખેલું છે.",
+        "probability": 0.931
+      },
+      {
+        "text": "તેઓ હાથના ઈશારાથી ગ્રાફ વિશે સમજાવી રહ્યા છે.",
+        "probability": 0.788
+      }
+    ],
+    "kind": "lecture scene",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "step function increasing from left to right",
+      "regression line increasing from left to right",
+      "lecturer standing in front of the blackboard",
+      "Dell laptop on the desk"
+    ],
+    "narration": "આ હવે એક લેક્ચર સીન છે જેમાં શિક્ષિકા બોર્ડની સામે ઉભા રહીને સમજાવી રહ્યા છે. તેમની સામે ટેબલ પર એક લેપટોપ રાખેલું છે. તેઓ હાથના ઈશારાથી ગ્રાફ વિશે સમજાવી રહ્યા છે.",
+    "readings": [],
+    "teacher": {
+      "text": "ઠીક છે. પરંતુ એક ચોક્કસ ઉદાહરણ જ્યાં તે ખૂબ મહત્વનું બનશે તે એક આપણે થોડીવારમાં જોવા જઈ રહ્યા છીએ, જે છે.",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "શિક્ષિકા બોર્ડની સામે ઉભા રહીને ગ્રાફ વિશે સમજાવી રહ્યા છે અને ટેબલ તેમની સામે છે, તો લેપટોપ બોર્ડ કરતાં શિક્ષિકાની વધુ નજીક છે કે બોર્ડની વધુ નજીક?",
+      "answer": "લેપટોપ શિક્ષિકાની વધુ નજીક છે.",
+      "audio": "03-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 67.5,
+      "end": 70.0
+    },
+    "pause_at": 69.5,
+    "decider": "clef",
+    "probability": 0.9319595797274409,
+    "audio": "04.mp3",
+    "frame": "04.jpg",
+    "said": "Latin, strictly depends on a score at an exam. So your probability to be admitted to the school goes from",
+    "checked": [
+      {
+        "text": "બોર્ડ પર એક ગ્રાફ છે.",
+        "probability": 0.912
+      },
+      {
+        "text": "x-axis પર x0 અને x1 લેબલ છે.",
+        "probability": 0.932
+      },
+      {
+        "text": "રેખા ઓરિજિનથી x1 સુધી x-axis પર જ રહે છે અને પછી x1 પરથી સીધી ઉપર તરફ જાય છે.",
+        "probability": 0.715
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "y-axis: unlabeled",
+      "trend: line is horizontal from origin to x1, then rises vertically"
+    ],
+    "narration": "બોર્ડ પર એક ગ્રાફ છે. x-axis પર x0 અને x1 લેબલ છે. રેખા ઓરિજિનથી x1 સુધી x-axis પર જ રહે છે અને પછી x1 પરથી સીધી ઉપર તરફ જાય છે.",
+    "readings": [],
+    "teacher": {
+      "text": "લેટિન, સખત રીતે પરીક્ષામાં મળતા સ્કોર પર આધાર રાખે છે. તેથી શાળામાં પ્રવેશ મેળવવાની તમારી સંભાવના આ પ્રમાણે છે.",
+      "audio": "04-teacher.mp3"
+    },
+    "practice": {
+      "question": "ચાલો, x1 પહેલાં રેખાની સ્થિતિ અને x1 પછીની દિશા વચ્ચે શું તફાવત છે?",
+      "answer": "x1 પહેલાં રેખા x-axis પર હતી અને x1 પછી સીધી ઉપર તરફ જાય છે.",
+      "audio": "04-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 70.0,
+      "end": 72.0
+    },
+    "pause_at": 71.5,
+    "decider": "clef",
+    "probability": 0.9543079676184154,
+    "audio": "05.mp3",
+    "frame": "05.jpg",
+    "said": "score at an exam. So your probability to be admitted to the school goes from 0 to uh something positive.",
+    "checked": [
+      {
+        "text": "ગ્રાફમાં હવે એક નવો ભાગ ઉમેરાયો છે.",
+        "probability": 1.0
+      },
+      {
+        "text": "x1 પરની ઊભી રેખા પરથી એક આડી રેખા શરૂ થાય છે.",
+        "probability": 1.0
+      },
+      {
+        "text": "આ રેખા ડાબી બાજુ તરફ જાય છે.",
+        "probability": 1.0
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "y-axis: vertical axis",
+      "line from origin to x1 on x-axis",
+      "vertical line at x1",
+      "horizontal line segment extending left from the vertical line at x1"
+    ],
+    "narration": "ગ્રાફમાં હવે એક નવો ભાગ ઉમેરાયો છે. x1 પરની ઊભી રેખા પરથી એક આડી રેખા શરૂ થાય છે. આ રેખા ડાબી બાજુ તરફ જાય છે.",
+    "readings": [],
+    "teacher": {
+      "text": "પરીક્ષામાં સ્કોર કરો. તેથી શાળામાં પ્રવેશ મેળવવાની તમારી સંભાવના 0 થી કંઈક હકારાત્મક થાય છે.",
+      "audio": "05-teacher.mp3"
+    },
+    "practice": {
+      "question": "x1 પરની ઊભી રેખા અને આ નવી આડી રેખા વચ્ચેની દિશામાં શું તફાવત છે?",
+      "answer": "આડી રેખા ઊભી રેખા પરથી શરૂ થાય છે અને ડાબી બાજુ તરફ જાય છે.",
+      "audio": "05-practice.mp3"
+    }
+  }
+]

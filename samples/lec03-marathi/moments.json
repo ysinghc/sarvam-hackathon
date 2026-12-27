@@ -1,0 +1,51 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 34.5
+    },
+    "pause_at": 2.903,
+    "decider": "clef",
+    "probability": 0.9772842436755209,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "The probabilities with which a continuous random variable is in various regions, okay? And that function is called a density. um, so all of you have seen lots of examples of densities. The there over on the left is a normal density. This is a triangular density. These are examples of log beta densities. So, you've all seen examples of them, and we will sort of see many. Additional examples and sort of learn how to manipulate them in various ways. um,",
+    "checked": [
+      {
+        "text": "ही एक स्लाईड आहे ज्यामध्ये मजकूर आणि काही आलेख आहेत.",
+        "probability": 0.953
+      },
+      {
+        "text": "पहिला आलेख Standard Normal density function आहे, ज्याचा x-अक्ष -4 ते 4 आणि density अक्ष 0.0 ते 0.4 आहे, आणि तो घंटाकृती आहे.",
+        "probability": 0.937
+      },
+      {
+        "text": "दुसऱ्या आलेखात त्रिकोणी density आहे जी x=1.5 वर सर्वोच्च आहे, याचा x-अक्ष 0 ते 3 आणि p-अक्ष 0 ते 1 आहे.",
+        "probability": 0.14
+      },
+      {
+        "text": "उजव्या बाजूला चार Log Beta density functions आहेत, ज्यात घंटाकृती, वाढणारे आणि घटणारे वक्र दिसत आहेत.",
+        "probability": 0.815
+      }
+    ],
+    "kind": "slide with text and graphs",
+    "facts": [
+      "Title: Probability---random variables",
+      "Text: For continuous random variables, we rarely start with a verbal description that we use to calculate probabilities. Instead, we are typically given a function, called a density, that describes the probability that the random variable is in various regions. You've seen these.",
+      "Graph 1: Standard Normal density function. Y-axis labeled 'density' from 0.0 to 0.4. X-axis labeled 'x' from -4 to 4. The curve is bell-shaped and peaks at x=0.",
+      "Graph 2: Y-axis labeled 'p' from 0 to 1. X-axis labeled 'x' from 0 to 3. The curve is triangular, rising from x=0 to a peak at x=1.5 and falling to x=2.5.",
+      "Group of 4 graphs: Titled 'Log Beta Probability Density Functions'. They show various shapes including bell-shaped, decreasing, and increasing curves."
+    ],
+    "narration": "ही एक स्लाईड आहे ज्यामध्ये मजकूर आणि काही आलेख आहेत. पहिला आलेख Standard Normal density function आहे, ज्याचा x-अक्ष -4 ते 4 आणि density अक्ष 0.0 ते 0.4 आहे, आणि तो घंटाकृती आहे. उजव्या बाजूला चार Log Beta density functions आहेत, ज्यात घंटाकृती, वाढणारे आणि घटणारे वक्र दिसत आहेत.",
+    "readings": [],
+    "teacher": {
+      "text": "एखादे सतत यादृच्छिक चल विविध प्रदेशांमध्ये असण्याची संभाव्यता, ठीक आहे? आणि त्या फंक्शनला घनता म्हणतात. अं, तर तुम्हा सर्वांनी घनतेची बरीच उदाहरणे पाहिली आहेत. डावीकडे सामान्य घनता आहे. ही त्रिकोणी घनता आहे. ही लॉग बीटा घनतेची उदाहरणे आहेत. तर, तुम्ही सर्वांनी त्यांची उदाहरणे पाहिली आहेत, आणि आपण बरीच उदाहरणे पाहू आणि विविध प्रकारे त्यावर प्रक्रिया कशी करायची हे शिकू. अं.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "पहिल्या आलेखामध्ये Standard Normal density function घंटाकृती असल्यामुळे, उजव्या बाजूला Log Beta density functions मध्ये घंटाकृती व्यतिरिक्त आणखी कोणत्या प्रकारच्या वक्रांचा समावेश आहे?",
+      "answer": "Log Beta density functions मध्ये घंटाकृती, वाढणारे आणि घटणारे वक्र दिसत आहेत.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

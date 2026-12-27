@@ -1,0 +1,53 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 1.44,
+    "decider": "clef",
+    "probability": 0.9674102552339746,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "And mean 0, okay? Because under the null, the mean is equal to 0. And then this is the distribution of the test statistic under the alternative. So it looks exactly the same, but it's shifted over 1. It has mean 1. Okay? So this is an important point. Is everyone on board with these two different distributions and where they came from? Okay. So I've drawn the distribution of the test statistic under the null and under the alternative. So the probability, so we set some k here, okay, and we accept the null for values of our test statistic less than k. And so this red shaded part here is the probability of accepting a false null. How did we get that? This means this is how the test statistic is distributed if the null is false. Okay? And so this is the probability that our test statistic is less than k under that presumption. Okay? What's the probability that we reject a true null? Well, the true null means that our test statistic is distributed this way.",
+    "checked": [
+      {
+        "text": "এটি কিছু টেক্সট সহ একটি পরিসংখ্যানগত গ্রাফ।",
+        "probability": 0.922
+      },
+      {
+        "text": "অনুভূমিক অক্ষে beta, 0, k, 1 এবং alpha লেবেল করা আছে।",
+        "probability": 0.923
+      },
+      {
+        "text": "এখানে f_X-bar under H_0 এবং f_X-bar under H_A লেবেলযুক্ত দুটি বেল কার্ভ আছে।",
+        "probability": 0.94
+      },
+      {
+        "text": "k অবস্থানে একটি উলম্ব রেখা আছে, যার বাম দিকে H_A কার্ভের নিচের অংশ লাল এবং ডান দিকে H_0 কার্ভের নিচের অংশ নীল রঙে শেড করা।",
+        "probability": 0.36
+      }
+    ],
+    "kind": "statistical graph with text",
+    "facts": [
+      "Title: Statistics---example",
+      "Text: So we'll base our testing procedure on the test statistic T = X-bar and reject for 'large' values. In other words, critical region C will take the form X-bar > k for some k yet to be determined. How do we choose k? Trade off two types of error.",
+      "Two bell curves labeled f_X-bar under H_0 and f_X-bar under H_A",
+      "Horizontal axis labels from left to right: beta, 0, k, 1, alpha",
+      "A vertical line is positioned at k",
+      "The area under the f_X-bar under H_A curve to the left of k is shaded red",
+      "The area under the f_X-bar under H_0 curve to the right of k is shaded blue"
+    ],
+    "narration": "এটি কিছু টেক্সট সহ একটি পরিসংখ্যানগত গ্রাফ। অনুভূমিক অক্ষে beta, 0, k, 1 এবং alpha লেবেল করা আছে। এখানে f_X-bar under H_0 এবং f_X-bar under H_A লেবেলযুক্ত দুটি বেল কার্ভ আছে।",
+    "readings": [],
+    "teacher": {
+      "text": "আর মানে 0, ঠিক আছে? কারণ নালের অধীনে, গড় 0 এর সমান। এবং তারপর এটি বিকল্পের অধীনে পরীক্ষার পরিসংখ্যানের বিতরণ। সুতরাং এটি দেখতে হুবহু একই, কিন্তু এটি 1 এর উপরে স্থানান্তরিত হয়েছে। এটির গড় 1। ঠিক আছে? সুতরাং এটি একটি গুরুত্বপূর্ণ বিষয়। এই দুটি ভিন্ন বিতরণ এবং তারা কোথা থেকে এসেছে, তা নিয়ে সবাই কি একমত? ঠিক আছে। সুতরাং আমি নাল এবং বিকল্পের অধীনে পরীক্ষার পরিসংখ্যানের বিতরণ এঁকেছি। সুতরাং সম্ভাবনা, তাই আমরা এখানে কিছু k সেট করি, ঠিক আছে, এবং k-এর চেয়ে কম পরীক্ষার পরিসংখ্যানের মানের জন্য আমরা নাল গ্রহণ করি। এবং তাই এখানে এই লাল ছায়াযুক্ত অংশটি একটি মিথ্যা নাল গ্রহণ করার সম্ভাবনা। আমরা এটা কিভাবে পেলাম? এর মানে হল নাল মিথ্যা হলে পরীক্ষার পরিসংখ্যান এভাবেই বিতরণ করা হয়। ঠিক আছে? সুতরাং এই অনুমান অনুযায়ী আমাদের পরীক্ষার পরিসংখ্যান k-এর চেয়ে কম হওয়ার সম্ভাবনা। ঠিক আছে? একটি সত্য নাল প্রত্যাখ্যান করার সম্ভাবনা কত?",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "এবার বলো, f_X-bar under H_0 এবং f_X-bar under H_A লেবেলযুক্ত দুটি বেল কার্ভের মধ্যে কোনটি H_0-এর অধীনে?",
+      "answer": "f_X-bar under H_0 লেবেলযুক্ত কার্ভটি H_0-এর অধীনে রয়েছে।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

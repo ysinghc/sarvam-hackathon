@@ -1,0 +1,60 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 2.9269999999999996,
+    "decider": "clef",
+    "probability": 0.9828232909876817,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "potential outcome if not treated, so that gives us y 0. uh, this is some covariates that we also have that we are going to ignore. uh, and this is what we are actually observing, 350, 401. So now we can say, okay, this is the actual thing that we observed. What's the difference between treatment and control? uh, it's the average uh absolute value of the difference is 1. Turns out, when we take the difference between 3 plus 5 plus 0 minus 4, uh that's 8, uh 4 and 1, uh 6, that's 2 divided by by 3, the one. Yeah. Oh, so this is that? This is that, we are going to ignore it. Because we have random assignment, we are going to focus and we could do something with it, which we are not going to do for now. We are going to do nothing with covariate, so ignore that. All we are looking at is the severity of the cough before the treatment. You write what we can say instead of being interested in the severity of the cough after the treatment, I could be, I could compute the difference and be interested in that as my my outcome. uh and of course I would also, I would",
+    "checked": [
+      {
+        "text": "இது தேன் ஆய்விலிருந்து இருமல் அதிர்வெண்ணின் முதல் ஆறு அவதானிப்புகளைக் காட்டும் அட்டவணை.",
+        "probability": 0.941
+      },
+      {
+        "text": "இதில் Unit, Potential Outcomes Y_i(0) மற்றும் Y_i(1), மற்றும் Observed Variables W_i, X_i(cfp), மற்றும் Y_i^obs(cfa) ஆகிய நெடுவரிசைகள் உள்ளன.",
+        "probability": 0.961
+      },
+      {
+        "text": "Unit 1 முதல் 3 வரை, Y_i(0) தெரியவில்லை மற்றும் W_i மதிப்பு 1 ஆக உள்ளது.",
+        "probability": 0.961
+      },
+      {
+        "text": "Unit 4 முதல் 6 வரை, Y_i(1) தெரியவில்லை மற்றும் W_i மதிப்பு 0 ஆக உள்ளது.",
+        "probability": 0.952
+      },
+      {
+        "text": "அட்டவணையின் கீழே, T^obs = 8/3 - 5/3 = 1 என்ற சமன்பாடு உள்ளது.",
+        "probability": 0.953
+      }
+    ],
+    "kind": "table",
+    "facts": [
+      "Title: Table 5.4: FIRST SIX OBSERVATIONS ON COUGH FREQUENCY FROM HONEY STUD",
+      "Columns: Unit, Potential Outcomes (Y_i(0), Y_i(1)), Observed Variables (W_i, X_i(cfp), Y_i^obs(cfa))",
+      "Unit 1: Y_i(0) = ?, Y_i(1) = 3, W_i = 1, X_i(cfp) = 4, Y_i^obs(cfa) = 3",
+      "Unit 2: Y_i(0) = ?, Y_i(1) = 5, W_i = 1, X_i(cfp) = 6, Y_i^obs(cfa) = 5",
+      "Unit 3: Y_i(0) = ?, Y_i(1) = 0, W_i = 1, X_i(cfp) = 4, Y_i^obs(cfa) = 0",
+      "Unit 4: Y_i(0) = 4, Y_i(1) = ?, W_i = 0, X_i(cfp) = 4, Y_i^obs(cfa) = 4",
+      "Unit 5: Y_i(0) = 0, Y_i(1) = ?, W_i = 0, X_i(cfp) = 1, Y_i^obs(cfa) = 0",
+      "Unit 6: Y_i(0) = 1, Y_i(1) = ?, W_i = 0, X_i(cfp) = 5, Y_i^obs(cfa) = 1",
+      "Reference: Imbens and Rubin \"Causal inference for statistics, social and biomedical sciences\"",
+      "Equation: T^obs = 8/3 - 5/3 = 1"
+    ],
+    "narration": "இது தேன் ஆய்விலிருந்து இருமல் அதிர்வெண்ணின் முதல் ஆறு அவதானிப்புகளைக் காட்டும் அட்டவணை. இதில் Unit, Potential Outcomes Y_i(0) மற்றும் Y_i(1), மற்றும் Observed Variables W_i, X_i(cfp), மற்றும் Y_i^obs(cfa) ஆகிய நெடுவரிசைகள் உள்ளன. Unit 1 முதல் 3 வரை, Y_i(0) தெரியவில்லை மற்றும் W_i மதிப்பு 1 ஆக உள்ளது. Unit 4 முதல் 6 வரை, Y_i(1) தெரியவில்லை மற்றும் W_i மதிப்பு 0 ஆக உள்ளது. அட்டவணையின் கீழே, T^obs = 8/3 - 5/3 = 1 என்ற சமன்பாடு உள்ளது.",
+    "readings": [],
+    "teacher": {
+      "text": "சிகிச்சை அளிக்கப்படாவிட்டால் ஏற்படக்கூடிய சாத்தியமான விளைவு, அதனால் நமக்கு y 0 கிடைக்கிறது. ஆமாம், இது சில இணை மாறிகள், அதை நாம் புறக்கணிக்கப் போகிறோம். ஆமாம், நாம் உண்மையில் கவனிப்பது இதுதான், 350, 401. எனவே இப்போது நாம் சொல்லலாம், சரி, இது நாம் கவனித்த உண்மையான விஷயம். சிகிச்சைக்கும் கட்டுப்பாட்டுக்கும் என்ன வித்தியாசம்? ஆமாம், இது சராசரி, வேறுபாட்டின் முழுமையான மதிப்பு 1. 3 கூட்டல் 5 கூட்டல் 0 கழித்தல் 4 ஆகியவற்றுக்கு இடையேயான வித்தியாசத்தை நாம் எடுக்கும்போது, அது 8, 4 மற்றும் 1, 6 ஆகிறது, அதாவது 2 ஐ 3 ஆல் வகுக்கிறோம். ஆமாம். ஓ, அப்படியா இது? இதுதான், நாம் அதை புறக்கணிக்கப் போகிறோம். ஏனெனில் நம்மிடம் சீரற்ற ஒதுக்கீடு உள்ளது, நாம் கவனம் செலுத்தப் போகிறோம், அதைக் கொண்டு ஏதாவது செய்ய முடியும், அதை நாம் இப்போது செய்யப் போவதில்லை. இணை மாறியுடன் நாம் எதுவும் செய்யப் போவதில்லை, அதனால் அதை புறக்கணிக்கவும். சிகிச்சைக்கு முன் இருமலின் தீவிரத்தை மட்டுமே நாம் பார்க்கிறோம்.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "அன்பே, Unit 1 முதல் 3 வரையிலான அலகுகளின் W_i மதிப்பும் Unit 4 முதல் 6 வரையிலான அலகுகளின் W_i மதிப்பும் இடையே உள்ள வேறுபாடு என்ன?",
+      "answer": "Unit 1 முதல் 3 வரையிலான அலகுகளில் W_i மதிப்பு 1 ஆகவும், Unit 4 முதல் 6 வரையிலான அலகுகளில் W_i மதிப்பு 0 ஆகவும் உள்ளது.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

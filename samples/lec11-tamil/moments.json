@@ -1,0 +1,53 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 7.906,
+    "decider": "clef",
+    "probability": 0.9815951096107584,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "uh, that uh, that's the probability that we we are say below uh below minus 2 or above 2. um, and uh, this there is no closed form formula for the integral of the of the PDF, but a number of people have worked very hard on approximating it for us. So that's that's rough, that's roughly how it looks like, which is uh the you have about 68% of the of of the area under the curve is between minus 1 and 1. uh, 95% in between minus 2 and 2. Something we make a lot of use of uh in uh in what follows. And then uh 97.7% is uh sorry, did I did I miss I missed I missed you. Yeah yeah yeah. Start again. I think this is mislabeled a little bit. Yeah, it's it's just too high, no? No. No no no. So 95 toy. Yeah, it's mislabeled. Yeah, my bad.",
+    "checked": [
+      {
+        "text": "இது ஒரு பெல் கர்வ் வரைபடம்.",
+        "probability": 0.933
+      },
+      {
+        "text": "Y-அச்சு Frequency மற்றும் X-அச்சு -3 முதல் 3 வரையிலான Standard deviations ஆகும்.",
+        "probability": 0.954
+      },
+      {
+        "text": "இந்த வளைகோடு 0-இல் உச்சத்தை அடைந்து இருபுறமும் சமமாக குறைகிறது.",
+        "probability": 0.946
+      },
+      {
+        "text": "மையப்பகுதி 68.2% என்றும், வெளிப்பகுதிகள் 95% மற்றும் 99.7% என்றும் குறிக்கப்பட்டுள்ளன.",
+        "probability": 0.359
+      }
+    ],
+    "kind": "bell curve graph",
+    "facts": [
+      "Y-axis label: Frequency",
+      "X-axis label: Standard deviations",
+      "X-axis range: -3 to 3",
+      "Printed percentages at the top: 68.2%, 95%, 99.7%",
+      "Printed percentages at the bottom: 2.1%, 13.6%, 34.1%, 34.1%, 13.6%, 2.1%",
+      "The curve is symmetrical and peaks at 0",
+      "Footer text: (courtesy: John Canning for he tikzpicture code!)"
+    ],
+    "narration": "இது ஒரு பெல் கர்வ் வரைபடம். Y-அச்சு Frequency மற்றும் X-அச்சு -3 முதல் 3 வரையிலான Standard deviations ஆகும். இந்த வளைகோடு 0-இல் உச்சத்தை அடைந்து இருபுறமும் சமமாக குறைகிறது.",
+    "readings": [],
+    "teacher": {
+      "text": "உம், அது, அதுதான் நாம் மைனஸ் 2-க்கு கீழே அல்லது 2-க்கு மேலே இருக்கும் நிகழ்தகவு. உம், மற்றும், இந்த PDF-ன் தொகையீட்டிற்கு எந்த மூடிய வடிவ சூத்திரமும் இல்லை, ஆனால் பல பேர் அதை நமக்கு நெருக்கமாக மதிப்பிடுவதற்கு கடினமாக உழைத்துள்ளனர். அதனால் அது தோராயமாக, அது தோராயமாக இப்படித்தான் இருக்கும், அதாவது வளைவின் கீழ் உள்ள பரப்பளவில் சுமார் 68% மைனஸ் 1 மற்றும் 1-க்கு இடையில் உள்ளது. உம், 95% மைனஸ் 2 மற்றும் 2-க்கு இடையில் உள்ளது. அதை நாம் பின்வருவனவற்றில் நிறைய பயன்படுத்துகிறோம். பிறகு உம் 97.7% உம், மன்னிக்கவும், நான் தவறவிட்டேனா, நான் தவறவிட்டேனா, நான் தவறவிட்டேனா. ஆமாம் ஆமாம் ஆமாம். மீண்டும் தொடங்கவும். இது கொஞ்சம் தவறாக லேபிளிடப்பட்டுள்ளது என்று நினைக்கிறேன். ஆமாம், இது மிகவும் அதிகமாக உள்ளது, இல்லையா? இல்லை. இல்லை இல்லை இல்லை. அதனால் 95 பொம்மை. ஆமாம், இது தவறாக லேபிளிடப்பட்டுள்ளது. ஆமாம், என் தவறு.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "0-இல் உச்சத்தை அடைந்த பிறகு, இருபுறமும் Standard deviations அதிகரிக்கும்போது Frequency-இன் மதிப்பு எவ்வாறு மாறுகிறது?",
+      "answer": "அது இருபுறமும் சமமாக குறைகிறது.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

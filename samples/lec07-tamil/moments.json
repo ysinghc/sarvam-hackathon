@@ -1,0 +1,52 @@
+[
+  {
+    "shot": {
+      "start": 6.5,
+      "end": 22.5
+    },
+    "pause_at": 7.864,
+    "decider": "clef",
+    "probability": 0.9718859428738872,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Yeah. The uniform random variable, right? So let me draw a picture to convince you of that, right? So, does everyone recognize this as the CDF of a uniform 0 1 random variable? So remember the PDF of a uniform",
+    "checked": [
+      {
+        "text": "இது ஒரு கையால் வரையப்பட்ட வரைபடம்.",
+        "probability": 0.945
+      },
+      {
+        "text": "செங்குத்து அச்சு Fy என்றும், கிடைமட்ட அச்சு y என்றும் குறிக்கப்பட்டுள்ளது.",
+        "probability": 0.96
+      },
+      {
+        "text": "கிடைமட்ட அச்சு 0-வில் தொடங்கி 1 என்ற அடையாளத்தைக் கொண்டுள்ளது.",
+        "probability": 0.931
+      },
+      {
+        "text": "கோடு 0-வில் தொடங்கி நேர்கோட்டில் உயர்ந்து, பின்னர் ஒரு கிடைமட்டக் கோடாக மாறுகிறது.",
+        "probability": 0.95
+      }
+    ],
+    "kind": "hand-drawn graph",
+    "facts": [
+      "Title: Probability---probability integral transformatn",
+      "Vertical axis: Fy",
+      "Horizontal axis: y",
+      "Origin is labeled 0",
+      "A value 1 is marked on the y axis",
+      "The line starts at 0, increases linearly, and then becomes horizontal"
+    ],
+    "narration": "இது ஒரு கையால் வரையப்பட்ட வரைபடம். செங்குத்து அச்சு Fy என்றும், கிடைமட்ட அச்சு y என்றும் குறிக்கப்பட்டுள்ளது. கிடைமட்ட அச்சு 0-வில் தொடங்கி 1 என்ற அடையாளத்தைக் கொண்டுள்ளது. கோடு 0-வில் தொடங்கி நேர்கோட்டில் உயர்ந்து, பின்னர் ஒரு கிடைமட்டக் கோடாக மாறுகிறது.",
+    "readings": [],
+    "teacher": {
+      "text": "ஆமாம். சீரான சமவாய்ப்பு மாறி, சரியா? அதை உங்களுக்கு புரிய வைக்க ஒரு படம் வரைகிறேன், சரியா? அப்படியானால், எல்லோரும் இதை சீரான 0 1 சமவாய்ப்பு மாறியின் CDF ஆக அடையாளம் காண்கிறீர்களா? சீரான PDF ஐ நினைவில் கொள்ளுங்கள்.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "அன்பே, இந்த வரைபடத்தில் செங்குத்து அச்சு Fy என்றும் கிடைமட்ட அச்சு y என்றும் குறிக்கப்பட்ட கோடு, ஆரம்பத்தில் நேர்கோட்டில் உயர்ந்து பின்னர் எப்படி மாறுகிறது?",
+      "answer": "கோடு 0-வில் தொடங்கி நேர்கோட்டில் உயர்ந்து, பின்னர் கிடைமட்டக் கோடாக மாறுகிறது.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

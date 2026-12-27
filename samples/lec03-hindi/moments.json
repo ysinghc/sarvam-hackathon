@@ -1,0 +1,51 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 34.5
+    },
+    "pause_at": 2.903,
+    "decider": "clef",
+    "probability": 0.9772842436755209,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "The probabilities with which a continuous random variable is in various regions, okay? And that function is called a density. um, so all of you have seen lots of examples of densities. The there over on the left is a normal density. This is a triangular density. These are examples of log beta densities. So, you've all seen examples of them, and we will sort of see many. Additional examples and sort of learn how to manipulate them in various ways. um,",
+    "checked": [
+      {
+        "text": "यह एक स्लाइड है जिसमें तीन तरह के graphs हैं।",
+        "probability": 0.568
+      },
+      {
+        "text": "बाईं ओर Standard Normal density function है, जिसका x-axis -4 से 4 तक और y-axis 0.0 से 0.4 तक है, और यह 0 पर peak करता है।",
+        "probability": 0.909
+      },
+      {
+        "text": "बीच में एक triangular density है, जिसका x-axis 0 से 3 तक और y-axis 0 से 1 तक है, जो 1 पर सबसे ऊँचा है।",
+        "probability": 0.853
+      },
+      {
+        "text": "दाईं ओर चार छोटे log beta densities के graphs हैं।",
+        "probability": 0.728
+      }
+    ],
+    "kind": "educational slide",
+    "facts": [
+      "Title: Probability---random variables",
+      "Text: For continuous random variables, we rarely start with a verbal description that we use to calculate probabilities. Instead, we are typically given a function, called a density, that describes the probability that the random variable is in various regions. You've seen these.",
+      "Left plot: Titled 'Standard Normal density function'. X-axis ranges from -4 to 4. Y-axis labeled 'density' ranges from 0.0 to 0.4. The plot is a bell-shaped curve peaking at x=0.",
+      "Middle plot: X-axis ranges from 0 to 3. Y-axis labeled 'p' ranges from 0 to 1. The plot is a triangle peaking at x=1.",
+      "Right plots: A group of four small plots showing various log beta densities."
+    ],
+    "narration": "यह एक स्लाइड है जिसमें तीन तरह के graphs हैं। बाईं ओर Standard Normal density function है, जिसका x-axis -4 से 4 तक और y-axis 0.0 से 0.4 तक है, और यह 0 पर peak करता है। बीच में एक triangular density है, जिसका x-axis 0 से 3 तक और y-axis 0 से 1 तक है, जो 1 पर सबसे ऊँचा है। दाईं ओर चार छोटे log beta densities के graphs हैं।",
+    "readings": [],
+    "teacher": {
+      "text": "विभिन्न क्षेत्रों में एक सतत यादृच्छिक चर की संभावनाएँ, ठीक है? और उस फ़ंक्शन को घनत्व कहा जाता है। उम्, तो आप सभी ने घनत्व के बहुत सारे उदाहरण देखे हैं। बाईं ओर एक सामान्य घनत्व है। यह एक त्रिकोणीय घनत्व है। ये लॉग बीटा घनत्व के उदाहरण हैं। तो, आप सभी ने उनके उदाहरण देखे हैं, और हम कई देखेंगे। अतिरिक्त उदाहरण और विभिन्न तरीकों से उन्हें कैसे हेरफेर करें, यह सीखेंगे। उम्,",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "बताओ, बाईं ओर के Standard Normal density function और बीच में triangular density में peak की स्थिति में क्या अंतर है?",
+      "answer": "Standard Normal density function 0 पर peak करता है जबकि triangular density 1 पर सबसे ऊँचा है।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

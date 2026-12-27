@@ -1,0 +1,60 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 7.906,
+    "decider": "clef",
+    "probability": 0.9815951096107584,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "uh, that uh, that's the probability that we we are say below uh below minus 2 or above 2. um, and uh, this there is no closed form formula for the integral of the of the PDF, but a number of people have worked very hard on approximating it for us. So that's that's rough, that's roughly how it looks like, which is uh the you have about 68% of the of of the area under the curve is between minus 1 and 1. uh, 95% in between minus 2 and 2. Something we make a lot of use of uh in uh in what follows. And then uh 97.7% is uh sorry, did I did I miss I missed I missed you. Yeah yeah yeah. Start again. I think this is mislabeled a little bit. Yeah, it's it's just too high, no? No. No no no. So 95 toy. Yeah, it's mislabeled. Yeah, my bad.",
+    "checked": [
+      {
+        "text": "हे एक बेल कर्व ग्राफ आहे.",
+        "probability": 0.926
+      },
+      {
+        "text": "एक्स-अक्ष -३ ते ३ पर्यंत Standard deviations दर्शवतो आणि वाय-अक्ष Frequency दर्शवतो.",
+        "probability": 0.958
+      },
+      {
+        "text": "हा कर्व ० वर सर्वात उंच आहे आणि दोन्ही बाजूंनी समान आहे.",
+        "probability": 0.947
+      },
+      {
+        "text": "-१ ते १ दरम्यानचा भाग ६८.२%, -२ ते २ दरम्यान ९५% आणि -३ ते ३ दरम्यान ९९.७% आहे.",
+        "probability": 0.855
+      },
+      {
+        "text": "मध्यभागापासून बाहेरच्या बाजूला जाताना टक्केवारी ३४.१%, १३.६% आणि २.१% अशी कमी होत जाते.",
+        "probability": 0.955
+      }
+    ],
+    "kind": "bell curve graph",
+    "facts": [
+      "X-axis is labeled 'Standard deviations' and ranges from -3 to 3",
+      "Y-axis is labeled 'Frequency'",
+      "The graph shows a symmetric bell-shaped curve peaking at 0",
+      "The area between -1 and 1 is labeled 68.2%",
+      "The area between -2 and 2 is labeled 95%",
+      "The area between -3 and 3 is labeled 99.7%",
+      "Segments from -3 to -2 and 2 to 3 are 2.1%",
+      "Segments from -2 to -1 and 1 to 2 are 13.6%",
+      "Segments from -1 to 0 and 0 to 1 are 34.1%",
+      "Footer text: (courtesy: John Canning for he tikzpicture code!)"
+    ],
+    "narration": "हे एक बेल कर्व ग्राफ आहे. एक्स-अक्ष -३ ते ३ पर्यंत Standard deviations दर्शवतो आणि वाय-अक्ष Frequency दर्शवतो. हा कर्व ० वर सर्वात उंच आहे आणि दोन्ही बाजूंनी समान आहे. -१ ते १ दरम्यानचा भाग ६८.२%, -२ ते २ दरम्यान ९५% आणि -३ ते ३ दरम्यान ९९.७% आहे. मध्यभागापासून बाहेरच्या बाजूला जाताना टक्केवारी ३४.१%, १३.६% आणि २.१% अशी कमी होत जाते.",
+    "readings": [],
+    "teacher": {
+      "text": "अं, ते, ते संभाव्यता आहे की आपण म्हणतो की ते ऋण 2 च्या खाली किंवा 2 च्या वर आहे. अं, आणि, या PDF च्या इंटिग्रलसाठी कोणतेही क्लोज्ड फॉर्म सूत्र नाही, परंतु बर्‍याच लोकांनी ते आपल्यासाठी अंदाजे काढण्यासाठी खूप मेहनत घेतली आहे. तर ते असं आहे, ते अंदाजे असं दिसतं, म्हणजे वक्राखालील क्षेत्रापैकी सुमारे 68% ऋण 1 आणि 1 च्या दरम्यान आहे. अं, 95% ऋण 2 आणि 2 च्या दरम्यान आहे. आपण याचा खूप उपयोग करतो. आणि मग 97.7% म्हणजे, माफ करा, मी चुकले का, मी चुकले का, मी चुकले का. हो हो हो. पुन्हा सुरू करा. मला वाटतं हे थोडं चुकीचं लेबल लावलं आहे. हो, ते खूप जास्त आहे, नाही का? नाही. नाही नाही नाही. तर 95 खेळणी. हो, हे चुकीचं लेबल लावलं आहे. हो, माझी चूक.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "मित्रा, मध्यभागापासून Standard deviations बाहेरच्या बाजूला वाढवल्यास टक्केवारीमध्ये काय बदल होतो?",
+      "answer": "मध्यभागापासून बाहेरच्या बाजूला जाताना टक्केवारी कमी होत जाते.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

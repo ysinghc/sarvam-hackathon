@@ -1,0 +1,201 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 12.0
+    },
+    "pause_at": 5.49,
+    "decider": "clef",
+    "probability": 0.9722043774187549,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "So, uh whatever, uh whatever point is the point at which the integral below is equal to 1/2 and above is equal to 1/2 is the median of the distribution.",
+    "checked": [
+      {
+        "text": "ఇక్కడ మూడు PDF గ్రాఫ్‌లు ఉన్నాయి.",
+        "probability": 0.925
+      },
+      {
+        "text": "ప్రతి గ్రాఫ్‌కు నిలువు మరియు అడ్డ అక్షాలు ఉన్నాయి.",
+        "probability": 0.945
+      },
+      {
+        "text": "పై గ్రాఫ్‌లో నలుపు రంగు వక్రరేఖ y-అక్షం నుండి x-అక్షం వైపుకు తగ్గుతుంది.",
+        "probability": 0.948
+      },
+      {
+        "text": "కింద ఎడమ గ్రాఫ్‌లో నలుపు రంగు వక్రరేఖ ఒక శిఖరానికి ఎదిగి, ఆపై క్రమంగా తగ్గుతుంది.",
+        "probability": 0.948
+      },
+      {
+        "text": "కింద కుడి గ్రాఫ్‌లో నలుపు రంగు వక్రరేఖ ఒక శిఖరానికి ఎదిగి, ఆపై సమంగా తగ్గుతుంది.",
+        "probability": 0.715
+      },
+      {
+        "text": "ఈ గ్రాఫ్‌ల మధ్య ప్రధాన వ్యత్యాసం వాటి వక్రరేఖల ఆకృతులు.",
+        "probability": 0.873
+      }
+    ],
+    "kind": "Three probability density function (PDF) graphs",
+    "facts": [
+      "Title: Probability---moments of a distribution",
+      "Text: The median is the point above and below which the integral of the PDF is equal to 1/2.",
+      "Three panels each with a vertical y-axis and a horizontal x-axis.",
+      "Top panel: Black curve falls from the y-axis and asymptotically approaches the x-axis.",
+      "Bottom left panel: Black curve rises from the origin to a peak, then falls gradually.",
+      "Bottom right panel: Black curve rises to a peak and then falls symmetrically.",
+      "Red lines connect the label 'median' to a point on each curve."
+    ],
+    "narration": "ఇక్కడ మూడు PDF గ్రాఫ్‌లు ఉన్నాయి. ప్రతి గ్రాఫ్‌కు నిలువు మరియు అడ్డ అక్షాలు ఉన్నాయి. పై గ్రాఫ్‌లో నలుపు రంగు వక్రరేఖ y-అక్షం నుండి x-అక్షం వైపుకు తగ్గుతుంది. కింద ఎడమ గ్రాఫ్‌లో నలుపు రంగు వక్రరేఖ ఒక శిఖరానికి ఎదిగి, ఆపై క్రమంగా తగ్గుతుంది. కింద కుడి గ్రాఫ్‌లో నలుపు రంగు వక్రరేఖ ఒక శిఖరానికి ఎదిగి, ఆపై సమంగా తగ్గుతుంది. ఈ గ్రాఫ్‌ల మధ్య ప్రధాన వ్యత్యాసం వాటి వక్రరేఖల ఆకృతులు.",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "black curve",
+            "values": {},
+            "trend": "falls from the y-axis and asymptotically approaches the x-axis"
+          },
+          {
+            "style": "red straight line",
+            "values": {},
+            "trend": "falls from left to right, crossing the x-axis"
+          },
+          {
+            "style": "red arrow",
+            "values": {},
+            "trend": "points from the left towards the black curve"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "black line",
+            "values": {},
+            "trend": "rises from the origin to a peak, then falls gradually"
+          }
+        ]
+      },
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "hand-drawn black line",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "సరే, ఏదేమైనా, ఏ పాయింట్ వద్ద దిగువ సమగ్రం 1/2 కి సమానంగా ఉంటే మరియు పైన 1/2 కి సమానంగా ఉంటే, అది పంపిణీ యొక్క మధ్యగతం అవుతుంది.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "మిత్రమా, కింద ఎడమ మరియు కింద కుడి గ్రాఫ్‌లలోని వక్రరేఖలు శిఖరం చేరుకున్న తర్వాత తగ్గుదల ధోరణిలో ఉన్న తేడా ఏమిటి?",
+      "answer": "కింది ఎడమ గ్రాఫ్‌లో వక్రరేఖ క్రమంగా తగ్గుతుంది, కింద కుడి గ్రాఫ్‌లో సమంగా తగ్గుతుంది.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 12.0,
+      "end": 39.5
+    },
+    "pause_at": 13.546000000000001,
+    "decider": "clef",
+    "probability": 0.9685006196975565,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "1/2 and above is equal to 1/2 is the median of the distribution. And then the mean, also known as the expectation or expected value, the distribution, is defined in this way. I'll give you a sort of a geometric interpretation of it in just a second. But, um, basically the way we define the mean of the distribution or the expectation is just the integral over the support of the distribution of uh X times the PDF of X. Okay.",
+    "checked": [
+      {
+        "text": "ఇక్కడ మూడు PDF గ్రాఫ్‌లు ఉన్నాయి.",
+        "probability": 0.9
+      },
+      {
+        "text": "ప్రతి గ్రాఫ్‌కు నిలువు y-అక్షం మరియు అడ్డ x-అక్షం ఉన్నాయి.",
+        "probability": 0.935
+      },
+      {
+        "text": "పై గ్రాఫ్‌లో నలుపు రంగు వక్రరేఖ y-అక్షం నుండి x-అక్షం వైపుకు తగ్గుతుంది మరియు ఎరుపు రంగు బాణం దానిపై mean అని సూచిస్తుంది.",
+        "probability": 0.914
+      },
+      {
+        "text": "కింద ఎడమ గ్రాఫ్‌లో నలుపు రంగు వక్రరేఖ ఒక శిఖరానికి ఎదిగి ఆపై తగ్గుతుంది మరియు ఎరుపు రంగు బాణం ఆ శిఖరాన్ని mean అని సూచిస్తుంది.",
+        "probability": 0.566
+      },
+      {
+        "text": "కింద కుడి గ్రాఫ్‌లో నలుపు రంగు వక్రరేఖ ఒక శిఖరానికి ఎదిగి ఆపై సమంగా తగ్గుతుంది మరియు ఎరుపు రంగు బాణం ఆ శిఖరాన్ని mean అని సూచిస్తుంది.",
+        "probability": 0.843
+      },
+      {
+        "text": "ఈ మూడు గ్రాఫ్‌లలో వక్రరేఖల ఆకృతులు మరియు వాటిలో mean ఉన్న స్థానాలు వేర్వేరుగా ఉన్నాయి.",
+        "probability": 0.891
+      }
+    ],
+    "kind": "Probability distribution graphs",
+    "facts": [
+      "Title: Probability---moments of a distribution",
+      "Formula: E(X) = ∫x f_X(x) dx",
+      "There are 3 graphs, each with a vertical y-axis and a horizontal x-axis",
+      "Top graph: Black curve falls from the y-axis towards the x-axis; a red arrow points to a point on the curve labeled mean",
+      "Bottom left graph: Black curve rises to a peak and then falls; a red arrow points to the peak labeled mean",
+      "Bottom right graph: Black curve rises to a peak and then falls symmetrically; a red arrow points to the peak labeled mean"
+    ],
+    "narration": "ఇక్కడ మూడు PDF గ్రాఫ్‌లు ఉన్నాయి. ప్రతి గ్రాఫ్‌కు నిలువు y-అక్షం మరియు అడ్డ x-అక్షం ఉన్నాయి. పై గ్రాఫ్‌లో నలుపు రంగు వక్రరేఖ y-అక్షం నుండి x-అక్షం వైపుకు తగ్గుతుంది మరియు ఎరుపు రంగు బాణం దానిపై mean అని సూచిస్తుంది. కింద ఎడమ గ్రాఫ్‌లో నలుపు రంగు వక్రరేఖ ఒక శిఖరానికి ఎదిగి ఆపై తగ్గుతుంది మరియు ఎరుపు రంగు బాణం ఆ శిఖరాన్ని mean అని సూచిస్తుంది. కింద కుడి గ్రాఫ్‌లో నలుపు రంగు వక్రరేఖ ఒక శిఖరానికి ఎదిగి ఆపై సమంగా తగ్గుతుంది మరియు ఎరుపు రంగు బాణం ఆ శిఖరాన్ని mean అని సూచిస్తుంది. ఈ మూడు గ్రాఫ్‌లలో వక్రరేఖల ఆకృతులు మరియు వాటిలో mean ఉన్న స్థానాలు వేర్వేరుగా ఉన్నాయి.",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "black curved line",
+            "values": {},
+            "trend": "falls"
+          },
+          {
+            "style": "upper red straight line",
+            "values": {},
+            "trend": "falls"
+          },
+          {
+            "style": "lower red straight line",
+            "values": {},
+            "trend": "falls"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "black curve",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "hand-drawn black line",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "1/2 మరియు ఆ పైది 1/2 కి సమానం అనేది వితరణ యొక్క మధ్యగతం. ఆపై సగటు, దీనిని అంచనా లేదా ఆశించిన విలువ అని కూడా అంటారు, ఈ విధంగా వితరణను నిర్వచించవచ్చు. నేను మీకు ఒక క్షణంలో దీని యొక్క రేఖాగణిత వివరణను ఇస్తాను. కానీ, ప్రాథమికంగా మనం వితరణ యొక్క సగటును లేదా అంచనాను నిర్వచించే విధానం X యొక్క PDF యొక్క X యొక్క మద్దతుపై సమగ్రపరచడం. సరే.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "కింద ఎడమ మరియు కింద కుడి గ్రాఫ్‌లలో mean ఉన్న శిఖరం తర్వాత వక్రరేఖ ఎలా తగ్గుతుంది?",
+      "answer": "కింద ఎడమ గ్రాఫ్‌లో వక్రరేఖ శిఖరం తర్వాత తగ్గుతుంది, కింద కుడి గ్రాఫ్‌లో శిఖరం తర్వాత సమంగా తగ్గుతుంది.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

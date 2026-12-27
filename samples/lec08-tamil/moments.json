@@ -1,0 +1,201 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 12.0
+    },
+    "pause_at": 5.49,
+    "decider": "clef",
+    "probability": 0.9722043774187549,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "So, uh whatever, uh whatever point is the point at which the integral below is equal to 1/2 and above is equal to 1/2 is the median of the distribution.",
+    "checked": [
+      {
+        "text": "இவை மூன்று PDF வரைபடங்கள்.",
+        "probability": 0.899
+      },
+      {
+        "text": "ஒவ்வொன்றிலும் செங்குத்து y-அச்சும் கிடைமட்ட x-அச்சும் உள்ளன.",
+        "probability": 0.942
+      },
+      {
+        "text": "மேல் வரைபடத்தில், கருப்பு கோடு y-அச்சிலிருந்து தொடங்கி x-அச்சை நோக்கித் தொடர்ந்து குறைகிறது.",
+        "probability": 0.936
+      },
+      {
+        "text": "கீழ் இடது வரைபடத்தில், கோடு ஆதிப்புள்ளியிலிருந்து உயர்ந்து ஒரு உச்சத்தை அடைந்து, பிறகு மெதுவாகக் குறைகிறது.",
+        "probability": 0.933
+      },
+      {
+        "text": "கீழ் வலது வரைபடத்தில், கோடு உயர்ந்து ஒரு உச்சத்தை அடைந்து, பிறகு சமமாக குறைகிறது.",
+        "probability": 0.608
+      },
+      {
+        "text": "மூன்றாவது வரைபடம் மட்டும் சமச்சீராக உள்ளது.",
+        "probability": 0.834
+      }
+    ],
+    "kind": "Probability density function (PDF) graphs",
+    "facts": [
+      "Title: Probability---moments of a distribution",
+      "Text: The median is the point above and below which the integral of the PDF is equal to 1/2.",
+      "Three panels, each with a vertical y-axis and a horizontal x-axis.",
+      "Top panel: A black curve falls from the y-axis and asymptotically approaches the x-axis.",
+      "Bottom left panel: A black curve rises from the origin to a peak and then falls gradually.",
+      "Bottom right panel: A black curve rises to a peak and then falls symmetrically.",
+      "Red lines connect the word 'median' to a specific point on each of the three curves."
+    ],
+    "narration": "இவை மூன்று PDF வரைபடங்கள். ஒவ்வொன்றிலும் செங்குத்து y-அச்சும் கிடைமட்ட x-அச்சும் உள்ளன. மேல் வரைபடத்தில், கருப்பு கோடு y-அச்சிலிருந்து தொடங்கி x-அச்சை நோக்கித் தொடர்ந்து குறைகிறது. கீழ் இடது வரைபடத்தில், கோடு ஆதிப்புள்ளியிலிருந்து உயர்ந்து ஒரு உச்சத்தை அடைந்து, பிறகு மெதுவாகக் குறைகிறது. கீழ் வலது வரைபடத்தில், கோடு உயர்ந்து ஒரு உச்சத்தை அடைந்து, பிறகு சமமாக குறைகிறது. மூன்றாவது வரைபடம் மட்டும் சமச்சீராக உள்ளது.",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "black curve",
+            "values": {},
+            "trend": "falls from the y-axis and asymptotically approaches the x-axis"
+          },
+          {
+            "style": "red straight line",
+            "values": {},
+            "trend": "falls from left to right, crossing the x-axis"
+          },
+          {
+            "style": "red arrow",
+            "values": {},
+            "trend": "points from the left towards the black curve"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "black line",
+            "values": {},
+            "trend": "rises from the origin to a peak, then falls gradually"
+          }
+        ]
+      },
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "hand-drawn black line",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "ஆக, எந்த புள்ளியில் கீழே உள்ள தொகையீடு 1/2 க்கு சமமாகவும், மேலே 1/2 க்கு சமமாகவும் இருக்கிறதோ, அந்த புள்ளிதான் பரவலின் இடைநிலை.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "இந்த வரைபடங்களில் கீழ் இடது மற்றும் கீழ் வலது வரைபடங்களில் கோடு உச்சத்தை அடைந்த பிறகு குறையும் விதத்தில் உள்ள வேறுபாடு என்ன?",
+      "answer": "கீழ் இடது வரைபடத்தில் கோடு மெதுவாகக் குறைகிறது; கீழ் வலது வரைபடத்தில் கோடு சமமாக குறைகிறது.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 12.0,
+      "end": 39.5
+    },
+    "pause_at": 13.546000000000001,
+    "decider": "clef",
+    "probability": 0.9685006196975565,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "1/2 and above is equal to 1/2 is the median of the distribution. And then the mean, also known as the expectation or expected value, the distribution, is defined in this way. I'll give you a sort of a geometric interpretation of it in just a second. But, um, basically the way we define the mean of the distribution or the expectation is just the integral over the support of the distribution of uh X times the PDF of X. Okay.",
+    "checked": [
+      {
+        "text": "இவை மூன்று PDF வரைபடங்கள்.",
+        "probability": 0.76
+      },
+      {
+        "text": "ஒவ்வொன்றிலும் செங்குத்து y-அச்சும் கிடைமட்ட x-அச்சும் உள்ளன.",
+        "probability": 0.918
+      },
+      {
+        "text": "மேல் வரைபடத்தில், கருப்பு கோடு y-அச்சிலிருந்து தொடங்கி x-அச்சை நோக்கித் தொடர்ந்து குறைகிறது, அதில் ஒரு இடத்தில் சிவப்பு அம்புக்குறி mean என்று குறிக்கப்பட்டுள்ளது.",
+        "probability": 0.852
+      },
+      {
+        "text": "கீழ் இடது வரைபடத்தில், கோடு உயர்ந்து ஒரு உச்சத்தை அடைந்து பிறகு குறைகிறது, அதன் உச்சியில் சிவப்பு அம்புக்குறி mean என்று குறிக்கப்பட்டுள்ளது.",
+        "probability": 0.504
+      },
+      {
+        "text": "கீழ் வலது வரைபடத்தில், கோடு சமச்சீராக உயர்ந்து உச்சத்தை அடைந்து பிறகு குறைகிறது, அதன் உச்சியில் சிவப்பு அம்புக்குறி mean என்று குறிக்கப்பட்டுள்ளது.",
+        "probability": 0.867
+      },
+      {
+        "text": "மேல் வரைபடத்தில் mean கோட்டின் சரிவில் உள்ளது, மற்ற இரண்டிலும் அது உச்சியில் உள்ளது.",
+        "probability": 0.595
+      }
+    ],
+    "kind": "Probability distribution graphs",
+    "facts": [
+      "Title: Probability---moments of a distribution",
+      "Text: The mean, or expectation, or expected value, is defined as E(X) = ∫x f_X(x) dx",
+      "Three graphs each with a vertical y-axis and a horizontal x-axis",
+      "Top graph: Black curve falls from the y-axis toward the x-axis; a red arrow points to a point on the curve labeled mean",
+      "Bottom left graph: Black curve rises to a peak and then falls; a red arrow points to the peak labeled mean",
+      "Bottom right graph: Black curve rises to a peak and then falls symmetrically; a red arrow points to the peak labeled mean"
+    ],
+    "narration": "இவை மூன்று PDF வரைபடங்கள். ஒவ்வொன்றிலும் செங்குத்து y-அச்சும் கிடைமட்ட x-அச்சும் உள்ளன. மேல் வரைபடத்தில், கருப்பு கோடு y-அச்சிலிருந்து தொடங்கி x-அச்சை நோக்கித் தொடர்ந்து குறைகிறது, அதில் ஒரு இடத்தில் சிவப்பு அம்புக்குறி mean என்று குறிக்கப்பட்டுள்ளது. கீழ் இடது வரைபடத்தில், கோடு உயர்ந்து ஒரு உச்சத்தை அடைந்து பிறகு குறைகிறது, அதன் உச்சியில் சிவப்பு அம்புக்குறி mean என்று குறிக்கப்பட்டுள்ளது. கீழ் வலது வரைபடத்தில், கோடு சமச்சீராக உயர்ந்து உச்சத்தை அடைந்து பிறகு குறைகிறது, அதன் உச்சியில் சிவப்பு அம்புக்குறி mean என்று குறிக்கப்பட்டுள்ளது. மேல் வரைபடத்தில் mean கோட்டின் சரிவில் உள்ளது, மற்ற இரண்டிலும் அது உச்சியில் உள்ளது.",
+    "readings": [
+      {
+        "title": "",
+        "data": [
+          {
+            "style": "black curved line",
+            "values": {},
+            "trend": "falls"
+          },
+          {
+            "style": "upper red straight line",
+            "values": {},
+            "trend": "falls"
+          },
+          {
+            "style": "lower red straight line",
+            "values": {},
+            "trend": "falls"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "black curve",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      },
+      {
+        "title": null,
+        "data": [
+          {
+            "style": "hand-drawn black line",
+            "values": {},
+            "trend": "rises to a peak and then falls"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "1/2 மற்றும் அதற்கு மேல் என்பது 1/2 க்கு சமம் என்பது பரவலின் இடைநிலை. பிறகு சராசரி, எதிர்பார்ப்பு அல்லது எதிர்பார்க்கப்படும் மதிப்பு என்றும் அழைக்கப்படுகிறது, இந்த பரவல் இந்த வழியில் வரையறுக்கப்படுகிறது. நான் உங்களுக்கு ஒருவித வடிவியல் விளக்கத்தை ஒரு நொடியில் தருகிறேன். ஆனால், அடிப்படையில் பரவலின் சராசரி அல்லது எதிர்பார்ப்பை நாம் வரையறுக்கும் விதம், X இன் PDF ஐ X இன் ஆதரவுடன் பெருக்கும் தொகையீடு ஆகும். சரி.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "இந்த மூன்று PDF வரைபடங்களிலும் mean குறிக்கப்பட்டுள்ள இடம் எவ்வாறு வேறுபடுகிறது?",
+      "answer": "மேல் வரைபடத்தில் mean கோட்டின் சரிவில் உள்ளது, மற்ற இரண்டிலும் அது உச்சியில் உள்ளது.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

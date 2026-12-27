@@ -1,0 +1,94 @@
+[
+  {
+    "shot": {
+      "start": 18.5,
+      "end": 20.5
+    },
+    "pause_at": 20.0,
+    "decider": "clef",
+    "probability": 0.9571177628369031,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "and we know that B occurred. Okay, so basically we're going to be conditioning on B.",
+    "checked": [
+      {
+        "text": "यह एक वेन डायग्राम है।",
+        "probability": 0.951
+      },
+      {
+        "text": "एक आयत है जिसे S से लेबल किया गया है।",
+        "probability": 0.943
+      },
+      {
+        "text": "इसके अंदर A और B लेबल वाले दो ओवरलैपिंग सर्कल हैं।",
+        "probability": 0.968
+      },
+      {
+        "text": "सर्कल A बाईं ओर है और सर्कल B दाईं ओर है।",
+        "probability": 0.969
+      }
+    ],
+    "kind": "Venn diagram",
+    "facts": [
+      "Rectangle labeled S",
+      "Two overlapping circles labeled A and B",
+      "Circle A is on the left",
+      "Circle B is on the right"
+    ],
+    "narration": "यह एक वेन डायग्राम है। एक आयत है जिसे S से लेबल किया गया है। इसके अंदर A और B लेबल वाले दो ओवरलैपिंग सर्कल हैं। सर्कल A बाईं ओर है और सर्कल B दाईं ओर है।",
+    "readings": [],
+    "teacher": {
+      "text": "और हम जानते हैं कि B घटित हुआ। ठीक है, तो मूल रूप से हम B पर कंडीशनिंग करने जा रहे हैं।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "इस वेन डायग्राम में सर्कल A और सर्कल B की स्थिति की तुलना बताइए।",
+      "answer": "सर्कल A बाईं ओर है और सर्कल B दाईं ओर है।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 34.0,
+      "end": 36.0
+    },
+    "pause_at": 35.5,
+    "decider": "clef",
+    "probability": 0.969670743015721,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "The intersection. Actually, I could have drawn that bit, colored that in better. Okay. That's the only part of A that's relevant. The",
+    "checked": [
+      {
+        "text": "अब सर्कल A और B के ओवरलैपिंग हिस्से को शेड किया गया है।",
+        "probability": 0.961
+      },
+      {
+        "text": "इस हिस्से में तिरछी रेखाएं खींची गई हैं।",
+        "probability": 0.948
+      },
+      {
+        "text": "यह शेडेड एरिया intersection को दर्शाता है।",
+        "probability": 0.948
+      }
+    ],
+    "kind": "Venn diagram",
+    "facts": [
+      "Rectangle labeled S",
+      "Circle A on the left",
+      "Circle B on the right",
+      "Intersection of A and B is shaded with diagonal lines"
+    ],
+    "narration": "अब सर्कल A और B के ओवरलैपिंग हिस्से को शेड किया गया है। इस हिस्से में तिरछी रेखाएं खींची गई हैं। यह शेडेड एरिया intersection को दर्शाता है।",
+    "readings": [],
+    "teacher": {
+      "text": "चौराहा। दरअसल, मैं वह हिस्सा बना सकती थी, उसे बेहतर रंग सकती थी। ठीक है। A का केवल वही भाग प्रासंगिक है।",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "बताइए, सर्कल A और सर्कल B के ओवरलैपिंग हिस्से में शेडिंग के अलावा वहां कौन सी विशेष रेखाएं खींची गई हैं?",
+      "answer": "इस हिस्से में तिरछी रेखाएं खींची गई हैं।",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

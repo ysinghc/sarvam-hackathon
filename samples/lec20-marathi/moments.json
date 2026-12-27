@@ -1,0 +1,263 @@
+[
+  {
+    "shot": {
+      "start": 8.0,
+      "end": 10.0
+    },
+    "pause_at": 9.5,
+    "decider": "clef",
+    "probability": 0.9702399060540357,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "kernel regression is taking a weighted, a weighted mean, but there is nothing to the right, so",
+    "checked": [
+      {
+        "text": "ब्लॅकबोर्डवर एक आलेख आहे.",
+        "probability": 0.948
+      },
+      {
+        "text": "x-अक्षावर x0 आणि x1 अशी लेबल्स आहेत.",
+        "probability": 0.951
+      },
+      {
+        "text": "आलेखातील रेषा पायऱ्यांच्या स्वरूपात वर जात आहे आणि काही आयत तयार करत आहे.",
+        "probability": 0.856
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "X-axis labels: x0, x1",
+      "Y-axis: no labels",
+      "Trend: a line that increases in steps, forming a series of rectangles"
+    ],
+    "narration": "ब्लॅकबोर्डवर एक आलेख आहे. x-अक्षावर x0 आणि x1 अशी लेबल्स आहेत. आलेखातील रेषा पायऱ्यांच्या स्वरूपात वर जात आहे आणि काही आयत तयार करत आहे.",
+    "readings": [],
+    "teacher": {
+      "text": "कर्नेल रिग्रेशन म्हणजे भारित, भारित सरासरी घेणे, पण उजवीकडे काहीच नाही, म्हणून",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "आता x0 पासून x1 कडे जाताना आलेखातील रेषा कोणत्या स्वरूपात वर जात असल्याचे सांगितले आहे?",
+      "answer": "ती पायऱ्यांच्या स्वरूपात वर जात आहे.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 13.5,
+      "end": 15.5
+    },
+    "pause_at": 15.0,
+    "decider": "clef",
+    "probability": 0.9585377272885904,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "nothing to the right, so it only takes the left, and therefore it has a lot of bias at the boundaries.",
+    "checked": [
+      {
+        "text": "आलेख तोच आहे.",
+        "probability": 0.748
+      },
+      {
+        "text": "आता शिक्षिका त्यांच्या हाताने आलेखाच्या उजव्या बाजूला इशारा करत आहेत.",
+        "probability": 0.516
+      },
+      {
+        "text": "त्यांच्या समोर टेबलावर एक लॅपटॉप आहे.",
+        "probability": 0.924
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "y-axis: unlabeled",
+      "trend: step-like line increasing from left to right",
+      "shape: rectangles under the line"
+    ],
+    "narration": "आलेख तोच आहे. आता शिक्षिका त्यांच्या हाताने आलेखाच्या उजव्या बाजूला इशारा करत आहेत. त्यांच्या समोर टेबलावर एक लॅपटॉप आहे.",
+    "readings": [],
+    "teacher": {
+      "text": "उजवीकडे काही नाही, त्यामुळे फक्त डावीकडेच जाते, आणि म्हणूनच त्याच्या सीमेवर खूप पूर्वग्रह असतो.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "विद्यार्थी मित्रा, आता आलेख आधीच्या आलेखाशी तुलना केल्यास, त्यांच्यात काय साम्य आहे?",
+      "answer": "आलेख तोच आहे.",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 20.5,
+      "end": 22.5
+    },
+    "pause_at": 21.830000000000002,
+    "decider": "clef",
+    "probability": 0.9618217257384336,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "So, the regression doesn't have that problem because it's extrapolating. So it is not biased at",
+    "checked": [
+      {
+        "text": "हा तोच आलेख आहे.",
+        "probability": 0.553
+      },
+      {
+        "text": "x-अक्षावर x0 आणि x1 ही लेबल्स आहेत.",
+        "probability": 0.915
+      },
+      {
+        "text": "स्टेप फंक्शन आणि रिग्रेशन लाईन दोन्ही डावीकडून उजवीकडे वाढत आहेत.",
+        "probability": 0.869
+      },
+      {
+        "text": "शिक्षिका आता त्यांच्या दोन्ही हातांनी आलेखाच्या उजव्या बाजूला इशारा करत आहेत.",
+        "probability": 0.48
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "X-axis labels: x0, x1",
+      "Step function increasing from left to right",
+      "Regression line connecting step corners, increasing from left to right"
+    ],
+    "narration": "हा तोच आलेख आहे. x-अक्षावर x0 आणि x1 ही लेबल्स आहेत. स्टेप फंक्शन आणि रिग्रेशन लाईन दोन्ही डावीकडून उजवीकडे वाढत आहेत.",
+    "readings": [],
+    "teacher": {
+      "text": "म्हणून, रिग्रेशनमध्ये ती समस्या नाही कारण ते एक्सट्रापोलेट करत आहे. त्यामुळे ते पक्षपाती नाही.",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "मित्रा, स्टेप फंक्शन आणि रिग्रेशन लाईन या दोन्हींची डावीकडून उजवीकडे दिशा कशी आहे?",
+      "answer": "दोन्ही वाढत आहेत.",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 44.0,
+      "end": 46.0
+    },
+    "pause_at": 45.5,
+    "decider": "clef",
+    "probability": 0.96036116089903,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "fine. But one specific example where it's going to matter a lot is one we are going to see in a minute, which is.",
+    "checked": [
+      {
+        "text": "आलेखात कोणताही बदल झालेला नाही.",
+        "probability": 1.0
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "step function increases from left to right",
+      "regression line increases from left to right"
+    ],
+    "narration": "आलेखात कोणताही बदल झालेला नाही.",
+    "readings": [],
+    "teacher": {
+      "text": "ठीक आहे. पण एक विशिष्ट उदाहरण जिथे ते खूप महत्त्वाचे ठरणार आहे, ते आपण एका मिनिटात पाहणार आहोत, जे आहे.",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "मित्रा, दोन कालखंडांमधील आलेखातील मूल्यांची तुलना काय दर्शवते?",
+      "answer": "आलेखात कोणताही बदल झालेला नाही.",
+      "audio": "03-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 67.5,
+      "end": 70.0
+    },
+    "pause_at": 69.5,
+    "decider": "clef",
+    "probability": 0.9319595797274409,
+    "audio": "04.mp3",
+    "frame": "04.jpg",
+    "said": "Latin, strictly depends on a score at an exam. So your probability to be admitted to the school goes from",
+    "checked": [
+      {
+        "text": "आलेखात कोणताही बदल झालेला नाही.",
+        "probability": 0.219
+      },
+      {
+        "text": "शिक्षिका आता आलेखातील रेषेकडे निर्देश करत आहेत.",
+        "probability": 0.887
+      },
+      {
+        "text": "त्यांच्या उजव्या हातातील खडूने त्या रेषेवर बोट दाखवत आहेत.",
+        "probability": 0.651
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labeled x0 and x1",
+      "y-axis unlabeled",
+      "line increases linearly from x0 to x1",
+      "vertical line at x1"
+    ],
+    "narration": "शिक्षिका आता आलेखातील रेषेकडे निर्देश करत आहेत. त्यांच्या उजव्या हातातील खडूने त्या रेषेवर बोट दाखवत आहेत.",
+    "readings": [],
+    "teacher": {
+      "text": "लॅटिन, काटेकोरपणे परीक्षेतील गुणांवर अवलंबून असते. त्यामुळे शाळेत प्रवेश मिळण्याची तुमची शक्यता...",
+      "audio": "04-teacher.mp3"
+    },
+    "practice": {
+      "question": "आता आलेखातील रेषेकडे निर्देश करताना शिक्षिका कोणत्या हातातील खडूने बोट दाखवत आहेत, डाव्या हातातील की उजव्या हातातील?",
+      "answer": "शिक्षिका उजव्या हातातील खडूने बोट दाखवत आहेत.",
+      "audio": "04-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 70.0,
+      "end": 72.0
+    },
+    "pause_at": 71.5,
+    "decider": "clef",
+    "probability": 0.9543079676184154,
+    "audio": "05.mp3",
+    "frame": "05.jpg",
+    "said": "score at an exam. So your probability to be admitted to the school goes from 0 to uh something positive.",
+    "checked": [
+      {
+        "text": "हा फळ्यावरील एक आलेख आहे.",
+        "probability": 0.844
+      },
+      {
+        "text": "x-अक्षावर x0 आणि x1 अशी नावे आहेत आणि y-अक्षाला y असे नाव दिले आहे.",
+        "probability": 0.366
+      },
+      {
+        "text": "एक वक्र उगमबिंदूपासून सुरू होऊन उजवीकडे वर जात आहे.",
+        "probability": 0.355
+      },
+      {
+        "text": "शिक्षिका हा वक्र x1 वरील उभ्या रेषेला जिथे छेदतो, तो बिंदू खडूने दर्शवत आहेत.",
+        "probability": 0.73
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "x-axis labels: x0, x1",
+      "y-axis label: y",
+      "trend: curve rises from left to right",
+      "vertical line at x1"
+    ],
+    "narration": "हा फळ्यावरील एक आलेख आहे. शिक्षिका हा वक्र x1 वरील उभ्या रेषेला जिथे छेदतो, तो बिंदू खडूने दर्शवत आहेत.",
+    "readings": [],
+    "teacher": {
+      "text": "एका परीक्षेत गुण मिळवा. त्यामुळे शाळेत प्रवेश मिळण्याची शक्यता 0 पासून काहीतरी सकारात्मक पर्यंत जाते.",
+      "audio": "05-teacher.mp3"
+    },
+    "practice": {
+      "question": "मित्रा, वक्र आणि x1 वरील उभ्या रेषा यांच्यात कोणता संबंध आहे?",
+      "answer": "वक्र त्या उभ्या रेषेला छेदतो.",
+      "audio": "05-practice.mp3"
+    }
+  }
+]

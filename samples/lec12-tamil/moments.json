@@ -1,0 +1,228 @@
+[
+  {
+    "shot": {
+      "start": 3.5,
+      "end": 10.0
+    },
+    "pause_at": 7.268,
+    "decider": "clef",
+    "probability": 0.8860265358862826,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "In to the function for the estimator, then basically what we're doing is we're getting some realization from this distribution. So, it's it depending",
+    "checked": [
+      {
+        "text": "இது இரண்டு இயல்புப் பகிர்மான வளைவுகளின் வரைபடம்.",
+        "probability": 0.772
+      },
+      {
+        "text": "X-அச்சில் μ என்ற குறியீடு உள்ளது.",
+        "probability": 0.232
+      },
+      {
+        "text": "ஒரு வளைவு உயரமாக மற்றும் குறுகலாக உள்ளது, மற்றொன்று தாழ்வாக மற்றும் அகலமாக உள்ளது.",
+        "probability": 0.93
+      },
+      {
+        "text": "இந்த வளைவுகளின் மையப்பகுதியைச் சுற்றி ஒரு செவ்வகம் வரையப்பட்டுள்ளது.",
+        "probability": 0.853
+      }
+    ],
+    "kind": "statistical diagram",
+    "facts": [
+      "X-axis labeled with μ",
+      "Two bell-shaped curves",
+      "One curve is taller and narrower",
+      "One curve is shorter and wider",
+      "A rectangle is drawn around the center of the curves"
+    ],
+    "narration": "இது இரண்டு இயல்புப் பகிர்மான வளைவுகளின் வரைபடம். ஒரு வளைவு உயரமாக மற்றும் குறுகலாக உள்ளது, மற்றொன்று தாழ்வாக மற்றும் அகலமாக உள்ளது. இந்த வளைவுகளின் மையப்பகுதியைச் சுற்றி ஒரு செவ்வகம் வரையப்பட்டுள்ளது.",
+    "readings": [],
+    "teacher": {
+      "text": "மதிப்பீட்டாளருக்கான செயல்பாட்டில், அடிப்படையில் நாம் என்ன செய்கிறோம் என்றால், இந்த பரவலிலிருந்து சில உணர்வுகளைப் பெறுகிறோம். எனவே, இது அதைப் பொறுத்தது.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "இந்த இரண்டு இயல்புப் பகிர்மான வளைவுகளின் வடிவ வேறுபாடு என்னவாக உள்ளது?",
+      "answer": "ஒரு வளைவு உயரமாக மற்றும் குறுகலாக உள்ளது, மற்றொன்று தாழ்வாக மற்றும் அகலமாக உள்ளது.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 10.0,
+      "end": 19.5
+    },
+    "pause_at": 19.0,
+    "decider": "clef",
+    "probability": 0.8860265358862826,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "some realization from this distribution. So, it's it depending on how tightly distributed it is around the the the population mean, it could be, you know, it could be very close to this with high probability.",
+    "checked": [
+      {
+        "text": "ஆசிரியர் இப்போது இரண்டு வளைவுகளின் மையப் புள்ளியைச் சுட்டிக்காட்டுகிறார்.",
+        "probability": 0.515
+      },
+      {
+        "text": "இந்த புள்ளி கிடைமட்ட அச்சில் அமைந்துள்ளது.",
+        "probability": 0.598
+      },
+      {
+        "text": "அவரது கை விரல் சரியாக அந்த மையப் பகுதியில் உள்ளது.",
+        "probability": 0.748
+      }
+    ],
+    "kind": "diagram",
+    "facts": [
+      "Two normal distribution curves",
+      "One tall and narrow, one short and wide",
+      "A rectangle around the center",
+      "Teacher pointing to the center point on the horizontal axis"
+    ],
+    "narration": "ஆசிரியர் இப்போது இரண்டு வளைவுகளின் மையப் புள்ளியைச் சுட்டிக்காட்டுகிறார். இந்த புள்ளி கிடைமட்ட அச்சில் அமைந்துள்ளது. அவரது கை விரல் சரியாக அந்த மையப் பகுதியில் உள்ளது.",
+    "readings": [],
+    "teacher": {
+      "text": "இந்த பரவலிலிருந்து சில உணர்தல். எனவே, இது மக்கள் தொகை சராசரியைச் சுற்றி எவ்வளவு இறுக்கமாக விநியோகிக்கப்பட்டுள்ளது என்பதைப் பொறுத்தது, அது இருக்கலாம், உங்களுக்குத் தெரியும், அதிக நிகழ்தகவுடன் இது மிக நெருக்கமாக இருக்கலாம்.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "இரண்டு வளைவுகளின் மையப் புள்ளியும் ஆசிரியரின் கை விரலும் எந்தப் பகுதியில் ஒன்றாக அமைந்துள்ளன?",
+      "answer": "இரண்டு வளைவுகளின் மையப் புள்ளி கிடைமட்ட அச்சில் அமைந்துள்ளது மற்றும் ஆசிரியரின் கை விரல் சரியாக அந்த மையப் பகுதியில் உள்ளது.",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 32.0,
+      "end": 35.0
+    },
+    "pause_at": 33.241,
+    "decider": "clef",
+    "probability": 0.7405498035298201,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "So these are just 2 sort of useful facts that we'll refer to uh in the future.",
+    "checked": [
+      {
+        "text": "ஆசிரியர் இப்போது வரைபடத்தைச் சுட்டிக்காட்டவில்லை.",
+        "probability": 0.871
+      },
+      {
+        "text": "அவர் மேசையில் உள்ள மடிக்கணினியைப் பார்த்துக் கொண்டிருக்கிறார்.",
+        "probability": 0.881
+      },
+      {
+        "text": "கரும்பலகையில் வரைபடம் அப்படியே உள்ளது.",
+        "probability": 0.931
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Two bell-shaped curves",
+      "Horizontal axis",
+      "Label mu at the center of the axis"
+    ],
+    "narration": "ஆசிரியர் இப்போது வரைபடத்தைச் சுட்டிக்காட்டவில்லை. அவர் மேசையில் உள்ள மடிக்கணினியைப் பார்த்துக் கொண்டிருக்கிறார். கரும்பலகையில் வரைபடம் அப்படியே உள்ளது.",
+    "readings": [],
+    "teacher": {
+      "text": "எனவே, இவை எதிர்காலத்தில் நாம் குறிப்பிடக்கூடிய 2 வகையான பயனுள்ள உண்மைகள்.",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "கரும்பலகையில் உள்ள வரைபடம் அப்படியே இருக்கும்போது, ஆசிரியர் தற்போது எதை நோக்கிச் சுட்டிக்காட்டவில்லை?",
+      "answer": "ஆசிரியர் வரைபடத்தைச் சுட்டிக்காட்டவில்லை.",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 63.0,
+      "end": 69.5
+    },
+    "pause_at": 69.0,
+    "decider": "clef",
+    "probability": 0.6548947290421275,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "estimator that has a very diffuse distribution, and that estimator, even if its expectation is is the the um parameter that we're trying to estimate, even if that's its expectation, in",
+    "checked": [
+      {
+        "text": "கரும்பலகையில் ஒரு bell curve வரைபடம் உள்ளது.",
+        "probability": 0.927
+      },
+      {
+        "text": "இதன் கிடைமட்ட அச்சில் μ என்று குறிக்கப்பட்டுள்ளது.",
+        "probability": 0.88
+      },
+      {
+        "text": "இந்த வளைகோடு சமச்சீராக உள்ளது மற்றும் μ-வில் அதன் உச்சத்தை அடைகிறது.",
+        "probability": 0.866
+      },
+      {
+        "text": "ஆசிரியர் இப்போது கரும்பலகையின் முன் நின்று சைகை செய்கிறார்.",
+        "probability": 0.941
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Bell curve graph on a blackboard",
+      "Horizontal axis labeled with the Greek letter μ",
+      "The curve is symmetrical and peaks at μ"
+    ],
+    "narration": "கரும்பலகையில் ஒரு bell curve வரைபடம் உள்ளது. இதன் கிடைமட்ட அச்சில் μ என்று குறிக்கப்பட்டுள்ளது. இந்த வளைகோடு சமச்சீராக உள்ளது மற்றும் μ-வில் அதன் உச்சத்தை அடைகிறது. ஆசிரியர் இப்போது கரும்பலகையின் முன் நின்று சைகை செய்கிறார்.",
+    "readings": [],
+    "teacher": {
+      "text": "மிகவும் பரவலான பரவலைக் கொண்ட மதிப்பீட்டாளர், மேலும் அந்த மதிப்பீட்டாளரின் எதிர்பார்ப்பு, நாம் மதிப்பிட முயற்சிக்கும் அம் அளவுருவாக இருந்தாலும், அது அதன் எதிர்பார்ப்பாக இருந்தாலும்,",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "நண்பா, கரும்பலகையில் உள்ள பெல் கர்வ் வளைகோடு μ-வில் உச்சத்தை அடைந்து, அதன் இடது பக்கமும் வலது பக்கமும் எப்படி ஒத்துப் போகின்றன?",
+      "answer": "அவை சமச்சீராக உள்ளன.",
+      "audio": "03-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 69.5,
+      "end": 72.0
+    },
+    "pause_at": 71.149,
+    "decider": "clef",
+    "probability": 0.6495786194168923,
+    "audio": "04.mp3",
+    "frame": "04.jpg",
+    "said": "is is the the um parameter that we're trying to estimate, even if that's its expectation, in other words, even if it's unbiased, might not",
+    "checked": [
+      {
+        "text": "வரைபடம் மற்றும் அதன் குறியீடுகள் மாறவில்லை.",
+        "probability": 0.633
+      },
+      {
+        "text": "μ-வை மையமாகக் கொண்ட bell curve அப்படியே உள்ளது.",
+        "probability": 0.888
+      },
+      {
+        "text": "ஆசிரியர் தொடர்ந்து சைகை செய்து விளக்குகிறார்.",
+        "probability": 0.81
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Bell curve",
+      "x-axis labeled μ",
+      "Symmetric curve peaking at μ"
+    ],
+    "narration": "வரைபடம் மற்றும் அதன் குறியீடுகள் மாறவில்லை. μ-வை மையமாகக் கொண்ட bell curve அப்படியே உள்ளது. ஆசிரியர் தொடர்ந்து சைகை செய்து விளக்குகிறார்.",
+    "readings": [],
+    "teacher": {
+      "text": "is என்பது நாம் மதிப்பிட முயற்சிக்கும் um அளவுரு ஆகும், அது அதன் எதிர்பார்ப்பாக இருந்தாலும், வேறு வார்த்தைகளில் கூறுவதானால், அது பாரபட்சமற்றதாக இருந்தாலும் கூட, இல்லாமலும் போகலாம்.",
+      "audio": "04-teacher.mp3"
+    },
+    "practice": {
+      "question": "μ-வை மையமாகக் கொண்ட bell curve-இன் தற்போதைய நிலை, வரைபடத்தில் முன்பு இருந்த நிலையுடன் ஒப்பிடும்போது எவ்வாறு உள்ளது?",
+      "answer": "அது அப்படியே உள்ளது.",
+      "audio": "04-practice.mp3"
+    }
+  }
+]

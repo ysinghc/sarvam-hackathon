@@ -1,0 +1,224 @@
+[
+  {
+    "shot": {
+      "start": 3.5,
+      "end": 10.0
+    },
+    "pause_at": 7.268,
+    "decider": "clef",
+    "probability": 0.8860265358862826,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "In to the function for the estimator, then basically what we're doing is we're getting some realization from this distribution. So, it's it depending",
+    "checked": [
+      {
+        "text": "ఇది బ్లాక్‌బోర్డ్‌పై ఉన్న ఒక రేఖాచిత్రం.",
+        "probability": 0.907
+      },
+      {
+        "text": "x-అక్షం μ అనే గుర్తుతో గుర్తించబడింది.",
+        "probability": 0.459
+      },
+      {
+        "text": "ఇందులో రెండు బెల్ ఆకారపు వక్రరేఖలు ఉన్నాయి.",
+        "probability": 0.863
+      },
+      {
+        "text": "ఒక వక్రరేఖ ఎత్తుగా మరియు సన్నగా ఉండగా, మరొకటి తక్కువ ఎత్తుతో వెడల్పుగా ఉంది.",
+        "probability": 0.928
+      },
+      {
+        "text": "వెడల్పుగా ఉన్న వక్రరేఖపై ఒక దీర్ఘచతురస్రం గీయబడింది.",
+        "probability": 0.851
+      }
+    ],
+    "kind": "diagram",
+    "facts": [
+      "X-axis label: μ",
+      "Two bell-shaped curves",
+      "One curve is taller and narrower",
+      "One curve is shorter and wider",
+      "A rectangle is drawn over the wider curve"
+    ],
+    "narration": "ఇది బ్లాక్‌బోర్డ్‌పై ఉన్న ఒక రేఖాచిత్రం. ఇందులో రెండు బెల్ ఆకారపు వక్రరేఖలు ఉన్నాయి. ఒక వక్రరేఖ ఎత్తుగా మరియు సన్నగా ఉండగా, మరొకటి తక్కువ ఎత్తుతో వెడల్పుగా ఉంది. వెడల్పుగా ఉన్న వక్రరేఖపై ఒక దీర్ఘచతురస్రం గీయబడింది.",
+    "readings": [],
+    "teacher": {
+      "text": "అంచనా వేసే వ్యక్తి యొక్క ఫంక్షన్‌లోకి వెళ్లండి, అప్పుడు మనం ప్రాథమికంగా ఏమి చేస్తున్నామంటే, ఈ పంపిణీ నుండి కొంత అవగాహన పొందుతున్నాము. కాబట్టి, ఇది దానిపై ఆధారపడి ఉంటుంది.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ఎత్తుగా ఉన్న వక్రరేఖతో పోలిస్తే, వెడల్పుగా ఉన్న వక్రరేఖ ఎత్తు ఎలా ఉంది?",
+      "answer": "వెడల్పుగా ఉన్న వక్రరేఖ తక్కువ ఎత్తుతో ఉంది.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 10.0,
+      "end": 19.5
+    },
+    "pause_at": 19.0,
+    "decider": "clef",
+    "probability": 0.8860265358862826,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "some realization from this distribution. So, it's it depending on how tightly distributed it is around the the the population mean, it could be, you know, it could be very close to this with high probability.",
+    "checked": [
+      {
+        "text": "టీచర్ ఇప్పుడు రెండు బెల్ వక్రరేఖల మధ్య భాగాన్ని చూపిస్తున్నారు.",
+        "probability": 0.564
+      },
+      {
+        "text": "ఆ మధ్య భాగంలో ఒక చిన్న గుర్తు ఉంది.",
+        "probability": 0.424
+      }
+    ],
+    "kind": "diagram",
+    "facts": [
+      "Two bell-shaped curves",
+      "One curve is tall and narrow",
+      "One curve is short and wide",
+      "A rectangle is drawn over the wider curve",
+      "A symbol is at the center base of the curves"
+    ],
+    "narration": "టీచర్ ఇప్పుడు రెండు బెల్ వక్రరేఖల మధ్య భాగాన్ని చూపిస్తున్నారు.",
+    "readings": [],
+    "teacher": {
+      "text": "ఈ పంపిణీ నుండి కొంత అవగాహన వస్తుంది. కాబట్టి, ఇది జనాభా సగటు చుట్టూ ఎంత గట్టిగా పంపిణీ చేయబడిందో దానిపై ఆధారపడి ఉంటుంది, ఇది చాలా దగ్గరగా ఉండవచ్చు, అధిక సంభావ్యతతో.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "మిత్రమా, ఈ గ్రాఫ్‌లో రెండు బెల్ వక్రరేఖల మధ్య ఉన్న భాగం ఒక బెల్ వక్రరేఖ కంటే మరొక బెల్ వక్రరేఖకు దగ్గరగా ఉందా?",
+      "answer": "ఇది రెండు బెల్ వక్రరేఖల మధ్య భాగం.",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 32.0,
+      "end": 35.0
+    },
+    "pause_at": 33.241,
+    "decider": "clef",
+    "probability": 0.7405498035298201,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "So these are just 2 sort of useful facts that we'll refer to uh in the future.",
+    "checked": [
+      {
+        "text": "బ్లాక్‌బోర్డ్‌పై ఉన్న గ్రాఫ్‌లో ఎటువంటి మార్పులు లేవు.",
+        "probability": 0.626
+      },
+      {
+        "text": "రెండు బెల్ వక్రరేఖల మధ్య షేడ్ చేయబడిన భాగం అలాగే ఉంది.",
+        "probability": 0.095
+      },
+      {
+        "text": "టీచర్ ఇప్పుడు ల్యాప్‌టాప్‌ వైపు చూస్తున్నారు.",
+        "probability": 0.843
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Two overlapping bell curves on a blackboard",
+      "The area between the curves is shaded",
+      "The symbol μ is below the center of the curves"
+    ],
+    "narration": "బ్లాక్‌బోర్డ్‌పై ఉన్న గ్రాఫ్‌లో ఎటువంటి మార్పులు లేవు. టీచర్ ఇప్పుడు ల్యాప్‌టాప్‌ వైపు చూస్తున్నారు.",
+    "readings": [],
+    "teacher": {
+      "text": "కాబట్టి ఇవి కేవలం 2 రకాల ఉపయోగకరమైన విషయాలు, వీటిని మనం భవిష్యత్తులో సూచిస్తాము.",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "బ్లాక్‌బోర్డ్‌పై ఉన్న గ్రాఫ్‌లో ఇప్పుడు ఉన్న మార్పులు, గతంలో ఉన్న వాటితో పోలిస్తే ఎలా ఉన్నాయి?",
+      "answer": "ఎటువంటి మార్పులు లేవు.",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 63.0,
+      "end": 69.5
+    },
+    "pause_at": 69.0,
+    "decider": "clef",
+    "probability": 0.6548947290421275,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "estimator that has a very diffuse distribution, and that estimator, even if its expectation is is the the um parameter that we're trying to estimate, even if that's its expectation, in",
+    "checked": [
+      {
+        "text": "బ్లాక్‌బోర్డ్‌పై ఒక బెల్ కర్వ్ గ్రాఫ్ ఉంది.",
+        "probability": 0.932
+      },
+      {
+        "text": "దీని క్షితిజ సమాంతర అక్షం μ తో గుర్తించబడింది.",
+        "probability": 0.872
+      },
+      {
+        "text": "ఈ కర్వ్ μ వద్ద గరిష్ట స్థాయికి చేరుకుని, రెండు వైపులా సమానంగా తగ్గుతుంది.",
+        "probability": 0.848
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Bell curve graph on a blackboard",
+      "Horizontal axis labeled with the Greek letter μ",
+      "The curve is symmetric and peaks at μ"
+    ],
+    "narration": "బ్లాక్‌బోర్డ్‌పై ఒక బెల్ కర్వ్ గ్రాఫ్ ఉంది. దీని క్షితిజ సమాంతర అక్షం μ తో గుర్తించబడింది. ఈ కర్వ్ μ వద్ద గరిష్ట స్థాయికి చేరుకుని, రెండు వైపులా సమానంగా తగ్గుతుంది.",
+    "readings": [],
+    "teacher": {
+      "text": "చాలా విస్తృతమైన పంపిణీని కలిగి ఉన్న అంచనాదారు, మరియు ఆ అంచనాదారు, దాని అంచనా మనం అంచనా వేయడానికి ప్రయత్నిస్తున్న ఉమ్ పరామితి అయినప్పటికీ, అది దాని అంచనా అయినప్పటికీ,",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "బెల్ కర్వ్ గరిష్ట స్థాయికి చేరుకున్న తర్వాత, రెండు వైపులా తగ్గుదల ఎలా ఉంటుంది?",
+      "answer": "రెండు వైపులా సమానంగా తగ్గుతుంది.",
+      "audio": "03-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 69.5,
+      "end": 72.0
+    },
+    "pause_at": 71.149,
+    "decider": "clef",
+    "probability": 0.6495786194168923,
+    "audio": "04.mp3",
+    "frame": "04.jpg",
+    "said": "is is the the um parameter that we're trying to estimate, even if that's its expectation, in other words, even if it's unbiased, might not",
+    "checked": [
+      {
+        "text": "బ్లాక్‌బోర్డ్‌పై అదే బెల్ కర్వ్ గ్రాఫ్ కనిపిస్తోంది.",
+        "probability": 0.848
+      },
+      {
+        "text": "దీని క్షితిజ సమాంతర అక్షం μ తో ఉంది.",
+        "probability": 0.898
+      },
+      {
+        "text": "గ్రాఫ్‌లో ఎటువంటి మార్పులు లేవు.",
+        "probability": 0.419
+      }
+    ],
+    "kind": "graph",
+    "facts": [
+      "Bell curve",
+      "x-axis labeled μ"
+    ],
+    "narration": "బ్లాక్‌బోర్డ్‌పై అదే బెల్ కర్వ్ గ్రాఫ్ కనిపిస్తోంది. దీని క్షితిజ సమాంతర అక్షం μ తో ఉంది.",
+    "readings": [],
+    "teacher": {
+      "text": "మనం అంచనా వేయడానికి ప్రయత్నిస్తున్నది um పరామితి, అది దాని అంచనా అయినప్పటికీ, మరో మాటలో చెప్పాలంటే, అది నిష్పాక్షికంగా లేకపోయినా, కాకపోవచ్చు.",
+      "audio": "04-teacher.mp3"
+    },
+    "practice": {
+      "question": "ఈ గ్రాఫ్ ఏ వక్రరేఖ ఆకారాన్ని పోలి ఉంది?",
+      "answer": "ఇది బెల్ కర్వ్ ఆకారాన్ని పోలి ఉంది.",
+      "audio": "04-practice.mp3"
+    }
+  }
+]

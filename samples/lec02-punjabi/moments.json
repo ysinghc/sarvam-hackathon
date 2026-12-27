@@ -1,0 +1,94 @@
+[
+  {
+    "shot": {
+      "start": 18.5,
+      "end": 20.5
+    },
+    "pause_at": 20.0,
+    "decider": "clef",
+    "probability": 0.9571177628369031,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "and we know that B occurred. Okay, so basically we're going to be conditioning on B.",
+    "checked": [
+      {
+        "text": "ਇਹ ਬਲੈਕਬੋਰਡ 'ਤੇ ਇੱਕ ਵੈਨ ਡਾਇਗ੍ਰਾਮ ਹੈ।",
+        "probability": 0.95
+      },
+      {
+        "text": "ਇਸ ਵਿੱਚ ਇੱਕ ਆਇਤ ਹੈ ਜਿਸ 'ਤੇ S ਲਿਖਿਆ ਹੈ।",
+        "probability": 0.92
+      },
+      {
+        "text": "ਆਇਤ ਦੇ ਅੰਦਰ, A ਅਤੇ B ਲੇਬਲ ਕੀਤੇ ਦੋ ਇੱਕ-ਦੂਜੇ ਨੂੰ ਕੱਟਦੇ ਹੋਏ ਗੋਲੇ ਹਨ।",
+        "probability": 0.964
+      },
+      {
+        "text": "ਗੋਲਾ A ਖੱਬੇ ਪਾਸੇ ਹੈ ਅਤੇ ਗੋਲਾ B ਸੱਜੇ ਪਾਸੇ ਹੈ।",
+        "probability": 0.967
+      }
+    ],
+    "kind": "Venn diagram",
+    "facts": [
+      "Rectangle labeled S",
+      "Circle labeled A",
+      "Circle labeled B",
+      "Circles A and B overlap"
+    ],
+    "narration": "ਇਹ ਬਲੈਕਬੋਰਡ 'ਤੇ ਇੱਕ ਵੈਨ ਡਾਇਗ੍ਰਾਮ ਹੈ। ਇਸ ਵਿੱਚ ਇੱਕ ਆਇਤ ਹੈ ਜਿਸ 'ਤੇ S ਲਿਖਿਆ ਹੈ। ਆਇਤ ਦੇ ਅੰਦਰ, A ਅਤੇ B ਲੇਬਲ ਕੀਤੇ ਦੋ ਇੱਕ-ਦੂਜੇ ਨੂੰ ਕੱਟਦੇ ਹੋਏ ਗੋਲੇ ਹਨ। ਗੋਲਾ A ਖੱਬੇ ਪਾਸੇ ਹੈ ਅਤੇ ਗੋਲਾ B ਸੱਜੇ ਪਾਸੇ ਹੈ।",
+    "readings": [],
+    "teacher": {
+      "text": "ਅਤੇ ਸਾਨੂੰ ਪਤਾ ਹੈ ਕਿ B ਵਾਪਰਿਆ। ਠੀਕ ਹੈ, ਇਸ ਲਈ ਅਸਲ ਵਿੱਚ ਅਸੀਂ B 'ਤੇ ਕੰਡੀਸ਼ਨਿੰਗ ਕਰਨ ਜਾ ਰਹੇ ਹਾਂ।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਵੈਨ ਡਾਇਗ੍ਰਾਮ ਦੇ ਅੰਦਰ ਗੋਲਾ A ਅਤੇ ਗੋਲਾ B ਦੀਆਂ ਸਥਿਤੀਆਂ ਕਿਵੇਂ ਵੱਖਰੀਆਂ ਹਨ?",
+      "answer": "ਗੋਲਾ A ਖੱਬੇ ਪਾਸੇ ਹੈ ਅਤੇ ਗੋਲਾ B ਸੱਜੇ ਪਾਸੇ ਹੈ।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 34.0,
+      "end": 36.0
+    },
+    "pause_at": 35.5,
+    "decider": "clef",
+    "probability": 0.969670743015721,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "The intersection. Actually, I could have drawn that bit, colored that in better. Okay. That's the only part of A that's relevant. The",
+    "checked": [
+      {
+        "text": "ਇਹ ਉਹੀ ਵੈਨ ਡਾਇਗ੍ਰਾਮ ਹੈ।",
+        "probability": 0.84
+      },
+      {
+        "text": "ਹੁਣ ਗੋਲੇ A ਅਤੇ B ਦੇ ਵਿਚਕਾਰਲੇ ਸਾਂਝੇ ਹਿੱਸੇ ਨੂੰ ਸ਼ੇਡ ਕੀਤਾ ਗਿਆ ਹੈ।",
+        "probability": 0.958
+      },
+      {
+        "text": "ਇਹ ਸ਼ੇਡ ਕੀਤਾ ਹੋਇਆ ਹਿੱਸਾ intersection ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ।",
+        "probability": 0.948
+      }
+    ],
+    "kind": "Venn diagram",
+    "facts": [
+      "Rectangle labeled S",
+      "Circle labeled A",
+      "Circle labeled B",
+      "Shaded intersection area between A and B"
+    ],
+    "narration": "ਇਹ ਉਹੀ ਵੈਨ ਡਾਇਗ੍ਰਾਮ ਹੈ। ਹੁਣ ਗੋਲੇ A ਅਤੇ B ਦੇ ਵਿਚਕਾਰਲੇ ਸਾਂਝੇ ਹਿੱਸੇ ਨੂੰ ਸ਼ੇਡ ਕੀਤਾ ਗਿਆ ਹੈ। ਇਹ ਸ਼ੇਡ ਕੀਤਾ ਹੋਇਆ ਹਿੱਸਾ intersection ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ।",
+    "readings": [],
+    "teacher": {
+      "text": "ਇੰਟਰਸੈਕਸ਼ਨ। ਅਸਲ ਵਿੱਚ, ਮੈਂ ਉਹ ਹਿੱਸਾ ਖਿੱਚ ਸਕਦੀ ਸੀ, ਉਸਨੂੰ ਬਿਹਤਰ ਰੰਗ ਸਕਦੀ ਸੀ। ਠੀਕ ਹੈ। A ਦਾ ਸਿਰਫ਼ ਇਹੀ ਹਿੱਸਾ ਢੁਕਵਾਂ ਹੈ।",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਦੱਸੋ, ਗੋਲੇ A ਅਤੇ B ਦੇ ਵਿਚਕਾਰਲੇ ਸਾਂਝੇ ਹਿੱਸੇ ਅਤੇ ਬਾਕੀ ਹਿੱਸਿਆਂ ਵਿੱਚ ਕੀ ਫ਼ਰਕ ਹੈ?",
+      "answer": "ਸਾਂਝੇ ਹਿੱਸੇ ਨੂੰ ਸ਼ੇਡ ਕੀਤਾ ਗਿਆ ਹੈ ਅਤੇ ਇਹ intersection ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ।",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

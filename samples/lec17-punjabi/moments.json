@@ -1,0 +1,104 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 31.0
+    },
+    "pause_at": 4.8839999999999995,
+    "decider": "clef",
+    "probability": 0.927099726575378,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Up at the top. But all that means is that we're ruling out a case where all of our observations on X are on a particular value X naught. Okay? And the reason we rule out this case is because this doesn't give us any variation in X that we need to identify the mean of Y as a function of X. Okay? If we're trying to fit a, you know, sort of a regression line, we just have a bunch of observations on a particular point and we can't do it. Okay.",
+    "checked": [
+      {
+        "text": "ਇਹ ਇੱਕ ਗ੍ਰਾਫ ਅਤੇ ਟੈਕਸਟ ਹੈ।",
+        "probability": 0.94
+      },
+      {
+        "text": "ਖੜ੍ਹੀ ਧੁਰਾ y ਹੈ ਅਤੇ ਲੇਟਵੀਂ ਧੁਰਾ x ਹੈ।",
+        "probability": 0.953
+      },
+      {
+        "text": "x-ਧੁਰੇ 'ਤੇ ਇੱਕ ਬਿੰਦੂ x₀ ਹੈ।",
+        "probability": 0.948
+      },
+      {
+        "text": "x₀ ਦੇ ਉੱਪਰ ਬਿੰਦੂਆਂ ਦੀ ਇੱਕ ਖੜ੍ਹੀ ਲਾਈਨ ਬਣੀ ਹੋਈ ਹੈ।",
+        "probability": 0.902
+      }
+    ],
+    "kind": "graph with text",
+    "facts": [
+      "Title: Statistics---the linear model",
+      "Formula: ii) identification---(1/n)Σ(Xᵢ-X̄)² > 0",
+      "Y-axis labeled y",
+      "X-axis labeled x",
+      "Point x₀ on the x-axis",
+      "A vertical column of dots above x₀",
+      "Text: We rule out a case like this because it doesn't give us the variation in X that we need to identify the mean of Y conditional on X."
+    ],
+    "narration": "ਇਹ ਇੱਕ ਗ੍ਰਾਫ ਅਤੇ ਟੈਕਸਟ ਹੈ। ਖੜ੍ਹੀ ਧੁਰਾ y ਹੈ ਅਤੇ ਲੇਟਵੀਂ ਧੁਰਾ x ਹੈ। x-ਧੁਰੇ 'ਤੇ ਇੱਕ ਬਿੰਦੂ x₀ ਹੈ। x₀ ਦੇ ਉੱਪਰ ਬਿੰਦੂਆਂ ਦੀ ਇੱਕ ਖੜ੍ਹੀ ਲਾਈਨ ਬਣੀ ਹੋਈ ਹੈ।",
+    "readings": [],
+    "teacher": {
+      "text": "ਉੱਪਰ ਸਿਖਰ 'ਤੇ। ਪਰ ਇਸਦਾ ਮਤਲਬ ਸਿਰਫ ਇਹ ਹੈ ਕਿ ਅਸੀਂ ਇੱਕ ਅਜਿਹੇ ਕੇਸ ਨੂੰ ਰੱਦ ਕਰ ਰਹੇ ਹਾਂ ਜਿੱਥੇ X 'ਤੇ ਸਾਡੇ ਸਾਰੇ ਨਿਰੀਖਣ ਇੱਕ ਖਾਸ ਮੁੱਲ X ਨੌਟ 'ਤੇ ਹਨ। ਠੀਕ ਹੈ? ਅਤੇ ਇਸ ਕੇਸ ਨੂੰ ਰੱਦ ਕਰਨ ਦਾ ਕਾਰਨ ਇਹ ਹੈ ਕਿ ਇਹ ਸਾਨੂੰ X ਵਿੱਚ ਕੋਈ ਵੀ ਪਰਿਵਰਤਨ ਨਹੀਂ ਦਿੰਦਾ ਜਿਸਦੀ ਸਾਨੂੰ Y ਦੇ ਮਤਲਬ ਨੂੰ X ਦੇ ਫੰਕਸ਼ਨ ਵਜੋਂ ਪਛਾਣਨ ਦੀ ਲੋੜ ਹੈ। ਠੀਕ ਹੈ? ਜੇਕਰ ਅਸੀਂ ਇੱਕ, ਤੁਹਾਨੂੰ ਪਤਾ ਹੈ, ਇੱਕ ਰੈਗਰੈਸ਼ਨ ਲਾਈਨ ਫਿੱਟ ਕਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰ ਰਹੇ ਹਾਂ, ਤਾਂ ਸਾਡੇ ਕੋਲ ਇੱਕ ਖਾਸ ਬਿੰਦੂ 'ਤੇ ਬਹੁਤ ਸਾਰੇ ਨਿਰੀਖਣ ਹਨ ਅਤੇ ਅਸੀਂ ਇਹ ਨਹੀਂ ਕਰ ਸਕਦੇ। ਠੀਕ ਹੈ।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਦੱਸੋ, x₀ ਦੇ ਉੱਪਰ ਬਣੀ ਖੜ੍ਹੀ ਲਾਈਨ ਵਿੱਚ x-ਮੁੱਲ ਅਤੇ y-ਮੁੱਲ ਦਾ ਕੀ ਰੁਝਾਨ ਹੈ?",
+      "answer": "x-ਮੁੱਲ x₀ 'ਤੇ ਸਥਿਰ ਰਹਿੰਦਾ ਹੈ ਅਤੇ y-ਮੁੱਲ ਉੱਪਰ ਵੱਲ ਵਧਦਾ ਹੈ।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 31.0,
+      "end": 72.0
+    },
+    "pause_at": 35.666,
+    "decider": "clef",
+    "probability": 0.9665370653480092,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "observations on a particular point and we can't do it. Okay. uh the the 3rd um assumption is that the error has a 0 mean. Well, so basically what we rule out, so here I've drawn a picture of an error having a positive mean, okay? And we just rule this out because we don't have any information that would help us separately. You know, sort out whether our error just had a a 0 mean and the uh the regression line was shifted up, or whether the 0 uh whether the error had a positive mean and our regression line was shifted down. Okay.",
+    "checked": [
+      {
+        "text": "ਇਹ ਇੱਕ scatter plot ਹੈ।",
+        "probability": 0.905
+      },
+      {
+        "text": "ਖੜ੍ਹੀ ਧੁਰਾ y ਹੈ ਅਤੇ ਲੇਟਵੀਂ ਧੁਰਾ x ਹੈ।",
+        "probability": 0.963
+      },
+      {
+        "text": "ਇੱਕ regression line ਖੱਬੇ ਤੋਂ ਸੱਜੇ ਉੱਪਰ ਵੱਲ ਜਾਂਦੀ ਹੈ।",
+        "probability": 0.961
+      },
+      {
+        "text": "ਸਾਰੇ data points ਇਸ ਲਾਈਨ ਦੇ ਉੱਪਰ ਹਨ ਅਤੇ ਉਹ ਵੀ ਉੱਪਰ ਵੱਲ ਜਾ ਰਹੇ ਹਨ।",
+        "probability": 0.849
+      }
+    ],
+    "kind": "scatter plot",
+    "facts": [
+      "Title: Statistics---the linear model",
+      "Subtitle: iii) zero mean---E(εᵢ) = 0",
+      "X-axis: x",
+      "Y-axis: y",
+      "A regression line and data points both trend upwards from left to right",
+      "All data points are located above the regression line",
+      "Bottom text: We rule out something like this, but we don't have any information that would help us figure out whether the mean was non-zero and the intercept was just different."
+    ],
+    "narration": "ਇਹ ਇੱਕ scatter plot ਹੈ। ਖੜ੍ਹੀ ਧੁਰਾ y ਹੈ ਅਤੇ ਲੇਟਵੀਂ ਧੁਰਾ x ਹੈ। ਇੱਕ regression line ਖੱਬੇ ਤੋਂ ਸੱਜੇ ਉੱਪਰ ਵੱਲ ਜਾਂਦੀ ਹੈ। ਸਾਰੇ data points ਇਸ ਲਾਈਨ ਦੇ ਉੱਪਰ ਹਨ ਅਤੇ ਉਹ ਵੀ ਉੱਪਰ ਵੱਲ ਜਾ ਰਹੇ ਹਨ।",
+    "readings": [],
+    "teacher": {
+      "text": "ਇੱਕ ਖਾਸ ਨੁਕਤੇ 'ਤੇ ਨਿਰੀਖਣ ਅਤੇ ਅਸੀਂ ਇਹ ਨਹੀਂ ਕਰ ਸਕਦੇ। ਠੀਕ ਹੈ। ਅਹ, ਤੀਜੀ ਗੱਲ ਇਹ ਹੈ ਕਿ ਗਲਤੀ ਦਾ ਔਸਤ 0 ਹੈ। ਖੈਰ, ਇਸ ਲਈ ਅਸੀਂ ਅਸਲ ਵਿੱਚ ਜੋ ਰੱਦ ਕਰਦੇ ਹਾਂ, ਇੱਥੇ ਮੈਂ ਇੱਕ ਗਲਤੀ ਦੀ ਤਸਵੀਰ ਖਿੱਚੀ ਹੈ ਜਿਸਦਾ ਔਸਤ ਸਕਾਰਾਤਮਕ ਹੈ, ਠੀਕ ਹੈ? ਅਤੇ ਅਸੀਂ ਇਸਨੂੰ ਰੱਦ ਕਰ ਦਿੰਦੇ ਹਾਂ ਕਿਉਂਕਿ ਸਾਡੇ ਕੋਲ ਕੋਈ ਜਾਣਕਾਰੀ ਨਹੀਂ ਹੈ ਜੋ ਵੱਖਰੇ ਤੌਰ 'ਤੇ ਸਾਡੀ ਮਦਦ ਕਰੇ। ਤੁਹਾਨੂੰ ਪਤਾ ਹੈ, ਇਹ ਪਤਾ ਲਗਾਓ ਕਿ ਕੀ ਸਾਡੀ ਗਲਤੀ ਦਾ ਔਸਤ 0 ਸੀ ਅਤੇ ਰਿਗਰੈਸ਼ਨ ਲਾਈਨ ਉੱਪਰ ਵੱਲ ਤਬਦੀਲ ਹੋ ਗਈ ਸੀ, ਜਾਂ ਕੀ ਗਲਤੀ ਦਾ ਔਸਤ ਸਕਾਰਾਤਮਕ ਸੀ ਅਤੇ ਸਾਡੀ ਰਿਗਰੈਸ਼ਨ ਲਾਈਨ ਹੇਠਾਂ ਵੱਲ ਤਬਦੀਲ ਹੋ ਗਈ ਸੀ। ਠੀਕ ਹੈ।",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ਇਸ scatter plot ਵਿੱਚ regression line ਅਤੇ data points ਦਾ ਖੱਬੇ ਤੋਂ ਸੱਜੇ ਵੱਲ ਰੁਝਾਨ ਕਿਸ ਪਾਸੇ ਹੈ?",
+      "answer": "ਦੋਵੇਂ ਉੱਪਰ ਵੱਲ ਜਾ ਰਹੇ ਹਨ।",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

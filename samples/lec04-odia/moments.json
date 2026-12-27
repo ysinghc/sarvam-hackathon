@@ -1,0 +1,101 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 35.0
+    },
+    "pause_at": 3.3659999999999997,
+    "decider": "clef",
+    "probability": 0.982889110788156,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "An example of a histogram that comes from data, that GIBAL data set, uh from an experiment we did on uh in Bihar. And this is uh female height. So you can see that we've decided we have a certain number of of of bins, and the number of bins tells us, in this case, uh the density, so the fraction of observation that fits into. This bin. The height of the, the height of each bar is a fraction of observation that fit into each bin. Okay? uh, so this was generated in R. uh,",
+    "checked": [
+      {
+        "text": "ଏହା ବିହାରର ବୟସ୍କ ମହିଳାମାନଙ୍କ ଉଚ୍ଚତାର ଏକ histogram ଅଟେ।",
+        "probability": 0.959
+      },
+      {
+        "text": "X-axis ରେ ୧୨୦ ରୁ ୨୦୦ cm ପର୍ଯ୍ୟନ୍ତ ଉଚ୍ଚତା ଏବଂ y-axis ରେ ୦.୦୦ ରୁ ୦.୦୭ ପର୍ଯ୍ୟନ୍ତ density ଦର୍ଶାଯାଇଛି।",
+        "probability": 0.964
+      },
+      {
+        "text": "ଏହାର bar ଗୁଡ଼ିକ ୧୫୦ ଏବଂ ୧୬୦ cm ମଧ୍ୟରେ ସର୍ବାଧିକ ଉଚ୍ଚତାକୁ ପହଞ୍ଚି ପରେ କମିଯାଉଛି।",
+        "probability": 0.776
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Example: Women's height in Bihar",
+      "Subtitle: Adult female height in Bihar",
+      "Source: Double Fortified Salt Baseline Data",
+      "Y-axis label: Density",
+      "Y-axis range: 0.00 to 0.07",
+      "X-axis label: Height in cm",
+      "X-axis range: 120 to 200",
+      "Trend: The bars form a bell-shaped curve, peaking between 150 and 160 cm"
+    ],
+    "narration": "ଏହା ବିହାରର ବୟସ୍କ ମହିଳାମାନଙ୍କ ଉଚ୍ଚତାର ଏକ histogram ଅଟେ। X-axis ରେ ୧୨୦ ରୁ ୨୦୦ cm ପର୍ଯ୍ୟନ୍ତ ଉଚ୍ଚତା ଏବଂ y-axis ରେ ୦.୦୦ ରୁ ୦.୦୭ ପର୍ଯ୍ୟନ୍ତ density ଦର୍ଶାଯାଇଛି। ଏହାର bar ଗୁଡ଼ିକ ୧୫୦ ଏବଂ ୧୬୦ cm ମଧ୍ୟରେ ସର୍ବାଧିକ ଉଚ୍ଚତାକୁ ପହଞ୍ଚି ପରେ କମିଯାଉଛି।",
+    "readings": [],
+    "teacher": {
+      "text": "ଏକ ହିଷ୍ଟୋଗ୍ରାମର ଉଦାହରଣ ଯାହା ତଥ୍ୟରୁ ଆସିଛି, ସେହି GIBAL ତଥ୍ୟ ସେଟ୍, ଆମେ ବିହାରରେ କରିଥିବା ଏକ ପରୀକ୍ଷଣରୁ। ଏବଂ ଏହା ହେଉଛି ମହିଳାଙ୍କ ଉଚ୍ଚତା। ତେଣୁ ଆପଣ ଦେଖିପାରିବେ ଯେ ଆମେ ସ୍ଥିର କରିଛୁ ଯେ ଆମର କିଛି ନିର୍ଦ୍ଦିଷ୍ଟ ସଂଖ୍ୟକ ବିନ୍ ଅଛି, ଏବଂ ବିନ୍ ସଂଖ୍ୟା ଆମକୁ କହିଥାଏ, ଏହି କ୍ଷେତ୍ରରେ, ଘନତା, ତେଣୁ ପର୍ଯ୍ୟବେକ୍ଷଣର ଅଂଶ ଯାହା ଏହି ବିନ୍ ଭିତରେ ଫିଟ୍ ହୁଏ। ପ୍ରତ୍ୟେକ ବାର୍‌ର ଉଚ୍ଚତା ହେଉଛି ପର୍ଯ୍ୟବେକ୍ଷଣର ଏକ ଅଂଶ ଯାହା ପ୍ରତ୍ୟେକ ବିନ୍ ଭିତରେ ଫିଟ୍ ହୁଏ। ଠିକ୍ ଅଛି? ତେଣୁ ଏହା R ରେ ଉତ୍ପନ୍ନ ହୋଇଥିଲା।",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ତୁମେ କହିପାରିବ କି, ଏହି histogram ରେ bar ଗୁଡ଼ିକ ୧୫୦ ରୁ ୧୬୦ cm ମଧ୍ୟରେ ସର୍ବାଧିକ ଉଚ୍ଚତା ଛୁଇଁବା ପରେ, ଉଚ୍ଚତା ବୃଦ୍ଧି ହେଲେ density କେଉଁ ଦିଗରେ ଯାଉଛି?",
+      "answer": "୧୫୦ ରୁ ୧୬୦ cm ମଧ୍ୟରେ ସର୍ବାଧିକ ପରେ ଉଚ୍ଚତା ବୃଦ୍ଧି ହେଲେ density ହ୍ରାସ ପାଉଛି।",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 62.5,
+      "end": 72.0
+    },
+    "pause_at": 64.728,
+    "decider": "clef",
+    "probability": 0.9825575152637948,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "be this PDF file and then we want to plot a histogram. And if we do that, well it's not that nice. It's kind of really ugly even. By default you're not going to have the number of bins that you like, the color is ugly, etc.",
+    "checked": [
+      {
+        "text": "ଏହା ଏକ histogram ଅଟେ।",
+        "probability": 0.945
+      },
+      {
+        "text": "X-axis ରେ bihar_adult_females$height_cm ୦ ରୁ ୨୦୦ ପର୍ଯ୍ୟନ୍ତ ଏବଂ y-axis ରେ Frequency ୦ ରୁ ୫୦୦୦ ପର୍ଯ୍ୟନ୍ତ ଦର୍ଶାଯାଇଛି।",
+        "probability": 0.939
+      },
+      {
+        "text": "ଏହାର ଅଧିକାଂଶ bar ଗୁଡ଼ିକ ଖୁବ୍ ଛୋଟ ଅଟେ।",
+        "probability": 0.523
+      },
+      {
+        "text": "୧୫୦ cm ପାଖରେ ଏକ ଉଚ୍ଚ peak ଅଛି, ଯେଉଁଠାରେ ସର୍ବାଧିକ bar ୫୦୦୦ ର ତଳେ ଅଛି।",
+        "probability": 0.807
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Mmmmmm..Not too pretty",
+      "Subtitle: Histogram of bihar_adult_females$height_cm",
+      "X-axis label: bihar_adult_females$height_cm",
+      "X-axis range: 0 to 200",
+      "Y-axis label: Frequency",
+      "Y-axis range: 0 to 5000",
+      "Trend: Most bars are very low, with a sharp peak around 150 where the highest bar is just below 5000"
+    ],
+    "narration": "ଏହା ଏକ histogram ଅଟେ। X-axis ରେ bihar_adult_females$height_cm ୦ ରୁ ୨୦୦ ପର୍ଯ୍ୟନ୍ତ ଏବଂ y-axis ରେ Frequency ୦ ରୁ ୫୦୦୦ ପର୍ଯ୍ୟନ୍ତ ଦର୍ଶାଯାଇଛି। ଏହାର ଅଧିକାଂଶ bar ଗୁଡ଼ିକ ଖୁବ୍ ଛୋଟ ଅଟେ। ୧୫୦ cm ପାଖରେ ଏକ ଉଚ୍ଚ peak ଅଛି, ଯେଉଁଠାରେ ସର୍ବାଧିକ bar ୫୦୦୦ ର ତଳେ ଅଛି।",
+    "readings": [],
+    "teacher": {
+      "text": "ଏହି PDF ଫାଇଲ୍ ହେଉ ଏବଂ ତା’ପରେ ଆମେ ଏକ ହିଷ୍ଟୋଗ୍ରାମ୍ ପ୍ଲଟ୍ କରିବାକୁ ଚାହୁଁଛୁ | ଯଦି ଆମେ ତାହା କରୁ, ତେବେ ଏହା ସେତେ ଭଲ ନୁହେଁ | ଏହା ପ୍ରକୃତରେ ଅସୁନ୍ଦର ମଧ୍ୟ | ଡିଫଲ୍ଟ ଭାବରେ ତୁମେ ଯେଉଁ ସଂଖ୍ୟକ ବିନ୍ ପାଇବାକୁ ଚାହୁଁଛ, ତାହା ତୁମ ପାଖରେ ନଥିବ, ରଙ୍ଗ ଅସୁନ୍ଦର ଇତ୍ୟାଦି |",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ଏହି histogram ରେ ଅଧିକାଂଶ bar ଗୁଡ଼ିକ ଖୁବ୍ ଛୋଟ ଥିବାରୁ, ୧୫୦ cm ପାଖରେ ଥିବା peak ର ଉଚ୍ଚତା ଅନ୍ୟ bar ଗୁଡ଼ିକ ଠାରୁ କିପରି ଭିନ୍ନ?",
+      "answer": "୧୫୦ cm ପାଖରେ ଥିବା peak ଅନ୍ୟ ଅଧିକାଂଶ bar ଠାରୁ ବହୁତ ଉଚ୍ଚ।",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

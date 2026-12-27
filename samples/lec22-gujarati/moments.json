@@ -1,0 +1,58 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 3.8019999999999996,
+    "decider": "clef",
+    "probability": 0.9649873730532592,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "moved up because suppose the effects are, you know, kind of take 2 years to fully develop. Then, uh, when you're comparing uh these guys, when you're looking at these guys, they are actually less treated than these guys. They are still treated, but less than these guys and uh. um, and this one is uh is still a comparison and then in the in the 3rd year you don't have everybody anymore but people got treated in different ways. So you can deal with that with with the analysis but it's a little but it become a little bit messy. uh another thing that uh another problem with this kind of design is that um. Typically it's pretty clear what's going to happen, so you inform people of when they are going to be treated, and in some cases the anticipation of being treated in the future could change your behavior. um, so for example, uh, if you anticipate to receive a loan in the future, because microcredit is coming to your village, you might decide that. You know, you're going to postpone some investment project until the loan comes. Or on the contrary, you're going to start a company, like a little business, because you know that you'll have loans in the future.",
+    "checked": [
+      {
+        "text": "આ એક સ્લાઇડ છે જેનું શીર્ષક Randomized phase-in છે અને તેમાં એક ટેબલ છે.",
+        "probability": 0.949
+      },
+      {
+        "text": "ટેબલમાં Year, Group A, Group B અને Group C માટે કોલમ છે.",
+        "probability": 0.96
+      },
+      {
+        "text": "Year 1 માં, Group A Treatment group છે, જ્યારે Group B અને C Comparison groups છે.",
+        "probability": 0.961
+      },
+      {
+        "text": "Year 2 માં, Group A અને B Treatment groups છે, અને Group C Comparison group છે.",
+        "probability": 0.956
+      },
+      {
+        "text": "Year 3 માં, ત્રણેય ગ્રુપ્સમાં આઇકોન દર્શાવેલ છે.",
+        "probability": 0.935
+      }
+    ],
+    "kind": "slide",
+    "facts": [
+      "Title: Randomized phase-in",
+      "Bullet 1: Choose target individuals or communities to be covered over several years",
+      "Bullet 2: Randomize the order in which they are phased in",
+      "Bullet 3: Those not yet phased in are the comparison",
+      "Table columns: Year, Group A, Group B, Group C",
+      "Year 1: Group A is Treatment group, Group B is Comparison group, Group C is Comparison group",
+      "Year 2: Group A is Treatment group, Group B is Treatment group, Group C is Comparison group",
+      "Year 3: Group A, Group B, and Group C all contain icons"
+    ],
+    "narration": "આ એક સ્લાઇડ છે જેનું શીર્ષક Randomized phase-in છે અને તેમાં એક ટેબલ છે. ટેબલમાં Year, Group A, Group B અને Group C માટે કોલમ છે. Year 1 માં, Group A Treatment group છે, જ્યારે Group B અને C Comparison groups છે. Year 2 માં, Group A અને B Treatment groups છે, અને Group C Comparison group છે. Year 3 માં, ત્રણેય ગ્રુપ્સમાં આઇકોન દર્શાવેલ છે.",
+    "readings": [],
+    "teacher": {
+      "text": "ઉપર ખસેડવામાં આવ્યું કારણ કે ધારો કે અસરો, તમને ખબર છે, સંપૂર્ણ રીતે વિકસાવવામાં લગભગ 2 વર્ષ લાગે છે. પછી, જ્યારે તમે આ લોકોની સરખામણી કરી રહ્યા હોવ, જ્યારે તમે આ લોકો તરફ જોઈ રહ્યા હોવ, ત્યારે તેમની સાથે આ લોકો કરતા ઓછો વ્યવહાર કરવામાં આવે છે. તેમની સાથે હજી પણ વ્યવહાર કરવામાં આવે છે, પરંતુ આ લોકો કરતા ઓછો અને આ એક હજી પણ સરખામણી છે અને પછી ત્રીજા વર્ષમાં તમારી પાસે હવે બધા નથી હોતા પરંતુ લોકોને જુદી જુદી રીતે સારવાર આપવામાં આવી હતી. તેથી તમે વિશ્લેષણ સાથે તેનો સામનો કરી શકો છો પરંતુ તે થોડું છે પરંતુ તે થોડું ગૂંચવણભર્યું બની જાય છે. આ પ્રકારની ડિઝાઇન સાથેની બીજી બાબત એ છે કે સામાન્ય રીતે શું થવાનું છે તે એકદમ સ્પષ્ટ હોય છે, તેથી તમે લોકોને જાણ કરો છો કે તેમની સારવાર ક્યારે કરવામાં આવશે, અને કેટલાક કિસ્સાઓમાં ભવિષ્યમાં સારવાર થવાની અપેક્ષા તમારા વર્તનને બદલી શકે છે.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "મિત્રો, Year 1 અને Year 2 વચ્ચે Group B અને Group C ના Treatment group તરીકેના સ્થાનમાં શું તફાવત છે?",
+      "answer": "Year 1 માં Group B અને Group C બંને Comparison groups હતા, જ્યારે Year 2 માં Group B Treatment group બન્યું અને Group C Comparison group રહ્યું.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

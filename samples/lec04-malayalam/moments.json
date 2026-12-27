@@ -1,0 +1,103 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 35.0
+    },
+    "pause_at": 3.3659999999999997,
+    "decider": "clef",
+    "probability": 0.982889110788156,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "An example of a histogram that comes from data, that GIBAL data set, uh from an experiment we did on uh in Bihar. And this is uh female height. So you can see that we've decided we have a certain number of of of bins, and the number of bins tells us, in this case, uh the density, so the fraction of observation that fits into. This bin. The height of the, the height of each bar is a fraction of observation that fit into each bin. Okay? uh, so this was generated in R. uh,",
+    "checked": [
+      {
+        "text": "ഇതൊരു ഹിസ്റ്റോഗ്രാം ആണ്.",
+        "probability": 0.92
+      },
+      {
+        "text": "X-അക്ഷം 120 മുതൽ 200 വരെയുള്ള Height in cm ആണ്.",
+        "probability": 0.949
+      },
+      {
+        "text": "Y-അക്ഷം 0.00 മുതൽ 0.07 വരെയുള്ള Density ആണ്.",
+        "probability": 0.935
+      },
+      {
+        "text": "ബാറുകൾ 150-നും 160-നും ഇടയിൽ ഏറ്റവും ഉയരത്തിൽ എത്തുകയും പിന്നീട് താഴുകയും ചെയ്യുന്നു.",
+        "probability": 0.601
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Example: Women's height in Bihar",
+      "Subtitle: Adult female height in Bihar",
+      "Source: Double Fortified Salt Baseline Data",
+      "Y-axis label: Density",
+      "Y-axis range: 0.00 to 0.07",
+      "X-axis label: Height in cm",
+      "X-axis range: 120 to 200",
+      "Trend: The bars form a bell shape, peaking between 150 and 160 cm"
+    ],
+    "narration": "ഇതൊരു ഹിസ്റ്റോഗ്രാം ആണ്. X-അക്ഷം 120 മുതൽ 200 വരെയുള്ള Height in cm ആണ്. Y-അക്ഷം 0.00 മുതൽ 0.07 വരെയുള്ള Density ആണ്. ബാറുകൾ 150-നും 160-നും ഇടയിൽ ഏറ്റവും ഉയരത്തിൽ എത്തുകയും പിന്നീട് താഴുകയും ചെയ്യുന്നു.",
+    "readings": [],
+    "teacher": {
+      "text": "ഒരു ഹിസ്റ്റോഗ്രാമിന് ഉദാഹരണമായി, GIBAL ഡാറ്റാ സെറ്റിൽ നിന്നുള്ള ഡാറ്റ, ഞങ്ങൾ ബീഹാറിൽ നടത്തിയ ഒരു പരീക്ഷണത്തിൽ നിന്നുള്ളതാണ്. ഇത് സ്ത്രീകളുടെ ഉയരമാണ്. അതിനാൽ, ഒരു നിശ്ചിത എണ്ണം ബിന്നുകൾ ഉണ്ടെന്ന് ഞങ്ങൾ തീരുമാനിച്ചു എന്ന് നിങ്ങൾക്ക് കാണാൻ കഴിയും. ഈ ബിന്നുകളുടെ എണ്ണം, ഈ സാഹചര്യത്തിൽ, സാന്ദ്രതയെക്കുറിച്ച് പറയുന്നു, അതായത് ഈ ബിന്നിൽ ഉൾപ്പെടുന്ന നിരീക്ഷണങ്ങളുടെ അനുപാതം. ഓരോ ബാറിൻ്റെയും ഉയരം, ഓരോ ബിന്നിലും ഉൾപ്പെടുന്ന നിരീക്ഷണങ്ങളുടെ അനുപാതമാണ്. ശരിയാണോ? ഇത് R-ൽ നിർമ്മിച്ചതാണ്.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ഈ ഹിസ്റ്റോഗ്രാമിൽ 150-നും 160-നും ഇടയിൽ ബാറുകൾ ഏറ്റവും ഉയരത്തിൽ എത്തുന്നതിനു ശേഷം, തുടർന്നുള്ള ബാറുകൾ ഏത് ദിശയിലേക്കാണ് മാറുന്നത്?",
+      "answer": "150-നും 160-നും ഇടയിൽ എത്തിയ ശേഷം തുടർന്നുള്ള ബാറുകൾ താഴേക്ക് വരുന്നു.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 62.5,
+      "end": 72.0
+    },
+    "pause_at": 64.728,
+    "decider": "clef",
+    "probability": 0.9825575152637948,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "be this PDF file and then we want to plot a histogram. And if we do that, well it's not that nice. It's kind of really ugly even. By default you're not going to have the number of bins that you like, the color is ugly, etc.",
+    "checked": [
+      {
+        "text": "ഇതൊരു ഹിസ്റ്റോഗ്രാം ആണ്.",
+        "probability": 0.967
+      },
+      {
+        "text": "X-അക്ഷം 0 മുതൽ 200 വരെയുള്ള bihar_adult_females$height_cm ആണ്.",
+        "probability": 0.969
+      },
+      {
+        "text": "Y-അക്ഷം 0 മുതൽ 5000 വരെയുള്ള Frequency ആണ്.",
+        "probability": 0.964
+      },
+      {
+        "text": "മിക്ക ബാറുകളും വളരെ താഴ്ന്നതാണ്, എന്നാൽ 150-ന് അടുത്ത് ഒരു വലിയ ഉയർച്ചയുണ്ട്, അവിടെ ഏറ്റവും ഉയർന്ന ബാർ ഏകദേശം 5000-ന് താഴെ എത്തുന്നു.",
+        "probability": 0.954
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Mmmmm..Not too pretty",
+      "Subtitle: Histogram of bihar_adult_females$height_cm",
+      "X-axis: bihar_adult_females$height_cm, ranging from 0 to 200",
+      "Y-axis: Frequency, ranging from 0 to 5000",
+      "Trend: Most bars are very low, with a sharp peak around 150 where the highest bar is just below 5000"
+    ],
+    "narration": "ഇതൊരു ഹിസ്റ്റോഗ്രാം ആണ്. X-അക്ഷം 0 മുതൽ 200 വരെയുള്ള bihar_adult_females$height_cm ആണ്. Y-അക്ഷം 0 മുതൽ 5000 വരെയുള്ള Frequency ആണ്. മിക്ക ബാറുകളും വളരെ താഴ്ന്നതാണ്, എന്നാൽ 150-ന് അടുത്ത് ഒരു വലിയ ഉയർച്ചയുണ്ട്, അവിടെ ഏറ്റവും ഉയർന്ന ബാർ ഏകദേശം 5000-ന് താഴെ എത്തുന്നു.",
+    "readings": [],
+    "teacher": {
+      "text": "ഇതൊരു PDF ഫയലാകട്ടെ, എന്നിട്ട് നമുക്ക് ഒരു ഹിസ്റ്റോഗ്രാം പ്ലോട്ട് ചെയ്യണം. അങ്ങനെ ചെയ്താൽ, അത് അത്ര നല്ലതായിരിക്കില്ല. ഇത് വളരെ വിചിത്രമായിരിക്കും. സ്ഥിരമായി നിങ്ങൾക്ക് ഇഷ്ടമുള്ള ബിന്നുകളുടെ എണ്ണം ഉണ്ടാകില്ല, നിറം മോശമായിരിക്കും, ഇത്യാദി.",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "പ്രിയ വിദ്യാർത്ഥി, ഹിസ്റ്റോഗ്രാമിലെ മിക്ക ബാറുകളും താഴ്ന്ന നിലയിലായിരിക്കുമ്പോൾ, 150-ന് അടുത്ത് bihar_adult_females$height_cm-ൽ Frequency-യിൽ ഉണ്ടാകുന്ന ഉയർച്ചയും മറ്റ് ബാറുകളുടെ ഉയരവും തമ്മിൽ എന്ത് താരതമ്യമാണ്?",
+      "answer": "മറ്റ് ബാറുകൾ വളരെ താഴ്ന്ന നിലയിലായിരിക്കുമ്പോൾ 150-ന് അടുത്ത് Frequency ഏകദേശം 5000-ന് താഴെയെത്തുന്നു.",
+      "audio": "01-practice.mp3"
+    }
+  }
+]

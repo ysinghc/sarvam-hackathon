@@ -1,0 +1,51 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 34.5
+    },
+    "pause_at": 2.903,
+    "decider": "clef",
+    "probability": 0.9772842436755209,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "The probabilities with which a continuous random variable is in various regions, okay? And that function is called a density. um, so all of you have seen lots of examples of densities. The there over on the left is a normal density. This is a triangular density. These are examples of log beta densities. So, you've all seen examples of them, and we will sort of see many. Additional examples and sort of learn how to manipulate them in various ways. um,",
+    "checked": [
+      {
+        "text": "આ એક સ્લાઇડ છે જેમાં ત્રણ અલગ-અલગ ગ્રાફ છે.",
+        "probability": 0.439
+      },
+      {
+        "text": "પહેલો Standard Normal density function છે, જેમાં x-axis -4 થી 4 અને density axis 0.0 થી 0.4 છે, જે ઘંટ આકારનો વળાંક દર્શાવે છે.",
+        "probability": 0.835
+      },
+      {
+        "text": "બીજો ગ્રાફ ત્રિકોણાકાર છે, જેમાં x-axis 0 થી 3 અને p-axis 0 થી 1 છે.",
+        "probability": 0.748
+      },
+      {
+        "text": "જમણી બાજુએ, અલગ-અલગ આકારના ચાર નાના Log Beta Probability Density Functions છે.",
+        "probability": 0.722
+      }
+    ],
+    "kind": "educational slide",
+    "facts": [
+      "Title: Probability---random variables",
+      "Text: For continuous random variables, we rarely start with a verbal description that we use to calculate probabilities. Instead, we are typically given a function, called a density, that describes the probability that the random variable is in various regions. You've seen these.",
+      "Plot 1: Standard Normal density function. Y-axis labeled density from 0.0 to 0.4. X-axis labeled x from -4 to 4. It shows a bell-shaped curve peaking at x=0.",
+      "Plot 2: Y-axis labeled p from 0 to 1. X-axis labeled x from 0 to 3. It shows a triangular density peaking at x=1.",
+      "Plot 3: Log Beta Probability Density Functions. Contains four small plots: two bell-shaped, one decreasing, and one increasing."
+    ],
+    "narration": "પહેલો Standard Normal density function છે, જેમાં x-axis -4 થી 4 અને density axis 0.0 થી 0.4 છે, જે ઘંટ આકારનો વળાંક દર્શાવે છે. બીજો ગ્રાફ ત્રિકોણાકાર છે, જેમાં x-axis 0 થી 3 અને p-axis 0 થી 1 છે. જમણી બાજુએ, અલગ-અલગ આકારના ચાર નાના Log Beta Probability Density Functions છે.",
+    "readings": [],
+    "teacher": {
+      "text": "સંભાવનાઓ કે જેનાથી એક સતત રેન્ડમ વેરીએબલ વિવિધ પ્રદેશોમાં હોય છે, બરાબર? અને તે ફંક્શનને ડેન્સિટી કહેવામાં આવે છે. અં, તો તમારા બધાએ ડેન્સિટીના ઘણા ઉદાહરણો જોયા છે. ત્યાં ડાબી બાજુએ નોર્મલ ડેન્સિટી છે. આ ત્રિકોણાકાર ડેન્સિટી છે. આ લોગ બીટા ડેન્સિટીના ઉદાહરણો છે. તો, તમે બધાએ તેના ઉદાહરણો જોયા છે, અને આપણે ઘણા જોઈશું. વધારાના ઉદાહરણો અને વિવિધ રીતે તેને કેવી રીતે મેનીપ્યુલેટ કરવું તે શીખીશું. અં,",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "તમને સાંભળેલા વર્ણનમાં ડાબી બાજુએ બે ગ્રાફ છે અને જમણી બાજુએ નાના Log Beta Probability Density Functions અલગ-અલગ આકારના છે, તો જમણી બાજુએ આવા નાના ગ્રાફની સંખ્યા કેટલી છે?",
+      "answer": "જમણી બાજુએ ચાર નાના ગ્રાફ છે.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

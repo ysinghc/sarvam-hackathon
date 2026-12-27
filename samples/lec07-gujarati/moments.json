@@ -1,0 +1,52 @@
+[
+  {
+    "shot": {
+      "start": 6.5,
+      "end": 22.5
+    },
+    "pause_at": 7.864,
+    "decider": "clef",
+    "probability": 0.9718859428738872,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Yeah. The uniform random variable, right? So let me draw a picture to convince you of that, right? So, does everyone recognize this as the CDF of a uniform 0 1 random variable? So remember the PDF of a uniform",
+    "checked": [
+      {
+        "text": "આ એક હાથથી દોરેલી ગ્રાફ છે.",
+        "probability": 0.898
+      },
+      {
+        "text": "ઉભી ધરી Fy અને આડી ધરી y તરીકે લેબલ કરેલી છે.",
+        "probability": 0.946
+      },
+      {
+        "text": "આડી ધરી 0 થી શરૂ થાય છે અને તેમાં 1 પર એક નિશાન છે.",
+        "probability": 0.92
+      },
+      {
+        "text": "રેખા 0 થી 1 સુધી સીધી રીતે વધે છે અને પછી તે એક આડી રેખા બની જાય છે.",
+        "probability": 0.886
+      }
+    ],
+    "kind": "hand-drawn graph",
+    "facts": [
+      "Title: Probability---probability integral transformatn",
+      "Vertical axis label: Fy",
+      "Horizontal axis label: y",
+      "Origin is labeled 0",
+      "A value 1 is marked on the horizontal axis",
+      "The line starts at 0, increases linearly until it reaches the point above 1, and then continues as a horizontal line"
+    ],
+    "narration": "આ એક હાથથી દોરેલી ગ્રાફ છે. ઉભી ધરી Fy અને આડી ધરી y તરીકે લેબલ કરેલી છે. આડી ધરી 0 થી શરૂ થાય છે અને તેમાં 1 પર એક નિશાન છે. રેખા 0 થી 1 સુધી સીધી રીતે વધે છે અને પછી તે એક આડી રેખા બની જાય છે.",
+    "readings": [],
+    "teacher": {
+      "text": "હા. યુનિફોર્મ રેન્ડમ વેરીએબલ, બરાબર? તો ચાલો હું તમને સમજાવવા માટે એક ચિત્ર દોરું, બરાબર? તો, શું દરેક જણ આને યુનિફોર્મ 0 1 રેન્ડમ વેરીએબલના CDF તરીકે ઓળખે છે? તો યુનિફોર્મનું PDF યાદ રાખો.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "0 થી 1 સુધીની રેખાની વર્તણૂક અને 1 પછીની રેખાની વર્તણૂક વચ્ચે શું તુલનાત્મક તફાવત છે?",
+      "answer": "0 થી 1 સુધી Fy સીધી રીતે વધે છે અને 1 પછી તે આડી બને છે.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

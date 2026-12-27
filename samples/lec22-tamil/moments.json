@@ -1,0 +1,58 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 72.0
+    },
+    "pause_at": 3.8019999999999996,
+    "decider": "clef",
+    "probability": 0.9649873730532592,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "moved up because suppose the effects are, you know, kind of take 2 years to fully develop. Then, uh, when you're comparing uh these guys, when you're looking at these guys, they are actually less treated than these guys. They are still treated, but less than these guys and uh. um, and this one is uh is still a comparison and then in the in the 3rd year you don't have everybody anymore but people got treated in different ways. So you can deal with that with with the analysis but it's a little but it become a little bit messy. uh another thing that uh another problem with this kind of design is that um. Typically it's pretty clear what's going to happen, so you inform people of when they are going to be treated, and in some cases the anticipation of being treated in the future could change your behavior. um, so for example, uh, if you anticipate to receive a loan in the future, because microcredit is coming to your village, you might decide that. You know, you're going to postpone some investment project until the loan comes. Or on the contrary, you're going to start a company, like a little business, because you know that you'll have loans in the future.",
+    "checked": [
+      {
+        "text": "இது Randomized phase-in என்ற தலைப்பிலான ஸ்லைடு.",
+        "probability": 0.95
+      },
+      {
+        "text": "இதில் மூன்று குறிப்புகள் மற்றும் ஒரு அட்டவணை உள்ளன.",
+        "probability": 0.93
+      },
+      {
+        "text": "அட்டவணையில் Year 1-ல் Group A Treatment group-ஆகவும், Group B மற்றும் C Comparison group-ஆகவும் உள்ளன.",
+        "probability": 0.957
+      },
+      {
+        "text": "Year 2-ல் Group A மற்றும் B Treatment group-ஆகவும், Group C Comparison group-ஆகவும் உள்ளன.",
+        "probability": 0.951
+      },
+      {
+        "text": "Year 3-ல் மூன்று குழுக்களுமே Treatment-க்கு உட்படுத்தப்பட்டுள்ளன.",
+        "probability": 0.883
+      }
+    ],
+    "kind": "slide",
+    "facts": [
+      "Title: Randomized phase-in",
+      "Bullet 1: Choose target individuals or communities to be covered over several years",
+      "Bullet 2: Randomize the order in which they are phased in",
+      "Bullet 3: Those not yet phased in are the comparison",
+      "Table columns: Year, Group A, Group B, Group C",
+      "Year 1: Group A is Treatment group, Group B is Comparison group, Group C is Comparison group",
+      "Year 2: Group A is Treatment group, Group B is Treatment group, Group C is Comparison group",
+      "Year 3: Group A, Group B, and Group C all have treatment icons"
+    ],
+    "narration": "இது Randomized phase-in என்ற தலைப்பிலான ஸ்லைடு. இதில் மூன்று குறிப்புகள் மற்றும் ஒரு அட்டவணை உள்ளன. அட்டவணையில் Year 1-ல் Group A Treatment group-ஆகவும், Group B மற்றும் C Comparison group-ஆகவும் உள்ளன. Year 2-ல் Group A மற்றும் B Treatment group-ஆகவும், Group C Comparison group-ஆகவும் உள்ளன. Year 3-ல் மூன்று குழுக்களுமே Treatment-க்கு உட்படுத்தப்பட்டுள்ளன.",
+    "readings": [],
+    "teacher": {
+      "text": "மேலே நகர்ந்தது, ஏனென்றால் விளைவுகள் முழுமையாக உருவாக 2 வருடங்கள் ஆகும் என்று வைத்துக்கொள்வோம். பிறகு, இந்த பெண்களை ஒப்பிடும்போது, இந்த பெண்களைப் பார்க்கும்போது, அவர்கள் உண்மையில் இந்த பெண்களை விட குறைவாகவே கவனிக்கப்படுகிறார்கள். அவர்கள் இன்னும் கவனிக்கப்படுகிறார்கள், ஆனால் இந்த பெண்களை விட குறைவாகவே கவனிக்கப்படுகிறார்கள். மேலும் இது ஒரு ஒப்பீடுதான். மூன்றாவது வருடத்தில் எல்லோரும் இருக்க மாட்டார்கள், ஆனால் மக்கள் வெவ்வேறு வழிகளில் கவனிக்கப்பட்டார்கள். எனவே அதை பகுப்பாய்வு மூலம் சமாளிக்கலாம், ஆனால் அது கொஞ்சம் குழப்பமாக இருக்கும். இந்த வகையான வடிவமைப்பில் உள்ள மற்றொரு பிரச்சனை என்னவென்றால், பொதுவாக என்ன நடக்கப் போகிறது என்பது தெளிவாகத் தெரியும், எனவே அவர்கள் எப்போது கவனிக்கப்படப் போகிறார்கள் என்பதை மக்களுக்குத் தெரிவிக்கிறீர்கள், சில சந்தர்ப்பங்களில் எதிர்காலத்தில் கவனிக்கப்படுவோம் என்ற எதிர்பார்ப்பு உங்கள் நடத்தையை மாற்றக்கூடும்.",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "இந்த Randomized phase-in அட்டவணையில், Year 1-ஐ விட Year 2-ல் Treatment group-ல் எந்த கூடுதல் குழு இடம்பெற்றது?",
+      "answer": "Group B கூடுதல் Treatment group-ஆக இடம்பெற்றது.",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

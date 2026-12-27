@@ -1,0 +1,138 @@
+[
+  {
+    "shot": {
+      "start": 0.0,
+      "end": 31.0
+    },
+    "pause_at": 2.6119999999999997,
+    "decider": "clef",
+    "probability": 0.9815244057904553,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "Skewing to the left maybe, uh but then when I move to a few more bins that starts going away and then even more bins that start going away and then with the most uh bins it starts looking quite symmetrical and not skewed and kind of bell bell bell shaping, bell shapedy. So it seems that we would gain. In our understanding of the distribution of the underlying random variable, if we had a smoother, more continuous way of describing it. And that's",
+    "checked": [
+      {
+        "text": "ଏଠାରେ ୪ଟି ହିଷ୍ଟୋଗ୍ରାମ ଅଛି।",
+        "probability": 0.953
+      },
+      {
+        "text": "X-ଅକ୍ଷ ୧୨୦ ରୁ ୨୦୦ ପର୍ଯ୍ୟନ୍ତ ଉଚ୍ଚତା ସେ.ମି.",
+        "probability": 0.95
+      },
+      {
+        "text": "ରେ ଏବଂ Y-ଅକ୍ଷ ୦.୦୦ ରୁ ୦.୦୬ ପର୍ଯ୍ୟନ୍ତ ଡେନସିଟି ଦର୍ଶାଏ।",
+        "probability": 0.751
+      },
+      {
+        "text": "Adult female height in Bihar, 10 cm bins ୧୩୦ ରୁ ବଢି ପ୍ରାୟ ୦.୦୫ ରେ ଶିଖରରେ ପହଞ୍ଚି ୧୮୦ ସୁଦ୍ଧା କମିଯାଏ।",
+        "probability": 0.835
+      },
+      {
+        "text": "Adult female height in Bihar, 5 cm bins ୧୩୦ ରୁ ବଢି ପ୍ରାୟ ୦.୦୬ ରେ ଶିଖରରେ ପହଞ୍ଚି ୧୭୦ ସୁଦ୍ଧା କମିଯାଏ।",
+        "probability": 0.888
+      },
+      {
+        "text": "Adult female height in Bihar, 2 cm bins ୧୩୦ ରୁ ବଢି ପ୍ରାୟ ୦.୦୬ ରେ ଶିଖରରେ ପହଞ୍ଚି ୧୭୦ ସୁଦ୍ଧା କମିଯାଏ।",
+        "probability": 0.806
+      },
+      {
+        "text": "Adult female height in Bihar, 0.5 cm bins ୧୩୦ ରୁ ବଢି ପ୍ରାୟ ୦.୦୭ ରେ ଶିଖରରେ ପହଞ୍ଚି ୧୭୦ ସୁଦ୍ଧା କମିଯାଏ।",
+        "probability": 0.881
+      },
+      {
+        "text": "ସବୁଠାରୁ ବଡ଼ ପାର୍ଥକ୍ୟ ହେଉଛି ୦.୫ ସେ.ମି.",
+        "probability": 0.572
+      },
+      {
+        "text": "ବିନ୍ସ ଚାର୍ଟଟି ସବୁଠାରୁ ସମମିତ ଏବଂ ଘଣ୍ଟି ଆକୃତିର ଦେଖାଯାଏ।",
+        "probability": 0.901
+      }
+    ],
+    "kind": "histograms",
+    "facts": [
+      "Main title: Playing with the bins",
+      "X-axis: Height in cm, ranging from 120 to 200",
+      "Y-axis: Density, ranging from 0.00 to 0.06",
+      "Panel 1: Adult female height in Bihar, 10 cm bins; density rises from 130, peaks at approximately 0.05 between 140 and 150, and falls to 0 by 180",
+      "Panel 2: Adult female height in Bihar, 5 cm bins; density rises from 130, peaks at approximately 0.06 between 145 and 150, and falls to 0 by 170",
+      "Panel 3: Adult female height in Bihar, 2 cm bins; density rises from 130, peaks at approximately 0.06 around 150, and falls to 0 by 170",
+      "Panel 4: Adult female height in Bihar, 0.5 cm bins; density rises from 130, peaks at approximately 0.07 around 150, and falls to 0 by 170"
+    ],
+    "narration": "ଏଠାରେ ୪ଟି ହିଷ୍ଟୋଗ୍ରାମ ଅଛି। X-ଅକ୍ଷ ୧୨୦ ରୁ ୨୦୦ ପର୍ଯ୍ୟନ୍ତ ଉଚ୍ଚତା ସେ.ମି. ରେ ଏବଂ Y-ଅକ୍ଷ ୦.୦୦ ରୁ ୦.୦୬ ପର୍ଯ୍ୟନ୍ତ ଡେନସିଟି ଦର୍ଶାଏ। Adult female height in Bihar, 10 cm bins ୧୩୦ ରୁ ବଢି ପ୍ରାୟ ୦.୦୫ ରେ ଶିଖରରେ ପହଞ୍ଚି ୧୮୦ ସୁଦ୍ଧା କମିଯାଏ। Adult female height in Bihar, 5 cm bins ୧୩୦ ରୁ ବଢି ପ୍ରାୟ ୦.୦୬ ରେ ଶିଖରରେ ପହଞ୍ଚି ୧୭୦ ସୁଦ୍ଧା କମିଯାଏ। Adult female height in Bihar, 2 cm bins ୧୩୦ ରୁ ବଢି ପ୍ରାୟ ୦.୦୬ ରେ ଶିଖରରେ ପହଞ୍ଚି ୧୭୦ ସୁଦ୍ଧା କମିଯାଏ। Adult female height in Bihar, 0.5 cm bins ୧୩୦ ରୁ ବଢି ପ୍ରାୟ ୦.୦୭ ରେ ଶିଖରରେ ପହଞ୍ଚି ୧୭୦ ସୁଦ୍ଧା କମିଯାଏ। ସବୁଠାରୁ ବଡ଼ ପାର୍ଥକ୍ୟ ହେଉଛି ୦.୫ ସେ.ମି. ବିନ୍ସ ଚାର୍ଟଟି ସବୁଠାରୁ ସମମିତ ଏବଂ ଘଣ୍ଟି ଆକୃତିର ଦେଖାଯାଏ।",
+    "readings": [
+      {
+        "title": "Adult female height in Bihar, 10 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0",
+              "140": "0.05",
+              "160": "0.003",
+              "180": "0",
+              "200": "0"
+            },
+            "trend": "The density is 0 at 120, rises to approximately 0.005 between 130 and 140, peaks at 0.05 between 140 and 150, falls to approximately 0.043 between 150 and 160, falls to approximately 0.003 between 160 and 170, and returns to 0 by 180."
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 5 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.01 to 0.035",
+              "160": "0.025 to 0.005",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 130, peaks between 145 and 150, and falls until 170"
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 2 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.01",
+              "160": "0.02",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 120 to a peak around 150, then falls to 200"
+          }
+        ]
+      },
+      {
+        "title": "Adult female height in Bihar, 0.5 cm bins",
+        "data": [
+          {
+            "style": "blue bars",
+            "values": {
+              "120": "0.00",
+              "140": "0.02",
+              "160": "0.01",
+              "180": "0.00",
+              "200": "0.00"
+            },
+            "trend": "rises from 130 to a peak at 150, then falls to 170"
+          }
+        ]
+      }
+    ],
+    "teacher": {
+      "text": "ବାମ ପାର୍ଶ୍ୱକୁ ଢଳି ଯାଇପାରେ, କିନ୍ତୁ ଯେତେବେଳେ ମୁଁ ଆଉ କିଛି ଡବାକୁ ଯାଏ, ସେତେବେଳେ ତାହା ଦୂର ହେବାକୁ ଲାଗେ ଏବଂ ତା’ପରେ ଆହୁରି ଅଧିକ ଡବା ଦୂର ହେବାକୁ ଲାଗେ ଏବଂ ତା’ପରେ ସବୁଠାରୁ ଅଧିକ ଡବା ସହିତ ଏହା ସମ୍ପୂର୍ଣ୍ଣ ସମାନ ଦେଖାଯାଏ ଏବଂ ଢଳି ନଥାଏ ଏବଂ ଏକ ପ୍ରକାର ଘଣ୍ଟି ଆକୃତିର ଦେଖାଯାଏ। ତେଣୁ ଏହା ଦେଖାଯାଉଛି ଯେ ଆମେ ଲାଭବାନ ହେବା। ଅନ୍ତର୍ନିହିତ ରାଣ୍ଡମ୍ ଭେରିଏବଲ୍‌ର ବଣ୍ଟନକୁ ବୁଝିବାରେ, ଯଦି ଆମ ପାଖରେ ଏହାକୁ ବର୍ଣ୍ଣନା କରିବାର ଏକ ସୁଗମ, ଅଧିକ ନିରନ୍ତର ଉପାୟ ଥାଆନ୍ତା। ଏବଂ ତାହା ହେଉଛି",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ତୁମେ କହିପାରିବ କି କେଉଁ ବିନ୍ ଆକାରର ହିଷ୍ଟୋଗ୍ରାମ ସବୁଠାରୁ ସମମିତ ଏବଂ ଘଣ୍ଟି ଆକୃତିର?",
+      "answer": "୦.୫ ସେ.ମି. ବିନ୍ସ ହିଷ୍ଟୋଗ୍ରାମ ସବୁଠାରୁ ସମମିତ ଏବଂ ଘଣ୍ଟି ଆକୃତିର।",
+      "audio": "00-practice.mp3"
+    }
+  }
+]

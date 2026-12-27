@@ -1,0 +1,198 @@
+[
+  {
+    "shot": {
+      "start": 1.5,
+      "end": 5.0
+    },
+    "pause_at": 3.044,
+    "decider": "clef",
+    "probability": 0.9808759632491112,
+    "audio": "00.mp3",
+    "frame": "00.jpg",
+    "said": "We'll come back to that in a minute. So, Steph Curry, uh, do they follow? So, this",
+    "checked": [
+      {
+        "text": "ఇది ఒక హిస్టోగ్రామ్.",
+        "probability": 0.915
+      },
+      {
+        "text": "Y-అక్షం Count అని లేబుల్ చేయబడింది మరియు 0 నుండి 8 వరకు ఉంది, X-అక్షం 0 నుండి 20 వరకు ఉంది.",
+        "probability": 0.665
+      },
+      {
+        "text": "బార్‌లు 0 నుండి పెరుగుతూ, 9 లేదా 10 వద్ద గరిష్ట స్థాయికి చేరుకుని, ఆపై తగ్గుతాయి.",
+        "probability": 0.735
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Does the number of Steph Curry's successful shot follows a binomial distribution?",
+      "Subtitle: Shots made in first 20 attempts (over 56 games)",
+      "Y-axis label: Count",
+      "Y-axis range: 0 to 8",
+      "X-axis range: 0 to 20",
+      "The bars increase in height from 0, peak around 9 or 10, and then decrease."
+    ],
+    "narration": "ఇది ఒక హిస్టోగ్రామ్. Y-అక్షం Count అని లేబుల్ చేయబడింది మరియు 0 నుండి 8 వరకు ఉంది, X-అక్షం 0 నుండి 20 వరకు ఉంది. బార్‌లు 0 నుండి పెరుగుతూ, 9 లేదా 10 వద్ద గరిష్ట స్థాయికి చేరుకుని, ఆపై తగ్గుతాయి.",
+    "readings": [],
+    "teacher": {
+      "text": "మనం దాని గురించి కాసేపట్లో తిరిగి వద్దాం. సరే, స్టెఫ్ కర్రీ, ఆ, వాళ్ళు అనుసరిస్తారా? సరే, ఇది",
+      "audio": "00-teacher.mp3"
+    },
+    "practice": {
+      "question": "ఈ హిస్టోగ్రామ్‌లోని బార్‌లు 0 నుండి గరిష్ట స్థాయి వరకు ఎలా మారుతాయి, ఆ తర్వాత ఎలా మారుతాయి?",
+      "answer": "అవి మొదట పెరుగుతూ, ఆ తర్వాత తగ్గుతాయి.",
+      "audio": "00-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 5.0,
+      "end": 7.0
+    },
+    "pause_at": 6.5,
+    "decider": "clef",
+    "probability": 0.983596967483837,
+    "audio": "01.mp3",
+    "frame": "01.jpg",
+    "said": "We'll come back to that in a minute. So, Steph Curry, uh, do they follow? So, this is how binomial looks like. So, and this",
+    "checked": [
+      {
+        "text": "ఇది ఒక Binomial హిస్టోగ్రామ్.",
+        "probability": 0.952
+      },
+      {
+        "text": "Y-అక్షం 0.0 నుండి 0.2 వరకు మరియు X-అక్షం 0 నుండి 40 వరకు ఉంది.",
+        "probability": 0.954
+      },
+      {
+        "text": "p = 0.2 కోసం నీలం రంగు బార్‌లు 8 వద్ద గరిష్ట స్థాయికి చేరుకున్నాయి.",
+        "probability": 0.877
+      },
+      {
+        "text": "p = 0.5 కోసం నారింజ రంగు బార్‌లు 20 వద్ద గరిష్ట స్థాయికి చేరుకున్నాయి.",
+        "probability": 0.963
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: Binomial",
+      "Y-axis labels: 0.0, 0.1, 0.1, 0.2",
+      "X-axis labels: 0, 10, 20, 30, 40",
+      "Legend: blue bars for p = 0.2, orange bars for p = 0.5",
+      "Blue bars peak around 8",
+      "Orange bars peak around 20"
+    ],
+    "narration": "ఇది ఒక Binomial హిస్టోగ్రామ్. Y-అక్షం 0.0 నుండి 0.2 వరకు మరియు X-అక్షం 0 నుండి 40 వరకు ఉంది. p = 0.2 కోసం నీలం రంగు బార్‌లు 8 వద్ద గరిష్ట స్థాయికి చేరుకున్నాయి. p = 0.5 కోసం నారింజ రంగు బార్‌లు 20 వద్ద గరిష్ట స్థాయికి చేరుకున్నాయి.",
+    "readings": [],
+    "teacher": {
+      "text": "మనం దాని గురించి కాసేపట్లో తిరిగి వద్దాం. సరే, స్టెఫ్ కర్రీ, ఆ, వాళ్ళు అనుసరిస్తారా? సరే, బైనామియల్ ఇలా ఉంటుంది. సరే, మరియు ఇది",
+      "audio": "01-teacher.mp3"
+    },
+    "practice": {
+      "question": "ఈ Binomial హిస్టోగ్రామ్‌లో p విలువ 0.2 కంటే p విలువ 0.5 అయినప్పుడు గరిష్ట స్థాయి ఏ సంఖ్య వద్ద ఉంది?",
+      "answer": "p విలువ 0.5 అయినప్పుడు గరిష్ట స్థాయి 20 వద్ద ఉంది.",
+      "audio": "01-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 50.0,
+      "end": 68.0
+    },
+    "pause_at": 58.57299999999999,
+    "decider": "clef",
+    "probability": 0.983342959990771,
+    "audio": "02.mp3",
+    "frame": "02.jpg",
+    "said": "Bernoulli, or of course a sum of sum of binomial as long as they have the same p. But the success is made of the success of the 3-point shots and the success of the 3-point shots. And this is how the 3-point shot looks like. A success on the 3-point shot looks like, and it's definitely quite skewed.",
+    "checked": [
+      {
+        "text": "ఇది ఒక హిస్టోగ్రామ్.",
+        "probability": 0.929
+      },
+      {
+        "text": "Y-అక్షం 0 నుండి 15 వరకు Count అని మరియు X-అక్షం 0 నుండి 10 వరకు Number of shots made అని ఉంది.",
+        "probability": 0.945
+      },
+      {
+        "text": "ఎరుపు రంగు బార్‌లు 2 మరియు 3 మధ్య గరిష్ట స్థాయికి చేరుకున్నాయి.",
+        "probability": 0.898
+      },
+      {
+        "text": "షాట్స్ సంఖ్య పెరిగేకొద్దీ బార్‌లు క్రమంగా తగ్గుతూ, కుడివైపుకు వంగి ఉన్నట్లు కనిపిస్తున్నాయి.",
+        "probability": 0.073
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: But it is not likely-3pt success",
+      "Subtitle: Three-point shots made in first 10 attempts (over 56 games)",
+      "Y-axis label: Count, values from 0 to 15",
+      "X-axis label: Number of shots made, values from 0 to 10",
+      "The bars are red",
+      "The highest bar is located between 2 and 3 on the x-axis",
+      "The distribution is skewed to the right"
+    ],
+    "narration": "ఇది ఒక హిస్టోగ్రామ్. Y-అక్షం 0 నుండి 15 వరకు Count అని మరియు X-అక్షం 0 నుండి 10 వరకు Number of shots made అని ఉంది. ఎరుపు రంగు బార్‌లు 2 మరియు 3 మధ్య గరిష్ట స్థాయికి చేరుకున్నాయి.",
+    "readings": [],
+    "teacher": {
+      "text": "బెర్నౌలీ, లేదా ఒకే p ఉన్నంత వరకు ద్విపద మొత్తం. కానీ విజయం 3-పాయింట్ షాట్ల విజయం మరియు 3-పాయింట్ షాట్ల విజయం ద్వారా వస్తుంది. మరియు 3-పాయింట్ షాట్ ఇలా కనిపిస్తుంది. 3-పాయింట్ షాట్‌లో విజయం ఇలా కనిపిస్తుంది, మరియు ఇది ఖచ్చితంగా వక్రంగా ఉంటుంది.",
+      "audio": "02-teacher.mp3"
+    },
+    "practice": {
+      "question": "అరే, ఈ హిస్టోగ్రామ్‌లో Number of shots made 2 కంటే తక్కువగా ఉన్నప్పుడు Count ఎలా ఉంటుంది, 2 మరియు 3 మధ్య ఉన్నప్పుడు ఎలా ఉంటుంది?",
+      "answer": "2 మరియు 3 మధ్య Count గరిష్ట స్థాయికి చేరుకుంటుంది.",
+      "audio": "02-practice.mp3"
+    }
+  },
+  {
+    "shot": {
+      "start": 68.0,
+      "end": 72.0
+    },
+    "pause_at": 71.12599999999999,
+    "decider": "clef",
+    "probability": 0.9843363512883317,
+    "audio": "03.mp3",
+    "frame": "03.jpg",
+    "said": "success on the 3-point shot looks like, and it's definitely quite skewed. And this is a 2-point which is skewed the other way. So this is",
+    "checked": [
+      {
+        "text": "ఇది ఒక హిస్టోగ్రామ్.",
+        "probability": 0.933
+      },
+      {
+        "text": "Y-అక్షం 0 నుండి 14 వరకు Count అని మరియు X-అక్షం 0 నుండి 10 వరకు Number of shots made అని ఉంది.",
+        "probability": 0.962
+      },
+      {
+        "text": "దీని టైటిల్ But it is not likely-2pt success.",
+        "probability": 0.963
+      },
+      {
+        "text": "నీలి రంగు బార్‌లు X-అక్షంపై 4 మరియు 5 మధ్య గరిష్ట స్థాయికి చేరుకున్నాయి.",
+        "probability": 0.926
+      }
+    ],
+    "kind": "histogram",
+    "facts": [
+      "Title: But it is not likely-2pt success",
+      "Subtitle: Two-point shots made in first 10 attempts (over 56 games)",
+      "Y-axis: Count, from 0 to 14",
+      "X-axis: Number of shots made, from 0 to 10",
+      "The highest blue bar is located between 4 and 5 on the X-axis"
+    ],
+    "narration": "ఇది ఒక హిస్టోగ్రామ్. Y-అక్షం 0 నుండి 14 వరకు Count అని మరియు X-అక్షం 0 నుండి 10 వరకు Number of shots made అని ఉంది. దీని టైటిల్ But it is not likely-2pt success. నీలి రంగు బార్‌లు X-అక్షంపై 4 మరియు 5 మధ్య గరిష్ట స్థాయికి చేరుకున్నాయి.",
+    "readings": [],
+    "teacher": {
+      "text": "3-పాయింట్ షాట్‌లో విజయం ఎలా ఉంటుందో, అది ఖచ్చితంగా వక్రంగా ఉంది. మరియు ఇది 2-పాయింట్, ఇది మరోవైపు వక్రంగా ఉంది. కాబట్టి ఇది",
+      "audio": "03-teacher.mp3"
+    },
+    "practice": {
+      "question": "ఈ హిస్టోగ్రామ్‌లో Number of shots made 4 మరియు 5 మధ్య ఉన్నప్పుడు Count ఇతర విలువల కంటే ఎలా ఉంది?",
+      "answer": "Count గరిష్ట స్థాయిలో ఉంది.",
+      "audio": "03-practice.mp3"
+    }
+  }
+]
