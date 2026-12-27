@@ -1,6 +1,8 @@
 """The web app: play a lecture that stops at each graph, and answer spoken questions about it."""
 
 import base64
+import hashlib
+import hmac
 import json
 import logging
 import os
@@ -9,6 +11,7 @@ import subprocess
 import tempfile
 import threading
 import time
+import urllib.parse
 import uuid
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -17,15 +20,17 @@ from pathlib import Path
 
 import imageio_ffmpeg
 from dotenv import load_dotenv
-from fastapi import FastAPI, Form, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, Form, HTTPException, Query, Request, UploadFile
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
-from PIL import Image
+from PIL import Image, ImageOps, UnidentifiedImageError
 
-from .decide import default_decider
+from . import page as pages
+from .decide import Clef, default_decider
 from .describe import LANGUAGES, answer
 from .pipeline import VOICES, narrate
 from .sarvam import Sarvam
+from .symbols import sayable
 from .tutor import mark, note
 from .video import chime
 
@@ -38,6 +43,8 @@ WORK = Path(tempfile.mkdtemp(prefix="drishya-"))
 MAX_BYTES = 200 * 1024 * 1024
 MAX_SECONDS = 180
 MAX_QUESTION_BYTES = 3 * 1024 * 1024
+MAX_PAGE_BYTES = 4 * 1024 * 1024  # Vercel takes 4.5 MB
+MAX_PAGE_PIXELS = 40_000_000
 KEEP_SECONDS = 2 * 60 * 60
 # Vercel has no ffmpeg of its own, so there we use the one that comes with imageio-ffmpeg.
 FFMPEG = shutil.which("ffmpeg") or imageio_ffmpeg.get_ffmpeg_exe()
@@ -47,6 +54,8 @@ UPLOADS = not os.environ.get("VERCEL")
 DAILY = {
     "lectures": int(os.environ.get("DRISHYA_LECTURES_PER_DAY", 40)),
     "questions": int(os.environ.get("DRISHYA_QUESTIONS_PER_DAY", 400)),
+    "pages": int(os.environ.get("DRISHYA_PAGES_PER_DAY", 100)),
+    "explanations": int(os.environ.get("DRISHYA_EXPLANATIONS_PER_DAY", 1000)),
 }
 UNHEARD = "I could not hear anything. Please try again."
 SHARE = 5  # one visitor may use a fifth of each
@@ -97,8 +106,10 @@ class BodyLimit:
         self.app = app
 
     async def __call__(self, scope, receive, send):
-        recording = "/moments/" in scope.get("path", "")
-        limit = (MAX_QUESTION_BYTES if recording else MAX_BYTES) + 10_000  # room for the form around the file
+        path = scope.get("path", "")
+        recording, of_page = "/moments/" in path, "/pages" in path
+        limit = MAX_QUESTION_BYTES if recording else MAX_PAGE_BYTES if of_page else MAX_BYTES
+        limit += 10_000  # room for the form around the file
         seen = 0
 
         async def counted():
@@ -106,8 +117,9 @@ class BodyLimit:
             message = await receive()
             seen += len(message.get("body", b""))
             if seen > limit:
-                video_advice = "This video is over 200 MB. Please send a shorter clip."
-                raise HTTPException(413, "Please keep it under 25 seconds." if recording else video_advice)
+                advice = "This video is over 200 MB. Please send a shorter clip."
+                advice = "Please keep it under 25 seconds." if recording else advice
+                raise HTTPException(413, "This picture is too large. Please send a smaller one." if of_page else advice)
             return message
 
         await self.app(scope, counted, send)
@@ -338,6 +350,112 @@ def write_note(request: Request, lecture_id: str, index: int, audio: UploadFile)
     if not text:
         raise HTTPException(422, UNHEARD)
     return {"note": text}
+
+
+def seal(language: str, text: str) -> str:
+    """Proof that a text came from this server, so that nobody can have other text spoken on the team's credits."""
+    key = os.environ.get("SARVAM_API_KEY", "").encode()
+    return hmac.new(key, f"{language}\n{text}".encode(), hashlib.sha256).hexdigest()[:24]
+
+
+def spoken(text: str, language: str) -> list[dict]:
+    """Each sentence as it is shown, with the address of its sound."""
+    found = []
+    for piece in pages.pieces(text):
+        say = sayable(piece)
+        address = urllib.parse.urlencode({"language": language, "text": say, "seal": seal(language, say)})
+        found.append({"text": piece, "audio": f"/api/speech?{address}"})
+    return found
+
+
+def picture_of(upload: UploadFile) -> Image.Image:
+    try:
+        image = Image.open(upload.file)
+        if image.width * image.height > MAX_PAGE_PIXELS:
+            raise HTTPException(413, "This picture is too large. Please send a smaller one.")
+        return ImageOps.exif_transpose(image).convert("RGB")
+    except (UnidentifiedImageError, OSError, Image.DecompressionBombError):
+        raise HTTPException(422, "This file is not a picture that can be read.") from None
+
+
+@app.get("/api/speech")
+def speech(language: str, text: str, seal_: str = Query(alias="seal")) -> Response:
+    """One sentence as sound. The address holds everything, so browsers and the CDN can keep it."""
+    if language not in LANGUAGES or not hmac.compare_digest(seal_, seal(language, text)):
+        raise HTTPException(403, "This sound was not made by Drishya.")
+    sound = Sarvam().speak(text, language, VOICES[language], "mp3")
+    keep = "public, max-age=86400, s-maxage=604800, immutable"
+    return Response(sound, media_type="audio/mpeg", headers={"cache-control": keep})
+
+
+@app.post("/api/pages")
+def read_a_page(request: Request, image: UploadFile, language: str = Form("")) -> dict:
+    """Read a page. Without a language, it is spoken in the one it is printed in."""
+    if language and language not in LANGUAGES:
+        raise HTTPException(422, "Choose one of the listed languages.")
+    picture = picture_of(image)
+    spend("pages", visitor(request))
+    try:
+        parts, printed = pages.read(Sarvam(), picture)
+    except pages.BadPhoto as problem:
+        raise HTTPException(422, str(problem)) from None
+    language = language or printed
+    ready = {"heading", "text", "formula"} if language == printed else {"formula"}
+    return {
+        "printed": printed,
+        "language": language,
+        "text": pages.page_text(parts),
+        # A part without pieces has to be explained or translated first.
+        "parts": [
+            {"kind": p.kind, "text": p.text, "box": p.box}
+            | ({"pieces": spoken(p.spoken, language)} if p.kind in ready else {})
+            for p in parts
+        ],
+    }
+
+
+@app.post("/api/pages/parts")
+def explain_part(
+    request: Request,
+    kind: str = Form(),
+    text: str = Form("", max_length=20_000),
+    page: str = Form("", max_length=20_000),
+    language: str = Form(),
+    image: UploadFile | None = None,
+) -> dict:
+    """Put one table, picture or paragraph into words. `image` is the picture, cut out of the page."""
+    if language not in LANGUAGES:
+        raise HTTPException(422, "Choose one of the listed languages.")
+    spend("explanations", visitor(request))
+    sarvam, part = Sarvam(), pages.Part(kind, text, [0, 0, 1, 1])
+    try:
+        pages.explain(sarvam, Clef(sarvam), part, page, language, picture_of(image) if image else None)
+    except pages.Unsure:
+        return {"pieces": [], "checked": []}
+    return {"pieces": spoken(part.spoken, language), "checked": part.checked}
+
+
+@app.post("/api/pages/questions")
+def ask_page(
+    request: Request,
+    audio: UploadFile,
+    image: UploadFile,
+    language: str = Form(),
+    page: str = Form("", max_length=20_000),
+    part: str = Form("", max_length=20_000),
+    before: str = Form("[]", max_length=8_000),
+) -> dict:
+    if language not in LANGUAGES:
+        raise HTTPException(422, "Choose one of the listed languages.")
+    picture = picture_of(image)
+    try:
+        earlier = [str(line) for line in json.loads(before)]
+    except (ValueError, TypeError):
+        raise HTTPException(422, "The earlier questions could not be read.") from None
+    wav, sarvam = recorded(request, audio), Sarvam()
+    question = heard(sarvam, wav)
+    text = pages.answer(sarvam, picture, page, part, earlier, question, language)
+    return {"question": question, "answer": text, "pieces": spoken(text, language)}
 
 
 app.mount("/demo", StaticFiles(directory=SAMPLES.parent / "demo", check_dir=False), name="demo")

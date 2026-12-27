@@ -104,8 +104,8 @@ class Sarvam:
             body["images"] = [data_uri(enlarge(image)) for image in images]
         return self._post("/v2/systemone", json=body)
 
-    def speak(self, text: str, language: str, speaker: str) -> bytes:
-        """Bulbul v4 Flash. Returns WAV audio."""
+    def speak(self, text: str, language: str, speaker: str, codec: str = "wav") -> bytes:
+        """Bulbul v4 Flash. Returns WAV audio, or another format that is smaller to send."""
         result = self._post(
             "/text-to-speech",
             json={
@@ -113,7 +113,8 @@ class Sarvam:
                 "language_code": language,
                 "model": "bulbul:v4-flash",
                 "speaker": speaker,
-                "speech_sample_rate": 48000,
+                "speech_sample_rate": 48000 if codec == "wav" else 24000,
+                "output_audio_codec": codec,
                 "enable_preprocessing": True,
             },
         )
@@ -148,16 +149,21 @@ class Sarvam:
             data={"context": json.dumps({"reference": about[:50_000]}, ensure_ascii=False)},
         )["text"].strip()
 
-    def read_page(self, image: Image.Image) -> str:
-        """Document AI (Sarvam Vision): the printed words of a slide, and its own account of any chart."""
+    def parse_page(self, image: Image.Image, language: str = "en-IN", writing: str = "printed") -> list[dict]:
+        """Document AI (Sarvam Vision): the blocks of a page, each with its kind, place and reading order."""
         buffer = io.BytesIO()
         enlarge(image).convert("RGB").save(buffer, "JPEG", quality=92)
-        files = {"file": ("slide.jpg", buffer.getvalue(), "image/jpeg")}
-        job = self._post("/doc-ai/v1/job/parse", files=files, data={"language": "en-IN", "output_format": "md"})
+        files = {"file": ("page.jpg", buffer.getvalue(), "image/jpeg")}
+        options = {"language": language, "output_format": "md", "content_type": writing}
+        job = self._post("/doc-ai/v1/job/parse", files=files, data=options)
         path = f"/doc-ai/v1/job/{job['job_id']}"
-        self._wait(f"{path}/status", lambda report: report["status"], seconds=45, every=1)
+        self._wait(f"{path}/status", lambda report: report["status"], seconds=45, every=0.7)
         pages = [page for document in self._get(f"{path}/results")["documents"] for page in document["pages"]]
-        return "\n".join(block["text"] for page in pages for block in page["blocks"] if block.get("text"))
+        return [block for page in pages for block in page["blocks"]]
+
+    def read_page(self, image: Image.Image) -> str:
+        """The printed words of a slide, and Document AI's own account of any chart."""
+        return "\n".join(block["text"] for block in self.parse_page(image) if block.get("text"))
 
     def dub(self, video: Path, target: str, out: Path, source: str = "en-IN") -> Path:
         """Content Studio: the whole lecture spoken in another language, by a stock voice.
