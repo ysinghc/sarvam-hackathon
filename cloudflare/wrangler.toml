@@ -1,6 +1,11 @@
 name = "drishya"
 main = "worker.js"
 compatibility_date = "2026-12-27"
+workers_dev = true
+
+routes = [
+  { pattern = "drishya.ysinghc.in", custom_domain = true }
+]
 
 [vars]
 SARVAM_CREDIT_LIMIT = "100"
@@ -21,7 +26,3 @@ class_name = "Usage"
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Usage"]
-
-routes = [
-  { pattern = "drishya.ysinghc.in", custom_domain = true }
-]
