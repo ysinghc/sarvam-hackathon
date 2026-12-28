@@ -14,6 +14,7 @@ GLOBAL_DAILY_LIVE_OPS = "80"
 RATE_LIMIT_PER_MIN = "120"
 LIVE_PER_10_MIN = "5"
 LIVE_PER_DAY = "15"
+COWORK_AGENT_ID = "01MAXBN6HRPTD5AJ27XKC4MRX0"
 
 [[r2_buckets]]
 binding = "BUCKET"
@@ -23,6 +24,14 @@ bucket_name = "drishya"
 name = "USAGE"
 class_name = "Usage"
 
+[[durable_objects.bindings]]
+name = "AUTH"
+class_name = "Auth"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Usage"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Auth"]

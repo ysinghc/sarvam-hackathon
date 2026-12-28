@@ -1,7 +1,6 @@
 /** The page reader: open a photo or a PDF, hear it part by part, and ask about it. */
 import { api, onTakeOver, playSound, takeOver } from "./sound.js";
 import { call } from "./talk.js";
-import { buildStudyPack, copyText, downloadText, renderStudyPackPreview, safeFilename } from "./cowork.js";
 
 const $ = (id) => document.getElementById(id);
 const PDF = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/";
@@ -32,9 +31,6 @@ let qHudAudio = null;
 let qHudStart = 0;
 let callTimer = null;
 let callStart = 0;
-let coworkOptions = { outputs: ["notes", "quiz", "plan"], destination: "download" };
-let coworkPack = null;
-let coworkReturnFocus = null;
 
 function stopQuestionMeter() {
   if (qHudTimer) {
@@ -223,10 +219,10 @@ function refreshCompanion() {
   }
   if ($("companion-hint")) {
     $("companion-hint").textContent = complete
-      ? "Page complete. Turn it into notes, a quiz and a revision plan with Indus Cowork."
+      ? "Page complete. Turn it into notes, a quiz and a revision plan with Drishya Co-work."
       : started
-        ? "Reading started. Ask, talk, or make a study pack · Indus Cowork."
-        : "Press K to start reading. Study pack unlocks after the page starts playing.";
+        ? "Reading started. Ask, talk, or open Drishya Co-work."
+        : "Press K to start reading. Drishya Co-work unlocks after the page starts playing.";
   }
 }
 
@@ -413,8 +409,6 @@ function show() {
     }),
   );
   mark();
-  coworkPack = null;
-  closeCoworkSheet(false);
   refreshCompanion();
 }
 
@@ -571,6 +565,7 @@ function leaf(by) {
 async function ask() {
   if (!page || mode === "thinking" || mode === "talking") return;
   if (mode === "asking") return recorder?.stop();
+  if (!window.DrishyaAuth?.requireAuth?.("Sign in to ask spoken questions about this page.")) return;
   takeOver("page");
   hush();
   const mine = turn;
@@ -672,6 +667,7 @@ function write(part, reply) {
 async function talk() {
   if (hangUp) return hangUp();
   if (!agent || !page || engaged()) return;
+  if (!window.DrishyaAuth?.requireAuth?.("Sign in to call Drishya about this page.")) return;
   takeOver("page");
   hush();
   const mine = turn;
@@ -735,7 +731,7 @@ function resize(by) {
   }
 }
 
-// ---- Indus Cowork study pack ----
+// ---- Drishya Co-work ----
 
 function pageContext() {
   const parts = page.parts.map((part) => ({
@@ -745,10 +741,8 @@ function pageContext() {
   }));
   return {
     title: book?.title || "Page",
-    sourceTitle: book?.credit || "",
-    credit: book?.credit || "",
-    languageName: names[page.language] || page.language,
-    language: page.language,
+    source: book?.credit || "",
+    language: names[page.language] || page.language,
     pageNumber: page.number,
     pageCount: book?.count || 1,
     text: page.text || "",
@@ -757,75 +751,23 @@ function pageContext() {
   };
 }
 
-function selectedCoworkOutputs() {
-  return [...document.querySelectorAll('input[name="cowork-output"]:checked')].map((input) => input.value);
-}
-
-function rebuildCoworkPack() {
-  if (!page) return null;
-  coworkOptions = {
-    outputs: selectedCoworkOutputs(),
-    destination: $("cowork-destination")?.value || "download",
-  };
-  coworkPack = buildStudyPack(pageContext(), coworkOptions);
-  renderStudyPackPreview($("cowork-preview"), coworkPack);
-  const has = coworkPack.sections.length > 0;
-  for (const id of ["cowork-copy", "cowork-download", "cowork-open"]) {
-    const button = $(id);
-    if (!button) continue;
-    button.classList.toggle("is-disabled", !has);
-    button.setAttribute("aria-disabled", String(!has));
-  }
-  return coworkPack;
-}
-
 function openCowork() {
   if (!page) return;
   if (!page.readStarted) {
-    say("Press K to start reading first. Then Drishya can turn this page into a study pack.");
+    say("Press K to start reading first. Then you can open Drishya Co-work with this page.");
     toast("Press K to start reading first.", "info");
     return;
   }
   if (["thinking", "asking", "talking"].includes(mode)) return;
+  if (!window.DrishyaAuth?.requireAuth?.("Sign in to use Drishya Co-work with this page.")) return;
   if (mode === "reading") {
     hush();
     setMode("idle");
   }
-  coworkReturnFocus = document.activeElement;
-  if ($("cowork-context")) {
-    $("cowork-context").textContent = `${book.title} · ${names[page.language] || page.language} · ${page.parts.length} parts`;
-  }
-  if ($("cowork-status")) $("cowork-status").textContent = "";
-  rebuildCoworkPack();
-  $("cowork-sheet").hidden = false;
-  document.body.classList.add("sheet-open");
-  $("cowork-close").focus();
-}
-
-function closeCoworkSheet(restore = true) {
-  const sheet = $("cowork-sheet");
-  if (!sheet || sheet.hidden) return;
-  sheet.hidden = true;
-  document.body.classList.remove("sheet-open");
-  if (restore) coworkReturnFocus?.focus?.();
-}
-
-function trapSheetFocus(event) {
-  const sheet = $("cowork-sheet");
-  if (!sheet || sheet.hidden || event.key !== "Tab") return;
-  const focusable = [...sheet.querySelectorAll("button, a[href], input, select")].filter(
-    (element) => !element.disabled && !element.classList.contains("is-disabled") && element.offsetParent !== null,
-  );
-  if (!focusable.length) return;
-  const first = focusable[0];
-  const last = focusable[focusable.length - 1];
-  if (event.shiftKey && document.activeElement === first) {
-    event.preventDefault();
-    last.focus();
-  } else if (!event.shiftKey && document.activeElement === last) {
-    event.preventDefault();
-    first.focus();
-  }
+  window.DrishyaCowork?.open({
+    ...pageContext(),
+    prompt: "Make an accessible study pack from this page: study notes, a practice quiz with answers, a short revision plan, and an accessible pack checklist. Keep the same language as the source and preserve Drishya's picture, table and formula descriptions.",
+  });
 }
 
 const keys = {
@@ -834,7 +776,6 @@ const keys = {
 };
 document.addEventListener("keydown", (event) => {
   if (document.body.dataset.using !== "page" || !page) return;
-  if (!$("cowork-sheet")?.hidden) return;
   if (event.ctrlKey || event.metaKey || event.altKey || event.repeat || event.target.closest("input, select, textarea, [contenteditable='true']")) return;
   const action = keys[event.key.toLowerCase()];
   if (action) {
@@ -848,7 +789,7 @@ function closePage() {
   hangUp?.();
   hideQuestionHud();
   hideCallHud();
-  closeCoworkSheet(false);
+  window.DrishyaCowork?.close();
   document.body.classList.remove("reading-page");
   document.body.dataset.using = "";
   $("page").hidden = true;
@@ -879,51 +820,12 @@ $("call-end").onclick = () => hangUp?.();
 $("page-hud-send").onclick = () => {
   if (recorder?.state === "recording") recorder.stop();
 };
-$("cowork-close").onclick = () => closeCoworkSheet();
-$("cowork-sheet").addEventListener("click", (event) => {
-  if (event.target === $("cowork-sheet")) closeCoworkSheet();
-});
-for (const input of document.querySelectorAll('input[name="cowork-output"]')) {
-  input.addEventListener("change", () => rebuildCoworkPack());
-}
-$("cowork-destination").addEventListener("change", () => rebuildCoworkPack());
-$("cowork-copy").onclick = async () => {
-  if (!coworkPack?.sections.length) return;
-  try {
-    await copyText(coworkPack.brief);
-    $("cowork-status").textContent = "Cowork brief copied. Paste it into Indus Cowork.";
-    toast("Cowork brief copied.", "info");
-  } catch {
-    $("cowork-status").textContent = "Could not copy automatically. Use Download .md instead.";
-  }
-};
-$("cowork-download").onclick = () => {
-  if (!coworkPack?.sections.length) return;
-  downloadText(safeFilename(book?.title || "page"), coworkPack.markdown);
-  $("cowork-status").textContent = "Markdown draft downloaded.";
-};
-$("cowork-open").addEventListener("click", (event) => {
-  if (!coworkPack?.sections.length) {
-    event.preventDefault();
-    return;
-  }
-  copyText(coworkPack.brief).catch(() => {});
-  $("cowork-status").textContent = "Opening Indus Cowork and copying the brief for your draft.";
-});
-document.addEventListener("keydown", (event) => {
-  if ($("cowork-sheet")?.hidden) return;
-  if (event.key === "Escape") {
-    event.preventDefault();
-    closeCoworkSheet();
-  } else if (event.key === "Tab") {
-    trapSheetFocus(event);
-  }
-});
 resize(0);
 refreshCompanion();
 
 $("open-page").onsubmit = async (event) => {
   event.preventDefault();
+  if (!window.DrishyaAuth?.requireAuth?.("Sign in to upload your own page or PDF.")) return;
   const file = $("page-file").files[0];
   const button = event.target.querySelector("button");
   const note = $("open-note");
@@ -936,6 +838,30 @@ $("open-page").onsubmit = async (event) => {
   await open((pdf ? openPdf(file) : openPhoto(file)).then((source) => keep(title, source, language)), note);
   button.disabled = false;
 };
+
+async function openPlaygroundUpload(id) {
+  await window.DrishyaAuth?.ready;
+  if (!window.DrishyaAuth?.requireAuth?.("Sign in to open your uploaded page.")) return;
+  try {
+    const response = await fetch(`/api/uploads/${encodeURIComponent(id)}`, { credentials: "same-origin" });
+    if (!response.ok) {
+      const problem = await response.json().catch(() => ({}));
+      throw new Error(problem.detail || `Could not open the uploaded page (${response.status}).`);
+    }
+    const blob = await response.blob();
+    const disposition = response.headers.get("content-disposition") || "";
+    const name = decodeURIComponent(disposition.match(/filename\*=UTF-8''([^;]+)/)?.[1] || "Your page");
+    const file = new File([blob], name, { type: blob.type || "application/octet-stream" });
+    const pdf = blob.type === "application/pdf" || name.toLowerCase().endsWith(".pdf");
+    const title = name.replace(/\.[^.]+$/, "") || "Your page";
+    const language = $("page-language").value;
+    history.replaceState(null, "", location.pathname);
+    await open((pdf ? openPdf(file) : openPhoto(file)).then((source) => keep(title, source, language)), $("open-note"));
+  } catch (error) {
+    toast(error.message);
+    say(error.message);
+  }
+}
 
 export function start({ languages, pages, agent: caller }) {
   agent = caller;
@@ -958,4 +884,6 @@ export function start({ languages, pages, agent: caller }) {
       return button;
     }),
   );
+  const uploadId = new URLSearchParams(location.search).get("upload");
+  if (uploadId) openPlaygroundUpload(uploadId);
 }

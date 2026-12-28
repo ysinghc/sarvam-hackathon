@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Drishya · Page reader + Voice Agent</title>
+<title>Drishya Path · Page reader + Voice Agent</title>
 <meta name="description" content="Drishya reads textbook pages and lectures aloud in Indian languages, with pictures, tables and formulas in words.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2313121e'/><path d='M6 24 13 15l5 4 8-11' fill='none' stroke='%236a88e2' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,8 +33,9 @@
           Playground <span class="caret" aria-hidden="true"></span>
         </button>
         <div class="playground-links" id="playground-links" role="menu" aria-labelledby="playground-toggle">
-          <a href="watch.html" role="menuitem"><strong>Live lecture</strong><small>Pause at every graph and ask aloud</small></a>
-          <a href="read.html" role="menuitem" aria-current="page"><strong>Page reader + Voice Agent</strong><small>Photos, PDFs, tables, pictures and Cowork packs</small></a>
+          <a href="playground.html" role="menuitem"><strong>Playground home</strong><small>Connect apps, upload files and account</small></a>
+          <a href="watch.html" role="menuitem"><strong>Drishya Shruti</strong><small>Live lecture · pause at every graph and ask aloud</small></a>
+          <a href="read.html" role="menuitem" aria-current="page"><strong>Drishya Path</strong><small>Page reader + Voice Agent · photos, PDFs, tables and pictures</small></a>
         </div>
       </div>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
@@ -50,8 +51,8 @@
     <div class="wrap playground-bar-inner">
       <span class="pg-label"><span class="pg-dot" aria-hidden="true"></span>Playground</span>
       <nav class="pg-switch" aria-label="Switch Playground product">
-        <a href="read.html" aria-current="page">Page reader + Voice Agent</a>
-        <a href="watch.html">Live lecture</a>
+        <a href="read.html" aria-current="page">Drishya Path</a>
+        <a href="watch.html">Drishya Shruti</a>
       </nav>
       <span class="pg-hint">Samples free · no sign-up</span>
     </div>
@@ -60,7 +61,7 @@
   <div id="read-browse">
     <section class="page-hero tool-first" id="read" aria-labelledby="read-title">
       <div class="wrap">
-        <p class="kicker reveal">Page reader + Voice Agent</p>
+        <p class="kicker reveal">Drishya Path · Page reader + Voice Agent</p>
         <h1 id="read-title" class="reveal" style="--i:1">Hear the whole page — not just its text.</h1>
         <p class="lead reveal" style="--i:2">Send a photo or PDF, or open a sample. Drishya reads the text in order, speaks tables and formulas, describes every picture and answers your spoken questions in Indian languages.</p>
         <div class="panel-grid">
@@ -74,7 +75,7 @@
             </select>
             <button type="submit">Read this page</button>
             <p class="note" id="open-note" role="status"></p>
-            <p class="note">The page is sent to Sarvam AI to be read. This site does not keep it.</p>
+            <p class="note">Sign in to upload your own page or PDF. Sample pages below stay free; uploads are sent to Sarvam AI to be read and this site does not keep the page.</p>
             <p id="usage-read" class="usage-badge" role="status"></p>
           </form>
           <div class="panel reveal" style="--i:1">
@@ -86,15 +87,15 @@
         <div class="pg-cross reveal">
           <a class="pg-cross-card" href="watch.html">
             <span class="pg-cross-num">01</span>
-            <strong>Live lecture</strong>
-            <span>Pause at every graph and ask about it aloud.</span>
-            <em>Open the lecture</em>
+            <strong>Drishya Shruti</strong>
+            <span>Live lecture — pause at every graph and ask about it aloud.</span>
+            <em>Open Drishya Shruti</em>
           </a>
           <a class="pg-cross-card" href="cowork.html">
-            <span class="pg-cross-num">Cowork</span>
-            <strong>For teachers &amp; course teams</strong>
-            <span>Turn a chapter into accessible study packs with Indus Cowork.</span>
-            <em>Open Cowork</em>
+            <span class="pg-cross-num">Co-work</span>
+            <strong>Drishya Co-work</strong>
+            <span>Connect apps and turn a chapter into accessible study packs for review.</span>
+            <em>For teachers</em>
           </a>
           <p class="pg-note">New here? <a href="demos.html">Watch the 47-second page reader film</a>.</p>
         </div>
@@ -124,7 +125,7 @@
             <button id="page-heading">Heading <kbd>H</kbd></button>
             <button id="page-ask" class="ask"><span>Ask</span> <kbd>Q</kbd></button>
             <button id="page-talk" class="ask" hidden><span>Talk</span> <kbd>T</kbd></button>
-            <button id="page-cowork" class="cowork-tool" type="button" disabled><span>Study pack</span> <small>Indus Cowork</small> <kbd>W</kbd></button>
+            <button id="page-cowork" class="cowork-tool" type="button" disabled><span>Study pack</span> <small>Drishya Co-work</small> <kbd>W</kbd></button>
             <span class="sizes" role="group" aria-label="Text size">
               <button id="page-smaller" aria-label="Smaller text" type="button">A−</button>
               <button id="page-larger" aria-label="Larger text" type="button">A+</button>
@@ -202,13 +203,13 @@
             <div class="gemini-chips">
               <button type="button" class="chip" id="companion-ask" disabled><span>Ask</span> <kbd>Q</kbd></button>
               <button type="button" class="chip" id="companion-talk" hidden><span>Talk</span> <kbd>T</kbd></button>
-              <button type="button" class="chip chip-cowork" id="companion-cowork" disabled><span>Make a study pack</span><em>Indus Cowork</em></button>
+              <button type="button" class="chip chip-cowork" id="companion-cowork" disabled><span>Make a study pack</span><em>Drishya Co-work</em></button>
             </div>
             <div class="gemini-scroll">
               <div class="companion-empty" id="companion-empty">
                 <span class="companion-glyph" aria-hidden="true">✦</span>
                 <p><strong>Your companion stays with the page.</strong></p>
-                <p>Press <kbd>K</kbd> to hear it first. Then ask a question, call Drishya, or turn the page into notes, a quiz and a revision plan with Indus Cowork.</p>
+                <p>Press <kbd>K</kbd> to hear it first. Then ask a question, call Drishya, or turn the page into notes, a quiz and a revision plan with Drishya Co-work.</p>
               </div>
               <div class="companion-live" id="companion-live" hidden>
                 <div class="companion-stat-row">
@@ -220,14 +221,14 @@
                 <div class="companion-cowork-card">
                   <span class="cowork-orb" aria-hidden="true"></span>
                   <div>
-                    <strong>Study pack with Indus Cowork</strong>
+                    <strong>Study pack with Drishya Co-work</strong>
                     <small>Notes, practice quiz, revision plan and a screen-reader-friendly pack — drafted for your approval.</small>
                   </div>
                 </div>
               </div>
             </div>
             <div class="gemini-foot">
-              <button id="page-cowork-main" type="button" disabled><span>Make a study pack</span> <span aria-hidden="true">·</span> Indus Cowork</button>
+              <button id="page-cowork-main" type="button" disabled><span>Make a study pack</span> <span aria-hidden="true">·</span> Drishya Co-work</button>
               <p id="companion-hint" class="note">Press <kbd>K</kbd> to start reading. Study pack unlocks after the page starts playing.</p>
             </div>
           </section>
@@ -236,57 +237,6 @@
     </div>
   </section>
 </main>
-
-<div class="sheet-backdrop" id="cowork-sheet" hidden>
-  <section class="cowork-sheet" role="dialog" aria-modal="true" aria-labelledby="cowork-title">
-    <header class="cowork-sheet-head">
-      <div class="cowork-sheet-title">
-        <span class="cowork-eyebrow"><span class="cowork-orb" aria-hidden="true"></span> Indus Cowork</span>
-        <h2 id="cowork-title">Make a study pack</h2>
-        <p id="cowork-context">From this page, in your language.</p>
-      </div>
-      <button class="sheet-close" id="cowork-close" type="button" aria-label="Close study pack">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-      </button>
-    </header>
-    <div class="cowork-sheet-body">
-      <div class="cowork-options">
-        <fieldset class="cowork-fieldset">
-          <legend>Include</legend>
-          <div class="cowork-check-grid">
-            <label class="cowork-check"><input type="checkbox" name="cowork-output" value="notes" checked><span>Study notes</span></label>
-            <label class="cowork-check"><input type="checkbox" name="cowork-output" value="quiz" checked><span>Practice quiz</span></label>
-            <label class="cowork-check"><input type="checkbox" name="cowork-output" value="plan" checked><span>Revision plan</span></label>
-            <label class="cowork-check"><input type="checkbox" name="cowork-output" value="accessible"><span>Accessible pack</span></label>
-          </div>
-        </fieldset>
-        <label class="cowork-select">
-          <span>Send it to</span>
-          <select id="cowork-destination">
-            <option value="download">Download .md</option>
-            <option value="docs">Google Docs draft</option>
-            <option value="notion">Notion page draft</option>
-            <option value="slack">Slack update draft</option>
-          </select>
-        </label>
-        <div class="cowork-approval">
-          <span class="approval-dot" aria-hidden="true"></span>
-          <p><strong>Draft for approval.</strong> Cowork connects to Google Docs, Notion, Slack and 100+ apps. Nothing is shared until you say yes.</p>
-        </div>
-        <p class="cowork-status" id="cowork-status" role="status"></p>
-      </div>
-      <div class="cowork-preview" id="cowork-preview" aria-live="polite"></div>
-    </div>
-    <footer class="cowork-sheet-foot">
-      <p class="cowork-foot-note">Bring the brief into Indus Cowork, or keep the Markdown draft.</p>
-      <div class="cowork-sheet-actions">
-        <button type="button" class="btn btn-small" id="cowork-copy">Copy Cowork brief</button>
-        <button type="button" class="btn btn-small" id="cowork-download">Download .md</button>
-        <a class="btn btn-small btn-primary" id="cowork-open" href="https://indus.sarvam.ai/indus" target="_blank" rel="noopener noreferrer">Open Indus Cowork <span class="arrow" aria-hidden="true">↗</span></a>
-      </div>
-    </footer>
-  </section>
-</div>
 
 <footer class="footer">
   <div class="wrap">
@@ -300,8 +250,8 @@
         <ul class="footer-links">
           <li><a href="index.html">Home</a></li>
           <li><a href="demos.html">Video demo</a></li>
-          <li><a href="cowork.html">For teachers · Indus Cowork</a></li>
-          <li><a href="watch.html">Live lecture</a></li>
+          <li><a href="cowork.html">For teachers · Drishya Co-work</a></li>
+          <li><a href="watch.html">Drishya Shruti</a></li>
           <li><a href="read.html">Page reader + Voice Agent</a></li>
         </ul>
       </div>
@@ -311,7 +261,7 @@
         <p><a href="https://github.com/ysinghc/sarvam-hackathon">Source code</a> · Built with Sarvam AI for the Year-End Hackathon.</p>
       </div>
     </div>
-    <p class="footer-bottom">Sample pages from OpenStax College Physics 2e and Concepts of Biology (CC BY-NC-SA 4.0), and the Hindi Wikipedia article जल चक्र (CC BY-SA 4.0). Study pack drafts are prepared with Indus Cowork.</p>
+    <p class="footer-bottom">Sample pages from OpenStax College Physics 2e and Concepts of Biology (CC BY-NC-SA 4.0), and the Hindi Wikipedia article जल चक्र (CC BY-SA 4.0). Study packs are generated in Drishya Co-work through Sarvam Managed Agents.</p>
   </div>
 </footer>
 <div id="toast" class="toast" role="alert" aria-live="assertive" hidden></div>

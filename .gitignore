@@ -7,3 +7,5 @@ out/
 bench/data/
 .vercel
 .env.local
+.wrangler/
+.dev.vars

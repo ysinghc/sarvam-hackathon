@@ -1,488 +1,756 @@
-export const COWORK_URL = "https://indus.sarvam.ai/indus";
+/** Drishya Co-work: the in-product side workspace backed by Sarvam Managed Agents. */
 
-export const OUTPUTS = [
-  { id: "notes", label: "Study notes" },
-  { id: "quiz", label: "Practice quiz" },
-  { id: "plan", label: "Revision plan" },
-  { id: "accessible", label: "Accessible pack" },
-];
-
-const DESTINATIONS = {
-  download: {
-    label: "Download .md",
-    verb: "Download the study pack as Markdown",
-    line: "Save the draft locally and bring it into Indus Cowork whenever you connect your apps.",
-  },
-  docs: {
-    label: "Google Docs draft",
-    verb: "Create a Google Doc draft for approval",
-    line: "Indus Cowork creates a Google Doc through your connected account and leaves it as a draft for your approval.",
-  },
-  notion: {
-    label: "Notion page draft",
-    verb: "Create a Notion page draft for approval",
-    line: "Indus Cowork creates a Notion page through your connected account and leaves it as a draft for your approval.",
-  },
-  slack: {
-    label: "Slack update draft",
-    verb: "Prepare a Slack update draft for approval",
-    line: "Indus Cowork prepares a Slack update and waits for your approval before posting anything.",
-  },
+const state = {
+  context: null,
+  uploads: [],
+  selectedUploads: new Set(),
+  sessionId: null,
+  busy: false,
+  apps: [],
+  open: false,
 };
+let drawer = null;
+let lastFocus = null;
 
-const SCHEDULES = {
-  once: "Run once when I approve the draft",
-  weekdays: "Every weekday at 8:00 AM",
-  weekly: "Every Monday at 8:00 AM",
-  exam: "Every Sunday at 6:00 PM before the exam week",
-};
+const auth = () => window.DrishyaAuth;
+const enc = (value) => encodeURIComponent(String(value));
 
-const clean = (value, limit = 240) => {
-  const text = String(value ?? "").replace(/\s+/g, " ").trim();
-  if (!text) return "";
-  return text.length > limit ? `${text.slice(0, limit - 1).trimEnd()}…` : text;
-};
-
-const sentences = (value) =>
-  String(value ?? "")
-    .replace(/\s+/g, " ")
-    .split(/(?<=[.!?।])\s+/)
-    .map((part) => part.trim())
-    .filter((part) => part.length > 14);
-
-const dayLabel = (offset) => {
-  const date = new Date();
-  date.setDate(date.getDate() + offset);
-  return date.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
-};
-
-export function buildStudyPack(context, options = {}) {
-  const requestedOutputs = Array.isArray(options.outputs) ? options.outputs : ["notes", "quiz", "plan"];
-  const outputs = OUTPUTS.map((item) => item.id).filter((id) => requestedOutputs.includes(id));
-  const destinationKey = DESTINATIONS[options.destination] ? options.destination : "download";
-  const destination = DESTINATIONS[destinationKey];
-  const scheduleKey = SCHEDULES[options.schedule] ? options.schedule : "once";
-  const title = clean(context.title, 120) || "Page study pack";
-  const language = clean(context.languageName || context.language, 50) || "English";
-  const sourceTitle = clean(context.sourceTitle || context.credit, 100);
-  const parts = Array.isArray(context.parts) ? context.parts : [];
-  const pageNumber = Number(context.pageNumber) || 1;
-  const pageCount = Number(context.pageCount) || 1;
-
-  const candidates = [];
-  for (const part of parts) {
-    const pieces = (part.pieces || []).map((piece) => (typeof piece === "string" ? piece : piece?.text)).filter(Boolean);
-    const value = part.kind === "heading" ? part.text : pieces[0] || part.text || pieces.slice(0, 2).join(" ");
-    const text = clean(value, 240);
-    if (text && !candidates.some((item) => item.text === text)) candidates.push({ kind: part.kind, text });
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (key === "class") node.className = value;
+    else if (key === "html") node.innerHTML = value;
+    else if (key === "text") node.textContent = value;
+    else if (key.startsWith("on") && typeof value === "function") node.addEventListener(key.slice(2).toLowerCase(), value);
+    else if (value !== null && value !== undefined && value !== false) node.setAttribute(key, value === true ? "" : String(value));
   }
-  if (candidates.length < 3) {
-    for (const sentence of sentences(context.text)) {
-      const text = clean(sentence, 220);
-      if (text && !candidates.some((item) => item.text === text)) candidates.push({ kind: "text", text });
-      if (candidates.length >= 4) break;
-    }
+  for (const child of children.flat()) {
+    if (child === null || child === undefined) continue;
+    node.append(child.nodeType ? child : document.createTextNode(String(child)));
   }
-  const fallback = parts.map((part) => clean(part.text || (part.pieces || []).map((p) => p?.text || p).join(" "), 200)).filter(Boolean);
-  for (const text of fallback) {
-    if (candidates.length >= 4) break;
-    if (!candidates.some((item) => item.text === text)) candidates.push({ kind: "text", text });
-  }
-
-  const pictures = parts.filter((part) => part.kind === "picture").length;
-  const tables = parts.filter((part) => part.kind === "table").length;
-  const formulas = parts.filter((part) => part.kind === "formula").length;
-  const mediaBits = [pictures && `${pictures} picture${pictures === 1 ? "" : "s"}`, tables && `${tables} table${tables === 1 ? "" : "s"}`, formulas && `${formulas} formula${formulas === 1 ? "" : "s"}`].filter(Boolean);
-  const mediaText = mediaBits.length ? mediaBits.join(", ") : "text only";
-
-  const asked = [];
-  for (const entry of context.asked || []) {
-    const match = String(entry).match(/Question:\s*([\s\S]*?)\s*Answer:\s*([\s\S]*)/i);
-    if (match) asked.push({ q: clean(match[1], 180), a: clean(match[2], 280) });
-  }
-
-  const notes = [];
-  for (const item of candidates.slice(0, 4)) notes.push(item.text);
-  if (!notes.length) notes.push(`This ${language} page covers “${title}”.`);
-  notes.push(`Page parts: ${mediaText}.`);
-  if (asked.length) notes.push(`You already asked Drishya: ${asked.map((item) => item.q).slice(-2).join("; ")}.`);
-
-  const quiz = [];
-  if (asked.length) quiz.push(asked[asked.length - 1]);
-  const mediaPart = parts.find((part) => ["picture", "table", "formula"].includes(part.kind));
-  if (mediaPart) {
-    const pieces = (mediaPart.pieces || []).map((piece) => (typeof piece === "string" ? piece : piece?.text)).filter(Boolean);
-    const description = clean(pieces.join(" ") || mediaPart.text, 240);
-    quiz.push({
-      q: `What does the ${mediaPart.kind} on this page show?`,
-      a: description || "Use Drishya's description of that part as the answer.",
-    });
-  }
-  quiz.push({
-    q: `What is the main idea of “${title}”?`,
-    a: candidates[0]?.text || `Summarise the key points of ${title}.`,
-  });
-  if (candidates[1] && quiz.length < 3) {
-    quiz.push({
-      q: `Which detail follows “${clean(candidates[0].text, 72)}”?`,
-      a: candidates[1].text,
-    });
-  } else if (quiz.length < 3) {
-    quiz.push({
-      q: "Which part of the page is easy to miss when it is read quickly?",
-      a: `Start with the ${mediaBits.length ? mediaText : "headings and key sentences"} and explain each one in your own words.`,
-    });
-  }
-
-  const plan = [
-    { day: dayLabel(0), title: "Listen and read", text: "Play the page with Drishya and read the study notes aloud (15 min)." },
-    { day: dayLabel(2), title: "Test yourself", text: "Try the practice quiz without looking at your notes. Ask Drishya Q about anything that feels uncertain (10 min)." },
-    { day: dayLabel(6), title: "Teach it back", text: `Explain the ${mediaBits.length ? mediaBits[0] : "main idea"} to someone else, or record a one-minute spoken summary (10 min).` },
-  ];
-
-  const accessible = [
-    `Narration in ${language}; keep the printed-page box and sentence highlighting close when reviewing.`,
-    `Visual context supplied by Drishya: ${mediaText}.`,
-    asked.length ? `Bring your ${asked.length} earlier question${asked.length === 1 ? "" : "s"} back as spoken revision.` : "Use clear headings, spell out symbols and add short picture descriptions in any exported document.",
-    "Cowork keeps every exported document, page or update as a draft until you approve it.",
-  ];
-
-  const sections = [];
-  if (outputs.includes("notes")) sections.push({ id: "notes", title: "Study notes", kind: "list", items: notes });
-  if (outputs.includes("quiz")) sections.push({ id: "quiz", title: "Practice quiz", kind: "quiz", items: quiz.slice(0, 3) });
-  if (outputs.includes("plan")) sections.push({ id: "plan", title: "Revision plan", kind: "plan", items: plan });
-  if (outputs.includes("accessible")) sections.push({ id: "accessible", title: "Accessible pack", kind: "list", items: accessible });
-
-  const meta = [
-    pageCount > 1 ? `Page ${pageNumber} of ${pageCount}` : sourceTitle ? clean(sourceTitle, 90) : null,
-    language,
-    `${parts.length} part${parts.length === 1 ? "" : "s"}`,
-    mediaText,
-  ]
-    .filter(Boolean)
-    .join(" · ");
-
-  let markdown = `# ${title} — Study pack\n\n${meta}\n\n`;
-  for (const section of sections) {
-    markdown += `## ${section.title}\n\n`;
-    if (section.kind === "quiz") {
-      section.items.forEach((item, index) => {
-        markdown += `${index + 1}. **${item.q}**\n   - ${item.a}\n\n`;
-      });
-    } else if (section.kind === "plan") {
-      for (const item of section.items) markdown += `- **${item.day} · ${item.title}:** ${item.text}\n`;
-      markdown += "\n";
-    } else {
-      for (const item of section.items) markdown += `- ${item}\n`;
-      markdown += "\n";
-    }
-  }
-  markdown += `---\nPrepared from Drishya's page context for Indus Cowork. Draft for review.\n`;
-
-  const requested = sections.map((section) => section.title).join(", ") || "Study notes";
-  const brief = [
-    "You are my study partner in Indus Cowork.",
-    `Turn the Drishya page context below into an accessible study pack in ${language}.`,
-    "",
-    "Source context",
-    `- Page: ${title}`,
-    meta ? `- Details: ${meta}` : null,
-    context.credit ? `- Credit: ${clean(context.credit, 180)}` : null,
-    "",
-    "Requested outputs",
-    requested,
-    `Delivery: ${destination.verb}. ${destination.line}`,
-    `Schedule: ${SCHEDULES[scheduleKey]}.`,
-    "",
-    "Accessibility requirements",
-    "- Keep headings semantic and screen-reader friendly.",
-    "- Spell out formulas and symbols in words where useful.",
-    "- Preserve Drishya's descriptions of pictures, tables and formulas instead of dropping them.",
-    "- Keep the outputs as drafts for my approval. Do not send or share anything until I approve.",
-    "",
-    "Page text",
-    clean(context.text, 5000) || "(No plain text supplied; use the part descriptions below.)",
-    "",
-    "Page parts",
-    ...(parts.length
-      ? parts.map((part, index) => `${index + 1}. ${part.kind}: ${clean(part.text || (part.pieces || []).map((p) => p?.text || p).join(" "), 320)}`)
-      : ["(none)"]),
-    "",
-    "Questions I already asked Drishya",
-    ...(asked.length ? asked.map((item, index) => `${index + 1}. ${item.q} — ${item.a}`) : ["(none yet)"]),
-    "",
-    `Open this brief in Indus Cowork: ${COWORK_URL}`,
-  ]
-    .filter((line) => line !== null)
-    .join("\n");
-
-  return {
-    title,
-    meta,
-    sections,
-    markdown,
-    brief,
-    options: {
-      outputs,
-      destination: destinationKey,
-      destinationLabel: destination.label,
-      destinationLine: destination.line,
-      schedule: scheduleKey,
-      scheduleLabel: SCHEDULES[scheduleKey],
-    },
-  };
+  return node;
 }
 
-export function renderStudyPackPreview(container, pack) {
-  if (!container) return;
-  container.replaceChildren();
-  if (!pack || !pack.sections.length) {
-    const empty = document.createElement("div");
-    empty.className = "pack-empty";
-    empty.textContent = "Choose at least one output to draft a study pack.";
-    container.append(empty);
-    return;
+function sessionKey() {
+  return `drishya-cowork-session-${auth()?.user?.id || "guest"}`;
+}
+
+function loadSession() {
+  try {
+    return localStorage.getItem(sessionKey());
+  } catch {
+    return null;
   }
-  const head = document.createElement("div");
-  head.className = "pack-head";
-  head.append(
-    Object.assign(document.createElement("span"), { className: "pack-badge", textContent: "Draft for review" }),
-    Object.assign(document.createElement("h3"), { textContent: pack.title }),
-    Object.assign(document.createElement("p"), { className: "pack-meta", textContent: pack.meta }),
-  );
-  container.append(head);
-  for (const section of pack.sections) {
-    const card = document.createElement("section");
-    card.className = "pack-section";
-    card.dataset.section = section.id;
-    const title = Object.assign(document.createElement("h4"), { textContent: section.title });
-    if (section.kind === "quiz") {
-      const list = document.createElement("ol");
-      list.className = "pack-quiz";
-      for (const item of section.items) {
-        const li = document.createElement("li");
-        const q = Object.assign(document.createElement("p"), { className: "q", textContent: item.q });
-        const a = Object.assign(document.createElement("p"), { className: "a", textContent: item.a });
-        li.append(q, a);
-        list.append(li);
-      }
-      card.append(title, list);
-    } else if (section.kind === "plan") {
-      const list = document.createElement("ol");
-      list.className = "pack-plan";
-      for (const item of section.items) {
-        const li = document.createElement("li");
-        const when = Object.assign(document.createElement("time"), { textContent: item.day });
-        const copy = document.createElement("div");
-        copy.append(Object.assign(document.createElement("strong"), { textContent: item.title }), Object.assign(document.createElement("span"), { textContent: item.text }));
-        li.append(when, copy);
-        list.append(li);
-      }
-      card.append(title, list);
-    } else {
-      const list = document.createElement("ul");
-      list.className = "pack-list";
-      for (const item of section.items) list.append(Object.assign(document.createElement("li"), { textContent: item }));
-      card.append(title, list);
-    }
-    container.append(card);
+}
+
+function saveSession(id) {
+  state.sessionId = id;
+  try {
+    if (id) localStorage.setItem(sessionKey(), id);
+    else localStorage.removeItem(sessionKey());
+  } catch {}
+}
+
+async function readJson(response) {
+  const text = await response.text();
+  let data = {};
+  try {
+    data = text ? JSON.parse(text) : {};
+  } catch {
+    data = { detail: text };
   }
-  const footer = document.createElement("p");
-  footer.className = "pack-foot";
-  footer.textContent = pack.options.destinationLine;
-  container.append(footer);
-}
-
-export async function copyText(text) {
-  if (navigator.clipboard?.writeText) {
-    await navigator.clipboard.writeText(text);
-    return;
+  if (!response.ok) {
+    const error = new Error(data.detail || `Request failed (${response.status}).`);
+    error.status = response.status;
+    error.code = data.code;
+    throw error;
   }
-  const area = document.createElement("textarea");
-  area.value = text;
-  area.style.position = "fixed";
-  area.style.opacity = "0";
-  document.body.append(area);
-  area.select();
-  document.execCommand("copy");
-  area.remove();
+  return data;
 }
 
-export function downloadText(filename, text) {
-  const blob = new Blob([text], { type: "text/markdown;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-export function safeFilename(title) {
-  return `${String(title || "study pack").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "study-pack"}-study-pack.md`;
-}
-
-const TEACHER_COURSES = {
-  biology: {
-    label: "Biology · Cell cycle",
-    title: "Cell cycle and interphase",
-    sourceTitle: "OpenStax Concepts of Biology · Chapter 10",
-    credit: "OpenStax Concepts of Biology, © Rice University, CC BY-NC-SA 4.0",
-    languageName: "Hindi + English",
-    language: "hi",
-    pageCount: 3,
-    pageNumber: 1,
-    text: "The cell cycle is the sequence of growth and division that produces two daughter cells. Interphase has three parts: G1 and G2, both marked Cell growth, and S, marked DNA synthesis. A smaller orange part is the mitotic phase, marked Mitosis and Cytokinesis. An arrow leads out of it to the formation of 2 daughter cells.",
-    parts: [
-      { kind: "heading", text: "The cell cycle and interphase" },
-      { kind: "text", pieces: [{ text: "Interphase has three parts: G1 and G2 for cell growth, and S for DNA synthesis." }] },
-      { kind: "picture", pieces: [{ text: "A circular diagram of the cell cycle split into coloured parts, with red arrows running clockwise." }] },
-      { kind: "picture", pieces: [{ text: "A small orange segment marks the mitotic phase: Mitosis and Cytokinesis." }] },
-    ],
-    sources: [
-      { name: "biology-ch10.pdf", kind: "PDF" },
-      { name: "cell-cycle.jpg", kind: "Photo" },
-      { name: "lecture-13.mp4", kind: "Lecture" },
-    ],
-  },
-  physics: {
-    label: "Physics · Refraction",
-    title: "Refraction and Snell's law",
-    sourceTitle: "OpenStax College Physics 2e · Chapter 1",
-    credit: "OpenStax College Physics 2e, © Rice University, CC BY-NC-SA 4.0",
-    languageName: "Bengali + English",
-    language: "bn",
-    pageCount: 2,
-    pageNumber: 2,
-    text: "The law of refraction is n1 sin θ1 = n2 sin θ2. Here n1 and n2 are the indices of refraction for medium 1 and 2, and θ1 and θ2 are the angles between the rays and the perpendicular. A crown glass ray bends more than an ice ray.",
-    parts: [
-      { kind: "formula", pieces: [{ text: "The law of refraction: n1 sin θ1 = n2 sin θ2." }] },
-      { kind: "text", pieces: [{ text: "n1 and n2 are the indices of refraction; θ1 and θ2 are the angles between the rays and the perpendicular." }] },
-      { kind: "table", pieces: [{ text: "A table of materials and indices of refraction: glass crown 1.52, glass flint 1.66, ice at 0°C 1.309." }] },
-    ],
-    sources: [
-      { name: "physics-ch1.pdf", kind: "PDF" },
-      { name: "speed-of-light.jpg", kind: "Photo" },
-      { name: "slides-04.pptx", kind: "Slides" },
-    ],
-  },
-  charts: {
-    label: "Data · Reading charts",
-    title: "Reading four line charts",
-    sourceTitle: "MIT OCW 14.310x · Lecture 23",
-    credit: "MIT OpenCourseWare 14.310x, CC BY-NC-SA 4.0",
-    languageName: "Hindi + English",
-    language: "hi",
-    pageCount: 1,
-    pageNumber: 1,
-    text: "The slide contains four line charts. The x-axis is Years, from 0 to 5. The lines rise overall, with one line dipping near year 3 before recovering. The teacher says the chart is busy and has lots of similar numbers.",
-    parts: [
-      { kind: "heading", text: "Four small line charts about caseload" },
-      { kind: "picture", pieces: [{ text: "Four line charts share an x-axis called Years from 0 to 5; one line dips at year 3 and then rises again." }] },
-      { kind: "text", pieces: [{ text: "The teacher says the chart is busy and many numbers look similar; Drishya names the axis and the shape of each line." }] },
-    ],
-    sources: [
-      { name: "lecture-23.mp4", kind: "Lecture" },
-      { name: "frame-04.jpg", kind: "Frame" },
-      { name: "transcript.txt", kind: "Transcript" },
-    ],
-  },
-};
-
-export function initTeacherStudio() {
-  const root = document.getElementById("teacher-studio");
-  if (!root) return;
-  const preview = document.getElementById("teacher-preview");
-  const status = document.getElementById("teacher-status");
-  const sourceList = document.getElementById("teacher-sources");
-  const summary = document.getElementById("teacher-summary");
-  const delivery = document.getElementById("teacher-delivery");
-  const copyBtn = document.getElementById("teacher-copy");
-  const downloadBtn = document.getElementById("teacher-download");
-  const openBtn = document.getElementById("teacher-open");
-  const destinationSelect = document.getElementById("teacher-destination");
-  const scheduleSelect = document.getElementById("teacher-schedule");
-  const courseButtons = [...root.querySelectorAll("[data-course]")];
-  const outputInputs = [...root.querySelectorAll('input[name="teacher-output"]')];
-
-  let courseKey = root.querySelector("[data-course][aria-pressed='true']")?.dataset.course || "biology";
-  let pack = null;
-
-  const options = () => ({
-    outputs: outputInputs.filter((input) => input.checked).map((input) => input.value),
-    destination: destinationSelect?.value || "docs",
-    schedule: scheduleSelect?.value || "once",
+function ensureDrawer() {
+  if (drawer) return drawer;
+  drawer = el("div", { id: "cowork-drawer", class: "cw-backdrop", hidden: true });
+  drawer.innerHTML = `
+    <aside class="cw-panel" role="dialog" aria-modal="true" aria-labelledby="cw-title">
+      <header class="cw-head">
+        <div class="cw-head-title">
+          <span class="cw-eyebrow"><span class="cowork-orb" aria-hidden="true"></span> Drishya Co-work</span>
+          <h2 id="cw-title">Your study &amp; teaching sidekick</h2>
+          <p id="cw-context-label">No page context yet</p>
+        </div>
+        <button class="sheet-close" id="cw-close" type="button" aria-label="Close Drishya Co-work">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="cw-top-actions">
+        <button type="button" class="cw-mini-btn" id="cw-new-chat">New chat</button>
+        <button type="button" class="cw-mini-btn" id="cw-refresh-apps">Refresh apps</button>
+        <span class="cw-identity" id="cw-identity"></span>
+      </div>
+      <section class="cw-apps" aria-label="Connected apps">
+        <div class="cw-apps-head">
+          <div><strong>Apps you connect</strong><small>OAuth sign-in stays linked to your account only.</small></div>
+          <span class="cw-apps-status" id="cw-apps-status"></span>
+        </div>
+        <div class="cw-app-grid" id="cw-app-grid"></div>
+        <p class="cw-auth-link" id="cw-auth-card" hidden></p>
+      </section>
+      <section class="cw-files" aria-label="Files for this run">
+        <div class="cw-apps-head">
+          <div><strong>Files for this run</strong><small>PDFs, slides, images or text — up to 12 MB each.</small></div>
+          <label class="cw-mini-btn cw-upload-label">Attach file<input id="cw-file" type="file" multiple hidden></label>
+        </div>
+        <div class="cw-file-list" id="cw-file-list"></div>
+        <p class="cw-file-status" id="cw-file-status" role="status"></p>
+      </section>
+      <div class="cw-messages" id="cw-messages" role="log" aria-live="polite"></div>
+      <div class="cw-compose">
+        <div class="cw-quick" id="cw-quick">
+          <button type="button" data-prompt="Make an accessible study pack from this context: study notes, a practice quiz with answers, a short revision plan, and an accessible pack checklist. Keep the same language as the source.">Study pack</button>
+          <button type="button" data-prompt="Turn this context into clear study notes in the same language.">Notes</button>
+          <button type="button" data-prompt="Make a short practice quiz with answers from this context.">Quiz</button>
+          <button type="button" data-prompt="Make a 7-day revision plan from this context.">Revision plan</button>
+        </div>
+        <textarea id="cw-input" rows="2" maxlength="12000" placeholder="Ask Drishya Co-work to explain, draft, make a study pack, or use a connected app…"></textarea>
+        <div class="cw-compose-row">
+          <span class="cw-hint" id="cw-hint">Results stream from Drishya Co-work. External app changes wait for your approval.</span>
+          <button type="button" class="btn btn-primary btn-small" id="cw-send">Send</button>
+        </div>
+      </div>
+    </aside>`;
+  document.body.append(drawer);
+  drawer.addEventListener("click", (event) => {
+    if (event.target === drawer) close();
   });
-
-  const update = () => {
-    const course = TEACHER_COURSES[courseKey] || TEACHER_COURSES.biology;
-    courseButtons.forEach((button) => {
-      const on = button.dataset.course === courseKey;
-      button.classList.toggle("is-active", on);
-      button.setAttribute("aria-pressed", String(on));
-    });
-    if (sourceList) {
-      sourceList.replaceChildren(
-        ...course.sources.map((source) => {
-          const item = document.createElement("span");
-          item.className = "source-pill";
-          item.append(Object.assign(document.createElement("i"), { className: "source-type", textContent: source.kind }), document.createTextNode(source.name));
-          return item;
-        }),
-      );
-    }
-    const currentOptions = options();
-    pack = buildStudyPack(course, currentOptions);
-    renderStudyPackPreview(preview, pack);
-    const has = pack.sections.length > 0;
-    for (const button of [copyBtn, downloadBtn, openBtn]) if (button) button.disabled = !has;
-    const blocked = String(!has);
-    openBtn?.classList.toggle("is-disabled", !has);
-    openBtn?.setAttribute("aria-disabled", blocked);
-    if (summary) {
-      summary.textContent = has
-        ? `${pack.sections.length} output${pack.sections.length === 1 ? "" : "s"} · ${pack.options.destinationLabel} · ${pack.options.scheduleLabel}`
-        : "Choose at least one output to draft the pack.";
-    }
-    if (delivery) delivery.textContent = pack.options.destinationLine;
-    if (status) status.textContent = has ? "Draft ready for review. Nothing is shared until you approve it." : "Select an output to begin.";
-  };
-
-  courseButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      courseKey = button.dataset.course;
-      update();
-    });
-  });
-  outputInputs.forEach((input) => input.addEventListener("change", update));
-  destinationSelect?.addEventListener("change", update);
-  scheduleSelect?.addEventListener("change", update);
-  copyBtn?.addEventListener("click", async () => {
-    if (!pack?.sections.length) return;
-    try {
-      await copyText(pack.brief);
-      if (status) status.textContent = "Cowork brief copied. Paste it into Indus Cowork to run the workflow.";
-      window.showToast?.("Cowork brief copied.", "info");
-    } catch {
-      if (status) status.textContent = "Could not copy automatically. Use Download draft and bring it into Indus Cowork.";
-    }
-  });
-  downloadBtn?.addEventListener("click", () => {
-    if (!pack?.sections.length) return;
-    const course = TEACHER_COURSES[courseKey] || TEACHER_COURSES.biology;
-    downloadText(safeFilename(course.title), pack.markdown);
-    if (status) status.textContent = "Draft downloaded. Bring it into Indus Cowork when you connect your apps.";
-  });
-  openBtn?.addEventListener("click", (event) => {
-    if (!pack?.sections.length) {
+  drawer.querySelector("#cw-close").onclick = close;
+  drawer.querySelector("#cw-new-chat").onclick = () => startNewChat();
+  drawer.querySelector("#cw-refresh-apps").onclick = () => refreshApps(true);
+  drawer.querySelector("#cw-send").onclick = () => send();
+  drawer.querySelector("#cw-input").addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
       event.preventDefault();
+      send();
+    }
+  });
+  for (const button of drawer.querySelectorAll("#cw-quick button")) {
+    button.addEventListener("click", () => send(button.dataset.prompt));
+  }
+  drawer.querySelector("#cw-file").addEventListener("change", async (event) => {
+    await uploadFiles([...event.target.files]);
+    event.target.value = "";
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && drawer && !drawer.hidden) close();
+  });
+  return drawer;
+}
+
+function setHint(text) {
+  const node = drawer?.querySelector("#cw-hint");
+  if (node) node.textContent = text;
+}
+
+function updateIdentity() {
+  const user = auth()?.user;
+  const identity = drawer?.querySelector("#cw-identity");
+  if (identity) identity.textContent = user ? `${user.name || user.email} · ${user.role === "teacher" ? "Teacher" : "Student"}` : "";
+}
+
+function welcomeMessage() {
+  const messages = drawer.querySelector("#cw-messages");
+  messages.replaceChildren(
+    el(
+      "div",
+      { class: "cw-welcome" },
+      el("span", { class: "cw-welcome-icon", text: "✦" }),
+      el("h3", { text: "Ask Drishya Co-work" }),
+      el("p", { text: "Use the current page, lecture or files as context. Connect an app to draft a Doc, Notion page, Slack update, email or calendar entry — those stay drafts until you approve them." }),
+    ),
+  );
+}
+
+function startNewChat() {
+  saveSession(null);
+  welcomeMessage();
+  setHint("Results stream from Drishya Co-work. External app changes wait for your approval.");
+}
+
+function setContextLabel() {
+  const node = drawer?.querySelector("#cw-context-label");
+  if (!node) return;
+  if (state.context?.title) {
+    const extra = state.context.language ? ` · ${state.context.language}` : "";
+    node.textContent = `Context: ${state.context.title}${extra}`;
+  } else {
+    node.textContent = "No page context yet — attach a file or ask directly";
+  }
+}
+
+function renderApps() {
+  const grid = drawer.querySelector("#cw-app-grid");
+  const status = drawer.querySelector("#cw-apps-status");
+  if (!grid) return;
+  if (!state.apps.length) {
+    grid.replaceChildren(el("p", { class: "cw-empty", text: "Connect an app to let Drishya Co-work draft documents, updates or calendar entries." }));
+    if (status) status.textContent = "";
+    return;
+  }
+  const connected = state.apps.filter((app) => app.connected).length;
+  if (status) status.textContent = `${connected} of ${state.apps.length} connected`;
+  grid.replaceChildren(
+    ...state.apps.map((app) => {
+      const button = el("button", {
+        type: "button",
+        class: `cw-app-card${app.connected ? " is-connected" : ""}`,
+        "data-app": app.appId,
+        title: app.blurb,
+      });
+      button.append(
+        el("span", { class: "cw-app-mark", "aria-hidden": "true", text: app.name.slice(0, 1) }),
+        el("span", { class: "cw-app-copy" }, el("strong", { text: app.name }), el("small", { text: app.connected ? "Connected" : "Connect" })),
+      );
+      button.addEventListener("click", () => connectApp(app.appId, app.name));
+      return button;
+    }),
+  );
+}
+
+async function refreshApps(showMessage = false) {
+  if (!auth()?.user) return;
+  const status = drawer?.querySelector("#cw-apps-status");
+  if (status && drawer && !drawer.hidden) status.textContent = "Checking…";
+  try {
+    const response = await fetch("/api/cowork/apps", { credentials: "same-origin" });
+    const data = await readJson(response);
+    state.apps = data.apps || [];
+    renderApps();
+    if (showMessage) setHint("App connection status refreshed.");
+    document.dispatchEvent(new CustomEvent("drishya-apps", { detail: state.apps }));
+  } catch (error) {
+    if (status) status.textContent = error.status === 401 ? "Sign in required" : "";
+    if (error.status === 401) auth()?.open("signin", "Sign in to connect apps with Drishya Co-work.");
+    else setHint(error.message);
+  }
+}
+
+async function disconnectApp(appId, name) {
+  try {
+    await fetch(`/api/cowork/apps/${enc(appId)}/disconnect`, {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: "{}",
+    }).then(readJson);
+    await refreshApps();
+    setHint(`${name} disconnected from your account.`);
+  } catch (error) {
+    setHint(error.message);
+  }
+}
+
+async function connectApp(appId, name) {
+  if (!auth()?.requireAuth(`Sign in to connect ${name}.`)) return;
+  const existing = state.apps.find((app) => app.appId === appId);
+  if (existing?.connected) {
+    await disconnectApp(appId, name);
+    return;
+  }
+  const card = drawer?.querySelector("#cw-auth-card");
+  if (card) {
+    card.hidden = false;
+    card.textContent = `Preparing a secure sign-in link for ${name}…`;
+  }
+  setHint(`Creating a private ${name} sign-in link…`);
+  try {
+    const response = await fetch(`/api/cowork/apps/${enc(appId)}/connect`, {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: "{}",
+    });
+    const data = await readJson(response);
+    if (data.connected || !data.authUrl) {
+      if (card) card.hidden = true;
+      await refreshApps();
+      setHint(`${name} is already connected to your account.`);
       return;
     }
-    copyText(pack.brief).catch(() => {});
-    if (status) status.textContent = "Opening Indus Cowork and copying the brief for your draft.";
-  });
-
-  update();
+    if (card) {
+      card.hidden = false;
+      card.replaceChildren(
+        el("span", { text: `${name} sign-in is ready.` }),
+        el("a", { href: data.authUrl, target: "_blank", rel: "noopener noreferrer", class: "cw-auth-open", text: `Open secure ${name} sign-in ↗` }),
+        el("button", { type: "button", class: "cw-mini-btn", text: "I've connected", onclick: () => refreshApps(true) }),
+      );
+    }
+    document.dispatchEvent(
+      new CustomEvent("drishya-auth-request", { detail: { appId, slug: data.slug, name, authUrl: data.authUrl, expiresIn: data.expiresIn } }),
+    );
+    window.open(data.authUrl, "_blank", "noopener,noreferrer");
+    setHint(`Finish signing in to ${name}, then press “I've connected”.`);
+  } catch (error) {
+    if (error.status === 401) auth()?.open("signin", "Sign in to connect apps.");
+    else setHint(error.message);
+    if (card) card.hidden = true;
+  }
 }
+
+async function loadUploads(selectIds = []) {
+  if (!auth()?.user) return;
+  try {
+    const response = await fetch("/api/uploads", { credentials: "same-origin" });
+    const data = await readJson(response);
+    state.uploads = data.uploads || [];
+    if (selectIds.length) for (const id of selectIds) state.selectedUploads.add(id);
+    renderFiles();
+  } catch (error) {
+    if (error.status === 401) auth()?.open("signin", "Sign in to attach files.");
+  }
+}
+
+function renderFiles() {
+  const list = drawer?.querySelector("#cw-file-list");
+  if (!list) return;
+  if (!state.uploads.length) {
+    list.replaceChildren(el("p", { class: "cw-empty", text: "No files yet. Attach a PDF, slide deck, image or text file." }));
+    return;
+  }
+  list.replaceChildren(
+    ...state.uploads.slice(0, 12).map((upload) => {
+      const label = el("label", { class: "cw-file" });
+      const input = el("input", { type: "checkbox", checked: state.selectedUploads.has(upload.id), "data-upload": upload.id });
+      input.addEventListener("change", () => {
+        if (input.checked) state.selectedUploads.add(upload.id);
+        else state.selectedUploads.delete(upload.id);
+      });
+      const remove = el("button", {
+        type: "button",
+        class: "cw-file-remove",
+        "aria-label": `Delete ${upload.name}`,
+        text: "×",
+        onclick: async (event) => {
+          event.preventDefault();
+          await fetch(`/api/uploads/${enc(upload.id)}`, { method: "DELETE", credentials: "same-origin" }).catch(() => {});
+          state.selectedUploads.delete(upload.id);
+          state.uploads = state.uploads.filter((item) => item.id !== upload.id);
+          renderFiles();
+          document.dispatchEvent(new CustomEvent("drishya-uploads", { detail: state.uploads }));
+        },
+      });
+      label.append(input, el("span", { class: "cw-file-name", text: upload.name }), el("small", { text: `${Math.max(1, Math.round(upload.size / 1024))} KB` }), remove);
+      return label;
+    }),
+  );
+}
+
+async function uploadFiles(files) {
+  if (!auth()?.requireAuth("Sign in to upload files for Drishya Co-work.")) return [];
+  if (!files.length) return [];
+  const status = drawer?.querySelector("#cw-file-status");
+  const uploaded = [];
+  for (const file of files) {
+    if (status) status.textContent = `Uploading ${file.name}…`;
+    const form = new FormData();
+    form.append("file", file, file.name);
+    try {
+      const response = await fetch("/api/uploads", { method: "POST", credentials: "same-origin", body: form });
+      const data = await readJson(response);
+      if (data.upload) {
+        uploaded.push(data.upload);
+        state.selectedUploads.add(data.upload.id);
+      }
+    } catch (error) {
+      if (status) status.textContent = error.message;
+      if (error.status === 401) auth()?.open("signin", "Sign in to upload files.");
+    }
+  }
+  if (status) status.textContent = uploaded.length ? `Attached ${uploaded.length} file${uploaded.length === 1 ? "" : "s"} for the next run.` : "";
+  await loadUploads();
+  document.dispatchEvent(new CustomEvent("drishya-uploads", { detail: state.uploads }));
+  return uploaded;
+}
+
+function addMessage(role, text = "") {
+  const messages = drawer.querySelector("#cw-messages");
+  if (messages.querySelector(".cw-welcome")) messages.replaceChildren();
+  const bubble = el("article", { class: `cw-msg cw-msg-${role}` });
+  bubble.append(el("span", { class: "cw-msg-role", text: role === "user" ? "You" : "Drishya Co-work" }));
+  const body = el("div", { class: "cw-msg-body" });
+  const textNode = el("div", { class: "cw-msg-text" });
+  if (text) textNode.textContent = text;
+  body.append(textNode);
+  bubble.append(body);
+  messages.append(bubble);
+  messages.scrollTop = messages.scrollHeight;
+  return { bubble, body, textNode };
+}
+
+function addStatus(assistant, text) {
+  const row = el("div", { class: "cw-tool-row" }, el("span", { class: "cw-tool-dot", "aria-hidden": "true" }), el("span", { text }));
+  assistant.body.append(row);
+  assistant.bubble.scrollIntoView({ block: "end" });
+  return row;
+}
+
+function addLinkCard(assistant, content) {
+  assistant.body.append(content);
+  assistant.bubble.scrollIntoView({ block: "end" });
+}
+
+function finishBusy() {
+  state.busy = false;
+  const button = drawer?.querySelector("#cw-send");
+  if (button) button.disabled = false;
+  drawer?.classList.remove("is-busy");
+}
+
+function setBusy() {
+  state.busy = true;
+  const button = drawer?.querySelector("#cw-send");
+  if (button) button.disabled = true;
+  drawer?.classList.add("is-busy");
+}
+
+function appendText(assistant, delta) {
+  if (!delta) return;
+  assistant.textNode.textContent += delta;
+  assistant.bubble.scrollIntoView({ block: "end" });
+}
+
+async function continuation(responseId, assistant) {
+  const response = await fetch("/api/cowork/continue", {
+    method: "POST",
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ sessionId: state.sessionId, responseId }),
+  });
+  if (!response.ok) throw new Error((await readJson(response)).detail || "Could not continue the run.");
+  await consumeStream(response, assistant);
+}
+
+async function consumeStream(response, assistant) {
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const blocks = buffer.split(/\r?\n\r?\n/);
+    buffer = blocks.pop() ?? "";
+    for (const block of blocks) {
+      for (const line of block.split(/\r?\n/)) {
+        if (!line.startsWith("data:")) continue;
+        const raw = line.slice(5).trim();
+        if (!raw || raw === "[DONE]") continue;
+        let event;
+        try {
+          event = JSON.parse(raw);
+        } catch {
+          continue;
+        }
+        await handleEvent(event, assistant);
+      }
+    }
+  }
+}
+
+function cleanToolCall(call) {
+  const name = call.toolName || call.name || "an app action";
+  let input = call.input ?? call.arguments ?? "";
+  if (typeof input === "string") {
+    try {
+      input = JSON.parse(input);
+    } catch {}
+  }
+  const summary =
+    typeof input === "object" && input
+      ? Object.entries(input)
+          .slice(0, 3)
+          .map(([key, value]) => `${key}: ${typeof value === "string" ? value.slice(0, 80) : JSON.stringify(value).slice(0, 80)}`)
+          .join(" · ")
+      : String(input).slice(0, 120);
+  return `${name}${summary ? ` — ${summary}` : ""}`;
+}
+
+async function handleEvent(event, assistant) {
+  const data = event.data || event;
+  switch (event.type) {
+    case "data-session":
+      if (data.sessionId) saveSession(data.sessionId);
+      break;
+    case "text-delta":
+      appendText(assistant, event.delta);
+      break;
+    case "tool-input-available": {
+      const label = event.toolName === "request_authorization" ? "Checking app sign-in" : `Using ${event.toolName || "a tool"}`;
+      addStatus(assistant, label);
+      break;
+    }
+    case "data-auth-request": {
+      const card = el("div", { class: "cw-auth-request" });
+      card.append(
+        el("strong", { text: `${data.displayName || "This app"} needs sign-in` }),
+        el("p", { text: "Connect it to your own account, then ask again. Nothing is shared with other users." }),
+      );
+      if (data.authUrl) {
+        card.append(el("a", { href: data.authUrl, target: "_blank", rel: "noopener noreferrer", class: "btn btn-primary btn-small", text: `Sign in to ${data.displayName || "app"} ↗` }));
+      }
+      addLinkCard(assistant, card);
+      setHint(`Sign in to ${data.displayName || "the app"}, then ask your request again.`);
+      break;
+    }
+    case "data-approval-closed": {
+      for (const button of assistant.body.querySelectorAll(".cw-approval-actions button")) button.disabled = true;
+      break;
+    }
+    case "data-approval-request": {
+      const card = el("div", { class: "cw-approval" });
+      const calls = Array.isArray(data.calls) ? data.calls : [];
+      card.append(el("strong", { text: "Approve before Drishya Co-work uses an app" }));
+      for (const call of calls) card.append(el("p", { text: cleanToolCall(call) }));
+      const row = el("div", { class: "cw-approval-actions" });
+      const approve = el("button", { type: "button", class: "btn btn-primary btn-small", text: "Approve once" });
+      const deny = el("button", { type: "button", class: "btn btn-small", text: "Deny" });
+      const decide = async (decision) => {
+        approve.disabled = true;
+        deny.disabled = true;
+        const decisions = calls.length
+          ? calls.map((call) => ({
+              approvalId: call.approvalId || call.approval_id || call.id || call.requestId || data.requestId,
+              id: call.id || call.approvalId || call.approval_id,
+              requestId: data.requestId || call.requestId,
+              decision,
+            }))
+          : [{ approvalId: data.requestId, requestId: data.requestId, decision }];
+        try {
+          const response = await fetch("/api/cowork/approvals", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ sessionId: state.sessionId, decisions }),
+          });
+          const result = await readJson(response);
+          if (!response.ok) throw new Error(result.detail || "Could not send your decision.");
+          const failed = (result.results || []).filter((item) => !item.ok);
+          if (failed.length && failed.length === (result.results || []).length) {
+            throw new Error(failed[0].detail || "That approval is no longer open.");
+          }
+          row.replaceChildren(el("span", { class: "cw-decision", text: decision === "approve" ? "Approved" : "Denied" }));
+          if (result.continuationResponseId) {
+            setBusy();
+            setHint("Drishya Co-work is continuing…");
+            await continuation(result.continuationResponseId, assistant);
+          } else {
+            finishBusy();
+          }
+        } catch (error) {
+          row.replaceChildren(el("span", { class: "cw-error", text: error.message }));
+          addStatus(assistant, error.message);
+          finishBusy();
+        }
+      };
+      approve.onclick = () => decide("approve");
+      deny.onclick = () => decide("deny");
+      row.append(approve, deny);
+      card.append(row);
+      addLinkCard(assistant, card);
+      break;
+    }
+    case "data-clarify-request": {
+      const card = el("form", { class: "cw-clarify" });
+      card.append(el("strong", { text: "Drishya Co-work needs one detail" }));
+      const questions = Array.isArray(data.questions) ? data.questions : [];
+      for (const question of questions) {
+        const wrap = el("label", { class: "cw-clarify-field" }, el("span", { text: question.prompt || question.id }));
+        if (question.inputType === "choice" && Array.isArray(question.choices)) {
+          const select = el("select", { name: question.id });
+          for (const choice of question.choices) select.append(el("option", { value: choice, text: choice }));
+          wrap.append(select);
+        } else {
+          wrap.append(el("input", { name: question.id, type: "text", required: true }));
+        }
+        card.append(wrap);
+      }
+      const answer = el("button", { type: "submit", class: "btn btn-primary btn-small", text: "Send answer" });
+      card.append(answer);
+      card.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        answer.disabled = true;
+        const answers = {};
+        for (const field of card.querySelectorAll("input, select")) answers[field.name] = field.value;
+        try {
+          const response = await fetch("/api/cowork/clarify", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ sessionId: state.sessionId, requestId: data.requestId, answers }),
+          });
+          if (!response.ok) throw new Error((await readJson(response)).detail || "Could not send the answer.");
+          await consumeStream(response, assistant);
+        } catch (error) {
+          addStatus(assistant, error.message);
+          finishBusy();
+        }
+      });
+      addLinkCard(assistant, card);
+      break;
+    }
+    case "data-file-shared": {
+      const card = el("div", { class: "cw-artifact" });
+      const name = data.filename || "Drishya artifact";
+      card.append(
+        el("span", { class: "cw-artifact-icon", "aria-hidden": "true", text: "↓" }),
+        el("strong", { text: name }),
+        el("small", { text: data.caption || data.mimeType || "Shared file · download to review" }),
+      );
+      if (state.sessionId && data.artifactId) {
+        card.append(el("a", { class: "cw-mini-btn", href: `/api/cowork/sessions/${enc(state.sessionId)}/artifacts/${enc(data.artifactId)}/download`, text: "Download" }));
+      }
+      addLinkCard(assistant, card);
+      break;
+    }
+    case "data-turn-limit":
+      addStatus(assistant, "The run reached a response-length limit before finishing. Ask a narrower question or continue.");
+      break;
+    case "data-output-error":
+    case "error":
+      assistant.body.append(el("p", { class: "cw-error", text: event.errorText || event.message || data.message || "Drishya Co-work could not finish that run." }));
+      finishBusy();
+      break;
+    case "finish":
+      finishBusy();
+      break;
+    default:
+      break;
+  }
+}
+
+async function send(preset = null) {
+  if (!auth()?.requireAuth("Sign in to use Drishya Co-work with your own files and apps.")) return;
+  if (state.busy) return;
+  const input = drawer.querySelector("#cw-input");
+  const text = (preset ?? input.value).trim();
+  if (!text && !state.context && !state.selectedUploads.size) {
+    setHint("Add a question, page context or file first.");
+    return;
+  }
+  if (!preset) input.value = "";
+  const userText = text || "Use the attached Drishya context and files.";
+  addMessage("user", userText).bubble.scrollIntoView({ block: "end" });
+  const assistant = addMessage("assistant");
+  setBusy();
+  setHint("Drishya Co-work is working…");
+  try {
+    const response = await fetch("/api/cowork/run", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        sessionId: state.sessionId,
+        message: text || "Please use the attached Drishya context and files to help me.",
+        context: state.context,
+        uploadIds: [...state.selectedUploads],
+      }),
+    });
+    if (response.status === 401) {
+      finishBusy();
+      auth()?.open("signin", "Sign in to use Drishya Co-work.");
+      return;
+    }
+    if (!response.ok) throw new Error((await readJson(response)).detail || "Drishya Co-work could not start.");
+    await consumeStream(response, assistant);
+    if (!assistant.textNode.textContent.trim() && !assistant.body.querySelector(".cw-error, .cw-auth-request, .cw-approval, .cw-clarify, .cw-artifact")) {
+      assistant.textNode.textContent = "Done.";
+    }
+  } catch (error) {
+    assistant.body.append(el("p", { class: "cw-error", text: error.message }));
+    finishBusy();
+  } finally {
+    if (state.busy) finishBusy();
+  }
+}
+
+function open(context = null, options = {}) {
+  if (!auth()?.user) {
+    auth()?.open("signin", "Sign in to use Drishya Co-work with your own page context, files and connected apps.");
+    return false;
+  }
+  const prompt = options.prompt || context?.prompt || null;
+  const panel = ensureDrawer();
+  lastFocus = document.activeElement;
+  state.context = context ? { ...context } : state.context;
+  if (state.context?.prompt) delete state.context.prompt;
+  saveSession(loadSession() || state.sessionId);
+  state.open = true;
+  panel.hidden = false;
+  document.body.classList.add("cw-open");
+  setContextLabel();
+  updateIdentity();
+  if (!panel.querySelector("#cw-messages .cw-msg")) welcomeMessage();
+  renderApps();
+  loadUploads(Array.isArray(options.uploadIds) ? options.uploadIds : []);
+  refreshApps();
+  if (prompt) {
+    send(prompt);
+  } else {
+    setTimeout(() => panel.querySelector("#cw-input")?.focus(), 30);
+  }
+  return true;
+}
+
+function close() {
+  if (!drawer || drawer.hidden) return;
+  drawer.hidden = true;
+  state.open = false;
+  document.body.classList.remove("cw-open");
+  lastFocus?.focus?.();
+  lastFocus = null;
+}
+
+window.addEventListener("drishya-auth", () => {
+  updateIdentity();
+  if (!auth()?.user) {
+    state.apps = [];
+    state.uploads = [];
+    state.selectedUploads.clear();
+    state.sessionId = null;
+    if (drawer && !drawer.hidden) startNewChat();
+  } else if (drawer && !drawer.hidden) {
+    saveSession(loadSession());
+    refreshApps();
+    loadUploads();
+  }
+});
+
+window.DrishyaCowork = {
+  open,
+  close,
+  refreshApps,
+  connectApp,
+  disconnectApp,
+  uploadFiles,
+  send,
+  startNewChat,
+  get apps() {
+    return state.apps;
+  },
+  get uploads() {
+    return state.uploads;
+  },
+  get selectedUploads() {
+    return [...state.selectedUploads];
+  },
+  setContext(context) {
+    state.context = context;
+    setContextLabel();
+  },
+  setSelectedUploads(ids) {
+    state.selectedUploads = new Set(ids);
+    renderFiles();
+  },
+};
+
+if (document.readyState !== "loading") ensureDrawer();
+else document.addEventListener("DOMContentLoaded", ensureDrawer);

@@ -1,4 +1,8 @@
 import { DurableObject } from "cloudflare:workers";
+import { Auth, MAX_ACCOUNTS, cleanText, hashPassword, newSalt, publicUser, randomToken, sha256Hex, verifyPassword } from "./auth.js";
+import { cleanupCoworkUser, handleCoworkApi, handleUploadsApi } from "./cowork.js";
+
+export { Auth };
 
 const SARVAM_BASE = "https://api.sarvam.ai";
 const LIMIT_MESSAGE = "API usage limit set for abuse protection has been reached. Please try again later.";
@@ -10,6 +14,8 @@ const MODEL = "gemma4";
 const CREDIT = "Lecture clip: MIT OpenCourseWare 14.310x, Data Analysis for Social Scientists (CC BY-NC-SA 4.0). The descriptions are written and spoken by AI. So are the practice questions and translations. In the dubbed version, the teacher's speech is an AI translation in a stock voice.";
 const DEFAULTS = { credits: 100, perMinute: 120, livePer10Min: 5, livePerDay: 15, dailyApiRequests: 20000, dailyLiveOps: 80, burst: 600 };
 const CREDIT_COST = { questions: 3, practice: 3, notes: 1 };
+const SESSION_COOKIE = "drishya_session";
+const SESSION_SECONDS = 30 * 24 * 60 * 60;
 
 const LANGUAGES = {
   "bn-IN": "Bengali",
@@ -239,6 +245,177 @@ function whoOf(request) {
 
 function usageStub(env) {
   return env.USAGE.get(env.USAGE.idFromName("global"));
+}
+
+function authStub(env) {
+  return env.AUTH.get(env.AUTH.idFromName("global"));
+}
+
+function parseCookies(request) {
+  const result = {};
+  for (const piece of (request.headers.get("cookie") || "").split(";")) {
+    const cut = piece.indexOf("=");
+    if (cut < 1) continue;
+    try {
+      result[piece.slice(0, cut).trim()] = decodeURIComponent(piece.slice(cut + 1).trim());
+    } catch {
+      result[piece.slice(0, cut).trim()] = piece.slice(cut + 1).trim();
+    }
+  }
+  return result;
+}
+
+function sessionCookie(request, token, maxAge = SESSION_SECONDS) {
+  const secure = new URL(request.url).protocol === "https:" ? "; Secure" : "";
+  return `${SESSION_COOKIE}=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secure}`;
+}
+
+function withCookie(response, cookie) {
+  response.headers.append("Set-Cookie", cookie);
+  return response;
+}
+
+function sameOrigin(request, url) {
+  const origin = request.headers.get("origin");
+  if (!origin) return true;
+  try {
+    return new URL(origin).host === url.host;
+  } catch {
+    return false;
+  }
+}
+
+async function currentSession(request, env) {
+  const token = parseCookies(request)[SESSION_COOKIE];
+  if (!token || token.length > 256) return null;
+  const tokenHash = await sha256Hex(token);
+  const row = await authStub(env).session(tokenHash);
+  if (!row) return null;
+  return { tokenHash, user: publicUser(row), salt: row.salt, hash: row.hash };
+}
+
+function signInRequired() {
+  return fail(401, "Sign in to continue. Create an account to upload files and use Drishya Co-work.", "signin_required");
+}
+
+async function ensureSession(env, userId) {
+  const token = randomToken(32);
+  const tokenHash = await sha256Hex(token);
+  await authStub(env).createSession(userId, tokenHash, Date.now() + SESSION_SECONDS * 1000);
+  return token;
+}
+
+function validEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) && email.length <= 180;
+}
+
+function validPassword(password) {
+  return typeof password === "string" && password.length >= 8 && password.length <= 128;
+}
+
+async function handleAuth(request, env, url) {
+  const path = url.pathname;
+  const method = request.method;
+  const stub = authStub(env);
+
+  if (path === "/api/auth/session" && method === "GET") {
+    const session = await currentSession(request, env);
+    return json({
+      user: session?.user ?? null,
+      accounts: await stub.accountsInfo(),
+      auth: { provider: "cloudflare-durable-object", maxAccounts: MAX_ACCOUNTS },
+    });
+  }
+
+  if (path === "/api/auth/signup" && method === "POST") {
+    if (!sameOrigin(request, url)) return fail(403, "Origin not allowed.");
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return fail(400, "Send a JSON body.");
+    }
+    const email = String(body.email ?? "").trim().toLowerCase();
+    const password = String(body.password ?? "");
+    const name = cleanText(body.name, 60) || email.split("@")[0] || "Student";
+    const role = body.role === "teacher" ? "teacher" : "student";
+    if (!validEmail(email)) return fail(422, "Enter a valid email address.");
+    if (!validPassword(password)) return fail(422, "Use a password of at least 8 characters.");
+    const info = await stub.accountsInfo();
+    if (info.used >= MAX_ACCOUNTS) {
+      return fail(403, `All ${MAX_ACCOUNTS} Drishya accounts for this preview have been claimed. Sign in with an existing account.`, "accounts_full");
+    }
+    const id = crypto.randomUUID();
+    const salt = newSalt();
+    const hash = await hashPassword(password, salt);
+    const created = await stub.signup({ id, email, name, role, salt, hash, createdAt: Date.now() });
+    if (created.error === "exists") return fail(409, "An account with this email already exists. Sign in instead.", "email_exists");
+    if (created.error === "full") {
+      return fail(403, `All ${MAX_ACCOUNTS} Drishya accounts for this preview have been claimed. Sign in with an existing account.`, "accounts_full");
+    }
+    const token = await ensureSession(env, id);
+    const response = json({ user: created.user, accounts: await stub.accountsInfo() }, 201);
+    return withCookie(response, sessionCookie(request, token));
+  }
+
+  if (path === "/api/auth/signin" && method === "POST") {
+    if (!sameOrigin(request, url)) return fail(403, "Origin not allowed.");
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return fail(400, "Send a JSON body.");
+    }
+    const email = String(body.email ?? "").trim().toLowerCase();
+    const password = String(body.password ?? "");
+    if (!validEmail(email) || !password) return fail(422, "Enter your email and password.");
+    if (!(await stub.loginAllowed(email))) return fail(429, "Too many sign-in attempts. Wait a minute and try again.", "rate_limit");
+    const row = await stub.findByEmail(email);
+    const salt = row?.salt ?? "AAAAAAAAAAAAAAAAAAAAAA==";
+    const expected = row?.hash ?? "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+    const okay = await verifyPassword(password, salt, expected);
+    if (!row || !okay) return fail(401, "Email or password is incorrect.", "invalid_credentials");
+    await stub.loginSucceeded(email);
+    const token = await ensureSession(env, row.id);
+    const response = json({ user: publicUser(row), accounts: await stub.accountsInfo() });
+    return withCookie(response, sessionCookie(request, token));
+  }
+
+  if (path === "/api/auth/signout" && method === "POST") {
+    if (!sameOrigin(request, url)) return fail(403, "Origin not allowed.");
+    const token = parseCookies(request)[SESSION_COOKIE];
+    if (token) await stub.signout(await sha256Hex(token));
+    return withCookie(json({ ok: true }), sessionCookie(request, "", 0));
+  }
+
+  if ((path === "/api/auth/account" || path === "/api/auth/delete") && method === "DELETE") {
+    if (!sameOrigin(request, url)) return fail(403, "Origin not allowed.");
+    const session = await currentSession(request, env);
+    if (!session) return signInRequired();
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {}
+    if (String(body.confirmation ?? "").trim().toUpperCase() !== "DELETE") {
+      return fail(422, 'Type DELETE to confirm removing your account and all its data.');
+    }
+    const okay = await verifyPassword(String(body.password ?? ""), session.salt, session.hash);
+    if (!okay) return fail(401, "Your password is incorrect.", "invalid_password");
+    const { uploadKeys } = await stub.deleteAccount(session.user.id);
+    for (const key of uploadKeys) await env.BUCKET.delete(key).catch(() => {});
+    let prefix = "";
+    for (let page = 0; page < 20; page++) {
+      const listed = await env.BUCKET.list({ prefix: `users/${session.user.id}/`, cursor: prefix || undefined, limit: 1000 });
+      for (const object of listed.objects) await env.BUCKET.delete(object.key).catch(() => {});
+      if (!listed.truncated || !listed.cursor) break;
+      prefix = listed.cursor;
+    }
+    const cowork = await cleanupCoworkUser(env, session.user.id);
+    const response = json({ ok: true, deleted: true, cowork });
+    return withCookie(response, sessionCookie(request, "", 0));
+  }
+
+  return fail(404, "Not found.");
 }
 
 function reserveError(result) {
@@ -536,9 +713,9 @@ async function writeNote(env, moment, audio) {
   return { note: text };
 }
 
-async function proxyReader(request, env, url, cost) {
+async function proxyReader(request, env, url, cost, who = whoOf(request)) {
   const stub = usageStub(env);
-  const reserved = await stub.spend({ who: whoOf(request), cost });
+  const reserved = await stub.spend({ who, cost });
   if (!reserved.ok) return reserveError(reserved);
   let upstream;
   try {
@@ -571,10 +748,32 @@ async function handleApi(request, env, url) {
   const method = request.method;
   const who = whoOf(request);
 
+  if (method !== "GET" && method !== "HEAD" && !sameOrigin(request, url)) return fail(403, "Origin not allowed.");
+
+  if (path.startsWith("/api/auth/")) return handleAuth(request, env, url);
+
   if (path === "/api/admin/upload" && method === "PUT") {
     if (!env.ADMIN_TOKEN || request.headers.get("x-admin-token") !== env.ADMIN_TOKEN) return fail(403, "Forbidden.");
     const key = url.searchParams.get("key") || "";
-    const webFiles = ["index.html", "watch.html", "demos.html", "read.html", "cowork.html", "style.css", "site.js", "app.js", "read.js", "talk.js", "sound.js", "home.js", "cowork.js"];
+    const webFiles = [
+      "index.html",
+      "watch.html",
+      "demos.html",
+      "read.html",
+      "cowork.html",
+      "playground.html",
+      "style.css",
+      "site.js",
+      "app.js",
+      "read.js",
+      "talk.js",
+      "sound.js",
+      "home.js",
+      "auth.js",
+      "cowork.js",
+      "cowork-page.js",
+      "playground.js",
+    ];
     if (!key || key.startsWith("/") || key.includes("..") || !(key.startsWith("samples/") || key.startsWith("demo/") || key.startsWith("img/") || webFiles.includes(key))) {
       return fail(400, "Bad key.");
     }
@@ -602,11 +801,49 @@ async function handleApi(request, env, url) {
     });
   }
 
-  if (method === "GET" && path === "/api/speech") return proxyReader(request, env, url, 1);
-  if (method === "POST" && path === "/api/pages") return proxyReader(request, env, url, 4);
-  if (method === "POST" && path === "/api/pages/parts") return proxyReader(request, env, url, 2);
-  if (method === "POST" && path === "/api/pages/questions") return proxyReader(request, env, url, 3);
-  if (method === "GET" && path.startsWith("/api/talk/")) return proxyReader(request, env, url, 1);
+  if (path === "/api/uploads" || path.startsWith("/api/uploads/")) {
+    const session = await currentSession(request, env);
+    if (!session) return signInRequired();
+    return handleUploadsApi(request, env, url, session.user, authStub(env));
+  }
+
+  if (path.startsWith("/api/cowork/")) {
+    const session = await currentSession(request, env);
+    if (!session) return signInRequired();
+    return handleCoworkApi(request, env, url, session.user, authStub(env), usageStub(env));
+  }
+
+  let cachedUser;
+  const authedUser = async () => {
+    if (cachedUser === undefined) cachedUser = (await currentSession(request, env))?.user ?? null;
+    return cachedUser;
+  };
+
+  if (method === "GET" && path === "/api/speech") {
+    const user = await authedUser();
+    if (!user) return signInRequired();
+    return proxyReader(request, env, url, 1, user.id);
+  }
+  if (method === "POST" && path === "/api/pages") {
+    const user = await authedUser();
+    if (!user) return signInRequired();
+    return proxyReader(request, env, url, 4, user.id);
+  }
+  if (method === "POST" && path === "/api/pages/parts") {
+    const user = await authedUser();
+    if (!user) return signInRequired();
+    return proxyReader(request, env, url, 2, user.id);
+  }
+  if (method === "POST" && path === "/api/pages/questions") {
+    const user = await authedUser();
+    if (!user) return signInRequired();
+    return proxyReader(request, env, url, 3, user.id);
+  }
+  if (method === "GET" && path.startsWith("/api/talk/")) {
+    const user = await authedUser();
+    if (!user) return signInRequired();
+    return proxyReader(request, env, url, 1, user.id);
+  }
 
   if (path === "/api/credits" && method === "GET") {
     const gate = await usageStub(env).gate({ who });
@@ -619,7 +856,9 @@ async function handleApi(request, env, url) {
   }
 
   if (path === "/api/lectures" && method === "POST") {
-    return fail(403, "Uploads are off. Choose a lecture from the MIT OpenCourseWare library.");
+    const user = await authedUser();
+    if (!user) return signInRequired();
+    return fail(403, "Custom lecture video uploads are not available on the Cloudflare demo yet. Choose one of the 20 MIT OpenCourseWare lectures in Drishya Shruti.");
   }
 
   const lectureMatch = /^\/api\/lectures\/([^/]+)$/.exec(path);
@@ -678,6 +917,8 @@ async function handleApi(request, env, url) {
 
   const liveMatch = /^\/api\/lectures\/([^/]+)\/moments\/(\d+)\/(questions|practice|notes)$/.exec(path);
   if (liveMatch && method === "POST") {
+    const user = await authedUser();
+    if (!user) return signInRequired();
     const id = decodeURIComponent(liveMatch[1]);
     const index = Number(liveMatch[2]);
     const kind = liveMatch[3];
@@ -703,7 +944,7 @@ async function handleApi(request, env, url) {
 
     const stub = usageStub(env);
     const cost = CREDIT_COST[kind];
-    const reserved = await stub.live({ who, cost });
+    const reserved = await stub.live({ who: user.id, cost });
     if (!reserved.ok) return reserveError(reserved);
 
     try {

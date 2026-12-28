@@ -499,6 +499,7 @@ function cancelRecording() {
 async function listen(name) {
   if (!lecture || heard < 0 || mode === "thinking") return;
   if (mode === "asking") return recording === name ? recorder?.stop() : undefined;
+  if (!window.DrishyaAuth?.requireAuth?.("Sign in to ask questions, answer practice or save spoken notes in Drishya Shruti.")) return;
   const task = tasks[name];
   const wasPlaying = !player.paused;
   const asked = lecture;
@@ -853,6 +854,19 @@ $("chip-ask").onclick = () => listen("ask");
 $("chip-practice").onclick = practise;
 $("chip-teacher").onclick = hearTeacher;
 $("chip-note").onclick = () => listen("note");
+$("chip-cowork").onclick = () => {
+  if (!lecture) return;
+  if (!window.DrishyaAuth?.requireAuth?.("Sign in to use Drishya Co-work with this lecture.")) return;
+  const moments = lecture.moments.map((moment, index) => `Graph ${index + 1} at ${clock(moment.pause_at)}: ${moment.narration}${moment.teacher ? ` Teacher: ${moment.teacher}` : ""}${moment.practice ? ` Practice: ${moment.practice}` : ""}`);
+  window.DrishyaCowork?.open({
+    title: lecture.title,
+    source: currentEditionMeta?.owner ? `MIT OpenCourseWare Lecture ${currentEditionMeta.owner.number} · ${currentEditionMeta.owner.course}` : "MIT OpenCourseWare lecture",
+    language: names[lecture.language],
+    text: moments.join("\n"),
+    parts: lecture.moments.map((moment, index) => ({ kind: "lecture graph", text: `Graph ${index + 1}: ${moment.narration}` })),
+    prompt: "Make an accessible study pack from this lecture: study notes, a practice quiz with answers, a short revision plan, and an accessible pack checklist. Keep the same language as the lecture and preserve Drishya's descriptions of every graph.",
+  });
+};
 $("save").onclick = saveNotes;
 $("back").onclick = showBrowse;
 $("listen-send").onclick = () => {

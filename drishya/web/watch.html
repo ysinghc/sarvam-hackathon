@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Drishya · Live lecture</title>
+<title>Drishya Shruti · Live lecture</title>
 <meta name="description" content="Pick an MIT OCW lecture and language, then watch Drishya pause at each graph and explain it aloud, with spoken questions, practice and notes.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2313121e'/><path d='M6 24 13 15l5 4 8-11' fill='none' stroke='%236a88e2' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,8 +33,9 @@
           Playground <span class="caret" aria-hidden="true"></span>
         </button>
         <div class="playground-links" id="playground-links" role="menu" aria-labelledby="playground-toggle">
-          <a href="watch.html" role="menuitem" aria-current="page"><strong>Live lecture</strong><small>Pause at every graph and ask aloud</small></a>
-          <a href="read.html" role="menuitem"><strong>Page reader + Voice Agent</strong><small>Photos, PDFs, tables, pictures and Cowork packs</small></a>
+          <a href="playground.html" role="menuitem"><strong>Playground home</strong><small>Connect apps, upload files and account</small></a>
+          <a href="watch.html" role="menuitem" aria-current="page"><strong>Drishya Shruti</strong><small>Live lecture · pause at every graph and ask aloud</small></a>
+          <a href="read.html" role="menuitem"><strong>Drishya Path</strong><small>Page reader + Voice Agent · photos, PDFs, tables and pictures</small></a>
         </div>
       </div>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
@@ -50,8 +51,8 @@
     <div class="wrap playground-bar-inner">
       <span class="pg-label"><span class="pg-dot" aria-hidden="true"></span>Playground</span>
       <nav class="pg-switch" aria-label="Switch Playground product">
-        <a href="watch.html" aria-current="page">Live lecture</a>
-        <a href="read.html">Page reader + Voice Agent</a>
+        <a href="watch.html" aria-current="page">Drishya Shruti</a>
+        <a href="read.html">Drishya Path</a>
       </nav>
       <span class="pg-hint">Samples free · no sign-up</span>
     </div>
@@ -60,7 +61,7 @@
   <div id="browse">
     <section class="page-hero tool-first" id="choose" aria-labelledby="choose-title">
       <div class="wrap">
-        <p class="kicker reveal">Live lecture</p>
+        <p class="kicker reveal">Drishya Shruti · Live lecture</p>
         <h1 id="choose-title" class="reveal" style="--i:1">Try it on a lecture.</h1>
         <p class="lead reveal" style="--i:2">Pick a lecture from the MIT OCW library and a language. Drishya opens a player that stops at every graph and explains it aloud — then lets you ask, practise and take notes.</p>
         <div class="panel-grid">
@@ -80,15 +81,15 @@
         <div class="pg-cross reveal">
           <a class="pg-cross-card" href="read.html">
             <span class="pg-cross-num">02</span>
-            <strong>Page reader + Voice Agent</strong>
-            <span>Read a photo or PDF aloud, ask questions and build a Cowork study pack.</span>
-            <em>Open the page reader</em>
+            <strong>Drishya Path</strong>
+            <span>Read a photo or PDF aloud, ask questions and build a Drishya Co-work study pack.</span>
+            <em>Open Drishya Path</em>
           </a>
           <a class="pg-cross-card" href="cowork.html">
-            <span class="pg-cross-num">Cowork</span>
-            <strong>For teachers &amp; course teams</strong>
-            <span>Turn a chapter into accessible study packs with Indus Cowork.</span>
-            <em>Open Cowork</em>
+            <span class="pg-cross-num">Co-work</span>
+            <strong>Drishya Co-work</strong>
+            <span>Connect apps and turn a chapter into accessible study packs for review.</span>
+            <em>For teachers</em>
           </a>
           <p class="pg-note">New here? <a href="demos.html">Watch the two-minute lecture film</a>.</p>
         </div>
@@ -211,6 +212,7 @@
             <button type="button" class="chip" id="chip-practice"><span>Practice question</span></button>
             <button type="button" class="chip" id="chip-teacher"><span>Teacher’s words</span></button>
             <button type="button" class="chip" id="chip-note"><span>Speak a note</span></button>
+            <button type="button" class="chip chip-cowork" id="chip-cowork"><span>Open Drishya Co-work</span><em>Side panel</em></button>
           </div>
           <div class="gemini-scroll">
             <ol id="moments"></ol>
@@ -239,9 +241,9 @@
         <ul class="footer-links">
           <li><a href="index.html">Home</a></li>
           <li><a href="demos.html">Video demo</a></li>
-          <li><a href="cowork.html">For teachers · Indus Cowork</a></li>
+          <li><a href="cowork.html">For teachers · Drishya Co-work</a></li>
           <li><a href="watch.html">Live lecture</a></li>
-          <li><a href="read.html">Page reader + Voice Agent</a></li>
+          <li><a href="read.html">Drishya Path</a></li>
         </ul>
       </div>
       <div>

@@ -1,3 +1,6 @@
+import "./auth.js";
+import "./cowork.js";
+
 const header = document.querySelector(".site-header");
 const toggle = document.getElementById("nav-toggle");
 const playgroundMenu = document.getElementById("playground-menu");
