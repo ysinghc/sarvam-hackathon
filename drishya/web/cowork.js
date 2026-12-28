@@ -8,6 +8,7 @@ const state = {
   busy: false,
   apps: [],
   open: false,
+  authCard: null,
 };
 let drawer = null;
 let lastFocus = null;
@@ -221,11 +222,26 @@ async function refreshApps(showMessage = false) {
   const status = drawer?.querySelector("#cw-apps-status");
   if (status && drawer && !drawer.hidden) status.textContent = "Checking…";
   try {
-    const response = await fetch("/api/cowork/apps", { credentials: "same-origin" });
+    const response = await fetch(`/api/cowork/apps${showMessage ? "?refresh=1" : ""}`, { credentials: "same-origin" });
     const data = await readJson(response);
     state.apps = data.apps || [];
     renderApps();
-    if (showMessage) setHint("App connection status refreshed.");
+    if (showMessage && state.authCard) {
+      const app = state.apps.find((item) => item.appId === state.authCard.appId || item.name === state.authCard.name);
+      const card = drawer?.querySelector("#cw-auth-card");
+      if (app?.connected) {
+        state.authCard = null;
+        if (card) {
+          card.hidden = true;
+          card.replaceChildren();
+        }
+        setHint(`${app.name} connected to your Drishya account.`);
+      } else {
+        setHint(`${state.authCard.name} is not connected yet. Finish the sign-in and press “I've connected” again.`);
+      }
+    } else if (showMessage) {
+      setHint("App connection status refreshed.");
+    }
     document.dispatchEvent(new CustomEvent("drishya-apps", { detail: state.apps }));
   } catch (error) {
     if (status) status.textContent = error.status === 401 ? "Sign in required" : "";
@@ -236,13 +252,17 @@ async function refreshApps(showMessage = false) {
 
 async function disconnectApp(appId, name) {
   try {
-    await fetch(`/api/cowork/apps/${enc(appId)}/disconnect`, {
+    const data = await fetch(`/api/cowork/apps/${enc(appId)}/disconnect`, {
       method: "POST",
       credentials: "same-origin",
       headers: { "Content-Type": "application/json" },
       body: "{}",
     }).then(readJson);
     await refreshApps();
+    if (data.disconnected === false || data.connected) {
+      setHint(data.detail || `${name} is still connected. Remove Drishya in ${name}'s account settings to revoke access.`);
+      return;
+    }
     setHint(`${name} disconnected from your account.`);
   } catch (error) {
     setHint(error.message);
@@ -271,11 +291,16 @@ async function connectApp(appId, name) {
     });
     const data = await readJson(response);
     if (data.connected || !data.authUrl) {
-      if (card) card.hidden = true;
-      await refreshApps();
-      setHint(`${name} is already connected to your account.`);
+      state.authCard = null;
+      if (card) {
+        card.hidden = true;
+        card.replaceChildren();
+      }
+      await refreshApps(true);
+      if (data.connected) setHint(`${name} is already connected to your account.`);
       return;
     }
+    state.authCard = { appId, name };
     if (card) {
       card.hidden = false;
       card.replaceChildren(
@@ -292,7 +317,11 @@ async function connectApp(appId, name) {
   } catch (error) {
     if (error.status === 401) auth()?.open("signin", "Sign in to connect apps.");
     else setHint(error.message);
-    if (card) card.hidden = true;
+    state.authCard = null;
+    if (card) {
+      card.hidden = true;
+      card.replaceChildren();
+    }
   }
 }
 

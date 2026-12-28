@@ -2,6 +2,11 @@ export const MANAGED_BASE = "https://chat.sarvamclaw.sarvam.ai";
 export const DEFAULT_AGENT_ID = "01MAXBN6HRPTD5AJ27XKC4MRX0";
 export const MAX_UPLOAD_BYTES = 12 * 1024 * 1024;
 
+const PENDING_CONNECTION_MS = 12 * 60 * 1000;
+const PROBE_TIMEOUT_MS = 30_000;
+const PROBE_MIN_INTERVAL_MS = 10_000;
+const probeFlights = new Map();
+
 export const COWORK_APPS = [
   {
     appId: "googledrive",
@@ -128,6 +133,199 @@ function credentialMatchesApp(credential, app) {
   return keys.includes(appKey(app.appId)) || keys.includes(appKey(app.slug));
 }
 
+function normalizeCoworkState(raw) {
+  const source = raw && typeof raw === "object" ? raw : {};
+  const now = Date.now();
+  const apps = {};
+  if (source.apps && typeof source.apps === "object") {
+    for (const [id, connected] of Object.entries(source.apps)) {
+      if (typeof connected === "boolean") apps[id] = connected;
+    }
+  }
+  const pending = {};
+  if (source.pending && typeof source.pending === "object") {
+    for (const [id, expiresAt] of Object.entries(source.pending)) {
+      if (Number(expiresAt) > now) pending[id] = Number(expiresAt);
+    }
+  }
+  return { apps, pending, lastProbeAt: Number(source.lastProbeAt) || 0 };
+}
+
+async function readCoworkState(authStub, userId) {
+  try {
+    return normalizeCoworkState(await authStub.getCoworkState(userId));
+  } catch {
+    return normalizeCoworkState(null);
+  }
+}
+
+async function saveCoworkState(authStub, userId, state) {
+  const normalized = normalizeCoworkState(state);
+  await authStub.saveCoworkState(userId, normalized);
+  return normalized;
+}
+
+async function updateCoworkState(authStub, userId, mutate) {
+  const state = await readCoworkState(authStub, userId);
+  await mutate(state);
+  return saveCoworkState(authStub, userId, state);
+}
+
+function appForIntegration(value) {
+  const key = appKey(value);
+  if (!key) return null;
+  return COWORK_APPS.find((app) => appKey(app.appId) === key || appKey(app.slug) === key || appKey(app.name) === key) || null;
+}
+
+function parseSseEvents(text) {
+  const events = [];
+  for (const block of String(text || "").split(/\r?\n\r?\n/)) {
+    const dataLines = [];
+    for (const line of block.split(/\r?\n/)) {
+      if (line.startsWith("data:")) dataLines.push(line.slice(5).trimStart());
+    }
+    if (!dataLines.length) continue;
+    const raw = dataLines.join("\n").trim();
+    if (!raw || raw === "[DONE]") continue;
+    try {
+      const event = JSON.parse(raw);
+      if (event && typeof event === "object") events.push(event);
+    } catch {}
+  }
+  return events;
+}
+
+function statusesFromEvents(events, targetApps) {
+  const found = {};
+  const byKey = new Map();
+  for (const app of targetApps) {
+    byKey.set(appKey(app.appId), app.appId);
+    byKey.set(appKey(app.slug), app.appId);
+    byKey.set(appKey(app.name), app.appId);
+  }
+  const record = (integration, status) => {
+    const appId = byKey.get(appKey(integration));
+    if (!appId) return;
+    if (status === "connected") found[appId] = true;
+    else if (status === "auth_required" || status === "not_connected") found[appId] = false;
+  };
+  for (const event of events) {
+    if (event.type === "tool-output-available") {
+      let output = event.output;
+      if (typeof output === "string") {
+        try {
+          output = JSON.parse(output);
+        } catch {
+          output = null;
+        }
+      }
+      if (output && typeof output === "object") {
+        record(
+          output.integration || output.integrationId || output.appId || output.app_id || output.toolkit || output.slug,
+          output.status || output.authStatus || output.auth_status,
+        );
+      }
+    } else if (event.type === "data-auth-request") {
+      const data = event.data || {};
+      record(data.integration || data.appId || data.app_id, data.status);
+    }
+  }
+  return found;
+}
+
+async function credentialStatuses(env, userId) {
+  const statuses = {};
+  try {
+    const response = await managed(env, `/v1/end-users/${encodeURIComponent(userId)}/credentials`);
+    if (!response.ok) return statuses;
+    const data = await response.json().catch(() => ({}));
+    const list = Array.isArray(data.data) ? data.data : [];
+    for (const app of COWORK_APPS) statuses[app.appId] = list.some((credential) => credentialMatchesApp(credential, app));
+  } catch {}
+  return statuses;
+}
+
+async function runStatusProbe(env, userId, apps) {
+  if (!apps.length || !env.SARVAM_API_KEY) return {};
+  let sessionId = null;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), PROBE_TIMEOUT_MS);
+  try {
+    sessionId = await createSession(env, userId, "Drishya connection check");
+    const integrations = apps.map((app) => app.slug).join(", ");
+    const response = await managed(env, "/v1/responses", {
+      method: "POST",
+      signal: controller.signal,
+      body: {
+        id: sessionId,
+        agentId: agentId(env),
+        message: {
+          id: crypto.randomUUID(),
+          role: "user",
+          parts: [
+            {
+              type: "text",
+              text: `Call request_authorization exactly once for each of these integrations: ${integrations}. Use no other tools and do not write any text.`,
+            },
+          ],
+        },
+      },
+    });
+    if (!response.ok) throw new Error(await errorText(response));
+    const raw = await response.text();
+    return statusesFromEvents(parseSseEvents(raw), apps);
+  } catch (error) {
+    console.warn("cowork app status probe failed", clean(error?.message || error, 180));
+    return {};
+  } finally {
+    clearTimeout(timer);
+    if (sessionId) {
+      await managed(env, `/v1/conversations/${encodeURIComponent(sessionId)}`, { method: "DELETE" }).catch(() => {});
+    }
+  }
+}
+
+export async function probeCoworkApps(env, userId, apps) {
+  if (!apps.length || !env.SARVAM_API_KEY) return {};
+  const key = `${userId}:${apps.map((app) => app.appId).sort().join(",")}`;
+  const active = probeFlights.get(key);
+  if (active) return active;
+  const flight = runStatusProbe(env, userId, apps).finally(() => probeFlights.delete(key));
+  probeFlights.set(key, flight);
+  return flight;
+}
+
+function authEventTracker(authStub, userId) {
+  return async (event) => {
+    if (!event) return;
+    const found = event.type === "tool-output-available" ? statusesFromEvents([event], COWORK_APPS) : {};
+    let pendingApp = null;
+    let pendingMs = PENDING_CONNECTION_MS;
+    if (event.type === "data-auth-request") {
+      const data = event.data || {};
+      const app = appForIntegration(data.integration || data.appId || data.displayName);
+      if (app) {
+        if (data.status === "connected") found[app.appId] = true;
+        else if (data.authUrl || data.status === "auth_required") {
+          pendingApp = app.appId;
+          const expires = Number(data.expiresIn);
+          pendingMs = Number.isFinite(expires) && expires > 0 ? Math.min(expires, 900) * 1000 : PENDING_CONNECTION_MS;
+        }
+      }
+    }
+    if (!pendingApp && !Object.keys(found).length) return;
+    try {
+      await updateCoworkState(authStub, userId, (state) => {
+        for (const [appId, connected] of Object.entries(found)) {
+          state.apps[appId] = connected;
+          if (connected) delete state.pending[appId];
+        }
+        if (pendingApp) state.pending[pendingApp] = Date.now() + pendingMs;
+      });
+    } catch {}
+  };
+}
+
 export async function cleanupCoworkUser(env, userId) {
   const result = { sessions: 0, credentials: 0, errors: [] };
   const aid = agentId(env);
@@ -177,21 +375,42 @@ export async function cleanupCoworkUser(env, userId) {
   return result;
 }
 
-async function appStatuses(env, userId) {
-  const list = [];
-  try {
-    const response = await managed(env, `/v1/end-users/${encodeURIComponent(userId)}/credentials`);
-    if (response.ok) {
-      const data = await response.json();
-      list.push(...(Array.isArray(data.data) ? data.data : []));
+export async function appStatuses(env, userId, authStub, { refresh = false } = {}) {
+  let state = await readCoworkState(authStub, userId);
+  const now = Date.now();
+  const missing = COWORK_APPS.filter((app) => typeof state.apps[app.appId] !== "boolean");
+  const pending = COWORK_APPS.filter((app) => Number(state.pending[app.appId]) > now);
+  let targets = [];
+  if (refresh) targets = COWORK_APPS;
+  else if (missing.length || pending.length) {
+    const ids = new Set([...missing.map((app) => app.appId), ...pending.map((app) => app.appId)]);
+    targets = COWORK_APPS.filter((app) => ids.has(app.appId));
+  }
+  const recentlyProbed = state.lastProbeAt && now - state.lastProbeAt < PROBE_MIN_INTERVAL_MS;
+  if (targets.length && env.SARVAM_API_KEY && !(recentlyProbed && !refresh)) {
+    const found = await probeCoworkApps(env, userId, targets);
+    if (Object.keys(found).length) {
+      state = await updateCoworkState(authStub, userId, (draft) => {
+        for (const [appId, connected] of Object.entries(found)) {
+          draft.apps[appId] = connected;
+          if (connected) delete draft.pending[appId];
+        }
+        draft.lastProbeAt = Date.now();
+      });
+    } else {
+      try {
+        state = await saveCoworkState(authStub, userId, { ...state, lastProbeAt: Date.now() });
+      } catch {}
     }
-  } catch {}
+  }
+  const unknown = COWORK_APPS.filter((app) => typeof state.apps[app.appId] !== "boolean");
+  const fallback = unknown.length && env.SARVAM_API_KEY ? await credentialStatuses(env, userId) : {};
   return COWORK_APPS.map((app) => ({
     appId: app.appId,
     slug: app.slug,
     name: app.name,
     blurb: app.blurb,
-    connected: list.some((credential) => credentialMatchesApp(credential, app)),
+    connected: typeof state.apps[app.appId] === "boolean" ? state.apps[app.appId] : Boolean(fallback[app.appId]),
   }));
 }
 
@@ -218,17 +437,41 @@ async function sessionOwned(env, userId, sessionId) {
   }
 }
 
-function streamFrom(upstream, prelude = null) {
+function streamFrom(upstream, prelude = null, onEvent = null) {
   const encoder = new TextEncoder();
+  const decoder = new TextDecoder();
   const reader = upstream.body.getReader();
   const stream = new ReadableStream({
     async start(controller) {
+      let buffer = "";
       try {
         if (prelude) controller.enqueue(encoder.encode(`data: ${JSON.stringify(prelude)}\n\n`));
         while (true) {
           const { done, value } = await reader.read();
           if (done) break;
+          if (onEvent) {
+            buffer += decoder.decode(value, { stream: true });
+            const blocks = buffer.split(/\r?\n\r?\n/);
+            buffer = blocks.pop() ?? "";
+            for (const block of blocks) {
+              for (const event of parseSseEvents(block)) {
+                try {
+                  await onEvent(event);
+                } catch {}
+              }
+            }
+          }
           controller.enqueue(value);
+        }
+        if (onEvent) {
+          buffer += decoder.decode();
+          for (const block of buffer.split(/\r?\n\r?\n/)) {
+            for (const event of parseSseEvents(block)) {
+              try {
+                await onEvent(event);
+              } catch {}
+            }
+          }
         }
         controller.close();
       } catch (error) {
@@ -253,7 +496,7 @@ function streamFrom(upstream, prelude = null) {
   });
 }
 
-async function waitForAuthUrl(response, timeoutMs = 25_000) {
+async function waitForAuth(response, timeoutMs = 25_000) {
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let buffer = "";
@@ -266,18 +509,27 @@ async function waitForAuthUrl(response, timeoutMs = 25_000) {
       const parts = buffer.split(/\r?\n\r?\n/);
       buffer = parts.pop() ?? "";
       for (const part of parts) {
-        for (const line of part.split(/\r?\n/)) {
-          if (!line.startsWith("data:")) continue;
-          const raw = line.slice(5).trim();
-          if (!raw || raw === "[DONE]") continue;
-          let event;
-          try {
-            event = JSON.parse(raw);
-          } catch {
-            continue;
+        for (const event of parseSseEvents(part)) {
+          if (event.type === "data-auth-request") {
+            const data = event.data || {};
+            if (data.status === "connected") return { connected: true, authUrl: null, expiresIn: 0 };
+            if (data.authUrl) return { connected: false, authUrl: data.authUrl, expiresIn: Number(data.expiresIn) || 0 };
           }
-          if (event.type === "data-auth-request" && event.data?.authUrl) return event.data.authUrl;
-          if (event.type === "tool-output-available" && event.output?.auth_url) return event.output.auth_url;
+          if (event.type === "tool-output-available") {
+            let output = event.output;
+            if (typeof output === "string") {
+              try {
+                output = JSON.parse(output);
+              } catch {
+                output = null;
+              }
+            }
+            if (output && typeof output === "object") {
+              if (output.status === "connected") return { connected: true, authUrl: null, expiresIn: 0 };
+              const url = output.auth_url || output.authUrl;
+              if (url) return { connected: false, authUrl: url, expiresIn: Number(output.expiresIn || output.expires_in) || 0 };
+            }
+          }
         }
       }
     }
@@ -413,7 +665,7 @@ export async function handleCoworkApi(request, env, url, user, authStub, usageSt
   const aid = agentId(env);
 
   if (path === "/api/cowork/apps" && method === "GET") {
-    const apps = await appStatuses(env, user.id);
+    const apps = await appStatuses(env, user.id, authStub, { refresh: url.searchParams.get("refresh") === "1" });
     return json({ apps, ready: Boolean(env.SARVAM_API_KEY) });
   }
 
@@ -434,12 +686,46 @@ export async function handleCoworkApi(request, env, url, user, authStub, usageSt
           if (deleted.ok || deleted.status === 404) removed += 1;
         }
       }
-      return json({ ok: true, disconnected: true, removed });
+      if (env.SARVAM_API_KEY) {
+        const found = await probeCoworkApps(env, user.id, [app]);
+        const stillConnected = found[app.appId];
+        if (stillConnected === true) {
+          await updateCoworkState(authStub, user.id, (state) => {
+            state.apps[app.appId] = true;
+            delete state.pending[app.appId];
+            state.lastProbeAt = Date.now();
+          });
+          return json({
+            ok: true,
+            disconnected: false,
+            connected: true,
+            removed,
+            detail: `${app.name} is still connected. Remove Drishya's access in ${app.name}'s account settings to revoke it.`,
+          });
+        }
+        if (stillConnected === false) {
+          await updateCoworkState(authStub, user.id, (state) => {
+            state.apps[app.appId] = false;
+            delete state.pending[app.appId];
+            state.lastProbeAt = Date.now();
+          });
+          return json({ ok: true, disconnected: true, connected: false, removed });
+        }
+      }
+      if (removed) {
+        await updateCoworkState(authStub, user.id, (state) => {
+          state.apps[app.appId] = false;
+          delete state.pending[app.appId];
+          state.lastProbeAt = Date.now();
+        });
+        return json({ ok: true, disconnected: true, connected: false, removed });
+      }
+      return fail(502, "Could not confirm that the app was disconnected. Please try again.");
     }
 
     if (!env.SARVAM_API_KEY) return fail(500, "Drishya Co-work is not configured with a Sarvam API key.");
-    const statuses = await appStatuses(env, user.id);
-    if (statuses.find((item) => item.appId === app.appId)?.connected) {
+    const cached = await readCoworkState(authStub, user.id);
+    if (cached.apps[app.appId] === true) {
       return json({ ok: true, connected: true, authUrl: null, appId: app.appId, slug: app.slug });
     }
     let sessionId;
@@ -470,9 +756,21 @@ export async function handleCoworkApi(request, env, url, user, authStub, usageSt
         },
       });
       if (!response.ok) return fail(502, await errorText(response));
-      const authUrl = await waitForAuthUrl(response);
-      if (!authUrl) return fail(502, `${app.name} did not return a sign-in link. Please try again.`);
-      return json({ ok: true, connected: false, authUrl, appId: app.appId, slug: app.slug, sessionId });
+      const auth = await waitForAuth(response);
+      if (auth?.connected) {
+        await updateCoworkState(authStub, user.id, (state) => {
+          state.apps[app.appId] = true;
+          delete state.pending[app.appId];
+          state.lastProbeAt = Date.now();
+        });
+        return json({ ok: true, connected: true, authUrl: null, appId: app.appId, slug: app.slug });
+      }
+      if (!auth?.authUrl) return fail(502, `${app.name} did not return a sign-in link. Please try again.`);
+      const pendingMs = auth.expiresIn > 0 ? Math.min(auth.expiresIn, 900) * 1000 : PENDING_CONNECTION_MS;
+      await updateCoworkState(authStub, user.id, (state) => {
+        state.pending[app.appId] = Date.now() + pendingMs;
+      });
+      return json({ ok: true, connected: false, authUrl: auth.authUrl, expiresIn: auth.expiresIn || undefined, appId: app.appId, slug: app.slug, sessionId });
     } catch (error) {
       return fail(502, error.name === "AbortError" ? "The sign-in link took too long. Please try again." : clean(error.message, 240));
     } finally {
@@ -552,7 +850,7 @@ export async function handleCoworkApi(request, env, url, user, authStub, usageSt
       await usageStub.refund({ cost: 2 });
       return fail(502, await errorText(upstream));
     }
-    return streamFrom(upstream, { type: "data-session", data: { sessionId, created } });
+    return streamFrom(upstream, { type: "data-session", data: { sessionId, created } }, authEventTracker(authStub, user.id));
   }
 
   if (path === "/api/cowork/approvals" && method === "POST") {
@@ -626,7 +924,7 @@ export async function handleCoworkApi(request, env, url, user, authStub, usageSt
       { headers },
     );
     if (!upstream.ok) return fail(502, await errorText(upstream));
-    return streamFrom(upstream);
+    return streamFrom(upstream, null, authEventTracker(authStub, user.id));
   }
 
   if (path === "/api/cowork/clarify" && method === "POST") {
@@ -643,7 +941,7 @@ export async function handleCoworkApi(request, env, url, user, authStub, usageSt
       body: { requestId: body.requestId, answers: body.answers },
     });
     if (!upstream.ok) return fail(502, await errorText(upstream));
-    return streamFrom(upstream);
+    return streamFrom(upstream, null, authEventTracker(authStub, user.id));
   }
 
   const downloadMatch = /^\/api\/cowork\/sessions\/([^/]+)\/artifacts\/([^/]+)\/download$/.exec(path);

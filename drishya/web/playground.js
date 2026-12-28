@@ -164,9 +164,9 @@ function showAuthCard(detail, appName = detail?.name) {
 async function loadApps(showMessage = false) {
   if (!state.user) return;
   const status = $("pg-apps-status");
-  if (status && !state.apps.length) status.textContent = "Checking…";
+  if (status && (showMessage || !state.apps.length)) status.textContent = "Checking…";
   try {
-    const response = await fetch("/api/cowork/apps", { credentials: "same-origin" });
+    const response = await fetch(`/api/cowork/apps${showMessage ? "?refresh=1" : ""}`, { credentials: "same-origin" });
     const data = await readJson(response);
     state.apps = data.apps || [];
     state.appsLoaded = true;
