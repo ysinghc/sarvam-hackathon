@@ -10,7 +10,9 @@ Built for the Sarvam Year-End Hackathon (25–30 December 2026).
 
 **[Try the lecture demo](https://drishya.lothnic.dev/watch.html)**: choose one of 20 MIT OCW lectures and a language, press K to play, and press Q after a graph to ask about it.
 
-**[Watch the demos](https://drishya.lothnic.dev/demos.html)**: 47 seconds of reading two textbook pages, and the two-minute lecture demo plus three short clips.
+**[Watch Drishya in 36 seconds](https://drishya.lothnic.dev/demos.html)**: a textbook page, its water-cycle diagram and eleven languages. The film is also in this repository as [demo/drishya-v3.mp4](demo/drishya-v3.mp4).
+
+**[More demos](https://drishya.lothnic.dev/demos.html)**: 47 seconds of reading two textbook pages, and the two-minute lecture demo plus three short clips.
 
 ## Reading a page
 
