@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Drishya · Try it on a lecture</title>
-<meta name="description" content="Pick a MIT OCW lecture and language, then watch Drishya pause at each graph and explain it aloud, with spoken questions, practice and notes.">
+<title>Drishya · Live lecture</title>
+<meta name="description" content="Pick an MIT OCW lecture and language, then watch Drishya pause at each graph and explain it aloud, with spoken questions, practice and notes.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2313121e'/><path d='M6 24 13 15l5 4 8-11' fill='none' stroke='%236a88e2' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,9 +26,17 @@
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <a href="index.html">Home</a>
-      <a href="read.html">Read a page</a>
-      <a href="watch.html" aria-current="page">Lectures</a>
       <a href="demos.html">Video demo</a>
+      <a href="cowork.html">For teachers</a>
+      <div class="nav-group" id="playground-menu">
+        <button class="nav-playground is-active" id="playground-toggle" type="button" aria-expanded="false" aria-controls="playground-links" aria-haspopup="true">
+          Playground <span class="caret" aria-hidden="true"></span>
+        </button>
+        <div class="playground-links" id="playground-links" role="menu" aria-labelledby="playground-toggle">
+          <a href="watch.html" role="menuitem" aria-current="page"><strong>Live lecture</strong><small>Pause at every graph and ask aloud</small></a>
+          <a href="read.html" role="menuitem"><strong>Page reader + Voice Agent</strong><small>Photos, PDFs, tables, pictures and Cowork packs</small></a>
+        </div>
+      </div>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.4 8.4 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -38,18 +46,30 @@
 </header>
 
 <main id="main">
+  <div class="playground-bar">
+    <div class="wrap playground-bar-inner">
+      <span class="pg-label"><span class="pg-dot" aria-hidden="true"></span>Playground</span>
+      <nav class="pg-switch" aria-label="Switch Playground product">
+        <a href="watch.html" aria-current="page">Live lecture</a>
+        <a href="read.html">Page reader + Voice Agent</a>
+      </nav>
+      <span class="pg-hint">Samples free · no sign-up</span>
+    </div>
+  </div>
+
   <div id="browse">
     <section class="page-hero tool-first" id="choose" aria-labelledby="choose-title">
       <div class="wrap">
-        <h1 id="choose-title">Choose a lecture</h1>
-        <p class="lead">Pick a clip, then a language. The video pauses at each graph, and Drishya describes it aloud.</p>
+        <p class="kicker reveal">Live lecture</p>
+        <h1 id="choose-title" class="reveal" style="--i:1">Try it on a lecture.</h1>
+        <p class="lead reveal" style="--i:2">Pick a lecture from the MIT OCW library and a language. Drishya opens a player that stops at every graph and explains it aloud — then lets you ask, practise and take notes.</p>
         <div class="panel-grid">
-          <div class="panel">
+          <div class="panel reveal">
             <h2 class="panel-title">20 clips from MIT OpenCourseWare</h2>
-            <p class="note">14.310x, Data Analysis for Social Scientists</p>
+            <p class="note">14.310x, Data Analysis for Social Scientists. Each lecture is ready in ten Indian languages.</p>
             <ol id="library" class="library" aria-label="Lectures"></ol>
           </div>
-          <div class="panel">
+          <div class="panel reveal" style="--i:1">
             <h2 class="panel-title" id="sample-title"></h2>
             <p class="note" id="sample-note">Choose a lecture to see its languages.</p>
             <div class="samples" id="samples" role="group" aria-label="Languages for the selected lecture"></div>
@@ -57,13 +77,21 @@
             <p id="usage" class="usage-badge" role="status"></p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="next">
-      <div class="wrap">
-        <h2>Drishya can read your textbook too.</h2>
-        <a class="btn btn-primary" href="read.html">Read a page</a>
+        <div class="pg-cross reveal">
+          <a class="pg-cross-card" href="read.html">
+            <span class="pg-cross-num">02</span>
+            <strong>Page reader + Voice Agent</strong>
+            <span>Read a photo or PDF aloud, ask questions and build a Cowork study pack.</span>
+            <em>Open the page reader</em>
+          </a>
+          <a class="pg-cross-card" href="cowork.html">
+            <span class="pg-cross-num">Cowork</span>
+            <strong>For teachers &amp; course teams</strong>
+            <span>Turn a chapter into accessible study packs with Indus Cowork.</span>
+            <em>Open Cowork</em>
+          </a>
+          <p class="pg-note">New here? <a href="demos.html">Watch the two-minute lecture film</a>.</p>
+        </div>
       </div>
     </section>
   </div>
@@ -210,10 +238,10 @@
         <h4>Explore</h4>
         <ul class="footer-links">
           <li><a href="index.html">Home</a></li>
-          <li><a href="read.html">Read a page</a></li>
-          <li><a href="watch.html">Lectures</a></li>
           <li><a href="demos.html">Video demo</a></li>
-          <li><a href="index.html#languages">Languages</a></li>
+          <li><a href="cowork.html">For teachers · Indus Cowork</a></li>
+          <li><a href="watch.html">Live lecture</a></li>
+          <li><a href="read.html">Page reader + Voice Agent</a></li>
         </ul>
       </div>
       <div>
