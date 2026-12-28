@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { act, allSegments, interpret, validateGraph } from "../cloudflare/explorer-graph.js";
 import { extractLive, handleExplorerApi, managedText, salvage } from "../cloudflare/explorer.js";
+import { looksLikeTable } from "../drishya/web/explorer-table.js";
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const raw = read("../drishya/explorer_fixtures/water-cycle.json");
@@ -145,6 +146,51 @@ test("worker guards explorer routes", async () => {
 
   env.DRISHYA_EXPLORER = "0";
   assert.equal((await call("/api/explorers", form(sample))).status, 404);
+});
+
+test("worker sends table work to the shared table engine", async (t) => {
+  const { call, spent, env } = fakes();
+  const user = { id: "u1" };
+  const fields = { kind: "table", table: "<table></table>", language: "en-IN" };
+  assert.equal((await call("/api/explorers", form(fields))).status, 401);
+  env.EXPLORER_SERVICE_SECRET = "svc";
+  env.EXPLORER_READER_URL = "https://reader.test";
+  const calls = [];
+  const artifact = { kind: "table", language: "en-IN", title: "Marks", rows: [], columns: [] };
+  t.mock.method(globalThis, "fetch", async (url, init) => {
+    assert.equal(url, "https://reader.test/api/explorers/table-engine");
+    assert.equal(init.headers["x-explorer-service"], "svc");
+    const body = JSON.parse(init.body);
+    calls.push(body);
+    if (body.op === "build") return body.table === "bad" ? Response.json({ detail: "No rows." }, { status: 422 }) : Response.json({ sample: body.sample, artifact, cursor: { rowId: null } });
+    if (body.op === "interpret") return Response.json({ command: ["move_cell", { axis: "row", delta: 1 }], unclear: "?" });
+    const cursor = { rowId: "r1", columnId: "c2" };
+    return Response.json({ cursor, response: { ok: true, spokenText: "Aman: 86.", segments: [{ text: "Aman: 86.", nodeId: "r1:c2" }], cursor, result: {} } });
+  });
+  assert.equal((await call("/api/explorers", form({ ...fields, table: "bad" }), user)).status, 422);
+  const created = await (await call("/api/explorers", form(fields), user)).json();
+  assert.equal(created.kind, "table");
+  const reply = await (await call(`/api/explorers/${created.explorerId}/actions`, post({ action: "overview", expectedRevision: 0 }), user)).json();
+  assert.equal(reply.cursor.rowId, "r1");
+  assert.equal(reply.pieces[0].nodeId, "r1:c2");
+  assert.deepEqual(spent, []);
+  const heard = await (await call(`/api/explorers/${created.explorerId}/listen`, form({ audio: new Blob(["wav"]) }), user)).json();
+  assert.equal(heard.heard, "next");
+  assert.equal(calls.at(-1).action, "move_cell");
+  const { capability } = await (await call(`/api/explorers/${created.explorerId}/voice-session`, { method: "POST" }, user)).json();
+  const headers = { "x-explorer-secret": "secret" };
+  assert.equal((await call("/api/explorers/voice-tool", post({ action: "connections", capability }, headers))).status, 422);
+  assert.equal((await call("/api/explorers/voice-tool", post({ action: "aggregate", operation: "max", columnId: "c2", capability }, headers))).status, 200);
+  assert.deepEqual(calls.at(-1).args, { columnId: "c2", operation: "max" });
+  const sample = await (await call("/api/explorers", form({ kind: "table", sample: "samples/pages/speed-of-light", partIndex: "0", language: "en-IN" }))).json();
+  assert.equal(sample.source.sample, "speed-of-light");
+});
+
+test("only real tables get an Explore table button", () => {
+  const page = read("../samples/pages/speed-of-light/page.json");
+  assert.ok(looksLikeTable(page.parts[0].text));
+  assert.ok(!looksLikeTable("<table><tr><td>1.</td><td>Why?</td></tr><tr><td>2.</td><td>How?</td></tr></table>"));
+  assert.ok(!looksLikeTable("<table><tr><td>Only</td></tr></table>"));
 });
 
 test("cut-off reply keeps complete parts", () => {

@@ -286,6 +286,7 @@ def start() -> dict:
         "agent": dict(zip(("org_id", "workspace_id", "app_id"), AGENT)) if len(AGENT) == 3 else None,
         "credits": credit_status(),
         "explorer": os.environ.get("DRISHYA_EXPLORER", "1") != "0",
+        "tableExplorer": os.environ.get("DRISHYA_EXPLORER", "1") != "0",
     }
 
 

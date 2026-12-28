@@ -211,9 +211,10 @@ def test_voice_tool(monkeypatch):
     assert STORE.voice(hashlib.sha256(token.encode()).hexdigest()) is None
 
 
-def test_table_kind_is_refused_in_phase_1():
-    reply = client.post("/api/explorers", data={"kind": "table", "language": "en-IN", "page": "1", "partIndex": "0"})
-    assert reply.status_code == 422
+def test_empty_table_and_unknown_kind_are_refused():
+    for kind in ("table", "chart"):
+        reply = client.post("/api/explorers", data={"kind": kind, "language": "en-IN", "page": "1", "partIndex": "0"})
+        assert reply.status_code == 422
 
 
 def test_bad_box_is_refused():

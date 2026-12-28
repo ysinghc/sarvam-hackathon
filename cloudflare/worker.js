@@ -782,6 +782,7 @@ async function handleApi(request, env, url) {
       "cowork-page.js",
       "playground.js",
       "explorer.js",
+      "explorer-table.js",
     ];
     if (!key || key.startsWith("/") || key.includes("..") || !(key.startsWith("samples/") || key.startsWith("demo/") || key.startsWith("img/") || webFiles.includes(key))) {
       return fail(400, "Bad key.");
@@ -810,6 +811,7 @@ async function handleApi(request, env, url) {
       pages: PAGE_SAMPLES,
       agent: AGENT,
       explorer: env.DRISHYA_EXPLORER !== "0",
+      tableExplorer: env.DRISHYA_EXPLORER !== "0",
       max_seconds: 180,
       uploads: false,
       credits: gate.credits,
