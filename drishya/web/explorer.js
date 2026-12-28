@@ -636,7 +636,7 @@ export async function openExplorer({ part, partIndex, page, language, sample, cr
   $("explorer-zoom-in").disabled = false;
   dialog.scrollIntoView({ block: "start" });
   $("explorer-title").focus({ preventScroll: true });
-  status(sample ? "Opening the diagram…" : "Preparing the diagram. This takes about 10 seconds…");
+  status(sample ? "Opening the diagram…" : "Preparing the diagram. This can take up to half a minute…");
   busy(true);
 
   const form = new FormData();

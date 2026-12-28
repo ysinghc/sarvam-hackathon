@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { act, allSegments, interpret, validateGraph } from "../cloudflare/explorer-graph.js";
-import { extractLive, handleExplorerApi, managedText } from "../cloudflare/explorer.js";
+import { extractLive, handleExplorerApi, managedText, salvage } from "../cloudflare/explorer.js";
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const raw = read("../drishya/explorer_fixtures/water-cycle.json");
@@ -145,6 +145,13 @@ test("worker guards explorer routes", async () => {
 
   env.DRISHYA_EXPLORER = "0";
   assert.equal((await call("/api/explorers", form(sample))).status, 404);
+});
+
+test("cut-off reply keeps complete parts", () => {
+  const whole = JSON.stringify({ title: "T", nodes: [{ id: "1", label: "A" }, { id: "2", label: "B" }], edges: [{ from: "1", to: "2" }, { from: "2", to: "1" }] });
+  const found = salvage(whole.slice(0, -8));
+  assert.equal(found.nodes.length, 2);
+  assert.equal(found.edges.length, 1);
 });
 
 test("managed agent stream and failed extraction", async () => {

@@ -228,6 +228,20 @@ def test_store_isolates_owners():
     assert store.get(first.id, "a").id == first.id
 
 
+def test_cut_off_reply_keeps_complete_parts():
+    from drishya.explorer_extract import CUT_SHORT, parse_reply
+
+    whole = json.dumps({
+        "title": "T", "overview": "A flow.",
+        "nodes": [{"id": "1", "label": "A", "description": "First."}, {"id": "2", "label": "B", "description": "Second."}],
+        "edges": [{"from": "1", "to": "2"}, {"from": "2", "to": "1"}],
+    })
+    graph = parse_reply(whole[:-8], {}, "en-IN")
+    assert [node["id"] for node in graph["nodes"]] == ["n1", "n2"]
+    assert [(edge["from"], edge["to"]) for edge in graph["edges"]] == [("n1", "n2")]
+    assert graph["limitations"][0] == CUT_SHORT
+
+
 def test_model_reply_is_tidied():
     assert box_from_model([100, 200, 300, 400]) == [0.17, 0.07, 0.43, 0.33]
     assert box_from_model([1, 1, 1, 1]) is None

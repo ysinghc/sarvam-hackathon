@@ -18,7 +18,9 @@ const LIVE_NODES = 24;
 const LIVE_EDGES = 36;
 const BATCH = 12;
 const THRESHOLD = 0.6;
-const PROMPT_VERSION = 2;
+const PROMPT_VERSION = 3;
+const MAX_REPLY = 12000; // tokens; a large diagram with its reasoning needs more than the usual 6000
+const CUT_SHORT = "This diagram is large, so some of its components or connections may be missing.";
 const LONGEST_CLIP = 600;
 const LIMIT = "API usage limit set for abuse protection has been reached. Please try again later.";
 const sounds = new Map();
@@ -32,18 +34,19 @@ const EXTRACT = `Read this textbook diagram and return one JSON object and nothi
 {"schemaVersion":1,"kind":"diagram","title":"...","overview":"...",
  "nodes":[{"id":"n1","label":"...","aliases":["..."],"description":"...",
            "evidence":{"visibleLabel":"...","box_2d":[ymin,xmin,ymax,xmax]}}],
- "edges":[{"id":"e1","from":"n1","to":"n2","relation":"...","sentence":"...","direction":"directed","evidence":"..."}],
+ "edges":[{"from":"n1","to":"n2","relation":"...","sentence":"...","direction":"directed"}],
  "limitations":[]}
 
 Write title, overview, label, description, relation, sentence and limitations in {language}, in its own script.
 - title: a short name for the diagram.
 - overview: two spoken sentences on what the diagram shows and how it is laid out.
-- nodes: at most ${LIVE_NODES} components, in a sensible reading order. label is the name to speak. visibleLabel is the exact printed text, or a short English name of the drawn object if it has no text.
-- aliases: other names a student might say, including the printed text when it differs from label.
-- description: one or two spoken sentences explaining what this component is and where it is in the diagram. Do not start by repeating the label.
+- nodes: at most ${LIVE_NODES} components, in a sensible reading order. For a large diagram keep only the main ones. label is the name to speak. visibleLabel is the exact printed text, or a short English name of the drawn object if it has no text.
+- aliases: at most two other names a student might say, including the printed text when it differs from label.
+- description: one short spoken sentence explaining what this component is and where it is in the diagram. Do not start by repeating the label.
 - box_2d: the region of this component in the image, covering the drawn part and its label, coordinates from 0 to 1000. Use null if unsure.
 - edges: at most ${LIVE_EDGES} relationships that are drawn as arrows, lines or clear containment. direction is "directed" for arrows and "undirected" otherwise.
-- sentence: one natural spoken sentence stating the relationship with both component names.
+- sentence: one short natural spoken sentence stating the relationship with both component names.
+- Write the JSON compactly, without indentation.
 - If the picture has no meaningful relationships, return an empty edges list.
 `;
 
@@ -143,19 +146,64 @@ function boxFromModel(value) {
   return [Math.max(0, left - pad) / 1000, Math.max(0, top - pad) / 1000, Math.min(1000, right + pad) / 1000, Math.min(1000, bottom + pad) / 1000];
 }
 
+/** Keep the complete components and connections of a reply that was cut off. */
+export function salvage(text) {
+  const start = text.indexOf("{");
+  if (start < 0) throw new Error("The model did not return JSON.");
+  const stack = [];
+  let end = -1;
+  let quoted = false;
+  let escaped = false;
+  for (let i = start; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (escaped) escaped = false;
+      else if (c === "\\") escaped = true;
+      else if (c === '"') quoted = false;
+    } else if (c === '"') quoted = true;
+    else if (c === "{" || c === "[") stack.push(c);
+    else if ((c === "}" || c === "]") && stack.length) {
+      stack.pop();
+      if (c === "}" && stack.length === 2 && stack[0] === "{" && stack[1] === "[") end = i + 1;
+    }
+  }
+  if (end < 0) throw new Error("The model's reply was cut off.");
+  const found = JSON.parse(`${text.slice(start, end)}]}`);
+  return { ...found, limitations: [CUT_SHORT, ...(Array.isArray(found.limitations) ? found.limitations : [])] };
+}
+
 function parseReply(api, text, source, language) {
-  const raw = api.readJson(text);
+  let raw;
+  try {
+    raw = api.readJson(text);
+  } catch {
+    raw = salvage(text);
+  }
   if (!isObject(raw)) throw new GraphError("The diagram graph must be a JSON object.");
   let nodes = Array.isArray(raw.nodes) ? raw.nodes.filter(isObject) : [];
   let edges = Array.isArray(raw.edges) ? raw.edges.filter(isObject) : [];
   const limitations = Array.isArray(raw.limitations) ? [...raw.limitations] : [];
   if (nodes.length > LIVE_NODES || edges.length > LIVE_EDGES) limitations.push("This diagram is large, so only its main components are explored.");
-  nodes = nodes.slice(0, LIVE_NODES).map((node) => {
-    const evidence = isObject(node.evidence) ? node.evidence : {};
-    return { ...node, evidence: { visibleLabel: evidence.visibleLabel || node.label, bbox: boxFromModel(evidence.box_2d) } };
-  });
-  const ids = new Set(nodes.map((node) => String(node.id)));
-  edges = edges.filter((edge) => ids.has(String(edge.from)) && ids.has(String(edge.to)) && edge.from !== edge.to).slice(0, LIVE_EDGES);
+  const ids = new Map();
+  nodes = nodes
+    .filter((node) => clip(node.label))
+    .slice(0, LIVE_NODES)
+    .map((node, i) => {
+      const evidence = isObject(node.evidence) ? node.evidence : {};
+      const id = `n${i + 1}`;
+      if (!ids.has(String(node.id))) ids.set(String(node.id), id);
+      return { ...node, id, evidence: { visibleLabel: evidence.visibleLabel || node.label, bbox: boxFromModel(evidence.box_2d) } };
+    });
+  for (const node of nodes) if (!ids.has(String(node.label))) ids.set(String(node.label), node.id);
+  const kept = [];
+  for (const edge of edges) {
+    const from = ids.get(String(edge.from));
+    const to = ids.get(String(edge.to));
+    if (!from || !to || from === to) continue;
+    const direction = String(edge.direction || "directed").toLowerCase() === "directed" ? "directed" : "undirected";
+    kept.push({ ...edge, id: `e${kept.length + 1}`, from, to, direction });
+  }
+  edges = kept.slice(0, LIVE_EDGES);
   const graph = validateGraph({ ...raw, schemaVersion: 1, kind: "diagram", nodes, edges, limitations, provenance: {} }, source, language);
   const spoken = [graph.overview, ...graph.nodes.map((node) => node.description)].join(" ");
   if (!api.inOwnScript(spoken, language)) throw new GraphError(`Write the explanations in ${api.LANGUAGES[language]}, in its own script.`);
@@ -173,7 +221,7 @@ async function visionGraph(api, env, uri, prompt, source, language) {
         { role: "system", content: SYSTEM },
         { role: "user", content: [{ type: "text", text: ask }, { type: "image_url", image_url: { url: uri } }] },
       ],
-      max_tokens: 6000,
+      max_tokens: MAX_REPLY,
       reasoning_effort: "low",
       temperature: 0.1,
     });
@@ -181,6 +229,7 @@ async function visionGraph(api, env, uri, prompt, source, language) {
     try {
       return parseReply(api, text, source, language);
     } catch (error) {
+      console.error("explorer reply unusable", clip(error.message, 200));
       ask = `${prompt}\nYour previous reply was not a valid diagram graph: ${clip(error.message, 200)}\nReturn the corrected JSON object only.\nPrevious reply: ${text.slice(0, 3000)}`;
     }
   }
