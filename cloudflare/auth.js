@@ -79,6 +79,7 @@ export class Auth extends DurableObject {
       "CREATE TABLE IF NOT EXISTS uploads (id TEXT PRIMARY KEY, user_id TEXT NOT NULL, key TEXT NOT NULL, name TEXT NOT NULL, size INTEGER NOT NULL, type TEXT NOT NULL, created_at INTEGER NOT NULL)",
     );
     this.sql.exec("CREATE TABLE IF NOT EXISTS login_attempts (key TEXT PRIMARY KEY, minute INTEGER NOT NULL, count INTEGER NOT NULL)");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS cowork_state (user_id TEXT PRIMARY KEY, data TEXT NOT NULL, updated_at INTEGER NOT NULL)");
   }
 
   count() {
@@ -161,8 +162,29 @@ export class Auth extends DurableObject {
     const uploads = this.sql.exec("SELECT key FROM uploads WHERE user_id = ?", userId).toArray();
     this.sql.exec("DELETE FROM uploads WHERE user_id = ?", userId);
     this.sql.exec("DELETE FROM sessions WHERE user_id = ?", userId);
+    this.sql.exec("DELETE FROM cowork_state WHERE user_id = ?", userId);
     this.sql.exec("DELETE FROM accounts WHERE id = ?", userId);
     return { uploadKeys: uploads.map((row) => row.key) };
+  }
+
+  getCoworkState(userId) {
+    const row = this.sql.exec("SELECT data FROM cowork_state WHERE user_id = ?", userId).toArray()[0];
+    if (!row) return null;
+    try {
+      return JSON.parse(row.data);
+    } catch {
+      return null;
+    }
+  }
+
+  saveCoworkState(userId, state) {
+    const data = JSON.stringify(state ?? {});
+    this.sql.exec(
+      "INSERT INTO cowork_state (user_id, data, updated_at) VALUES (?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at",
+      userId,
+      data,
+      Date.now(),
+    );
   }
 
   addUpload({ id, userId, key, name, size, type, createdAt }) {

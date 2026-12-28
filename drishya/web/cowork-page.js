@@ -155,9 +155,9 @@ function showAuthCard(detail) {
 async function loadApps(showMessage = false) {
   if (!state.user) return;
   const status = $("cw-page-apps-status");
-  if (status && !state.apps.length) status.textContent = "Checking…";
+  if (status && (showMessage || !state.apps.length)) status.textContent = "Checking…";
   try {
-    const data = await auth().request("/api/cowork/apps");
+    const data = await auth().request(`/api/cowork/apps${showMessage ? "?refresh=1" : ""}`);
     state.apps = data.apps || [];
     state.appsLoaded = true;
     renderApps();
