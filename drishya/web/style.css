@@ -555,6 +555,29 @@ body.reading-page #read-browse { display: none; }
 .explorer-components button[aria-current="true"] { color: #13121e; background: #f38858; border-color: #f38858; }
 .explorer-components button[aria-current="true"] .explorer-number { color: #13121e; }
 .explorer-components button[aria-current="true"]:focus-visible { outline-color: var(--yellow); }
+.table-view { max-height: 55vh; overflow: auto; background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 12px; }
+.table-grid { width: 100%; border-collapse: separate; border-spacing: 0; font-size: clamp(1rem, calc(var(--size, 1.5rem) * .75), 1.6rem); line-height: 1.4; }
+.table-grid caption { padding: .6rem .8rem; text-align: left; font-weight: 700; }
+.table-grid th, .table-grid td { padding: .5rem .75rem; text-align: left; vertical-align: top; border-top: 1px solid var(--line); border-left: 1px solid var(--line); cursor: pointer; }
+.table-grid tr > :first-child { border-left: 0; }
+.table-grid thead th { color: var(--yellow); background: var(--bg-deep); font-weight: 700; }
+.table-grid thead tr:only-child th { position: sticky; top: 0; z-index: 1; }
+.table-grid tbody th { font-weight: 600; }
+.table-grid td.number { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table-grid .missing { color: var(--dust); }
+.table-grid th:hover, .table-grid td:hover { outline: 2px dashed #f38858; outline-offset: -3px; }
+.table-grid .lane { background: rgb(243 136 88 / .16); }
+.table-grid thead th.lane { background: color-mix(in srgb, #f38858 22%, var(--bg-deep)); }
+.table-grid .lit { color: #13121e; background: #f38858; font-weight: 700; box-shadow: inset 0 0 0 3px #13121e; }
+.explorer.speaking .table-grid .lit { animation: table-pulse 1.4s ease-in-out infinite; }
+@keyframes table-pulse { 50% { background: #ffd23f; } }
+@media (prefers-reduced-motion: reduce) { .explorer.speaking .table-grid .lit { animation: none; } }
+#table-lit { margin: .45rem 0 0; }
+.table-label { font-size: .92rem; font-weight: 600; }
+#explorer-table .explorer-find { min-width: 0; }
+#explorer-table .explorer-find > div { flex-wrap: wrap; min-width: 0; }
+#explorer-table .explorer-find select { flex: 1 1 8rem; width: 100%; }
+.table-heading { margin: 1rem 0 .5rem; font: 700 1rem var(--body); }
 body.exploring .reader-toolbar, body.exploring #page-text, body.exploring #page-status, body.exploring .shortcut-strip { display: none; }
 .part .waiting { color: var(--dust); font-style: italic; }
 .part.table .piece { display: block; width: fit-content; }

@@ -2,6 +2,7 @@
 import { api, onTakeOver, playSound, takeOver } from "./sound.js";
 import { call } from "./talk.js";
 import { bindExplorer, canExplore, closeExplorer, explorerOpen, openExplorer, setExplorerEnabled } from "./explorer.js";
+import { tableCaption } from "./explorer-table.js";
 
 const $ = (id) => document.getElementById(id);
 const PDF = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/";
@@ -362,7 +363,10 @@ async function turnTo(number, play = true) {
     .map(([one, more]) => [count(one), one, more])
     .filter(([n]) => n)
     .map(([n, one, more]) => `${n} ${n === 1 ? one : more}`);
-  const exploreHint = page.parts.some(canExplore) ? "Each picture has an Explore diagram button. " : "";
+  const explorable = page.parts.filter(canExplore);
+  const exploreHint =
+    (explorable.some((part) => part.kind === "picture") ? "Each picture has an Explore diagram button. " : "") +
+    (explorable.some((part) => part.kind === "table") ? "Each table has an Explore table button. " : "");
   say(`${book.count > 1 ? `Page ${number} of ${book.count}. ` : ""}${things.length ? `This page has ${things.join(", ")}. ` : ""}${exploreHint}Press K to ${play ? "stop" : "listen"}.`);
   explainFrom(0);
   if (play) read();
@@ -410,13 +414,14 @@ function show() {
       part.element = box;
       fill(part);
       if (canExplore(part)) {
-        const pictures = page.parts.filter((item) => item.kind === "picture");
-        const n = pictures.indexOf(part) + 1;
-        const caption = captionOf(part);
+        const alike = page.parts.filter((item) => item.kind === part.kind && canExplore(item));
+        const n = alike.indexOf(part) + 1;
+        const table = part.kind === "table";
+        const caption = table ? tableName(part) : captionOf(part);
         const explore = document.createElement("button");
         explore.type = "button";
         explore.className = "explore-btn";
-        explore.textContent = `Explore diagram ${n}${caption ? `: ${caption}` : ""}`;
+        explore.textContent = `Explore ${table ? "table" : "diagram"} ${n}${caption ? `: ${caption}` : ""}`;
         explore.onclick = () => startExplore(part, explore);
         box.append(explore);
       }
@@ -467,6 +472,18 @@ function captionOf(part) {
   return below?.kind === "text" && below.text.length <= 40 ? below.text.trim() : "";
 }
 
+/** A short name for a table: its own caption, or a "Table 2.1 …" line printed next to it. */
+function tableName(part) {
+  const own = tableCaption(part.text);
+  if (own) return own.slice(0, 80);
+  const at = page.parts.indexOf(part);
+  for (const near of [page.parts[at + 1], page.parts[at - 1]]) {
+    const text = (near?.text || "").trim();
+    if ((near?.kind === "text" || near?.kind === "heading") && text.length <= 80 && /^(?:table|तालिका|सारणी|সারণি)\s*[\d.]/i.test(text)) return text;
+  }
+  return "";
+}
+
 async function startExplore(part, trigger) {
   if (!page) return;
   const about = page;
@@ -477,6 +494,30 @@ async function startExplore(part, trigger) {
   hangUp?.();
   hideCallHud();
   if (mode !== "idle") setMode("idle");
+  if (part.kind === "table") {
+    // Reuse the narration already made for this table, so that translated labels are spoken.
+    if (!book?.folder && !part.pieces) {
+      trigger.disabled = true;
+      const label = trigger.textContent;
+      trigger.textContent = "Opening the table…";
+      await explain(part).catch(() => {});
+      trigger.disabled = false;
+      trigger.textContent = label;
+      if (page !== about) return;
+    }
+    at = saved;
+    await openExplorer({
+      part,
+      partIndex: about.parts.indexOf(part),
+      page: about,
+      language: about.language,
+      sample: book?.folder || "",
+      caption: tableName(part),
+      spoken: (part.pieces || []).map((piece) => piece.text).join("\n"),
+      trigger,
+    });
+    return;
+  }
   const crop = about.canvas ? await cropPart(part, about.canvas) : null;
   if (page !== about) return;
   at = saved;
@@ -923,10 +964,10 @@ async function openPlaygroundUpload(id) {
   }
 }
 
-export function start({ languages, pages, agent: caller, explorer }) {
+export function start({ languages, pages, agent: caller, explorer, tableExplorer }) {
   agent = caller;
   names = languages;
-  setExplorerEnabled(explorer === true);
+  setExplorerEnabled(explorer === true, tableExplorer === true);
   bindExplorer({
     agent,
     names,

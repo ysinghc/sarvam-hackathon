@@ -178,6 +178,7 @@
                 <p id="explorer-answer" class="explorer-answer"></p>
                 <div id="explorer-choices" class="explorer-choices" hidden></div>
               </div>
+              <div id="explorer-diagram">
               <div class="explorer-layout">
                 <figure id="explorer-figure" class="explorer-figure">
                   <div id="explorer-view" class="explorer-view">
@@ -219,6 +220,58 @@
               </div>
               <h3 id="explorer-components-title">Components</h3>
               <ol id="explorer-components" class="explorer-components" aria-labelledby="explorer-components-title"></ol>
+              </div>
+              <div id="explorer-table" hidden>
+                <div class="explorer-controls" role="group" aria-label="Move through the table">
+                  <button id="table-prev-row" type="button">Previous row <kbd>B</kbd></button>
+                  <button id="table-next-row" type="button">Next row <kbd>N</kbd></button>
+                  <button id="table-prev-col" type="button">Previous column <kbd>J</kbd></button>
+                  <button id="table-next-col" type="button">Next column <kbd>L</kbd></button>
+                </div>
+                <div class="explorer-controls" role="group" aria-label="Table explorer controls">
+                  <button id="table-explain" type="button">Explain cell</button>
+                  <button id="table-read-row" type="button">Read row</button>
+                  <button id="table-read-col" type="button">Read column</button>
+                  <button id="table-summary" type="button">Summary</button>
+                  <button id="table-back" type="button">Go back</button>
+                  <button id="table-overview" type="button">Overview</button>
+                  <button id="table-repeat" type="button">Repeat</button>
+                </div>
+                <div id="table-view" class="table-view" role="region" aria-labelledby="table-caption" tabindex="0"></div>
+                <p id="table-lit" class="note"></p>
+                <div class="explorer-forms">
+                  <form id="table-go" class="explorer-find" aria-labelledby="table-go-title">
+                    <span id="table-go-title" class="table-label">Go to a cell</span>
+                    <div class="table-pair">
+                      <select id="table-go-row" aria-label="Row"></select>
+                      <select id="table-go-col" aria-label="Column"></select>
+                      <button type="submit">Go</button>
+                    </div>
+                  </form>
+                  <form id="table-compare" class="explorer-find">
+                    <label for="table-compare-row">Compare this row with</label>
+                    <div><select id="table-compare-row"></select><button type="submit">Compare</button></div>
+                  </form>
+                  <form id="table-calc" class="explorer-find" aria-labelledby="table-calc-title">
+                    <span id="table-calc-title" class="table-label">Calculate for a column</span>
+                    <div class="table-pair">
+                      <select id="table-calc-op" aria-label="Calculation">
+                        <option value="max">Highest</option>
+                        <option value="min">Lowest</option>
+                        <option value="sum">Total</option>
+                        <option value="mean">Average</option>
+                        <option value="count">Count</option>
+                      </select>
+                      <select id="table-calc-col" aria-label="Column to calculate"></select>
+                      <button type="submit">Calculate</button>
+                    </div>
+                  </form>
+                </div>
+                <h3 id="table-columns-title" class="table-heading">Columns</h3>
+                <ol id="table-columns" class="explorer-components" aria-labelledby="table-columns-title"></ol>
+                <h3 id="table-rows-title" class="table-heading">Rows</h3>
+                <ol id="table-rows" class="explorer-components" aria-labelledby="table-rows-title"></ol>
+              </div>
               <p id="explorer-limits" class="note" hidden></p>
             </div>
           </section>
@@ -334,7 +387,7 @@
   import { api } from "./sound.js";
   try {
     const data = await api("/api/start");
-    start({ languages: data.languages, pages: data.pages ?? [], agent: data.agent ?? null, explorer: data.explorer !== false });
+    start({ languages: data.languages, pages: data.pages ?? [], agent: data.agent ?? null, explorer: data.explorer !== false, tableExplorer: data.tableExplorer === true });
     for (const id of ["usage-read", "usage-read-watch"]) {
       const badge = document.getElementById(id);
       if (!badge || !data.credits) continue;

@@ -1,5 +1,6 @@
-/** Accessible diagram explorer: spoken explanations, a highlighted diagram, keyboard and voice. */
+/** Accessible diagram and table explorer: spoken explanations, highlighting, keyboard and voice. */
 import { playSound } from "./sound.js";
+import { bindTable, buildTable, clearTable, lightTable, looksLikeTable, moveInTable, renderTable } from "./explorer-table.js";
 
 const $ = (id) => document.getElementById(id);
 const voice = new Audio();
@@ -8,6 +9,10 @@ const LONGEST_COMMAND = 15000;
 
 let session = null; // the open explorer
 let enabled = false;
+let tables = false;
+const isTable = (owner = session) => owner?.kind === "table";
+const talkName = (owner = session) => (isTable(owner) ? "Talk to table" : "Talk to diagram");
+const tourName = (owner = session) => (isTable(owner) ? "Read all rows" : "Explain all components");
 let config = { agent: null, names: {}, onClose: null };
 let speaking = 0; // goes up whenever sound is interrupted
 let playing = false;
@@ -122,6 +127,7 @@ function toggleAudio() {
 function highlight(nodeId) {
   const owner = session;
   if (!owner) return;
+  if (isTable(owner)) return lightTable(nodeId);
   const node = nodesOf(owner.graph).find((item) => item.id === nodeId);
   const spots = $("explorer-spots");
   let lit = null;
@@ -181,6 +187,16 @@ function drawDiagram() {
 
 function build() {
   const graph = session.graph;
+  if (isTable()) {
+    $("explorer-title").textContent = `Explore table: ${graph.title}`;
+    for (const id of ["explorer-answer", "explorer-choices"]) $(id).lang = session.language;
+    buildTable(graph, session.language, act, status);
+    const limits = graph.limitations || [];
+    $("explorer-limits").hidden = !limits.length;
+    $("explorer-limits").textContent = limits.join(" ");
+    $("explorer-body").hidden = false;
+    return;
+  }
   const nodes = nodesOf(graph);
   $("explorer-title").textContent = `Explore diagram: ${graph.title}`;
   for (const id of ["explorer-answer", "explorer-components", "explorer-links", "explorer-target", "explorer-choices"]) $(id).lang = session.language;
@@ -249,6 +265,7 @@ function renderLinks(nodeId) {
 }
 
 function renderCursor() {
+  if (isTable()) return renderTable(session.cursor);
   const nodes = nodesOf(session.graph);
   const nodeId = session.cursor?.nodeId || null;
   const index = nodes.findIndex((node) => node.id === nodeId);
@@ -277,7 +294,12 @@ function showReply(reply, action) {
   $("explorer-choices").replaceChildren(
     ...choices.map((choice) => {
       const button = make("button", { type: "button", textContent: choice.label });
-      button.onclick = () => (action === "follow_path" ? act("follow_path", { targetId: choice.id }) : act("select_component", { nodeId: choice.id }));
+      button.onclick = () =>
+        choice.action
+          ? act(choice.action, choice.args || {})
+          : action === "follow_path"
+            ? act("follow_path", { targetId: choice.id })
+            : act("select_component", { nodeId: choice.id });
       return button;
     }),
   );
@@ -336,7 +358,12 @@ function step(action, args = {}, { quiet = false } = {}) {
 function keepFocus(before) {
   if (!before || before === document.body) return;
   if (!before.isConnected || before.disabled) {
-    const fallback = before.id === "explorer-next" ? $("explorer-prev") : before.id === "explorer-prev" ? $("explorer-next") : $("explorer-play");
+    const other = {
+      "explorer-next": "explorer-prev", "explorer-prev": "explorer-next",
+      "table-next-row": "table-prev-row", "table-prev-row": "table-next-row",
+      "table-next-col": "table-prev-col", "table-prev-col": "table-next-col",
+    };
+    const fallback = $(other[before.id] || "explorer-play");
     (fallback.disabled ? $("explorer-play") : fallback).focus();
   }
 }
@@ -355,7 +382,7 @@ function announce(reply) {
 function stopTour() {
   if (!session?.tour) return;
   session.tour = null;
-  $("explorer-tour").textContent = "Explain all components";
+  $("explorer-tour").textContent = tourName();
 }
 
 async function tour() {
@@ -369,12 +396,16 @@ async function tour() {
   const owner = session;
   const mine = {};
   owner.tour = mine;
-  $("explorer-tour").textContent = "Stop explaining";
-  const nodes = nodesOf(owner.graph);
-  const start = Math.max(0, nodes.findIndex((node) => node.id === owner.cursor?.nodeId));
+  $("explorer-tour").textContent = isTable(owner) ? "Stop reading" : "Stop explaining";
+  const table = isTable(owner);
+  const nodes = table ? owner.graph.rows : nodesOf(owner.graph);
+  const current = table ? owner.cursor?.rowId : owner.cursor?.nodeId;
+  const start = Math.max(0, nodes.findIndex((node) => node.id === current));
   for (const node of nodes.slice(start)) {
     if (session !== owner || owner.tour !== mine) return;
-    const reply = await step("explain_component", { nodeId: node.id }, { quiet: true });
+    const reply = table
+      ? await step("read_row", { rowId: node.id }, { quiet: true })
+      : await step("explain_component", { nodeId: node.id }, { quiet: true });
     if (!reply || session !== owner || owner.tour !== mine) break;
     status("");
     const finished = await speak(owner.pieces);
@@ -431,7 +462,7 @@ async function talk() {
   if (owner.hangUp) return owner.hangUp();
   if (owner.recorder?.state === "recording") return owner.recorder.stop();
   if (owner.listening) return;
-  if (!(await signedIn("Sign in to talk to this diagram.")) || session !== owner) return;
+  if (!(await signedIn(`Sign in to talk to this ${owner.kind}.`)) || session !== owner) return;
   stopTour();
   silence();
   if (config.agent) {
@@ -475,7 +506,7 @@ async function listen(owner) {
     release();
     owner.recorder = null;
     if (session !== owner) return;
-    talkLabel("Talk to diagram");
+    talkLabel(talkName(owner));
     status("Listening back to your request…");
     busy(true);
     try {
@@ -499,21 +530,25 @@ async function listen(owner) {
   };
   recorder.start();
   talkLabel("Send", true);
-  status("Listening. Say next, go back, connections, or the name of a component. Then press Send.");
+  status(
+    isTable(owner)
+      ? "Listening. Say next row, read column, highest, average, compare two rows, or the name of a row. Then press Send."
+      : "Listening. Say next, go back, connections, or the name of a component. Then press Send.",
+  );
 }
 
 async function startCall(owner, grant) {
   const { startExplorerCall } = await import("./talk.js");
   if (session !== owner) return;
-  status("Calling the diagram. Allow the microphone if the browser asks.");
+  status(`Calling the ${owner.kind}. Allow the microphone if the browser asks.`);
   let timer = 0;
   const end = await startExplorerCall(
     config.agent,
     {
       page: owner.page.text || "",
-      part: owner.graph.overview,
+      part: isTable(owner) ? `Table: ${owner.graph.title}. ${owner.graph.overview}`.trim() : owner.graph.overview,
       language: config.names[owner.language] || owner.language,
-      explorer: "1",
+      explorer: isTable(owner) ? "table" : "1",
       explorer_id: owner.id,
       explorer_capability: grant.capability,
     },
@@ -522,7 +557,11 @@ async function startCall(owner, grant) {
         if (session !== owner || owner.connected) return;
         owner.connected = true;
         talkLabel("End call", true);
-        status("On a call with the diagram. Ask for a component, its connections, or to go back.");
+        status(
+          isTable(owner)
+            ? "On a call with the table. Ask for a row, a column, a comparison, or the highest value."
+            : "On a call with the diagram. Ask for a component, its connections, or to go back.",
+        );
       },
       onEnd(problem) {
         clearTimeout(timer);
@@ -530,8 +569,8 @@ async function startCall(owner, grant) {
         owner.connected = false;
         fetch(`/api/explorers/${owner.id}/voice-session`, { method: "DELETE", credentials: "same-origin" }).catch(() => {});
         if (session !== owner) return;
-        talkLabel("Talk to diagram");
-        status(problem ? "The call could not start. The buttons still work." : "The diagram call has ended.");
+        talkLabel(talkName(owner));
+        status(problem ? "The call could not start. The buttons still work." : `The ${owner.kind} call has ended.`);
       },
     },
   );
@@ -567,7 +606,7 @@ function onKey(event) {
     return;
   }
   if (event.key === "Tab") {
-    const focusable = [...$("explorer").querySelectorAll("button, [href], input, select, textarea")].filter(
+    const focusable = [...$("explorer").querySelectorAll("button, [href], input, select, textarea, [tabindex='0']")].filter(
       (node) => !node.disabled && node.offsetParent !== null,
     );
     if (!focusable.length) return;
@@ -590,12 +629,21 @@ function onKey(event) {
   }
   if (!session.id || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
   if (event.target.closest?.("input[type=text], select, textarea")) return;
-  const keys = {
-    k: toggleAudio,
-    n: () => act("next_component"),
-    b: () => act("previous_component"),
-    t: talk,
-  };
+  const keys = isTable()
+    ? {
+        k: toggleAudio,
+        n: () => moveInTable("row", 1),
+        b: () => moveInTable("row", -1),
+        l: () => moveInTable("column", 1),
+        j: () => moveInTable("column", -1),
+        t: talk,
+      }
+    : {
+        k: toggleAudio,
+        n: () => act("next_component"),
+        b: () => act("previous_component"),
+        t: talk,
+      };
   const run = keys[event.key.toLowerCase()];
   if (run) {
     event.preventDefault();
@@ -606,25 +654,48 @@ function onKey(event) {
 // ---- opening and closing ----
 
 export const explorerOpen = () => Boolean(session);
-export const setExplorerEnabled = (value) => (enabled = Boolean(value));
-export const canExplore = (part) => enabled && part?.kind === "picture";
+export const setExplorerEnabled = (value, withTables = value) => {
+  enabled = Boolean(value);
+  tables = enabled && Boolean(withTables);
+};
+export const canExplore = (part) =>
+  enabled && (part?.kind === "picture" || (tables && part?.kind === "table" && (part.explorable ??= looksLikeTable(part.text))));
 
-export async function openExplorer({ part, partIndex, page, language, sample, crop, trigger }) {
+function showKind(kind) {
+  const table = kind === "table";
+  $("explorer-diagram").hidden = table;
+  $("explorer-table").hidden = !table;
+  document.querySelector(".explorer-audio").setAttribute("aria-label", table ? "Table audio" : "Diagram audio");
+  const key = (name) => make("kbd", { textContent: name });
+  $("explorer-help").replaceChildren(
+    ...(table
+      ? ["Move through the cells to hear each value. ", key("K"), " plays or stops the audio, ", key("N"), " and ", key("B"), " change rows, ", key("L"), " and ", key("J"), " change columns, and ", key("Esc"), " returns to the page."]
+      : ["Choose a component to hear it explained. ", key("K"), " plays or stops the audio, ", key("N"), " and ", key("B"), " move between components, and ", key("Esc"), " returns to the page."]),
+  );
+  $("explorer-answer").replaceChildren();
+  $("explorer-choices").replaceChildren();
+  $("explorer-choices").hidden = true;
+  $("explorer-where").textContent = "";
+}
+
+export async function openExplorer({ part, partIndex, page, language, sample, crop, trigger, caption = "", spoken = "" }) {
+  const kind = part.kind === "table" ? "table" : "diagram";
   if (session) closeExplorer(false);
   await window.DrishyaAuth?.ready;
-  if (!sample && !(await signedIn("Sign in to explore a new diagram."))) return;
+  if (!sample && !(await signedIn(`Sign in to explore a new ${kind}.`))) return;
   if (session) closeExplorer(false);
-  const owner = { id: null, page, partIndex, language, trigger, zoom: 0, abort: new AbortController(), pieces: [] };
+  const owner = { id: null, kind, page, partIndex, language, trigger, zoom: 0, abort: new AbortController(), pieces: [] };
   session = owner;
   const dialog = $("explorer");
   $("page-text").before(dialog);
   dialog.hidden = false;
   document.body.classList.add("exploring");
-  $("explorer-title").textContent = "Explore diagram";
+  showKind(kind);
+  $("explorer-title").textContent = `Explore ${kind}`;
   $("explorer-body").hidden = true;
   $("explorer-query").value = "";
-  talkLabel("Talk to diagram");
-  $("explorer-tour").textContent = "Explain all components";
+  talkLabel(talkName(owner));
+  $("explorer-tour").textContent = tourName(owner);
   $("explorer-figure").hidden = !crop;
   if (crop) {
     owner.image = URL.createObjectURL(crop);
@@ -636,19 +707,25 @@ export async function openExplorer({ part, partIndex, page, language, sample, cr
   $("explorer-zoom-in").disabled = false;
   dialog.scrollIntoView({ block: "start" });
   $("explorer-title").focus({ preventScroll: true });
-  status(sample ? "Opening the diagram…" : "Preparing the diagram. This can take up to half a minute…");
+  status(sample || kind === "table" ? `Opening the ${kind}…` : "Preparing the diagram. This can take up to half a minute…");
   busy(true);
 
   const form = new FormData();
-  form.append("kind", "diagram");
+  form.append("kind", kind);
   form.append("page", String(page.number || 1));
   form.append("partIndex", String(partIndex));
   form.append("bbox", JSON.stringify(part.box));
-  form.append("caption", (part.text || "").slice(0, 300));
   form.append("language", language);
-  form.append("context", (page.text || "").slice(0, 1500));
+  if (kind === "table") {
+    form.append("caption", caption.slice(0, 160));
+    form.append("table", part.text || "");
+    form.append("spoken", spoken.slice(0, 60000));
+  } else {
+    form.append("caption", (part.text || "").slice(0, 300));
+    form.append("context", (page.text || "").slice(0, 1500));
+    if (crop) form.append("image", crop, "diagram.jpg");
+  }
   if (sample) form.append("sample", sample);
-  if (crop) form.append("image", crop, "diagram.jpg");
   try {
     const created = await send("/api/explorers", { method: "POST", body: form, signal: owner.abort.signal });
     if (session !== owner) return;
@@ -675,6 +752,7 @@ export function closeExplorer(restore = true) {
   owner.hangUp?.();
   if (owner.image) URL.revokeObjectURL(owner.image);
   $("explorer-image").removeAttribute("src");
+  clearTable();
   $("explorer").hidden = true;
   document.body.classList.remove("exploring");
   if (restore) {
@@ -705,6 +783,7 @@ export function bindExplorer(options) {
       speak(session.pieces);
     }
   };
+  bindTable();
   $("explorer-close").onclick = () => closeExplorer();
   $("explorer-play").onclick = toggleAudio;
   $("explorer-tour").onclick = tour;
