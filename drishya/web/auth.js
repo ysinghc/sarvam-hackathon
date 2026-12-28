@@ -164,7 +164,7 @@ function renderModal() {
       <button type="button" role="tab" id="auth-tab-signup" aria-selected="${signup}" class="${signup ? "is-active" : ""}">Create account</button>
     </div>
     <h2 id="auth-title">${signup ? "Create your Drishya account" : "Welcome back to Drishya"}</h2>
-    <p class="auth-sub">${signup ? "Signup unlocks uploads, live questions and Drishya Co-work. The basic 20-lecture library and 4 sample pages stay free." : "Sign in to connect apps, upload files and use Drishya Co-work in your playground."}</p>
+    <p class="auth-sub">${signup ? "An account is for Drishya Co-work, saved files and connected apps. Lectures, pages, questions and calls work without one." : "Sign in to connect apps, save files and use Drishya Co-work in your playground."}</p>
     ${authMessage ? `<p class="auth-message" role="alert">${escapeHtml(authMessage)}</p>` : ""}
     ${signup && full ? `<p class="auth-message" role="alert">All ${max} preview accounts have been claimed. Sign in with an existing account.</p>` : ""}
     <form class="auth-form" id="${signup ? "auth-signup-form" : "auth-signin-form"}">

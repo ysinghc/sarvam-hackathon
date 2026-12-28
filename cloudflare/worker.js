@@ -9,11 +9,12 @@ const SARVAM_BASE = "https://api.sarvam.ai";
 const LIMIT_MESSAGE = "API usage limit set for abuse protection has been reached. Please try again later.";
 const RATE_MESSAGE = "Too many requests. Please wait a few minutes and try again.";
 const GLOBAL_MESSAGE = "The site has reached today's usage cap set for abuse protection. Please try again tomorrow.";
+const VISITOR_MESSAGE = "You have used today's free amount for one visitor. The sample pages and lectures still work, and you can come back tomorrow.";
 const UNHEARD = "I could not hear anything. Please try again.";
 const MAX_QUESTION_BYTES = 3 * 1024 * 1024;
 const MODEL = "gemma4";
 const CREDIT = "Lecture clip: MIT OpenCourseWare 14.310x, Data Analysis for Social Scientists (CC BY-NC-SA 4.0). The descriptions are written and spoken by AI. So are the practice questions and translations. In the dubbed version, the teacher's speech is an AI translation in a stock voice.";
-const DEFAULTS = { credits: 500, perMinute: 120, livePer10Min: 5, livePerDay: 15, dailyApiRequests: 20000, dailyLiveOps: 80, burst: 600 };
+const DEFAULTS = { credits: 500, perMinute: 120, livePer10Min: 5, livePerDay: 15, dailyApiRequests: 20000, dailyLiveOps: 80, burst: 600, visitorCredits: 150 };
 const CREDIT_COST = { questions: 3, practice: 3, notes: 1 };
 const SESSION_COOKIE = "drishya_session";
 const SESSION_SECONDS = 30 * 24 * 60 * 60;
@@ -295,8 +296,15 @@ async function currentSession(request, env) {
   return { tokenHash, user: publicUser(row), salt: row.salt, hash: row.hash };
 }
 
+/** Who pays for a live request. Reading, questions and calls need no account, so a visitor without one has a daily share. */
+async function spenderOf(request, env) {
+  const user = (await currentSession(request, env))?.user;
+  if (user) return { who: user.id };
+  return { who: `visitor:${whoOf(request)}`, share: envInt(env, "VISITOR_CREDITS_PER_DAY", DEFAULTS.visitorCredits) };
+}
+
 function signInRequired() {
-  return fail(401, "Sign in to continue. Create an account to upload files and use Drishya Co-work.", "signin_required");
+  return fail(401, "Sign in to use Drishya Co-work and saved files.", "signin_required");
 }
 
 async function ensureSession(env, userId) {
@@ -422,6 +430,7 @@ async function handleAuth(request, env, url) {
 
 function reserveError(result) {
   if (result.reason === "credits") return fail(402, LIMIT_MESSAGE, "usage_limit");
+  if (result.reason === "visitor") return fail(429, VISITOR_MESSAGE, "visitor_limit");
   if (result.reason === "global") return fail(429, GLOBAL_MESSAGE, "daily_cap");
   return fail(429, RATE_MESSAGE, "rate_limit");
 }
@@ -715,9 +724,10 @@ async function writeNote(env, moment, audio) {
   return { note: text };
 }
 
-async function proxyReader(request, env, url, cost, who = whoOf(request)) {
+async function proxyReader(request, env, url, cost) {
   const stub = usageStub(env);
-  const reserved = await stub.spend({ who, cost });
+  const spender = await spenderOf(request, env);
+  const reserved = await stub.spend({ ...spender, cost });
   if (!reserved.ok) return reserveError(reserved);
   let upstream;
   try {
@@ -728,11 +738,11 @@ async function proxyReader(request, env, url, cost, who = whoOf(request)) {
     if (request.method !== "GET" && request.method !== "HEAD") init.body = request.body;
     upstream = await fetch(`https://drishya.lothnic.dev${url.pathname}${url.search}`, init);
   } catch {
-    await stub.refund({ cost });
+    await stub.refund({ ...spender, cost });
     return fail(502, "The page reader service could not be reached. Please try again.");
   }
   if (!upstream.ok) {
-    await stub.refund({ cost });
+    await stub.refund({ ...spender, cost });
     const type = upstream.headers.get("content-type") || "application/json; charset=utf-8";
     return new Response(upstream.body, { status: upstream.status, headers: { "Content-Type": type, "Cache-Control": "no-store" } });
   }
@@ -835,36 +845,20 @@ async function handleApi(request, env, url) {
     return handleExplorerApi(request, env, url, session?.user ?? null, authStub(env), usageStub(env), EXPLORER_API);
   }
 
-  let cachedUser;
-  const authedUser = async () => {
-    if (cachedUser === undefined) cachedUser = (await currentSession(request, env))?.user ?? null;
-    return cachedUser;
-  };
-
   if (method === "GET" && path === "/api/speech") {
-    const user = await authedUser();
-    if (!user) return signInRequired();
-    return proxyReader(request, env, url, 1, user.id);
+    return proxyReader(request, env, url, 1);
   }
   if (method === "POST" && path === "/api/pages") {
-    const user = await authedUser();
-    if (!user) return signInRequired();
-    return proxyReader(request, env, url, 4, user.id);
+    return proxyReader(request, env, url, 4);
   }
   if (method === "POST" && path === "/api/pages/parts") {
-    const user = await authedUser();
-    if (!user) return signInRequired();
-    return proxyReader(request, env, url, 2, user.id);
+    return proxyReader(request, env, url, 2);
   }
   if (method === "POST" && path === "/api/pages/questions") {
-    const user = await authedUser();
-    if (!user) return signInRequired();
-    return proxyReader(request, env, url, 3, user.id);
+    return proxyReader(request, env, url, 3);
   }
   if (method === "GET" && path.startsWith("/api/talk/")) {
-    const user = await authedUser();
-    if (!user) return signInRequired();
-    return proxyReader(request, env, url, 1, user.id);
+    return proxyReader(request, env, url, 1);
   }
 
   if (path === "/api/credits" && method === "GET") {
@@ -878,8 +872,6 @@ async function handleApi(request, env, url) {
   }
 
   if (path === "/api/lectures" && method === "POST") {
-    const user = await authedUser();
-    if (!user) return signInRequired();
     return fail(403, "Custom lecture video uploads are not available on the Cloudflare demo yet. Choose one of the 20 MIT OpenCourseWare lectures in Drishya Shruti.");
   }
 
@@ -939,8 +931,6 @@ async function handleApi(request, env, url) {
 
   const liveMatch = /^\/api\/lectures\/([^/]+)\/moments\/(\d+)\/(questions|practice|notes)$/.exec(path);
   if (liveMatch && method === "POST") {
-    const user = await authedUser();
-    if (!user) return signInRequired();
     const id = decodeURIComponent(liveMatch[1]);
     const index = Number(liveMatch[2]);
     const kind = liveMatch[3];
@@ -966,7 +956,8 @@ async function handleApi(request, env, url) {
 
     const stub = usageStub(env);
     const cost = CREDIT_COST[kind];
-    const reserved = await stub.live({ who: user.id, cost });
+    const spender = await spenderOf(request, env);
+    const reserved = await stub.live({ ...spender, cost });
     if (!reserved.ok) return reserveError(reserved);
 
     try {
@@ -976,7 +967,7 @@ async function handleApi(request, env, url) {
       else payload = await writeNote(env, moment, audio);
       return json(payload);
     } catch (error) {
-      await stub.refund({ cost });
+      await stub.refund({ ...spender, cost });
       if (error instanceof UserError) return fail(422, error.message);
       console.error("live operation failed", kind, error?.stack || error);
       return fail(502, "The Sarvam API could not answer right now. Please try again.");
@@ -1026,6 +1017,7 @@ export class Usage extends DurableObject {
     this.sql.exec("CREATE TABLE IF NOT EXISTS counters (day TEXT PRIMARY KEY, requests INTEGER NOT NULL DEFAULT 0, live INTEGER NOT NULL DEFAULT 0)");
     this.sql.exec("CREATE TABLE IF NOT EXISTS rate (who TEXT NOT NULL, minute INTEGER NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (who, minute))");
     this.sql.exec("CREATE TABLE IF NOT EXISTS live_rate (who TEXT NOT NULL, day TEXT NOT NULL, window INTEGER NOT NULL, window_count INTEGER NOT NULL, day_count INTEGER NOT NULL, PRIMARY KEY (who, day))");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS visitor_credits (who TEXT NOT NULL, day TEXT NOT NULL, used INTEGER NOT NULL, PRIMARY KEY (who, day))");
   }
 
   creditInfo() {
@@ -1054,6 +1046,18 @@ export class Usage extends DurableObject {
     return { ...credits, day, requestsToday: Number(row?.requests ?? 0), liveToday: Number(row?.live ?? 0) };
   }
 
+  visitorUsed(who, day) {
+    const row = this.sql.exec("SELECT used FROM visitor_credits WHERE who = ? AND day = ?", who, day).toArray()[0];
+    return Number(row?.used ?? 0);
+  }
+
+  chargeVisitor(who, day, amount) {
+    // A visitor is known only by address, so old days are not kept.
+    this.sql.exec("DELETE FROM visitor_credits WHERE day < ?", day);
+    this.sql.exec("DELETE FROM live_rate WHERE day < ?", day);
+    this.sql.exec("INSERT INTO visitor_credits (who, day, used) VALUES (?, ?, ?) ON CONFLICT(who, day) DO UPDATE SET used = used + excluded.used", who, day, amount);
+  }
+
   gate({ who }) {
     const now = Date.now();
     const day = utcDay(now);
@@ -1072,7 +1076,7 @@ export class Usage extends DurableObject {
     return { ok: true, credits };
   }
 
-  live({ who, cost }) {
+  live({ who, cost, share }) {
     const now = Date.now();
     const day = utcDay(now);
     const minute = Math.floor(now / 60000);
@@ -1097,6 +1101,7 @@ export class Usage extends DurableObject {
     if (windowCount > livePer10Min || dayCount > livePerDay) return { ok: false, reason: "live_rate", credits };
     if (liveToday + 1 > dailyLiveCap) return { ok: false, reason: "global", credits };
     if (credits.used + amount > credits.limit) return { ok: false, reason: "credits", credits };
+    if (share !== undefined && this.visitorUsed(who, day) + amount > share) return { ok: false, reason: "visitor", credits };
     this.sql.exec("INSERT INTO counters (day, requests, live) VALUES (?, 1, 1) ON CONFLICT(day) DO UPDATE SET requests = requests + 1, live = live + 1", day);
     this.sql.exec("INSERT INTO rate (who, minute, n) VALUES (?, ?, 1) ON CONFLICT(who, minute) DO UPDATE SET n = n + 1", who, minute);
     if (liveRow) {
@@ -1105,6 +1110,7 @@ export class Usage extends DurableObject {
       this.sql.exec("INSERT INTO live_rate (who, day, window, window_count, day_count) VALUES (?, ?, ?, 1, 1)", who, day, window);
     }
     this.sql.exec("UPDATE credits SET used = used + ? WHERE id = 1", amount);
+    if (share !== undefined) this.chargeVisitor(who, day, amount);
     return {
       ok: true,
       cost: amount,
@@ -1112,7 +1118,7 @@ export class Usage extends DurableObject {
     };
   }
 
-  spend({ who, cost }) {
+  spend({ who, cost, share }) {
     const now = Date.now();
     const day = utcDay(now);
     const minute = Math.floor(now / 60000);
@@ -1127,9 +1133,11 @@ export class Usage extends DurableObject {
     if (requestsToday + 1 > dailyCap) return { ok: false, reason: "global", credits };
     if (Number(rateRow?.n ?? 0) + 1 > perMinute) return { ok: false, reason: "rate", credits };
     if (credits.used + amount > credits.limit) return { ok: false, reason: "credits", credits };
+    if (share !== undefined && this.visitorUsed(who, day) + amount > share) return { ok: false, reason: "visitor", credits };
     this.sql.exec("INSERT INTO counters (day, requests, live) VALUES (?, 1, 0) ON CONFLICT(day) DO UPDATE SET requests = requests + 1", day);
     this.sql.exec("INSERT INTO rate (who, minute, n) VALUES (?, ?, 1) ON CONFLICT(who, minute) DO UPDATE SET n = n + 1", who, minute);
     this.sql.exec("UPDATE credits SET used = used + ? WHERE id = 1", amount);
+    if (share !== undefined) this.chargeVisitor(who, day, amount);
     return {
       ok: true,
       cost: amount,
@@ -1137,9 +1145,10 @@ export class Usage extends DurableObject {
     };
   }
 
-  refund({ cost }) {
+  refund({ who, cost, share }) {
     const amount = Math.max(0, Math.floor(Number(cost) || 0));
     if (amount) this.sql.exec("UPDATE credits SET used = MAX(0, used - ?) WHERE id = 1", amount);
+    if (amount && share !== undefined) this.sql.exec("UPDATE visitor_credits SET used = MAX(0, used - ?) WHERE who = ? AND day = ?", amount, who, utcDay());
     return this.creditInfo();
   }
 }

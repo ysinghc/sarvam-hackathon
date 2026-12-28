@@ -603,8 +603,11 @@ async function read() {
       if (mine !== turn) return;
       if (!finished) {
         const limited = await warnIfLimit();
+        // Ask for the sound once more, to hear from the server why it did not come. A lost connection has no reason to give.
+        const why = limited ? "" : await api(part.pieces[at.piece].audio).then(() => "", (error) => (error instanceof TypeError ? "" : error.message));
+        if (mine !== turn) return;
         setMode("idle");
-        return say(limited ? "API usage limit set for abuse protection has been reached. Please try again." : "The sound stopped early. Press K to carry on.");
+        return say(limited ? "API usage limit set for abuse protection has been reached. Please try again." : why || "The sound stopped early. Press K to carry on.");
       }
       at.piece += 1;
     }
@@ -661,7 +664,6 @@ function leaf(by) {
 async function ask() {
   if (!page || mode === "thinking" || mode === "talking") return;
   if (mode === "asking") return recorder?.stop();
-  if (!window.DrishyaAuth?.requireAuth?.("Sign in to ask spoken questions about this page.")) return;
   if (explorerOpen()) closeExplorer(false);
   takeOver("page");
   hush();
@@ -764,7 +766,6 @@ function write(part, reply) {
 async function talk() {
   if (hangUp) return hangUp();
   if (!agent || !page || engaged()) return;
-  if (!window.DrishyaAuth?.requireAuth?.("Sign in to call Drishya about this page.")) return;
   if (explorerOpen()) closeExplorer(false);
   takeOver("page");
   hush();
@@ -926,7 +927,6 @@ refreshCompanion();
 
 $("open-page").onsubmit = async (event) => {
   event.preventDefault();
-  if (!window.DrishyaAuth?.requireAuth?.("Sign in to upload your own page or PDF.")) return;
   const file = $("page-file").files[0];
   const button = event.target.querySelector("button");
   const note = $("open-note");
