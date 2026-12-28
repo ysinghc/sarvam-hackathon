@@ -38,6 +38,8 @@ jobs:
           node --input-type=module --check < cloudflare/worker.js
           node --input-type=module --check < cloudflare/auth.js
           node --input-type=module --check < cloudflare/cowork.js
+          node --input-type=module --check < cloudflare/explorer.js
+          node --input-type=module --check < cloudflare/explorer-graph.js
           node --input-type=module --check < .github/scripts/sync_r2.mjs
           for file in drishya/web/*.js; do
             node --input-type=module --check < "$file"
