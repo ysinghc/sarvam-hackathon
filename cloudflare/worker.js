@@ -12,7 +12,7 @@ const UNHEARD = "I could not hear anything. Please try again.";
 const MAX_QUESTION_BYTES = 3 * 1024 * 1024;
 const MODEL = "gemma4";
 const CREDIT = "Lecture clip: MIT OpenCourseWare 14.310x, Data Analysis for Social Scientists (CC BY-NC-SA 4.0). The descriptions are written and spoken by AI. So are the practice questions and translations. In the dubbed version, the teacher's speech is an AI translation in a stock voice.";
-const DEFAULTS = { credits: 100, perMinute: 120, livePer10Min: 5, livePerDay: 15, dailyApiRequests: 20000, dailyLiveOps: 80, burst: 600 };
+const DEFAULTS = { credits: 500, perMinute: 120, livePer10Min: 5, livePerDay: 15, dailyApiRequests: 20000, dailyLiveOps: 80, burst: 600 };
 const CREDIT_COST = { questions: 3, practice: 3, notes: 1 };
 const SESSION_COOKIE = "drishya_session";
 const SESSION_SECONDS = 30 * 24 * 60 * 60;
@@ -786,6 +786,11 @@ async function handleApi(request, env, url) {
     return json({ ok: true, key, bytes: bytes.byteLength });
   }
 
+  if (path === "/api/admin/credits/reset" && method === "POST") {
+    if (!env.ADMIN_TOKEN || request.headers.get("x-admin-token") !== env.ADMIN_TOKEN) return fail(403, "Forbidden.");
+    return json({ ok: true, credits: await usageStub(env).reset() });
+  }
+
   if (path === "/api/start" && method === "GET") {
     const gate = await usageStub(env).gate({ who });
     if (!gate.ok) return reserveError(gate);
@@ -999,16 +1004,30 @@ export class Usage extends DurableObject {
     this.sql = ctx.storage.sql;
     this.sql.exec("CREATE TABLE IF NOT EXISTS credits (id INTEGER PRIMARY KEY, used INTEGER NOT NULL DEFAULT 0)");
     this.sql.exec("INSERT OR IGNORE INTO credits (id, used) VALUES (1, 0)");
+    this.sql.exec("CREATE TABLE IF NOT EXISTS credit_day (id INTEGER PRIMARY KEY, day TEXT NOT NULL DEFAULT '')");
+    this.sql.exec("INSERT OR IGNORE INTO credit_day (id, day) VALUES (1, '')");
     this.sql.exec("CREATE TABLE IF NOT EXISTS counters (day TEXT PRIMARY KEY, requests INTEGER NOT NULL DEFAULT 0, live INTEGER NOT NULL DEFAULT 0)");
     this.sql.exec("CREATE TABLE IF NOT EXISTS rate (who TEXT NOT NULL, minute INTEGER NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (who, minute))");
     this.sql.exec("CREATE TABLE IF NOT EXISTS live_rate (who TEXT NOT NULL, day TEXT NOT NULL, window INTEGER NOT NULL, window_count INTEGER NOT NULL, day_count INTEGER NOT NULL, PRIMARY KEY (who, day))");
   }
 
   creditInfo() {
+    const today = utcDay();
+    const dayRow = this.sql.exec("SELECT day FROM credit_day WHERE id = 1").toArray()[0];
+    if (!dayRow || dayRow.day !== today) {
+      this.sql.exec("UPDATE credits SET used = 0 WHERE id = 1");
+      this.sql.exec("INSERT INTO credit_day (id, day) VALUES (1, ?) ON CONFLICT(id) DO UPDATE SET day = excluded.day", today);
+    }
     const limit = envInt(this.env, "SARVAM_CREDIT_LIMIT", DEFAULTS.credits);
     const row = this.sql.exec("SELECT used FROM credits WHERE id = 1").toArray()[0];
     const used = row ? Number(row.used) : 0;
     return { limit, used, remaining: Math.max(0, limit - used) };
+  }
+
+  reset() {
+    this.sql.exec("UPDATE credits SET used = 0 WHERE id = 1");
+    this.sql.exec("INSERT INTO credit_day (id, day) VALUES (1, ?) ON CONFLICT(id) DO UPDATE SET day = excluded.day", utcDay());
+    return this.creditInfo();
   }
 
   status() {
