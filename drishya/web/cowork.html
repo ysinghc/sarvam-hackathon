@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Drishya · Cowork for teachers</title>
-<meta name="description" content="Use Drishya page context with Sarvam Indus Cowork to turn a course into accessible study packs, quizzes, revision plans and screen-reader-friendly documents for review.">
+<title>Drishya Co-work · For teachers</title>
+<meta name="description" content="Drishya Co-work runs inside Drishya on Sarvam Managed Agents. Connect your own Google Drive, Google Docs, Notion, Slack, Gmail and Calendar, upload course files, and draft accessible study packs that wait for your approval.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2313121e'/><path d='M6 24 13 15l5 4 8-11' fill='none' stroke='%236a88e2' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,8 +33,9 @@
           Playground <span class="caret" aria-hidden="true"></span>
         </button>
         <div class="playground-links" id="playground-links" role="menu" aria-labelledby="playground-toggle">
-          <a href="watch.html" role="menuitem"><strong>Live lecture</strong><small>Pause at every graph and ask aloud</small></a>
-          <a href="read.html" role="menuitem"><strong>Page reader + Voice Agent</strong><small>Photos, PDFs, tables, pictures and Cowork packs</small></a>
+          <a href="playground.html" role="menuitem"><strong>Playground home</strong><small>Connect apps, upload files and account</small></a>
+          <a href="watch.html" role="menuitem"><strong>Drishya Shruti</strong><small>Live lecture · pause at every graph and ask aloud</small></a>
+          <a href="read.html" role="menuitem"><strong>Drishya Path</strong><small>Page reader + Voice Agent · photos, PDFs, tables and pictures</small></a>
         </div>
       </div>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
@@ -46,214 +47,134 @@
 </header>
 
 <main id="main">
-  <section class="page-hero cowork-hero">
+  <section class="page-hero playground-hero cowork-hero-page">
     <span class="orb orb-a" aria-hidden="true"></span>
     <span class="orb orb-b" aria-hidden="true"></span>
-    <div class="wrap cowork-hero-grid">
-      <div class="reveal">
-        <p class="kicker">Indus Cowork for educators</p>
-        <h1>Turn a course into an accessible study pack.</h1>
-        <p class="lead">Drishya gives Cowork what is on the page — text, tables, formulas and picture descriptions. Cowork connects to the apps your team already uses, drafts the accessible notes, quiz and revision plan, and leaves it for your review.</p>
+    <div class="wrap">
+      <div id="cw-page-gate" class="pg-gate panel reveal" hidden>
+        <span class="cowork-orb" aria-hidden="true"></span>
+        <p class="kicker">Drishya Co-work · For teachers</p>
+        <h1>A real course workspace, inside Drishya.</h1>
+        <p class="lead">Sign in to connect your own Google Drive, Google Docs, Notion, Slack, Gmail and Calendar, upload course files, and run accessible study packs on Sarvam Managed Agents. Every app change waits for your approval, and the 20-lecture library and 4 sample pages stay free.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://indus.sarvam.ai/indus" target="_blank" rel="noopener noreferrer">Open Indus Cowork <span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="btn" href="#studio">Try a sample brief</a>
-          <a class="hero-text-link" href="read.html">See the page reader <span aria-hidden="true">→</span></a>
+          <button class="btn btn-primary" id="cw-page-signin" type="button">Sign in</button>
+          <button class="btn" id="cw-page-signup" type="button">Create account</button>
+          <a class="btn" href="read.html">Open Drishya Path</a>
         </div>
-        <ul class="cowork-trust">
-          <li><span class="approval-dot" aria-hidden="true"></span>Draft for approval</li>
-          <li>Connect Google Drive, Google Docs, Notion, Slack and 100+ apps</li>
-          <li>Schedule recurring class prep</li>
-        </ul>
+        <p class="auth-fine">Only 5 preview accounts are open. Uploads, live API actions and Drishya Co-work need an account, and you can delete your account and all its data from the account menu.</p>
       </div>
-      <div class="cowork-hero-art reveal" style="--i:1" aria-hidden="true">
-        <div class="cowork-art-card art-a">
-          <span class="cowork-art-tag">Page context · Drishya</span>
-          <strong>Cell cycle and interphase</strong>
-          <p>3 parts · 2 pictures · Hindi + English</p>
-          <div class="cowork-art-meter"><i></i></div>
-          <small>Text, tables, formulas, descriptions</small>
-        </div>
-        <div class="cowork-art-flow">
-          <span class="flow-line"></span>
-          <span class="flow-node">Drishya</span>
-          <span class="flow-node active"><span class="cowork-orb"></span>Cowork</span>
-          <span class="flow-node">Review</span>
-        </div>
-        <div class="cowork-art-card art-b">
-          <span class="cowork-art-tag">Accessible pack · Draft</span>
-          <div class="art-mini-row"><span class="artifact-dot notes"></span><span>Study notes</span><em>Ready</em></div>
-          <div class="art-mini-row"><span class="artifact-dot quiz"></span><span>Practice quiz</span><em>Ready</em></div>
-          <div class="art-mini-row"><span class="artifact-dot plan"></span><span>7-day revision plan</span><em>Ready</em></div>
-          <div class="art-mini-row"><span class="artifact-dot doc"></span><span>Google Doc draft</span><em>Review</em></div>
-        </div>
-        <div class="cowork-connector-float">
-          <span>Google Drive</span><span>Notion</span><span>Slack</span>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="section cowork-studio-section" id="studio">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker">Try the workflow</p>
-        <h2>Build a Cowork brief from a course.</h2>
-        <p class="lead">Pick a sample, choose the outputs and see the draft Cowork would prepare for review. This preview runs locally — nothing is uploaded or shared.</p>
-      </div>
-      <div class="cowork-workbench" id="teacher-studio">
-        <div class="panel cowork-builder reveal">
-          <div class="builder-block">
-            <span class="builder-label">Sample course</span>
-            <div class="course-options" role="group" aria-label="Sample course">
-              <button type="button" class="course-chip is-active" data-course="biology" aria-pressed="true">Biology · Cell cycle</button>
-              <button type="button" class="course-chip" data-course="physics" aria-pressed="false">Physics · Refraction</button>
-              <button type="button" class="course-chip" data-course="charts" aria-pressed="false">Data · Reading charts</button>
+      <div id="cw-page-app" hidden>
+        <div class="pg-welcome reveal">
+          <div>
+            <p class="kicker">Drishya Co-work · For teachers</p>
+            <h1>Welcome, <span id="cw-page-name">teacher</span>.</h1>
+            <p class="lead">Bring a chapter, a PDF, a slide deck or a Drive file. Drishya Co-work turns it into accessible study notes, practice quizzes and revision plans in your student’s language — inside Drishya.</p>
+          </div>
+          <div class="pg-welcome-actions">
+            <button class="btn btn-primary" id="cw-page-open" type="button">Open Co-work workspace</button>
+            <button class="btn" id="cw-page-account" type="button">Account &amp; data</button>
+          </div>
+        </div>
+
+        <div class="pg-layout">
+          <section class="panel pg-connect reveal" aria-labelledby="cw-page-apps-title">
+            <div class="pg-panel-head">
+              <div>
+                <p class="kicker">Apps</p>
+                <h2 id="cw-page-apps-title">Connect your teaching apps</h2>
+                <p class="note">OAuth connections are private to your Drishya account. Drishya Co-work uses them only when you ask, and write actions stay drafts until you approve them.</p>
+              </div>
+              <button class="btn btn-small" id="cw-page-refresh-apps" type="button">Refresh</button>
             </div>
-          </div>
-          <div class="builder-block">
-            <span class="builder-label">Sources in the workspace</span>
-            <div class="source-list" id="teacher-sources" aria-live="polite"></div>
-          </div>
-          <fieldset class="cowork-fieldset builder-block">
-            <legend>Outputs for the study pack</legend>
-            <div class="cowork-check-grid">
-              <label class="cowork-check"><input type="checkbox" name="teacher-output" value="notes" checked><span>Study notes</span></label>
-              <label class="cowork-check"><input type="checkbox" name="teacher-output" value="quiz" checked><span>Practice quiz</span></label>
-              <label class="cowork-check"><input type="checkbox" name="teacher-output" value="plan" checked><span>Revision plan</span></label>
-              <label class="cowork-check"><input type="checkbox" name="teacher-output" value="accessible" checked><span>Accessible pack</span></label>
+            <div class="pg-apps-grid" id="cw-page-apps-grid"></div>
+            <div class="pg-auth-card" id="cw-page-auth-card" hidden></div>
+            <p class="note" id="cw-page-apps-status" role="status"></p>
+          </section>
+
+          <section class="panel pg-upload-panel reveal" style="--i:1" aria-labelledby="cw-page-upload-title">
+            <div class="pg-panel-head">
+              <div>
+                <p class="kicker">Course files</p>
+                <h2 id="cw-page-upload-title">Upload course files</h2>
+                <p class="note">PDFs, slides, images, text or Markdown up to 12 MB each. Files stay under your account and can be reused in any Co-work run.</p>
+              </div>
             </div>
-          </fieldset>
-          <div class="builder-selects">
-            <label class="cowork-select">
-              <span>Send it to</span>
-              <select id="teacher-destination">
-                <option value="docs">Google Docs draft</option>
-                <option value="notion">Notion page draft</option>
-                <option value="slack">Slack update draft</option>
-                <option value="download">Download .md</option>
-              </select>
-            </label>
-            <label class="cowork-select">
-              <span>Schedule</span>
-              <select id="teacher-schedule">
-                <option value="once">Run once after approval</option>
-                <option value="weekdays">Every weekday · 8:00 AM</option>
-                <option value="weekly">Every Monday · 8:00 AM</option>
-                <option value="exam">Every Sunday · exam week</option>
-              </select>
-            </label>
-          </div>
-          <div class="cowork-approval">
-            <span class="approval-dot" aria-hidden="true"></span>
-            <p><strong>Draft for approval.</strong> Cowork keeps every document, page or message as a draft until a teacher or accessibility lead approves it.</p>
-          </div>
-          <p class="cowork-status" id="teacher-status" role="status"></p>
-        </div>
+            <form class="pg-upload-card pg-upload-wide" id="cw-page-upload-form">
+              <span class="pg-upl-icon" aria-hidden="true">✦</span>
+              <h3>Add files to your workspace</h3>
+              <p>Attach a chapter, worksheet or slide deck. Drishya Co-work reads them as context for notes, quizzes, revision plans and accessible docs.</p>
+              <label class="pg-file-label" for="cw-page-upload-files">Course files</label>
+              <input id="cw-page-upload-files" type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.md,image/*" required>
+              <button type="submit">Upload &amp; open Drishya Co-work</button>
+              <p class="note pg-upload-status" id="cw-page-upload-status" role="status"></p>
+            </form>
+          </section>
 
-        <div class="panel cowork-output-panel reveal" style="--i:1">
-          <div class="cowork-output-head">
-            <div>
-              <span class="cowork-eyebrow"><span class="cowork-orb" aria-hidden="true"></span> Indus Cowork draft</span>
-              <h3>Draft for review</h3>
-              <p id="teacher-summary">Choose outputs to build the pack.</p>
+          <section class="panel pg-files-panel reveal" aria-labelledby="cw-page-files-title">
+            <div class="pg-panel-head">
+              <div>
+                <p class="kicker">Your files</p>
+                <h2 id="cw-page-files-title">Course files</h2>
+                <p class="note">Reuse a file in a Co-work run or delete it from your account at any time.</p>
+              </div>
+              <button class="btn btn-small" id="cw-page-refresh-files" type="button">Refresh</button>
             </div>
-            <span class="pack-badge">Live preview</span>
-          </div>
-          <div class="cowork-preview" id="teacher-preview" aria-live="polite"></div>
-          <div class="cowork-output-foot">
-            <p class="cowork-foot-note" id="teacher-delivery"></p>
-            <div class="cowork-sheet-actions">
-              <button type="button" class="btn btn-small" id="teacher-copy">Copy Cowork brief</button>
-              <button type="button" class="btn btn-small" id="teacher-download">Download draft</button>
-              <a class="btn btn-small btn-primary" id="teacher-open" href="https://indus.sarvam.ai/indus" target="_blank" rel="noopener noreferrer">Open Indus Cowork <span class="arrow" aria-hidden="true">↗</span></a>
+            <div class="pg-file-list" id="cw-page-upload-list"></div>
+          </section>
+
+          <section class="panel pg-launch-panel reveal" style="--i:1" aria-labelledby="cw-page-pack-title">
+            <div class="pg-panel-head">
+              <div>
+                <p class="kicker">Start a pack</p>
+                <h2 id="cw-page-pack-title">What should Drishya Co-work draft?</h2>
+                <p class="note">Each button opens the in-page workspace with a ready prompt. Pick the files to include in the workspace’s file list.</p>
+              </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+            <div class="pg-launch-grid">
+              <button class="pg-launch-card" type="button" data-cw-page-prompt="Make an accessible study pack from the attached course files: study notes, a practice quiz with answers, a short revision plan, and an accessible pack checklist. Keep the same language as the source."><span class="pg-cross-num">✦</span><strong>Full study pack</strong><small>Notes · quiz · revision plan · checklist</small><em>Open →</em></button>
+              <button class="pg-launch-card" type="button" data-cw-page-prompt="Turn the attached course files into clear, accessible study notes in the same language as the source, with picture, table and formula descriptions preserved."><span class="pg-cross-num">Aa</span><strong>Study notes</strong><small>Clear headings and described visuals</small><em>Open →</em></button>
+              <button class="pg-launch-card" type="button" data-cw-page-prompt="Make a short practice quiz with answers from the attached course files, in the same language as the source."><span class="pg-cross-num">?</span><strong>Practice quiz</strong><small>Questions with answers</small><em>Open →</em></button>
+              <button class="pg-launch-card" type="button" data-cw-page-prompt="Make a 7-day revision plan from the attached course files, in the same language as the source."><span class="pg-cross-num">7</span><strong>Revision plan</strong><small>A week of focused study</small><em>Open →</em></button>
+            </div>
+            <p class="note" id="cw-page-status" role="status"></p>
+          </section>
 
-  <section class="section-tight cowork-how-section">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker">How it works</p>
-        <h2>From a chapter to a reviewed pack.</h2>
-      </div>
-      <ol class="cowork-steps stagger">
-        <li class="cowork-step-card">
-          <span class="step-index">01</span>
-          <h3>Connect the course</h3>
-          <p>Bring PDFs, scans, slides and documents from Google Drive, Notion or Google Docs. Cowork works across 100+ connected apps.</p>
-          <span class="step-meta">Connectors · Projects</span>
-        </li>
-        <li class="cowork-step-card">
-          <span class="step-index">02</span>
-          <h3>Add Drishya’s page context</h3>
-          <p>Drishya supplies the text, tables, formulas and checked picture descriptions. Cowork shapes them into notes, quizzes and revision plans in the student’s language.</p>
-          <span class="step-meta">Document AI · Sarvam 105B · Gemma 4</span>
-        </li>
-        <li class="cowork-step-card">
-          <span class="step-index">03</span>
-          <h3>Review, schedule and share</h3>
-          <p>Open the draft in Google Docs, Notion or Slack, leave comments, and let Cowork keep the approved version ready on a schedule.</p>
-          <span class="step-meta">Approval · Skills · Schedules</span>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="section cowork-features-section">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker">Built for the work around the lesson</p>
-        <h2>Less admin. More students following along.</h2>
-        <p class="lead">Cowork takes on the assembling, formatting and follow-up, while the teacher stays in control of what leaves the workspace.</p>
-      </div>
-      <div class="cowork-features stagger">
-        <article class="cowork-feature-card">
-          <span class="feature-icon" aria-hidden="true">Aa</span>
-          <h3>Accessible by default</h3>
-          <p>Clear headings, spelled-out formulas, picture descriptions and large-print notes are built into every draft.</p>
-        </article>
-        <article class="cowork-feature-card">
-          <span class="feature-icon" aria-hidden="true">⌘</span>
-          <h3>100+ connectors</h3>
-          <p>Google Drive, Google Docs, Notion, Slack, Gmail, Calendar and more — authorise only the apps each workflow needs.</p>
-        </article>
-        <article class="cowork-feature-card">
-          <span class="feature-icon" aria-hidden="true">✓</span>
-          <h3>Draft for approval</h3>
-          <p>Nothing ships without a yes. Cowork leaves documents and updates as drafts, with comments and review before sharing.</p>
-        </article>
-        <article class="cowork-feature-card">
-          <span class="feature-icon" aria-hidden="true">↻</span>
-          <h3>Scheduled class prep</h3>
-          <p>Run a course pack once or put recurring prep on a schedule — Monday briefs, exam-week revision plans and more.</p>
-        </article>
-      </div>
-      <div class="cowork-connectors reveal">
-        <div class="connector-copy">
-          <p class="kicker">Connectors</p>
-          <h3>Bring the tools your classroom already uses.</h3>
-        </div>
-        <div class="connector-chips" aria-label="Example connected apps">
-          <span>Google Drive</span><span>Google Docs</span><span>Notion</span><span>Slack</span><span>Gmail</span><span>Google Calendar</span><span>100+ apps</span>
-        </div>
-        <a class="slide-link" href="https://www.sarvam.ai/products/indus-cowork" target="_blank" rel="noopener noreferrer">Explore Indus Cowork <span class="arrow" aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta-band">
-    <div class="wrap">
-      <div class="cta-card reveal">
-        <p class="kicker">Cowork</p>
-        <h2>Start with one page. Scale to a whole course.</h2>
-        <p class="lead">Open a page in the Playground to get Drishya’s context, or bring a course straight into Indus Cowork. Every output stays a draft for review.</p>
-        <div class="cta-actions">
-          <a class="btn btn-primary" href="https://indus.sarvam.ai/indus" target="_blank" rel="noopener noreferrer">Open Indus Cowork <span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="btn" href="read.html">Open the page reader</a>
-          <a class="btn" href="watch.html">Open live lecture</a>
+          <section class="panel pg-features-panel reveal" aria-labelledby="cw-page-about-title">
+            <div class="pg-panel-head">
+              <div>
+                <p class="kicker">How it runs</p>
+                <h2 id="cw-page-about-title">Real Agent runs, real approvals.</h2>
+              </div>
+            </div>
+            <div class="cowork-features pg-feature-grid">
+              <article class="cowork-feature-card">
+                <span class="feature-icon" aria-hidden="true">✦</span>
+                <h3>Runs in Drishya</h3>
+                <p>The workspace is Drishya Co-work itself, powered by Sarvam Managed Agents. Results stream in place and files the agent makes can be downloaded from the run.</p>
+              </article>
+              <article class="cowork-feature-card">
+                <span class="feature-icon" aria-hidden="true">⌘</span>
+                <h3>Your accounts only</h3>
+                <p>Connect Google Drive, Google Docs, Notion, Slack, Gmail or Calendar with OAuth. Each connection is stored for your Drishya account, not shared with other users.</p>
+              </article>
+              <article class="cowork-feature-card">
+                <span class="feature-icon" aria-hidden="true">✓</span>
+                <h3>Changes wait for you</h3>
+                <p>When the agent wants to create or change something in a connected app, it pauses and asks. You approve, deny, or leave the change as a draft.</p>
+              </article>
+              <article class="cowork-feature-card">
+                <span class="feature-icon" aria-hidden="true">Aa</span>
+                <h3>Built for access</h3>
+                <p>Prompts carry Drishya’s page context — text, tables, formulas and checked picture descriptions — so packs keep headings, described visuals and spoken-friendly wording.</p>
+              </article>
+            </div>
+            <div class="pg-cross">
+              <a class="pg-cross-card" href="read.html"><span class="pg-cross-num">02</span><strong>Drishya Path</strong><small>Open a page, then press W to bring its context into Drishya Co-work.</small><em>Open →</em></a>
+              <a class="pg-cross-card" href="watch.html"><span class="pg-cross-num">01</span><strong>Drishya Shruti</strong><small>Pause at any lecture graph and bring it into Drishya Co-work.</small><em>Open →</em></a>
+              <a class="pg-cross-card" href="playground.html"><span class="pg-cross-num">✦</span><strong>Playground home</strong><small>Manage apps, files, uploads and your account in one place.</small><em>Open →</em></a>
+            </div>
+          </section>
         </div>
       </div>
     </div>
@@ -265,32 +186,30 @@
     <div class="footer-grid">
       <div>
         <a class="brand" href="index.html"><span class="brand-mark" lang="hi">दृश्य</span><span class="brand-name">Drishya</span></a>
-        <p>Reads textbook pages and lecture graphs aloud in Indian languages, and pairs with Indus Cowork to turn them into study packs for review.</p>
+        <p>Reads textbook pages and lecture graphs aloud in Indian languages, and pairs with Drishya Co-work to draft accessible study packs inside Drishya.</p>
       </div>
       <div>
         <h4>Explore</h4>
         <ul class="footer-links">
           <li><a href="index.html">Home</a></li>
           <li><a href="demos.html">Video demo</a></li>
-          <li><a href="cowork.html">For teachers · Indus Cowork</a></li>
-          <li><a href="watch.html">Live lecture</a></li>
-          <li><a href="read.html">Page reader + Voice Agent</a></li>
+          <li><a href="playground.html">Playground</a></li>
+          <li><a href="cowork.html">For teachers · Drishya Co-work</a></li>
+          <li><a href="watch.html">Drishya Shruti</a></li>
+          <li><a href="read.html">Drishya Path</a></li>
         </ul>
       </div>
       <div>
         <h4>Good to know</h4>
-        <p>The sample brief builder runs locally on this page with sample course content. Connecting apps and running the actual workflow happens inside Indus Cowork, and every artifact stays a draft until approved.</p>
+        <p>Drishya accounts are limited to 5 people during this preview. Uploads and Drishya Co-work need an account; the 20-lecture library and 4 sample pages stay free. Delete your account and all its data from the account menu at any time.</p>
         <p><a href="https://github.com/ysinghc/sarvam-hackathon">Source code</a> · Built with Sarvam AI for the Year-End Hackathon.</p>
       </div>
     </div>
-    <p class="footer-bottom">Indus Cowork is a Sarvam product. Drishya supplies checked page context from its page reader; study pack previews here are drafts for review.</p>
+    <p class="footer-bottom">Drishya Co-work runs inside Drishya on Sarvam Managed Agents. Connected-app changes wait for your approval.</p>
   </div>
 </footer>
 <div id="toast" class="toast" role="alert" aria-live="assertive" hidden></div>
 <script src="site.js" type="module"></script>
-<script type="module">
-  import { initTeacherStudio } from "./cowork.js";
-  initTeacherStudio();
-</script>
+<script src="cowork-page.js" type="module"></script>
 </body>
 </html>

@@ -39,8 +39,9 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
           Playground <span class="caret" aria-hidden="true"></span>
         </button>
         <div class="playground-links" id="playground-links" role="menu" aria-labelledby="playground-toggle">
-          <a href="watch.html" role="menuitem"><strong>Live lecture</strong><small>Pause at every graph and ask aloud</small></a>
-          <a href="read.html" role="menuitem"><strong>Page reader + Voice Agent</strong><small>Photos, PDFs, tables, pictures and Cowork packs</small></a>
+          <a href="playground.html" role="menuitem"><strong>Playground home</strong><small>Connect apps, upload files and account</small></a>
+          <a href="watch.html" role="menuitem"><strong>Drishya Shruti</strong><small>Live lecture · pause at every graph and ask aloud</small></a>
+          <a href="read.html" role="menuitem"><strong>Drishya Path</strong><small>Page reader + Voice Agent · photos, PDFs, tables and pictures</small></a>
         </div>
       </div>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
@@ -113,7 +114,7 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
               <span class="strip-chip">Sarvam Translate</span>
               <span class="strip-chip">Content Studio · dubbing</span>
               <span class="strip-chip">Voice Agents · calls</span>
-              <span class="strip-chip">Indus Cowork · study packs</span>
+              <span class="strip-chip">Drishya Co-work · study packs</span>
             </div>
             <div class="strip-group" aria-hidden="true">
               <span class="strip-chip">Saaras v4 · speech to text</span>
@@ -124,7 +125,7 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
               <span class="strip-chip">Sarvam Translate</span>
               <span class="strip-chip">Content Studio · dubbing</span>
               <span class="strip-chip">Voice Agents · calls</span>
-              <span class="strip-chip">Indus Cowork · study packs</span>
+              <span class="strip-chip">Drishya Co-work · study packs</span>
             </div>
           </div>
         </div>
@@ -143,10 +144,10 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
           </div>
           <div class="product-rail" role="tablist" aria-label="Our products">
             <button class="prod-tab" id="tab-lecture" role="tab" type="button" aria-selected="true" aria-controls="slide-lecture" tabindex="0">
-              <span class="prod-tab-num">01</span><span>Live lecture</span>
+              <span class="prod-tab-num">01</span><span>Drishya Shruti</span>
             </button>
             <button class="prod-tab" id="tab-reader" role="tab" type="button" aria-selected="false" aria-controls="slide-reader" tabindex="-1">
-              <span class="prod-tab-num">02</span><span>Page reader + Voice Agent</span>
+              <span class="prod-tab-num">02</span><span>Drishya Path</span>
             </button>
             <span class="product-progress" aria-hidden="true"><i></i></span>
           </div>
@@ -157,7 +158,7 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
             <article class="product-slide is-active" id="slide-lecture" role="tabpanel" aria-labelledby="tab-lecture">
               <div class="product-slide-inner">
                 <div class="slide-copy">
-                  <span class="slide-badge">Paused at a graph · Hindi</span>
+                  <span class="slide-badge">Drishya Shruti · Paused at a graph</span>
                   <h3>It doesn’t just transcribe the lecture. It stops, looks, checks and speaks.</h3>
                   <p class="lead">Drishya watches for each new graph, reads the slide and chart, checks each sentence, and explains it aloud in the student’s language — then lets the lecture carry on.</p>
                   <ul class="point-list slide-points">
@@ -172,7 +173,7 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
                     <span class="mini-key"><kbd>Q</kbd> Ask</span>
                   </div>
                   <div class="slide-actions">
-                    <a class="btn btn-primary" href="watch.html">Open the live lecture <span class="arrow" aria-hidden="true">→</span></a>
+                    <a class="btn btn-primary" href="watch.html">Open Drishya Shruti <span class="arrow" aria-hidden="true">→</span></a>
                     <a class="slide-link" href="demos.html">Watch the film <span class="arrow" aria-hidden="true">→</span></a>
                   </div>
                 </div>
@@ -215,13 +216,13 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
             <article class="product-slide" id="slide-reader" role="tabpanel" aria-labelledby="tab-reader" aria-hidden="true" inert>
               <div class="product-slide-inner">
                 <div class="slide-copy">
-                  <span class="slide-badge">Photo or PDF · 10 languages</span>
+                  <span class="slide-badge">Drishya Path · Photo or PDF · 10 languages</span>
                   <h3>Every textbook page, read aloud — pictures, tables and formulas included.</h3>
                   <p class="lead">A screen reader goes silent at the diagram, runs a table together and drops the small 2 in H₂O. Drishya reads the whole page in order and describes every picture.</p>
                   <ul class="point-list slide-points">
                     <li><strong>Photos and PDFs, part by part.</strong> Choose a language and follow every sentence while the printed-page box keeps your place.</li>
                     <li><strong>Tables, formulas and pictures.</strong> Rows are spoken with their headings, symbols are spelled out, and each picture is described and checked.</li>
-                    <li><strong>Ask, talk, or make a study pack.</strong> Press <kbd>Q</kbd> for a spoken question, <kbd>T</kbd> for the Voice Agent, or <kbd>W</kbd> to turn the page into notes, a quiz and a revision plan with Indus Cowork.</li>
+                    <li><strong>Ask, talk, or make a study pack.</strong> Press <kbd>Q</kbd> for a spoken question, <kbd>T</kbd> for the Voice Agent, or <kbd>W</kbd> to turn the page into notes, a quiz and a revision plan with Drishya Co-work.</li>
                   </ul>
                   <div class="key-row" aria-label="Reader shortcuts">
                     <span class="mini-key"><kbd>K</kbd> Play</span>
@@ -230,7 +231,7 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
                     <span class="mini-key"><kbd>W</kbd> Study pack</span>
                   </div>
                   <div class="slide-actions">
-                    <a class="btn btn-primary" href="read.html">Open the page reader <span class="arrow" aria-hidden="true">→</span></a>
+                    <a class="btn btn-primary" href="read.html">Open Drishya Path <span class="arrow" aria-hidden="true">→</span></a>
                     <a class="slide-link" href="cowork.html">Cowork for teachers <span class="arrow" aria-hidden="true">→</span></a>
                   </div>
                 </div>
@@ -244,7 +245,7 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
                     <div class="slide-cowork-card">
                       <span class="cowork-orb" aria-hidden="true"></span>
                       <div>
-                        <strong>Study pack · Indus Cowork</strong>
+                        <strong>Study pack · Drishya Co-work</strong>
                         <small>Notes · Practice quiz · Revision plan · Accessible doc</small>
                       </div>
                       <em>Draft for review</em>
@@ -260,7 +261,7 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
                     <li><b>04</b> Tables &amp; symbols spoken</li>
                     <li><b>05</b> Gemma 4 + Clef describe pictures</li>
                     <li><b>06</b> Bulbul · Saaras · Voice Agents</li>
-                    <li><b>07</b> Indus Cowork packs</li>
+                    <li><b>07</b> Drishya Co-work packs</li>
                   </ol>
                 </div>
               </div>
@@ -306,9 +307,9 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
   <section class="section" id="classroom">
     <div class="wrap split cowork-split">
       <div class="reveal">
-        <p class="kicker">For teachers · Indus Cowork</p>
+        <p class="kicker">For teachers · Drishya Co-work</p>
         <h2>A whole course, turned into accessible study packs.</h2>
-        <p class="lead">Connect the files and tools your team already uses. Drishya supplies the page context; Indus Cowork plans the work, drafts the pack and leaves it for your review.</p>
+        <p class="lead">Connect the files and tools your team already uses. Drishya supplies the page context; Drishya Co-work plans the work, drafts the pack and leaves it for your review.</p>
         <ul class="point-list">
           <li><strong>Bulk reading packs.</strong> Turn a chapter, unit or reading list into notes, quizzes and revision plans for every learner.</li>
           <li><strong>Connect 100+ apps.</strong> Pull from Google Drive, Notion, Google Docs and Slack; run on a schedule and collect comments on one draft.</li>
@@ -316,13 +317,13 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
         </ul>
         <div class="hero-actions cowork-actions">
           <a class="btn btn-primary" href="cowork.html">Open Cowork for teachers <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn" href="read.html">See the page reader</a>
+          <a class="btn" href="read.html">Open Drishya Path</a>
         </div>
       </div>
-      <div class="cowork-window reveal" style="--i:1" aria-label="Indus Cowork course workspace preview">
+      <div class="cowork-window reveal" style="--i:1" aria-label="Drishya Co-work course workspace preview">
         <div class="cowork-window-bar">
           <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="cowork-window-title">Indus Cowork · Course workspace</span>
+          <span class="cowork-window-title">Drishya Co-work · Course workspace</span>
           <span class="cowork-status-pill"><span class="approval-dot" aria-hidden="true"></span>Draft for review</span>
         </div>
         <div class="cowork-window-body">
@@ -357,11 +358,11 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
       <div class="cta-card reveal">
         <p class="kicker">Playground</p>
         <h2>Try it in the playground.</h2>
-        <p class="lead">Open the live lecture or the page reader — or bring your course to Cowork. Samples are free and need no sign-up.</p>
+        <p class="lead">The 20-lecture library and 4 sample pages are free. Sign in for uploads, live questions and Drishya Co-work — only 5 preview accounts are open.</p>
         <div class="cta-actions">
-          <a class="btn btn-primary" href="watch.html">Open the live lecture <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn" href="read.html">Open the page reader</a>
-          <a class="btn" href="cowork.html">Cowork for teachers</a>
+          <a class="btn btn-primary" href="watch.html">Open Drishya Shruti <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="read.html">Open Drishya Path</a>
+          <a class="btn" href="cowork.html">Drishya Co-work for teachers</a>
         </div>
       </div>
     </div>
@@ -380,7 +381,7 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
         <ul class="footer-links">
           <li><a href="index.html">Home</a></li>
           <li><a href="demos.html">Video demo</a></li>
-          <li><a href="cowork.html">For teachers · Indus Cowork</a></li>
+          <li><a href="cowork.html">For teachers · Drishya Co-work</a></li>
           <li><a href="watch.html">Live lecture</a></li>
           <li><a href="read.html">Page reader + Voice Agent</a></li>
         </ul>
@@ -391,7 +392,7 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
         <p><a href="https://github.com/ysinghc/sarvam-hackathon">Source code</a> · Built with Sarvam AI for the Year-End Hackathon.</p>
       </div>
     </div>
-    <p class="footer-bottom">Lecture clip: MIT OpenCourseWare 14.310x (CC BY-NC-SA 4.0). Pages: OpenStax College Physics 2e and Concepts of Biology, © Rice University (CC BY-NC-SA 4.0), and the Hindi Wikipedia article जल चक्र (CC BY-SA 4.0). The descriptions, practice questions and translations are AI-generated; study pack drafts are prepared with Indus Cowork.</p>
+    <p class="footer-bottom">Lecture clip: MIT OpenCourseWare 14.310x (CC BY-NC-SA 4.0). Pages: OpenStax College Physics 2e and Concepts of Biology, © Rice University (CC BY-NC-SA 4.0), and the Hindi Wikipedia article जल चक्र (CC BY-SA 4.0). The descriptions, practice questions and translations are AI-generated; study pack drafts are prepared with Drishya Co-work.</p>
   </div>
 </footer>
 <div id="toast" class="toast" role="alert" aria-live="assertive" hidden></div>
