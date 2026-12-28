@@ -1,6 +1,7 @@
 import { DurableObject } from "cloudflare:workers";
 import { Auth, MAX_ACCOUNTS, cleanText, hashPassword, newSalt, publicUser, randomToken, sha256Hex, verifyPassword } from "./auth.js";
 import { cleanupCoworkUser, handleCoworkApi, handleUploadsApi } from "./cowork.js";
+import { cleanupExplorerUser, handleExplorerApi } from "./explorer.js";
 
 export { Auth };
 
@@ -411,6 +412,7 @@ async function handleAuth(request, env, url) {
       prefix = listed.cursor;
     }
     const cowork = await cleanupCoworkUser(env, session.user.id);
+    await cleanupExplorerUser(env, session.user.id);
     const response = json({ ok: true, deleted: true, cowork });
     return withCookie(response, sessionCookie(request, "", 0));
   }
@@ -743,10 +745,16 @@ async function proxyReader(request, env, url, cost, who = whoOf(request)) {
   return new Response(upstream.body, { status: upstream.status, headers });
 }
 
+const EXPLORER_API = { LANGUAGES, VOICES, sarvamPost, transcribe, think, readJson, inOwnScript, base64FromBytes };
+
 async function handleApi(request, env, url) {
   const path = url.pathname;
   const method = request.method;
   const who = whoOf(request);
+
+  if (path === "/api/explorers/voice-tool" && method === "POST") {
+    return handleExplorerApi(request, env, url, null, authStub(env), usageStub(env), EXPLORER_API);
+  }
 
   if (method !== "GET" && method !== "HEAD" && !sameOrigin(request, url)) return fail(403, "Origin not allowed.");
 
@@ -773,6 +781,8 @@ async function handleApi(request, env, url) {
       "cowork.js",
       "cowork-page.js",
       "playground.js",
+      "explorer.js",
+      "explorer-table.js",
     ];
     if (!key || key.startsWith("/") || key.includes("..") || !(key.startsWith("samples/") || key.startsWith("demo/") || key.startsWith("img/") || webFiles.includes(key))) {
       return fail(400, "Bad key.");
@@ -800,6 +810,8 @@ async function handleApi(request, env, url) {
       lectures: LECTURES,
       pages: PAGE_SAMPLES,
       agent: AGENT,
+      explorer: env.DRISHYA_EXPLORER !== "0",
+      tableExplorer: env.DRISHYA_EXPLORER !== "0",
       max_seconds: 180,
       uploads: false,
       credits: gate.credits,
@@ -816,6 +828,11 @@ async function handleApi(request, env, url) {
     const session = await currentSession(request, env);
     if (!session) return signInRequired();
     return handleCoworkApi(request, env, url, session.user, authStub(env), usageStub(env));
+  }
+
+  if (path === "/api/explorers" || path.startsWith("/api/explorers/")) {
+    const session = await currentSession(request, env);
+    return handleExplorerApi(request, env, url, session?.user ?? null, authStub(env), usageStub(env), EXPLORER_API);
   }
 
   let cachedUser;

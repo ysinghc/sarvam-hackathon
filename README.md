@@ -147,7 +147,7 @@ The app counts its own usage points, and `SARVAM_CREDIT_LIMIT` caps them for eac
 
 Pushes to `main` deploy the site and Worker automatically through GitHub Actions (`.github/workflows/deploy.yml`). The workflow compares tracked files under `drishya/web/`, `demo/` and `samples/` with R2 and uploads only changed keys; files deleted in the push are removed from R2. It then runs `wrangler deploy` from `cloudflare/wrangler.toml`. It needs repository secrets `CLOUDFLARE_API_TOKEN` (Workers Scripts Write, Workers R2 Storage Read/Write, Workers Routes Write for the zone, Account Settings Read and Zone Read) and `CLOUDFLARE_ACCOUNT_ID`. The Worker also needs `SARVAM_API_KEY` as a Cloudflare secret (`wrangler secret put SARVAM_API_KEY`) and `COWORK_AGENT_ID` is set in `wrangler.toml`. Run the workflow manually with `workflow_dispatch` when needed. Local development can pass `--var SARVAM_API_KEY:…` to `wrangler dev`; static files are served from the local R2 bucket.
 
-Run the tests with `uv run pytest`. They need no key.
+Run the tests with `uv run pytest tests`. They need no key. Diagram explorer graph tests: `node --test tests/explorer-graph.test.mjs`. **Explore diagram** in the page reader explains each part of a diagram aloud and highlights it. **Explore table** reads cells, rows and columns aloud, and compares and calculates values exactly. The sample diagrams use prepared graphs and recordings, so listening to them spends no credits. Setup notes are in `docs/explorer-setup.md`.
 
 ## Credits
 

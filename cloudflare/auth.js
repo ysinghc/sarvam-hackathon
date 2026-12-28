@@ -1,6 +1,7 @@
 import { DurableObject } from "cloudflare:workers";
 
 export const MAX_ACCOUNTS = 5;
+const MAX_EXPLORERS = 20;
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
@@ -80,6 +81,13 @@ export class Auth extends DurableObject {
     );
     this.sql.exec("CREATE TABLE IF NOT EXISTS login_attempts (key TEXT PRIMARY KEY, minute INTEGER NOT NULL, count INTEGER NOT NULL)");
     this.sql.exec("CREATE TABLE IF NOT EXISTS cowork_state (user_id TEXT PRIMARY KEY, data TEXT NOT NULL, updated_at INTEGER NOT NULL)");
+    this.sql.exec(
+      "CREATE TABLE IF NOT EXISTS explorers (id TEXT PRIMARY KEY, user_id TEXT NOT NULL, kind TEXT NOT NULL, source_hash TEXT NOT NULL, source_meta_json TEXT NOT NULL, artifact_json TEXT, status TEXT NOT NULL, cursor_json TEXT NOT NULL, revision INTEGER NOT NULL, created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL, error_code TEXT, language TEXT NOT NULL, requests_json TEXT NOT NULL)",
+    );
+    this.sql.exec("CREATE INDEX IF NOT EXISTS explorers_owner_hash ON explorers (user_id, source_hash)");
+    this.sql.exec(
+      "CREATE TABLE IF NOT EXISTS explorer_voice (token_hash TEXT PRIMARY KEY, explorer_id TEXT NOT NULL, user_id TEXT NOT NULL, expires_at INTEGER NOT NULL)",
+    );
   }
 
   count() {
@@ -130,6 +138,7 @@ export class Auth extends DurableObject {
   }
 
   signout(tokenHash) {
+    this.sql.exec("DELETE FROM explorer_voice WHERE user_id IN (SELECT user_id FROM sessions WHERE token_hash = ?)", tokenHash);
     this.sql.exec("DELETE FROM sessions WHERE token_hash = ?", tokenHash);
   }
 
@@ -163,6 +172,8 @@ export class Auth extends DurableObject {
     this.sql.exec("DELETE FROM uploads WHERE user_id = ?", userId);
     this.sql.exec("DELETE FROM sessions WHERE user_id = ?", userId);
     this.sql.exec("DELETE FROM cowork_state WHERE user_id = ?", userId);
+    this.sql.exec("DELETE FROM explorer_voice WHERE user_id = ?", userId);
+    this.sql.exec("DELETE FROM explorers WHERE user_id = ?", userId);
     this.sql.exec("DELETE FROM accounts WHERE id = ?", userId);
     return { uploadKeys: uploads.map((row) => row.key) };
   }
@@ -217,5 +228,104 @@ export class Auth extends DurableObject {
     if (!row) return null;
     this.sql.exec("DELETE FROM uploads WHERE id = ? AND user_id = ?", id, userId);
     return row;
+  }
+
+  cleanupExplorers() {
+    const now = Date.now();
+    this.sql.exec("DELETE FROM explorer_voice WHERE expires_at <= ?", now);
+    this.sql.exec("DELETE FROM explorers WHERE expires_at <= ?", now);
+  }
+
+  findExplorerByHash(userId, sourceHash) {
+    this.cleanupExplorers();
+    return this.sql
+      .exec("SELECT * FROM explorers WHERE user_id = ? AND source_hash = ? AND expires_at > ?", userId, sourceHash, Date.now())
+      .toArray()[0] ?? null;
+  }
+
+  saveExplorer(row) {
+    // Keep only the newest explorers of each owner.
+    const old = this.sql
+      .exec("SELECT id FROM explorers WHERE user_id = ? ORDER BY created_at DESC LIMIT 100 OFFSET ?", row.user_id, MAX_EXPLORERS - 1)
+      .toArray();
+    for (const { id } of old) {
+      this.sql.exec("DELETE FROM explorer_voice WHERE explorer_id = ?", id);
+      this.sql.exec("DELETE FROM explorers WHERE id = ?", id);
+    }
+    this.sql.exec(
+      `INSERT INTO explorers (id, user_id, kind, source_hash, source_meta_json, artifact_json, status, cursor_json, revision, created_at, expires_at, error_code, language, requests_json)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      row.id,
+      row.user_id,
+      row.kind,
+      row.source_hash,
+      row.source_meta_json,
+      row.artifact_json,
+      row.status,
+      row.cursor_json,
+      row.revision,
+      row.created_at,
+      row.expires_at,
+      row.error_code,
+      row.language,
+      row.requests_json,
+    );
+    return row;
+  }
+
+  finishExplorer(id, userId, artifactJson) {
+    // Only updates, so that an explorer removed meanwhile, such as with its account, stays removed.
+    const done = this.sql.exec(
+      "UPDATE explorers SET artifact_json = ?, status = 'ready' WHERE id = ? AND user_id = ? RETURNING id",
+      artifactJson,
+      id,
+      userId,
+    );
+    return done.toArray().length === 1;
+  }
+
+  moveExplorer(id, userId, revision, cursorJson, requestsJson) {
+    const moved = this.sql.exec(
+      "UPDATE explorers SET cursor_json = ?, requests_json = ?, revision = revision + 1 WHERE id = ? AND user_id = ? AND revision = ? RETURNING id",
+      cursorJson,
+      requestsJson,
+      id,
+      userId,
+      revision,
+    );
+    return moved.toArray().length === 1;
+  }
+
+  revokeExplorerVoice(id, userId) {
+    this.sql.exec("DELETE FROM explorer_voice WHERE explorer_id = ? AND user_id = ?", id, userId);
+  }
+
+  getExplorer(id, userId) {
+    this.cleanupExplorers();
+    return this.sql.exec("SELECT * FROM explorers WHERE id = ? AND user_id = ? AND expires_at > ?", id, userId, Date.now()).toArray()[0] ?? null;
+  }
+
+  deleteExplorer(id, userId) {
+    const row = this.getExplorer(id, userId);
+    if (!row) return false;
+    this.sql.exec("DELETE FROM explorer_voice WHERE explorer_id = ?", id);
+    this.sql.exec("DELETE FROM explorers WHERE id = ? AND user_id = ?", id, userId);
+    return true;
+  }
+
+  issueExplorerVoice(tokenHash, explorerId, userId, expiresAt) {
+    this.revokeExplorerVoice(explorerId, userId);
+    this.sql.exec(
+      "INSERT INTO explorer_voice (token_hash, explorer_id, user_id, expires_at) VALUES (?, ?, ?, ?)",
+      tokenHash,
+      explorerId,
+      userId,
+      expiresAt,
+    );
+  }
+
+  explorerVoice(tokenHash) {
+    this.cleanupExplorers();
+    return this.sql.exec("SELECT * FROM explorer_voice WHERE token_hash = ? AND expires_at > ?", tokenHash, Date.now()).toArray()[0] ?? null;
   }
 }

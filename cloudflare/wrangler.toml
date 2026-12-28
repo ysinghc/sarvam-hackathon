@@ -15,6 +15,10 @@ RATE_LIMIT_PER_MIN = "120"
 LIVE_PER_10_MIN = "5"
 LIVE_PER_DAY = "15"
 COWORK_AGENT_ID = "01MAXBN6HRPTD5AJ27XKC4MRX0"
+# EXPLORER_MANAGED_AGENT_ID = ""
+# EXPLORER_VOICE_SECRET is a Worker secret, not a public var.
+# EXPLORER_SERVICE_SECRET is an optional Worker secret shared with FastAPI for the table explorer.
+# EXPLORER_READER_URL = "https://drishya.lothnic.dev"
 
 [[r2_buckets]]
 binding = "BUCKET"

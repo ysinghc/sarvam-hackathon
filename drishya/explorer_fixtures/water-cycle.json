@@ -1,0 +1,514 @@
+{
+ "schemaVersion": 1,
+ "kind": "diagram",
+ "title": "जल चक्र",
+ "language": "hi-IN",
+ "source": {
+  "page": 1,
+  "partIndex": 4,
+  "bbox": [
+   0.6675,
+   0.1423,
+   0.9819,
+   0.2965
+  ]
+ },
+ "overview": "यह जल चक्र का चित्र है। बाईं ओर पहाड़ हैं, दाईं ओर समुद्र है, और ऊपर दाईं ओर सूर्य है। नीले तीर दिखाते हैं कि जल समुद्र से वायुमंडल तक और फिर वापस समुद्र तक कैसे घूमता है।",
+ "nodes": [
+  {
+   "id": "n1",
+   "label": "सूर्य",
+   "aliases": [
+    "सूरज",
+    "sun"
+   ],
+   "description": "चित्र के ऊपर दाईं ओर बना है। इसकी गर्मी से जल भाप बनकर ऊपर उठता है।",
+   "evidence": {
+    "visibleLabel": "Sun",
+    "bbox": [
+     0.84,
+     0.13,
+     0.93,
+     0.24
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n2",
+   "label": "समुद्री जल संग्रह",
+   "aliases": [
+    "समुद्र",
+    "महासागर",
+    "ocean",
+    "sea"
+   ],
+   "description": "चित्र के दाईं ओर नीचे समुद्र है, जहाँ जल जमा रहता है।",
+   "evidence": {
+    "visibleLabel": "समुद्रीय जल संग्रह",
+    "bbox": [
+     0.62,
+     0.66,
+     0.95,
+     0.86
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n3",
+   "label": "वाष्पीकरण",
+   "aliases": [
+    "evaporation"
+   ],
+   "description": "समुद्र से एक बड़ा नीला तीर ऊपर की ओर मुड़ता है। समुद्र का जल भाप बनकर ऊपर उठता है।",
+   "evidence": {
+    "visibleLabel": "वाष्पिकरण",
+    "bbox": [
+     0.7,
+     0.31,
+     0.89,
+     0.64
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n4",
+   "label": "प्रस्वेदन",
+   "aliases": [
+    "वाष्पोत्सर्जन",
+    "transpiration"
+   ],
+   "description": "बीच में भूमि से एक सीधा तीर ऊपर उठता है। पौधे जल को भाप के रूप में हवा में छोड़ते हैं।",
+   "evidence": {
+    "visibleLabel": "प्रस्वेदन",
+    "bbox": [
+     0.57,
+     0.32,
+     0.68,
+     0.5
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n5",
+   "label": "द्रवीभवन",
+   "aliases": [
+    "संघनन",
+    "condensation"
+   ],
+   "description": "सूर्य के नीचे बादलों के पास लिखा है। ऊपर पहुँची भाप ठंडी होकर बूँदें बनाती है।",
+   "evidence": {
+    "visibleLabel": "द्रवीभवन",
+    "bbox": [
+     0.76,
+     0.24,
+     0.89,
+     0.32
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n6",
+   "label": "वायुमंडल में जल संचित होना",
+   "aliases": [
+    "वायुमंडल",
+    "बादल",
+    "atmosphere"
+   ],
+   "description": "ऊपर एक लंबा तीर दाईं ओर से बाईं ओर पहाड़ों की तरफ जाता है। जल बादलों के रूप में वायुमंडल में रहता है।",
+   "evidence": {
+    "visibleLabel": "वायुमंडल में जल संचित होना",
+    "bbox": [
+     0.31,
+     0.19,
+     0.76,
+     0.3
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n7",
+   "label": "हिम और बर्फ का संचित करना",
+   "aliases": [
+    "हिमपात",
+    "बर्फ",
+    "snow"
+   ],
+   "description": "बाईं ओर पहाड़ों पर एक तीर नीचे आता है। यहाँ जल बर्फ के रूप में जमा होता है।",
+   "evidence": {
+    "visibleLabel": "हिम और बर्फ का संचित करना",
+    "bbox": [
+     0.05,
+     0.19,
+     0.32,
+     0.5
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n8",
+   "label": "वर्षा",
+   "aliases": [
+    "बारिश",
+    "rain",
+    "precipitation"
+   ],
+   "description": "पहाड़ों के ऊपर बादलों से नीचे की ओर तीर आते हैं। जल बारिश के रूप में भूमि पर गिरता है।",
+   "evidence": {
+    "visibleLabel": "वर्षा",
+    "bbox": [
+     0.17,
+     0.3,
+     0.31,
+     0.5
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n9",
+   "label": "पिघली बर्फ का नदी में प्रवाह",
+   "aliases": [
+    "पिघली बर्फ",
+    "snowmelt"
+   ],
+   "description": "पहाड़ों के नीचे लिखा है। पिघली हुई बर्फ का जल बहकर नदी में जाता है।",
+   "evidence": {
+    "visibleLabel": "पिघली बर्फ का नदी में प्रवाह",
+    "bbox": [
+     0.12,
+     0.5,
+     0.34,
+     0.6
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n10",
+   "label": "भूमि सतह प्रवाह",
+   "aliases": [
+    "सतह प्रवाह",
+    "runoff",
+    "surface runoff"
+   ],
+   "description": "बीच में भूमि पर तीर नीचे और दाईं ओर जाते हैं। जल भूमि की सतह पर बहता है।",
+   "evidence": {
+    "visibleLabel": "भूमि सतह प्रवाह",
+    "bbox": [
+     0.42,
+     0.5,
+     0.65,
+     0.64
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n11",
+   "label": "नदी प्रवाह",
+   "aliases": [
+    "नदी",
+    "river"
+   ],
+   "description": "हरे मैदान के बीच नदी बहती दिखाई गई है, जो समुद्र की ओर जाती है।",
+   "evidence": {
+    "visibleLabel": "नदी प्रवाह",
+    "bbox": [
+     0.34,
+     0.56,
+     0.48,
+     0.63
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n12",
+   "label": "समावेश",
+   "aliases": [
+    "infiltration"
+   ],
+   "description": "बाईं ओर ज़मीन के नीचे एक तीर जाता है। जल भूमि के अंदर रिसता है।",
+   "evidence": {
+    "visibleLabel": "समावेश",
+    "bbox": [
+     0.05,
+     0.51,
+     0.17,
+     0.66
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n13",
+   "label": "स्रोत",
+   "aliases": [
+    "झरना",
+    "spring"
+   ],
+   "description": "भूमिगत जल से छोटे तीर ऊपर आकर भूमि की सतह पर निकलते हैं।",
+   "evidence": {
+    "visibleLabel": "स्रोत",
+    "bbox": [
+     0.17,
+     0.65,
+     0.33,
+     0.74
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n14",
+   "label": "निर्मल जल संग्रह",
+   "aliases": [
+    "निर्मल जल",
+    "ताज़ा पानी",
+    "freshwater"
+   ],
+   "description": "बीच में नीचे ताज़े जल का भंडार है। यहाँ से एक तीर नीचे भूमिगत जल की ओर जाता है।",
+   "evidence": {
+    "visibleLabel": "निर्मल जल संग्रह",
+    "bbox": [
+     0.35,
+     0.65,
+     0.49,
+     0.75
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n15",
+   "label": "भूमिगत जल बहाव",
+   "aliases": [
+    "भूजल",
+    "groundwater flow"
+   ],
+   "description": "ज़मीन के नीचे लंबा तीर बाईं ओर से दाईं ओर समुद्र की तरफ जाता है।",
+   "evidence": {
+    "visibleLabel": "भूमिगत जल बहाव",
+    "bbox": [
+     0.12,
+     0.72,
+     0.57,
+     0.86
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n16",
+   "label": "भूमिगत जल संग्रह",
+   "aliases": [
+    "groundwater storage"
+   ],
+   "description": "सबसे नीचे ज़मीन के अंदर जल जमा होता है। यहाँ से एक छोटा तीर समुद्र की ओर जाता है।",
+   "evidence": {
+    "visibleLabel": "भूमिगत जल संग्रह",
+    "bbox": [
+     0.31,
+     0.86,
+     0.67,
+     0.93
+    ]
+   },
+   "status": "verified"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "n2",
+   "to": "n3",
+   "relation": "ऊपर उठता है",
+   "sentence": "समुद्री जल संग्रह से जल वाष्पीकरण द्वारा ऊपर उठता है।",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e2",
+   "from": "n3",
+   "to": "n5",
+   "relation": "आगे जाता है",
+   "sentence": "वाष्पीकरण का तीर ऊपर द्रवीभवन की ओर जाता है।",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e3",
+   "from": "n5",
+   "to": "n6",
+   "relation": "आगे जाता है",
+   "sentence": "द्रवीभवन से आगे तीर वायुमंडल में जल संचित होने की ओर जाता है।",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e4",
+   "from": "n4",
+   "to": "n6",
+   "relation": "ऊपर उठता है",
+   "sentence": "प्रस्वेदन का तीर ऊपर वायुमंडल की ओर जाता है।",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e5",
+   "from": "n6",
+   "to": "n7",
+   "relation": "नीचे आता है",
+   "sentence": "वायुमंडल से एक तीर नीचे पहाड़ों पर हिम और बर्फ के संचय की ओर आता है।",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e6",
+   "from": "n6",
+   "to": "n8",
+   "relation": "नीचे आता है",
+   "sentence": "वायुमंडल से जल वर्षा के रूप में नीचे आता है।",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e7",
+   "from": "n8",
+   "to": "n9",
+   "relation": "नीचे आता है",
+   "sentence": "वर्षा के तीर नीचे पिघली बर्फ के नदी प्रवाह वाले भाग की ओर आते हैं।",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e8",
+   "from": "n9",
+   "to": "n11",
+   "relation": "मिलता है",
+   "sentence": "पिघली बर्फ का जल नदी प्रवाह में मिलता है।",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e9",
+   "from": "n10",
+   "to": "n11",
+   "relation": "मिलता है",
+   "sentence": "भूमि सतह प्रवाह का एक तीर नदी प्रवाह की ओर जाता है।",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e10",
+   "from": "n11",
+   "to": "n2",
+   "relation": "पहुँचता है",
+   "sentence": "नदी प्रवाह का जल समुद्री जल संग्रह तक पहुँचता है।",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e11",
+   "from": "n7",
+   "to": "n12",
+   "relation": "नीचे जाता है",
+   "sentence": "हिम और बर्फ के संचय से नीचे समावेश का तीर ज़मीन के अंदर जाता है।",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e12",
+   "from": "n12",
+   "to": "n15",
+   "relation": "आगे बढ़ता है",
+   "sentence": "समावेश से जल भूमिगत जल बहाव में आगे बढ़ता है।",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e13",
+   "from": "n12",
+   "to": "n16",
+   "relation": "नीचे जाता है",
+   "sentence": "समावेश से एक गहरा तीर भूमिगत जल संग्रह तक जाता है।",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e14",
+   "from": "n15",
+   "to": "n13",
+   "relation": "निकलता है",
+   "sentence": "भूमिगत जल बहाव से छोटे तीर स्रोत के रूप में ऊपर निकलते हैं।",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e15",
+   "from": "n15",
+   "to": "n14",
+   "relation": "निकलता है",
+   "sentence": "भूमिगत जल बहाव से एक तीर निर्मल जल संग्रह की ओर जाता है।",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e16",
+   "from": "n14",
+   "to": "n15",
+   "relation": "नीचे जाता है",
+   "sentence": "निर्मल जल संग्रह से एक तीर वापस भूमिगत जल बहाव में जाता है।",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e17",
+   "from": "n15",
+   "to": "n2",
+   "relation": "पहुँचता है",
+   "sentence": "भूमिगत जल बहाव समुद्री जल संग्रह तक पहुँचता है।",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e18",
+   "from": "n16",
+   "to": "n2",
+   "relation": "जाता है",
+   "sentence": "भूमिगत जल संग्रह से एक छोटा तीर समुद्री जल संग्रह की ओर जाता है।",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  }
+ ],
+ "limitations": [],
+ "provenance": {
+  "extractor": "sample",
+  "sample": "water-cycle"
+ }
+}

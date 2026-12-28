@@ -1,6 +1,8 @@
 /** The page reader: open a photo or a PDF, hear it part by part, and ask about it. */
 import { api, onTakeOver, playSound, takeOver } from "./sound.js";
 import { call } from "./talk.js";
+import { bindExplorer, canExplore, closeExplorer, explorerOpen, openExplorer, setExplorerEnabled } from "./explorer.js";
+import { tableCaption } from "./explorer-table.js";
 
 const $ = (id) => document.getElementById(id);
 const PDF = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/";
@@ -237,6 +239,7 @@ onTakeOver("page", () => {
   if (recorder?.state === "recording") recorder.stop();
   hideQuestionHud();
   hangUp?.();
+  if (explorerOpen()) closeExplorer(false);
   if (mode === "talking") hideCallHud();
   if (mode === "reading" || mode === "talking") setMode("idle");
 });
@@ -312,7 +315,7 @@ async function openSample(sample) {
   const blob = await (await fetch(`/${sample.folder}/page.jpg`)).blob();
   const bitmap = await createImageBitmap(blob);
   const ready = { ...found, number: 1, blob, canvas: shrink(bitmap, bitmap.width, bitmap.height), asked: [] };
-  return { title: sample.title, count: 1, credit: sample.credit, page: async () => ready };
+  return { title: sample.title, count: 1, credit: sample.credit, folder: sample.folder, page: async () => ready };
 }
 
 async function open(making, note) {
@@ -332,6 +335,7 @@ async function open(making, note) {
 }
 
 async function turnTo(number, play = true) {
+  if (explorerOpen()) closeExplorer(false);
   hush();
   const mine = turn;
   const from = book;
@@ -359,7 +363,11 @@ async function turnTo(number, play = true) {
     .map(([one, more]) => [count(one), one, more])
     .filter(([n]) => n)
     .map(([n, one, more]) => `${n} ${n === 1 ? one : more}`);
-  say(`${book.count > 1 ? `Page ${number} of ${book.count}. ` : ""}${things.length ? `This page has ${things.join(", ")}. ` : ""}Press K to ${play ? "stop" : "listen"}.`);
+  const explorable = page.parts.filter(canExplore);
+  const exploreHint =
+    (explorable.some((part) => part.kind === "picture") ? "Each picture has an Explore diagram button. " : "") +
+    (explorable.some((part) => part.kind === "table") ? "Each table has an Explore table button. " : "");
+  say(`${book.count > 1 ? `Page ${number} of ${book.count}. ` : ""}${things.length ? `This page has ${things.join(", ")}. ` : ""}${exploreHint}Press K to ${play ? "stop" : "listen"}.`);
   explainFrom(0);
   if (play) read();
   else {
@@ -405,6 +413,18 @@ function show() {
       box.append(part.body);
       part.element = box;
       fill(part);
+      if (canExplore(part)) {
+        const alike = page.parts.filter((item) => item.kind === part.kind && canExplore(item));
+        const n = alike.indexOf(part) + 1;
+        const table = part.kind === "table";
+        const caption = table ? tableName(part) : captionOf(part);
+        const explore = document.createElement("button");
+        explore.type = "button";
+        explore.className = "explore-btn";
+        explore.textContent = `Explore ${table ? "table" : "diagram"} ${n}${caption ? `: ${caption}` : ""}`;
+        explore.onclick = () => startExplore(part, explore);
+        box.append(explore);
+      }
       return box;
     }),
   );
@@ -428,6 +448,90 @@ function mark() {
 
 // ---- explaining tables and pictures ----
 
+async function cropPart(part, canvas) {
+  const [left, top, right, bottom] = part.box;
+  const edge = 0.012;
+  const x = Math.max(0, left - edge) * canvas.width;
+  const y = Math.max(0, top - edge) * canvas.height;
+  const cut = new OffscreenCanvas(
+    Math.max(1, Math.round(Math.min(1, right + edge) * canvas.width - x)),
+    Math.max(1, Math.round(Math.min(1, bottom + edge) * canvas.height - y)),
+  );
+  cut.getContext("2d").drawImage(canvas, -x, -y);
+  return toJpeg(cut, 0.92);
+}
+
+/** A short name for a picture: its own caption, or a short line printed just below it. */
+function captionOf(part) {
+  const own = (part.text || "").trim();
+  if (own) {
+    const figure = own.match(/(?:figure|fig\.?|चित्र)\s*[\d.]+/i);
+    return own.length <= 60 ? own : figure ? figure[0] : "";
+  }
+  const below = page.parts[page.parts.indexOf(part) + 1];
+  return below?.kind === "text" && below.text.length <= 40 ? below.text.trim() : "";
+}
+
+/** A short name for a table: its own caption, or a "Table 2.1 …" line printed next to it. */
+function tableName(part) {
+  const own = tableCaption(part.text);
+  if (own) return own.slice(0, 80);
+  const at = page.parts.indexOf(part);
+  for (const near of [page.parts[at + 1], page.parts[at - 1]]) {
+    const text = (near?.text || "").trim();
+    if ((near?.kind === "text" || near?.kind === "heading") && text.length <= 80 && /^(?:table|तालिका|सारणी|সারণি)\s*[\d.]/i.test(text)) return text;
+  }
+  return "";
+}
+
+async function startExplore(part, trigger) {
+  if (!page) return;
+  const about = page;
+  const saved = { ...at };
+  hush();
+  if (recorder?.state === "recording") recorder.stop();
+  hideQuestionHud();
+  hangUp?.();
+  hideCallHud();
+  if (mode !== "idle") setMode("idle");
+  if (part.kind === "table") {
+    // Reuse the narration already made for this table, so that translated labels are spoken.
+    if (!book?.folder && !part.pieces) {
+      trigger.disabled = true;
+      const label = trigger.textContent;
+      trigger.textContent = "Opening the table…";
+      await explain(part).catch(() => {});
+      trigger.disabled = false;
+      trigger.textContent = label;
+      if (page !== about) return;
+    }
+    at = saved;
+    await openExplorer({
+      part,
+      partIndex: about.parts.indexOf(part),
+      page: about,
+      language: about.language,
+      sample: book?.folder || "",
+      caption: tableName(part),
+      spoken: (part.pieces || []).map((piece) => piece.text).join("\n"),
+      trigger,
+    });
+    return;
+  }
+  const crop = about.canvas ? await cropPart(part, about.canvas) : null;
+  if (page !== about) return;
+  at = saved;
+  await openExplorer({
+    part,
+    partIndex: about.parts.indexOf(part),
+    page: about,
+    language: about.language,
+    sample: book?.folder || "",
+    crop,
+    trigger,
+  });
+}
+
 function explain(part) {
   if (part.pieces) return Promise.resolve();
   part.asking ??= (async () => {
@@ -438,16 +542,7 @@ function explain(part) {
     form.append("page", mine.text.slice(0, 5000));
     form.append("language", mine.language);
     if (part.kind === "picture") {
-      const [left, top, right, bottom] = part.box;
-      const edge = 0.012;
-      const x = Math.max(0, left - edge) * mine.canvas.width;
-      const y = Math.max(0, top - edge) * mine.canvas.height;
-      const cut = new OffscreenCanvas(
-        Math.max(1, Math.round(Math.min(1, right + edge) * mine.canvas.width - x)),
-        Math.max(1, Math.round(Math.min(1, bottom + edge) * mine.canvas.height - y)),
-      );
-      cut.getContext("2d").drawImage(mine.canvas, -x, -y);
-      form.append("image", await toJpeg(cut, 0.92), "picture.jpg");
+      form.append("image", await cropPart(part, mine.canvas), "picture.jpg");
     }
     try {
       part.pieces = (await api("/api/pages/parts", { method: "POST", body: form })).pieces;
@@ -471,6 +566,7 @@ function explainFrom(start) {
 // ---- reading aloud ----
 
 async function read() {
+  if (explorerOpen()) closeExplorer(false);
   takeOver("page");
   hush();
   const mine = turn;
@@ -566,6 +662,7 @@ async function ask() {
   if (!page || mode === "thinking" || mode === "talking") return;
   if (mode === "asking") return recorder?.stop();
   if (!window.DrishyaAuth?.requireAuth?.("Sign in to ask spoken questions about this page.")) return;
+  if (explorerOpen()) closeExplorer(false);
   takeOver("page");
   hush();
   const mine = turn;
@@ -668,6 +765,7 @@ async function talk() {
   if (hangUp) return hangUp();
   if (!agent || !page || engaged()) return;
   if (!window.DrishyaAuth?.requireAuth?.("Sign in to call Drishya about this page.")) return;
+  if (explorerOpen()) closeExplorer(false);
   takeOver("page");
   hush();
   const mine = turn;
@@ -723,6 +821,7 @@ function resize(by) {
   size = Math.min(SIZES.length - 1, Math.max(0, size + by));
   localStorage.setItem("drishya-size", size);
   $("page-text").style.setProperty("--size", `min(${SIZES[size]}rem, ${6 + 1.2 * size}vw + .6rem)`);
+  $("explorer").style.setProperty("--size", `min(${SIZES[size]}rem, ${6 + 1.2 * size}vw + .6rem)`);
   $("page-smaller").disabled = size === 0;
   $("page-larger").disabled = size === SIZES.length - 1;
   if (page && by) {
@@ -775,6 +874,7 @@ const keys = {
   "+": () => resize(1), "=": () => resize(1), "-": () => resize(-1),
 };
 document.addEventListener("keydown", (event) => {
+  if (explorerOpen()) return;
   if (document.body.dataset.using !== "page" || !page) return;
   if (event.ctrlKey || event.metaKey || event.altKey || event.repeat || event.target.closest("input, select, textarea, [contenteditable='true']")) return;
   const action = keys[event.key.toLowerCase()];
@@ -787,6 +887,7 @@ function closePage() {
   hush();
   if (recorder?.state === "recording") recorder.stop();
   hangUp?.();
+  if (explorerOpen()) closeExplorer(false);
   hideQuestionHud();
   hideCallHud();
   window.DrishyaCowork?.close();
@@ -863,9 +964,19 @@ async function openPlaygroundUpload(id) {
   }
 }
 
-export function start({ languages, pages, agent: caller }) {
+export function start({ languages, pages, agent: caller, explorer, tableExplorer }) {
   agent = caller;
   names = languages;
+  setExplorerEnabled(explorer === true, tableExplorer === true);
+  bindExplorer({
+    agent,
+    names,
+    onClose() {
+      if (!page) return;
+      mark();
+      say("Back on the page. Press K to carry on reading.");
+    },
+  });
   $("page-talk").hidden = !agent;
   if ($("companion-talk")) $("companion-talk").hidden = !agent;
   refreshCompanion();

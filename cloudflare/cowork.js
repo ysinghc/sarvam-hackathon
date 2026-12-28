@@ -539,7 +539,7 @@ async function waitForAuth(response, timeoutMs = 25_000) {
   return null;
 }
 
-async function attachFile(env, sessionId, upload) {
+export async function attachFile(env, sessionId, upload) {
   const bytes = await upload.bytes;
   const mimeType = upload.type || "application/octet-stream";
   const linkResponse = await managed(env, "/v1/artifacts/upload-url", {

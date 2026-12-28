@@ -1,0 +1,316 @@
+{
+ "schemaVersion": 1,
+ "kind": "diagram",
+ "title": "Refraction of light",
+ "language": "en-IN",
+ "source": {
+  "page": 1,
+  "partIndex": 2,
+  "bbox": [
+   0.1913,
+   0.31,
+   0.8075,
+   0.5099
+  ]
+ },
+ "overview": "Two panels show a lawn mower and a light ray crossing between a sidewalk and grass. In panel a the ray slows down and bends toward the perpendicular. In panel b it speeds up and bends away from the perpendicular.",
+ "nodes": [
+  {
+   "id": "n1",
+   "label": "Panel a",
+   "aliases": [
+    "a",
+    "left panel"
+   ],
+   "description": "On the left, the ray and the lawn mower move down from the sidewalk onto the grass.",
+   "evidence": {
+    "visibleLabel": "(a)",
+    "bbox": [
+     0.02,
+     0.06,
+     0.5,
+     0.99
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n2",
+   "label": "Incident ray in panel a",
+   "aliases": [
+    "incident ray a",
+    "incident ray"
+   ],
+   "description": "Comes in from the top left across the sidewalk toward the boundary.",
+   "evidence": {
+    "visibleLabel": "Incident ray",
+    "bbox": [
+     0.02,
+     0.06,
+     0.3,
+     0.5
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n3",
+   "label": "Refracted ray in panel a",
+   "aliases": [
+    "refracted ray a",
+    "refracted ray"
+   ],
+   "description": "Continues into the grass and bends closer to the perpendicular because the light slows down.",
+   "evidence": {
+    "visibleLabel": "Refracted ray",
+    "bbox": [
+     0.27,
+     0.49,
+     0.49,
+     0.92
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n4",
+   "label": "Panel b",
+   "aliases": [
+    "b",
+    "right panel"
+   ],
+   "description": "On the right, the ray and the lawn mower move up from the grass onto the sidewalk.",
+   "evidence": {
+    "visibleLabel": "(b)",
+    "bbox": [
+     0.51,
+     0.06,
+     0.99,
+     0.99
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n5",
+   "label": "Incident ray in panel b",
+   "aliases": [
+    "incident ray b",
+    "incident ray"
+   ],
+   "description": "Comes up from the bottom right across the grass toward the boundary.",
+   "evidence": {
+    "visibleLabel": "Incident ray",
+    "bbox": [
+     0.77,
+     0.49,
+     0.99,
+     0.93
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n6",
+   "label": "Refracted ray in panel b",
+   "aliases": [
+    "refracted ray b",
+    "refracted ray"
+   ],
+   "description": "Continues onto the sidewalk and bends away from the perpendicular because the light speeds up.",
+   "evidence": {
+    "visibleLabel": "Refracted ray",
+    "bbox": [
+     0.51,
+     0.06,
+     0.79,
+     0.5
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n7",
+   "label": "Sidewalk",
+   "aliases": [
+    "n1",
+    "medium 1",
+    "footpath"
+   ],
+   "description": "The upper region in both panels, labelled n1. Light travels faster here.",
+   "evidence": {
+    "visibleLabel": "Sidewalk (n1)",
+    "bbox": [
+     0.02,
+     0.12,
+     0.99,
+     0.49
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n8",
+   "label": "Grass",
+   "aliases": [
+    "n2",
+    "medium 2"
+   ],
+   "description": "The lower green region in both panels, labelled n2. Light travels slower here.",
+   "evidence": {
+    "visibleLabel": "Grass (n2)",
+    "bbox": [
+     0.02,
+     0.49,
+     0.99,
+     0.94
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n9",
+   "label": "Perpendicular",
+   "aliases": [
+    "normal",
+    "perpendicular line"
+   ],
+   "description": "A vertical dashed line crosses the boundary in each panel. The angles are measured from this line.",
+   "evidence": {
+    "visibleLabel": "dashed line",
+    "bbox": [
+     0.27,
+     0.06,
+     0.31,
+     0.94
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n10",
+   "label": "Angle theta 1",
+   "aliases": [
+    "theta 1",
+    "θ1"
+   ],
+   "description": "The angle between the ray and the perpendicular on the sidewalk.",
+   "evidence": {
+    "visibleLabel": "θ1",
+    "bbox": [
+     0.25,
+     0.32,
+     0.31,
+     0.45
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n11",
+   "label": "Angle theta 2",
+   "aliases": [
+    "theta 2",
+    "θ2"
+   ],
+   "description": "The angle between the ray and the perpendicular on the grass.",
+   "evidence": {
+    "visibleLabel": "θ2",
+    "bbox": [
+     0.28,
+     0.55,
+     0.34,
+     0.67
+    ]
+   },
+   "status": "verified"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "n2",
+   "to": "n3",
+   "relation": "becomes",
+   "sentence": "In panel a, the incident ray becomes the refracted ray at the boundary.",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e2",
+   "from": "n5",
+   "to": "n6",
+   "relation": "becomes",
+   "sentence": "In panel b, the incident ray becomes the refracted ray at the boundary.",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e3",
+   "from": "n1",
+   "to": "n2",
+   "relation": "contains",
+   "sentence": "Panel a contains its incident ray.",
+   "direction": "undirected",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e4",
+   "from": "n4",
+   "to": "n5",
+   "relation": "contains",
+   "sentence": "Panel b contains its incident ray.",
+   "direction": "undirected",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e5",
+   "from": "n7",
+   "to": "n10",
+   "relation": "holds",
+   "sentence": "Angle theta 1 is measured on the sidewalk.",
+   "direction": "undirected",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e6",
+   "from": "n8",
+   "to": "n11",
+   "relation": "holds",
+   "sentence": "Angle theta 2 is measured on the grass.",
+   "direction": "undirected",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e7",
+   "from": "n9",
+   "to": "n10",
+   "relation": "reference",
+   "sentence": "Angle theta 1 is measured from the perpendicular.",
+   "direction": "undirected",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e8",
+   "from": "n9",
+   "to": "n11",
+   "relation": "reference",
+   "sentence": "Angle theta 2 is measured from the perpendicular.",
+   "direction": "undirected",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  }
+ ],
+ "limitations": [],
+ "provenance": {
+  "extractor": "sample",
+  "sample": "refraction"
+ }
+}

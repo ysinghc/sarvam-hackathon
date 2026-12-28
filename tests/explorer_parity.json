@@ -1,0 +1,971 @@
+[
+{
+"name": "water-cycle",
+"rows": [
+[
+"overview",
+{},
+true,
+null,
+[
+{
+"text": "जल चक्र। यह जल चक्र का चित्र है। बाईं ओर पहाड़ हैं, दाईं ओर समुद्र है, और ऊपर दाईं ओर सूर्य है। नीले तीर दिखाते हैं कि जल समुद्र से वायुमंडल तक और फिर वापस समुद्र तक कैसे घूमता है।",
+"nodeId": null
+},
+{
+"text": "इस चित्र में 16 भाग हैं: सूर्य, समुद्री जल संग्रह, वाष्पीकरण, प्रस्वेदन, द्रवीभवन, वायुमंडल में जल संचित होना, हिम और बर्फ का संचित करना, वर्षा, पिघली बर्फ का नदी में प्रवाह, भूमि सतह प्रवाह, नदी प्रवाह, समावेश, स्रोत, निर्मल जल संग्रह, भूमिगत जल बहाव और भूमिगत जल संग्रह।",
+"nodeId": null
+}
+],
+null
+],
+[
+"next_component",
+{},
+true,
+null,
+[
+{
+"text": "सूर्य। चित्र के ऊपर दाईं ओर बना है। इसकी गर्मी से जल भाप बनकर ऊपर उठता है।",
+"nodeId": "n1"
+}
+],
+"n1"
+],
+[
+"next_component",
+{},
+true,
+null,
+[
+{
+"text": "समुद्री जल संग्रह। चित्र के दाईं ओर नीचे समुद्र है, जहाँ जल जमा रहता है।",
+"nodeId": "n2"
+}
+],
+"n2"
+],
+[
+"connections",
+{},
+true,
+null,
+[
+{
+"text": "इसके संबंध ये हैं।",
+"nodeId": "n2"
+},
+{
+"text": "नदी प्रवाह का जल समुद्री जल संग्रह तक पहुँचता है।",
+"nodeId": "n11"
+},
+{
+"text": "भूमिगत जल बहाव समुद्री जल संग्रह तक पहुँचता है।",
+"nodeId": "n15"
+},
+{
+"text": "भूमिगत जल संग्रह से एक छोटा तीर समुद्री जल संग्रह की ओर जाता है।",
+"nodeId": "n16"
+},
+{
+"text": "समुद्री जल संग्रह से जल वाष्पीकरण द्वारा ऊपर उठता है।",
+"nodeId": "n3"
+}
+],
+"n2"
+],
+[
+"explain_component",
+{},
+true,
+null,
+[
+{
+"text": "समुद्री जल संग्रह। चित्र के दाईं ओर नीचे समुद्र है, जहाँ जल जमा रहता है।",
+"nodeId": "n2"
+},
+{
+"text": "नदी प्रवाह का जल समुद्री जल संग्रह तक पहुँचता है।",
+"nodeId": "n11"
+},
+{
+"text": "भूमिगत जल बहाव समुद्री जल संग्रह तक पहुँचता है।",
+"nodeId": "n15"
+},
+{
+"text": "भूमिगत जल संग्रह से एक छोटा तीर समुद्री जल संग्रह की ओर जाता है।",
+"nodeId": "n16"
+},
+{
+"text": "समुद्री जल संग्रह से जल वाष्पीकरण द्वारा ऊपर उठता है।",
+"nodeId": "n3"
+}
+],
+"n2"
+],
+[
+"next_component",
+{},
+true,
+null,
+[
+{
+"text": "वाष्पीकरण। समुद्र से एक बड़ा नीला तीर ऊपर की ओर मुड़ता है। समुद्र का जल भाप बनकर ऊपर उठता है।",
+"nodeId": "n3"
+}
+],
+"n3"
+],
+[
+"back",
+{},
+true,
+null,
+[
+{
+"text": "वापस चलते हैं।",
+"nodeId": "n2"
+},
+{
+"text": "समुद्री जल संग्रह। चित्र के दाईं ओर नीचे समुद्र है, जहाँ जल जमा रहता है।",
+"nodeId": "n2"
+}
+],
+"n2"
+],
+[
+"repeat",
+{},
+true,
+null,
+[
+{
+"text": "वापस चलते हैं।",
+"nodeId": "n2"
+},
+{
+"text": "समुद्री जल संग्रह। चित्र के दाईं ओर नीचे समुद्र है, जहाँ जल जमा रहता है।",
+"nodeId": "n2"
+}
+],
+"n2"
+],
+[
+"previous_component",
+{},
+true,
+null,
+[
+{
+"text": "सूर्य। चित्र के ऊपर दाईं ओर बना है। इसकी गर्मी से जल भाप बनकर ऊपर उठता है।",
+"nodeId": "n1"
+}
+],
+"n1"
+],
+[
+"find_component",
+{
+"query": "zzz"
+},
+false,
+"unknown_id",
+[
+{
+"text": "इस चित्र में वह भाग नहीं मिला।",
+"nodeId": "n1"
+}
+],
+"n1"
+],
+[
+"select_component",
+{
+"nodeId": "n2"
+},
+true,
+null,
+[
+{
+"text": "समुद्री जल संग्रह। चित्र के दाईं ओर नीचे समुद्र है, जहाँ जल जमा रहता है।",
+"nodeId": "n2"
+}
+],
+"n2"
+],
+[
+"follow_path",
+{
+"targetId": "n5"
+},
+true,
+null,
+[
+{
+"text": "रास्ता यह है।",
+"nodeId": "n2"
+},
+{
+"text": "समुद्री जल संग्रह से जल वाष्पीकरण द्वारा ऊपर उठता है।",
+"nodeId": "n3"
+},
+{
+"text": "वाष्पीकरण का तीर ऊपर द्रवीभवन की ओर जाता है।",
+"nodeId": "n5"
+},
+{
+"text": "द्रवीभवन। सूर्य के नीचे बादलों के पास लिखा है। ऊपर पहुँची भाप ठंडी होकर बूँदें बनाती है।",
+"nodeId": "n5"
+}
+],
+"n5"
+],
+[
+"follow_edge",
+{
+"edgeId": "e1"
+},
+false,
+"invalid_args",
+[
+{
+"text": "यह संबंध उपलब्ध नहीं है।",
+"nodeId": "n5"
+}
+],
+"n5"
+],
+[
+"overview",
+{},
+true,
+null,
+[
+{
+"text": "जल चक्र। यह जल चक्र का चित्र है। बाईं ओर पहाड़ हैं, दाईं ओर समुद्र है, और ऊपर दाईं ओर सूर्य है। नीले तीर दिखाते हैं कि जल समुद्र से वायुमंडल तक और फिर वापस समुद्र तक कैसे घूमता है।",
+"nodeId": null
+},
+{
+"text": "इस चित्र में 16 भाग हैं: सूर्य, समुद्री जल संग्रह, वाष्पीकरण, प्रस्वेदन, द्रवीभवन, वायुमंडल में जल संचित होना, हिम और बर्फ का संचित करना, वर्षा, पिघली बर्फ का नदी में प्रवाह, भूमि सतह प्रवाह, नदी प्रवाह, समावेश, स्रोत, निर्मल जल संग्रह, भूमिगत जल बहाव और भूमिगत जल संग्रह।",
+"nodeId": null
+}
+],
+null
+],
+[
+"back",
+{},
+true,
+null,
+[
+{
+"text": "वापस चलते हैं।",
+"nodeId": "n5"
+},
+{
+"text": "द्रवीभवन। सूर्य के नीचे बादलों के पास लिखा है। ऊपर पहुँची भाप ठंडी होकर बूँदें बनाती है।",
+"nodeId": "n5"
+}
+],
+"n5"
+],
+[
+"nope",
+{},
+false,
+"unknown_action",
+[
+{
+"text": "यह क्रिया उपलब्ध नहीं है।",
+"nodeId": "n5"
+}
+],
+"n5"
+]
+],
+"said": [
+[
+"next",
+[
+"next_component",
+{}
+]
+],
+[
+"go back",
+[
+"back",
+{}
+]
+],
+[
+"explain समुद्री जल संग्रह",
+[
+"explain_component",
+{
+"nodeId": "n2"
+}
+]
+],
+[
+"path to वाष्पीकरण",
+[
+"follow_path",
+{
+"targetId": "n3"
+}
+]
+],
+[
+"सूर्य",
+[
+"select_component",
+{
+"nodeId": "n1"
+}
+]
+],
+[
+"अगला",
+[
+"next_component",
+{}
+]
+],
+[
+"blah",
+null
+]
+]
+},
+{
+"name": "cell-cycle",
+"rows": [
+[
+"overview",
+{},
+true,
+null,
+[
+{
+"text": "कोशिका चक्र। यह कोशिका चक्र का वृत्ताकार आरेख है। लाल तीर घड़ी की दिशा में घूमते हैं। बड़ा हिस्सा अंतरावस्था है, जिसमें G1, S और G2 चरण हैं। ऊपर दाईं ओर छोटा नारंगी हिस्सा समसूत्रीय चरण है।",
+"nodeId": null
+},
+{
+"text": "इस चित्र में 8 भाग हैं: अंतरावस्था, G1 चरण, S चरण, G2 चरण, समसूत्रीय चरण, समसूत्रण, कोशिकाद्रव्य विभाजन और दो पुत्री कोशिकाएँ।",
+"nodeId": null
+}
+],
+null
+],
+[
+"next_component",
+{},
+true,
+null,
+[
+{
+"text": "अंतरावस्था। चक्र का सबसे बड़ा हिस्सा है। इसमें G1, S और G2 चरण आते हैं।",
+"nodeId": "n1"
+}
+],
+"n1"
+],
+[
+"next_component",
+{},
+true,
+null,
+[
+{
+"text": "G1 चरण। दाईं ओर का बैंगनी हिस्सा है। इसमें कोशिका की वृद्धि होती है।",
+"nodeId": "n2"
+}
+],
+"n2"
+],
+[
+"connections",
+{},
+true,
+null,
+[
+{
+"text": "इसके संबंध ये हैं।",
+"nodeId": "n2"
+},
+{
+"text": "कोशिकाद्रव्य विभाजन के बाद चक्र फिर से G1 चरण पर लौटता है।",
+"nodeId": "n7"
+},
+{
+"text": "G1 चरण के बाद S चरण आता है।",
+"nodeId": "n3"
+}
+],
+"n2"
+],
+[
+"explain_component",
+{},
+true,
+null,
+[
+{
+"text": "G1 चरण। दाईं ओर का बैंगनी हिस्सा है। इसमें कोशिका की वृद्धि होती है।",
+"nodeId": "n2"
+},
+{
+"text": "कोशिकाद्रव्य विभाजन के बाद चक्र फिर से G1 चरण पर लौटता है।",
+"nodeId": "n7"
+},
+{
+"text": "G1 चरण के बाद S चरण आता है।",
+"nodeId": "n3"
+}
+],
+"n2"
+],
+[
+"next_component",
+{},
+true,
+null,
+[
+{
+"text": "S चरण। बाईं ओर का नीला हिस्सा है। इसमें डीएनए का संश्लेषण होता है।",
+"nodeId": "n3"
+}
+],
+"n3"
+],
+[
+"back",
+{},
+true,
+null,
+[
+{
+"text": "वापस चलते हैं।",
+"nodeId": "n2"
+},
+{
+"text": "G1 चरण। दाईं ओर का बैंगनी हिस्सा है। इसमें कोशिका की वृद्धि होती है।",
+"nodeId": "n2"
+}
+],
+"n2"
+],
+[
+"repeat",
+{},
+true,
+null,
+[
+{
+"text": "वापस चलते हैं।",
+"nodeId": "n2"
+},
+{
+"text": "G1 चरण। दाईं ओर का बैंगनी हिस्सा है। इसमें कोशिका की वृद्धि होती है।",
+"nodeId": "n2"
+}
+],
+"n2"
+],
+[
+"previous_component",
+{},
+true,
+null,
+[
+{
+"text": "अंतरावस्था। चक्र का सबसे बड़ा हिस्सा है। इसमें G1, S और G2 चरण आते हैं।",
+"nodeId": "n1"
+}
+],
+"n1"
+],
+[
+"find_component",
+{
+"query": "zzz"
+},
+false,
+"unknown_id",
+[
+{
+"text": "इस चित्र में वह भाग नहीं मिला।",
+"nodeId": "n1"
+}
+],
+"n1"
+],
+[
+"select_component",
+{
+"nodeId": "n2"
+},
+true,
+null,
+[
+{
+"text": "G1 चरण। दाईं ओर का बैंगनी हिस्सा है। इसमें कोशिका की वृद्धि होती है।",
+"nodeId": "n2"
+}
+],
+"n2"
+],
+[
+"follow_path",
+{
+"targetId": "n5"
+},
+false,
+"unavailable",
+[
+{
+"text": "उस भाग तक कोई सत्यापित रास्ता नहीं है।",
+"nodeId": "n2"
+}
+],
+"n2"
+],
+[
+"follow_edge",
+{
+"edgeId": "e1"
+},
+true,
+null,
+[
+{
+"text": "G1 चरण के बाद S चरण आता है।",
+"nodeId": "n3"
+},
+{
+"text": "S चरण। बाईं ओर का नीला हिस्सा है। इसमें डीएनए का संश्लेषण होता है।",
+"nodeId": "n3"
+}
+],
+"n3"
+],
+[
+"overview",
+{},
+true,
+null,
+[
+{
+"text": "कोशिका चक्र। यह कोशिका चक्र का वृत्ताकार आरेख है। लाल तीर घड़ी की दिशा में घूमते हैं। बड़ा हिस्सा अंतरावस्था है, जिसमें G1, S और G2 चरण हैं। ऊपर दाईं ओर छोटा नारंगी हिस्सा समसूत्रीय चरण है।",
+"nodeId": null
+},
+{
+"text": "इस चित्र में 8 भाग हैं: अंतरावस्था, G1 चरण, S चरण, G2 चरण, समसूत्रीय चरण, समसूत्रण, कोशिकाद्रव्य विभाजन और दो पुत्री कोशिकाएँ।",
+"nodeId": null
+}
+],
+null
+],
+[
+"back",
+{},
+true,
+null,
+[
+{
+"text": "वापस चलते हैं।",
+"nodeId": "n3"
+},
+{
+"text": "S चरण। बाईं ओर का नीला हिस्सा है। इसमें डीएनए का संश्लेषण होता है।",
+"nodeId": "n3"
+}
+],
+"n3"
+],
+[
+"nope",
+{},
+false,
+"unknown_action",
+[
+{
+"text": "यह क्रिया उपलब्ध नहीं है।",
+"nodeId": "n3"
+}
+],
+"n3"
+]
+],
+"said": [
+[
+"next",
+[
+"next_component",
+{}
+]
+],
+[
+"go back",
+[
+"back",
+{}
+]
+],
+[
+"explain G1 चरण",
+[
+"explain_component",
+{
+"nodeId": "n2"
+}
+]
+],
+[
+"path to S चरण",
+[
+"follow_path",
+{
+"targetId": "n3"
+}
+]
+],
+[
+"अंतरावस्था",
+[
+"select_component",
+{
+"nodeId": "n1"
+}
+]
+],
+[
+"अगला",
+[
+"next_component",
+{}
+]
+],
+[
+"blah",
+null
+]
+]
+},
+{
+"name": "refraction",
+"rows": [
+[
+"overview",
+{},
+true,
+null,
+[
+{
+"text": "Refraction of light. Two panels show a lawn mower and a light ray crossing between a sidewalk and grass. In panel a the ray slows down and bends toward the perpendicular. In panel b it speeds up and bends away from the perpendicular.",
+"nodeId": null
+},
+{
+"text": "This diagram has 11 components: Panel a, Incident ray in panel a, Refracted ray in panel a, Panel b, Incident ray in panel b, Refracted ray in panel b, Sidewalk, Grass, Perpendicular, Angle theta 1 and Angle theta 2.",
+"nodeId": null
+}
+],
+null
+],
+[
+"next_component",
+{},
+true,
+null,
+[
+{
+"text": "Panel a. On the left, the ray and the lawn mower move down from the sidewalk onto the grass.",
+"nodeId": "n1"
+}
+],
+"n1"
+],
+[
+"next_component",
+{},
+true,
+null,
+[
+{
+"text": "Incident ray in panel a. Comes in from the top left across the sidewalk toward the boundary.",
+"nodeId": "n2"
+}
+],
+"n2"
+],
+[
+"connections",
+{},
+true,
+null,
+[
+{
+"text": "These are its connections.",
+"nodeId": "n2"
+},
+{
+"text": "In panel a, the incident ray becomes the refracted ray at the boundary.",
+"nodeId": "n3"
+},
+{
+"text": "Panel a contains its incident ray.",
+"nodeId": "n1"
+}
+],
+"n2"
+],
+[
+"explain_component",
+{},
+true,
+null,
+[
+{
+"text": "Incident ray in panel a. Comes in from the top left across the sidewalk toward the boundary.",
+"nodeId": "n2"
+},
+{
+"text": "In panel a, the incident ray becomes the refracted ray at the boundary.",
+"nodeId": "n3"
+},
+{
+"text": "Panel a contains its incident ray.",
+"nodeId": "n1"
+}
+],
+"n2"
+],
+[
+"next_component",
+{},
+true,
+null,
+[
+{
+"text": "Refracted ray in panel a. Continues into the grass and bends closer to the perpendicular because the light slows down.",
+"nodeId": "n3"
+}
+],
+"n3"
+],
+[
+"back",
+{},
+true,
+null,
+[
+{
+"text": "Going back.",
+"nodeId": "n2"
+},
+{
+"text": "Incident ray in panel a. Comes in from the top left across the sidewalk toward the boundary.",
+"nodeId": "n2"
+}
+],
+"n2"
+],
+[
+"repeat",
+{},
+true,
+null,
+[
+{
+"text": "Going back.",
+"nodeId": "n2"
+},
+{
+"text": "Incident ray in panel a. Comes in from the top left across the sidewalk toward the boundary.",
+"nodeId": "n2"
+}
+],
+"n2"
+],
+[
+"previous_component",
+{},
+true,
+null,
+[
+{
+"text": "Panel a. On the left, the ray and the lawn mower move down from the sidewalk onto the grass.",
+"nodeId": "n1"
+}
+],
+"n1"
+],
+[
+"find_component",
+{
+"query": "zzz"
+},
+false,
+"unknown_id",
+[
+{
+"text": "I could not find that component in this diagram.",
+"nodeId": "n1"
+}
+],
+"n1"
+],
+[
+"select_component",
+{
+"nodeId": "n2"
+},
+true,
+null,
+[
+{
+"text": "Incident ray in panel a. Comes in from the top left across the sidewalk toward the boundary.",
+"nodeId": "n2"
+}
+],
+"n2"
+],
+[
+"follow_path",
+{
+"targetId": "n5"
+},
+false,
+"unavailable",
+[
+{
+"text": "There is no verified path to that component.",
+"nodeId": "n2"
+}
+],
+"n2"
+],
+[
+"follow_edge",
+{
+"edgeId": "e1"
+},
+true,
+null,
+[
+{
+"text": "In panel a, the incident ray becomes the refracted ray at the boundary.",
+"nodeId": "n3"
+},
+{
+"text": "Refracted ray in panel a. Continues into the grass and bends closer to the perpendicular because the light slows down.",
+"nodeId": "n3"
+}
+],
+"n3"
+],
+[
+"overview",
+{},
+true,
+null,
+[
+{
+"text": "Refraction of light. Two panels show a lawn mower and a light ray crossing between a sidewalk and grass. In panel a the ray slows down and bends toward the perpendicular. In panel b it speeds up and bends away from the perpendicular.",
+"nodeId": null
+},
+{
+"text": "This diagram has 11 components: Panel a, Incident ray in panel a, Refracted ray in panel a, Panel b, Incident ray in panel b, Refracted ray in panel b, Sidewalk, Grass, Perpendicular, Angle theta 1 and Angle theta 2.",
+"nodeId": null
+}
+],
+null
+],
+[
+"back",
+{},
+true,
+null,
+[
+{
+"text": "Going back.",
+"nodeId": "n3"
+},
+{
+"text": "Refracted ray in panel a. Continues into the grass and bends closer to the perpendicular because the light slows down.",
+"nodeId": "n3"
+}
+],
+"n3"
+],
+[
+"nope",
+{},
+false,
+"unknown_action",
+[
+{
+"text": "That explorer action is not available.",
+"nodeId": "n3"
+}
+],
+"n3"
+]
+],
+"said": [
+[
+"next",
+[
+"next_component",
+{}
+]
+],
+[
+"go back",
+[
+"back",
+{}
+]
+],
+[
+"explain Incident ray in panel a",
+[
+"explain_component",
+{
+"nodeId": "n2"
+}
+]
+],
+[
+"path to Refracted ray in panel a",
+[
+"follow_path",
+{
+"targetId": "n3"
+}
+]
+],
+[
+"Panel a",
+[
+"select_component",
+{
+"nodeId": "n1"
+}
+]
+],
+[
+"अगला",
+[
+"next_component",
+{}
+]
+],
+[
+"blah",
+null
+]
+]
+}
+]
