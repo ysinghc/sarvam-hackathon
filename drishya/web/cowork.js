@@ -447,6 +447,42 @@ function appendText(assistant, delta) {
   assistant.bubble.scrollIntoView({ block: "end" });
 }
 
+function offerContinue(assistant, text) {
+  addStatus(assistant, `${text} Nothing was lost — continue to get the rest.`);
+  if (assistant.body.querySelector("[data-continue]")) return;
+  const button = el("button", { type: "button", class: "cw-mini-btn", text: "Continue", "data-continue": "1" });
+  button.addEventListener("click", () => continueRun(assistant, button));
+  const row = el("div", { class: "cw-approval-actions" }, button);
+  assistant.body.append(row);
+  assistant.bubble.scrollIntoView({ block: "end" });
+}
+
+async function continueRun(assistant, button) {
+  if (state.busy) return;
+  if (!state.sessionId) {
+    setHint("Start a new run first, then continue it.");
+    return;
+  }
+  if (button) button.disabled = true;
+  setBusy();
+  setHint("Continuing the run…");
+  try {
+    const response = await fetch("/api/cowork/run", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sessionId: state.sessionId, message: "Please continue from where you stopped." }),
+    });
+    if (!response.ok) throw new Error((await readJson(response)).detail || "Drishya Co-work could not continue.");
+    await consumeStream(response, assistant);
+  } catch (error) {
+    assistant.body.append(el("p", { class: "cw-error", text: error.message }));
+    finishBusy();
+  } finally {
+    if (state.busy) finishBusy();
+  }
+}
+
 async function continuation(responseId, assistant) {
   const response = await fetch("/api/cowork/continue", {
     method: "POST",
@@ -635,13 +671,14 @@ async function handleEvent(event, assistant) {
         el("small", { text: data.caption || data.mimeType || "Shared file · download to review" }),
       );
       if (state.sessionId && data.artifactId) {
-        card.append(el("a", { class: "cw-mini-btn", href: `/api/cowork/sessions/${enc(state.sessionId)}/artifacts/${enc(data.artifactId)}/download`, text: "Download" }));
+        const params = data.filename ? `?filename=${enc(data.filename)}` : "";
+        card.append(el("a", { class: "cw-mini-btn", href: `/api/cowork/sessions/${enc(state.sessionId)}/artifacts/${enc(data.artifactId)}/download${params}`, text: "Download" }));
       }
       addLinkCard(assistant, card);
       break;
     }
     case "data-turn-limit":
-      addStatus(assistant, "The run reached a response-length limit before finishing. Ask a narrower question or continue.");
+      offerContinue(assistant, "The run reached a response-length limit before finishing.");
       break;
     case "data-output-error":
     case "error":
@@ -649,6 +686,9 @@ async function handleEvent(event, assistant) {
       finishBusy();
       break;
     case "finish":
+      if (data && (data.finishReason === "length" || data.finishReason === "max_tokens")) {
+        offerContinue(assistant, "The run reached a response-length limit before finishing.");
+      }
       finishBusy();
       break;
     default:

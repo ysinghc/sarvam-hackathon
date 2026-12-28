@@ -952,15 +952,19 @@ export async function handleCoworkApi(request, env, url, user, authStub, usageSt
     const link = await managed(env, `/v1/conversations/${encodeURIComponent(sessionId)}/artifacts/${encodeURIComponent(artifactId)}/download-url`);
     if (!link.ok) return fail(502, await errorText(link));
     const data = await link.json();
-    const url = data.downloadUrl || data.url;
-    if (!url) return fail(502, "No download link was returned.");
-    const file = await fetch(url);
+    const signedUrl = data.downloadUrl || data.url;
+    if (!signedUrl || typeof signedUrl !== "string") return fail(502, "No download link was returned.");
+    let filename = url.searchParams.get("filename") || data.filename || data.originalName || data.original_name || "drishya-artifact";
+    try {
+      filename = new URL(signedUrl).searchParams.get("filename") || filename;
+    } catch {}
+    const file = await fetch(signedUrl);
     if (!file.ok) return fail(502, `The artifact download failed (${file.status}).`);
     const headers = new Headers();
     headers.set("Content-Type", file.headers.get("content-type") || "application/octet-stream");
     headers.set("Cache-Control", "private, no-store");
     headers.set("X-Content-Type-Options", "nosniff");
-    const name = clean(url.searchParams.get("filename") || data.filename || data.originalName || "drishya-artifact", 120);
+    const name = clean(filename, 120);
     headers.set("Content-Disposition", `attachment; filename="${name.replace(/["\\]/g, "")}"`);
     return new Response(file.body, { status: 200, headers });
   }
