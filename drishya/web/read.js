@@ -1,6 +1,7 @@
 /** The page reader: open a photo or a PDF, hear it part by part, and ask about it. */
 import { api, onTakeOver, playSound, takeOver } from "./sound.js";
 import { call } from "./talk.js";
+import { buildStudyPack, copyText, downloadText, renderStudyPackPreview, safeFilename } from "./cowork.js";
 
 const $ = (id) => document.getElementById(id);
 const PDF = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/";
@@ -31,6 +32,9 @@ let qHudAudio = null;
 let qHudStart = 0;
 let callTimer = null;
 let callStart = 0;
+let coworkOptions = { outputs: ["notes", "quiz", "plan"], destination: "download" };
+let coworkPack = null;
+let coworkReturnFocus = null;
 
 function stopQuestionMeter() {
   if (qHudTimer) {
@@ -168,6 +172,62 @@ function setMode(next) {
   $("page-turn").hidden = !book || book.count < 2;
   $("page-before").disabled = busy || !page || page.number < 2;
   $("page-after").disabled = busy || !page || page.number >= book.count;
+  refreshCompanion();
+}
+
+function refreshCompanion() {
+  const companion = $("page-companion");
+  if (!companion) return;
+  const open = !!page;
+  const started = !!page?.readStarted;
+  const complete = !!page?.readComplete;
+  const busy = ["thinking", "asking", "talking"].includes(mode);
+  for (const id of ["page-cowork", "companion-cowork", "page-cowork-main"]) {
+    const button = $(id);
+    if (!button) continue;
+    button.disabled = !open || !started || busy;
+    button.classList.toggle("is-ready", started);
+    button.classList.toggle("is-complete", complete);
+  }
+  const askButton = $("companion-ask");
+  if (askButton) askButton.disabled = !open || mode === "thinking" || mode === "talking";
+  const companionTalk = $("companion-talk");
+  if (companionTalk) {
+    companionTalk.hidden = !agent;
+    companionTalk.disabled = !open || mode === "asking" || (mode === "thinking" && !hangUp);
+    companionTalk.classList.toggle("live", mode === "talking");
+    companionTalk.firstElementChild.textContent = mode === "talking" ? "End call" : "Talk";
+  }
+  companion.classList.toggle("is-complete", open && complete);
+  companion.classList.toggle("is-ready", open && started);
+  const empty = $("companion-empty");
+  const live = $("companion-live");
+  if (empty) empty.hidden = open;
+  if (live) live.hidden = !open;
+  if (!open) {
+    const context = $("companion-context");
+    if (context) context.textContent = "Open a page to get started.";
+    return;
+  }
+  const context = $("companion-context");
+  if (context) context.textContent = complete ? `Page complete · ${book.title}` : started ? `Reading · ${book.title}` : `${book.title} · ready when you are`;
+  if ($("companion-parts")) $("companion-parts").textContent = String(page.parts.length);
+  if ($("companion-pictures")) $("companion-pictures").textContent = String(page.parts.filter((part) => part.kind === "picture").length);
+  if ($("companion-media")) $("companion-media").textContent = String(page.parts.filter((part) => part.kind === "table" || part.kind === "formula").length);
+  if ($("companion-reading")) {
+    $("companion-reading").textContent = complete
+      ? "You reached the end. Make a study pack or ask another question."
+      : started
+        ? `Now at part ${Math.min(at.part + 1, page.parts.length)} of ${page.parts.length}.`
+        : "Press K to play the page; the study pack unlocks when reading starts.";
+  }
+  if ($("companion-hint")) {
+    $("companion-hint").textContent = complete
+      ? "Page complete. Turn it into notes, a quiz and a revision plan with Indus Cowork."
+      : started
+        ? "Reading started. Ask, talk, or make a study pack · Indus Cowork."
+        : "Press K to start reading. Study pack unlocks after the page starts playing.";
+  }
 }
 
 function hush() {
@@ -293,6 +353,8 @@ async function turnTo(number, play = true) {
   }
   if (mine !== turn) return;
   page = found;
+  if (!("readStarted" in page)) page.readStarted = false;
+  if (!("readComplete" in page)) page.readComplete = false;
   at = { part: 0, piece: 0 };
   show();
   setMode("idle");
@@ -351,6 +413,9 @@ function show() {
     }),
   );
   mark();
+  coworkPack = null;
+  closeCoworkSheet(false);
+  refreshCompanion();
 }
 
 /** Light up the sentence being read, and its place on the printed page. */
@@ -416,6 +481,10 @@ async function read() {
   hush();
   const mine = turn;
   setMode("reading");
+  if (page && !page.readStarted) {
+    page.readStarted = true;
+    refreshCompanion();
+  }
   while (page && at.part < page.parts.length) {
     const part = page.parts[at.part];
     explainFrom(at.part);
@@ -451,10 +520,12 @@ async function read() {
     }
     at = { part: at.part + 1, piece: 0 };
   }
+  if (page) page.readComplete = true;
+  refreshCompanion();
   if (book.count > page.number) return turnTo(page.number + 1).catch(() => {});
   at = { part: 0, piece: 0 };
   setMode("idle");
-  say("That is the end. Press Q to ask about the page, or K to hear it again.");
+  say("That is the end. Press Q to ask about the page, W to make a study pack, or K to hear it again.");
 }
 
 const engaged = () => ["asking", "thinking", "talking"].includes(mode);
@@ -664,13 +735,107 @@ function resize(by) {
   }
 }
 
+// ---- Indus Cowork study pack ----
+
+function pageContext() {
+  const parts = page.parts.map((part) => ({
+    kind: part.kind,
+    text: part.text ?? "",
+    pieces: (part.pieces || []).map((piece) => ({ text: piece.text || "" })),
+  }));
+  return {
+    title: book?.title || "Page",
+    sourceTitle: book?.credit || "",
+    credit: book?.credit || "",
+    languageName: names[page.language] || page.language,
+    language: page.language,
+    pageNumber: page.number,
+    pageCount: book?.count || 1,
+    text: page.text || "",
+    parts,
+    asked: [...(page.asked || [])],
+  };
+}
+
+function selectedCoworkOutputs() {
+  return [...document.querySelectorAll('input[name="cowork-output"]:checked')].map((input) => input.value);
+}
+
+function rebuildCoworkPack() {
+  if (!page) return null;
+  coworkOptions = {
+    outputs: selectedCoworkOutputs(),
+    destination: $("cowork-destination")?.value || "download",
+  };
+  coworkPack = buildStudyPack(pageContext(), coworkOptions);
+  renderStudyPackPreview($("cowork-preview"), coworkPack);
+  const has = coworkPack.sections.length > 0;
+  for (const id of ["cowork-copy", "cowork-download", "cowork-open"]) {
+    const button = $(id);
+    if (!button) continue;
+    button.classList.toggle("is-disabled", !has);
+    button.setAttribute("aria-disabled", String(!has));
+  }
+  return coworkPack;
+}
+
+function openCowork() {
+  if (!page) return;
+  if (!page.readStarted) {
+    say("Press K to start reading first. Then Drishya can turn this page into a study pack.");
+    toast("Press K to start reading first.", "info");
+    return;
+  }
+  if (["thinking", "asking", "talking"].includes(mode)) return;
+  if (mode === "reading") {
+    hush();
+    setMode("idle");
+  }
+  coworkReturnFocus = document.activeElement;
+  if ($("cowork-context")) {
+    $("cowork-context").textContent = `${book.title} · ${names[page.language] || page.language} · ${page.parts.length} parts`;
+  }
+  if ($("cowork-status")) $("cowork-status").textContent = "";
+  rebuildCoworkPack();
+  $("cowork-sheet").hidden = false;
+  document.body.classList.add("sheet-open");
+  $("cowork-close").focus();
+}
+
+function closeCoworkSheet(restore = true) {
+  const sheet = $("cowork-sheet");
+  if (!sheet || sheet.hidden) return;
+  sheet.hidden = true;
+  document.body.classList.remove("sheet-open");
+  if (restore) coworkReturnFocus?.focus?.();
+}
+
+function trapSheetFocus(event) {
+  const sheet = $("cowork-sheet");
+  if (!sheet || sheet.hidden || event.key !== "Tab") return;
+  const focusable = [...sheet.querySelectorAll("button, a[href], input, select")].filter(
+    (element) => !element.disabled && !element.classList.contains("is-disabled") && element.offsetParent !== null,
+  );
+  if (!focusable.length) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
 const keys = {
-  k: toggle, n: () => step(1), b: () => step(-1), h: nextHeading, q: ask, t: talk, l: () => leaf(1), j: () => leaf(-1),
+  k: toggle, n: () => step(1), b: () => step(-1), h: nextHeading, q: ask, t: talk, w: openCowork, l: () => leaf(1), j: () => leaf(-1),
   "+": () => resize(1), "=": () => resize(1), "-": () => resize(-1),
 };
 document.addEventListener("keydown", (event) => {
   if (document.body.dataset.using !== "page" || !page) return;
-  if (event.ctrlKey || event.metaKey || event.altKey || event.repeat || event.target.closest("input, select")) return;
+  if (!$("cowork-sheet")?.hidden) return;
+  if (event.ctrlKey || event.metaKey || event.altKey || event.repeat || event.target.closest("input, select, textarea, [contenteditable='true']")) return;
   const action = keys[event.key.toLowerCase()];
   if (action) {
     event.preventDefault();
@@ -683,12 +848,14 @@ function closePage() {
   hangUp?.();
   hideQuestionHud();
   hideCallHud();
+  closeCoworkSheet(false);
   document.body.classList.remove("reading-page");
   document.body.dataset.using = "";
   $("page").hidden = true;
   page = null;
   book = null;
   setMode("idle");
+  refreshCompanion();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -698,6 +865,11 @@ $("page-back").onclick = keys.b;
 $("page-heading").onclick = nextHeading;
 $("page-ask").onclick = ask;
 $("page-talk").onclick = talk;
+$("page-cowork").onclick = openCowork;
+$("companion-ask").onclick = ask;
+$("companion-talk").onclick = talk;
+$("companion-cowork").onclick = openCowork;
+$("page-cowork-main").onclick = openCowork;
 $("page-before").onclick = keys.j;
 $("page-after").onclick = keys.l;
 $("page-smaller").onclick = keys["-"];
@@ -707,7 +879,48 @@ $("call-end").onclick = () => hangUp?.();
 $("page-hud-send").onclick = () => {
   if (recorder?.state === "recording") recorder.stop();
 };
+$("cowork-close").onclick = () => closeCoworkSheet();
+$("cowork-sheet").addEventListener("click", (event) => {
+  if (event.target === $("cowork-sheet")) closeCoworkSheet();
+});
+for (const input of document.querySelectorAll('input[name="cowork-output"]')) {
+  input.addEventListener("change", () => rebuildCoworkPack());
+}
+$("cowork-destination").addEventListener("change", () => rebuildCoworkPack());
+$("cowork-copy").onclick = async () => {
+  if (!coworkPack?.sections.length) return;
+  try {
+    await copyText(coworkPack.brief);
+    $("cowork-status").textContent = "Cowork brief copied. Paste it into Indus Cowork.";
+    toast("Cowork brief copied.", "info");
+  } catch {
+    $("cowork-status").textContent = "Could not copy automatically. Use Download .md instead.";
+  }
+};
+$("cowork-download").onclick = () => {
+  if (!coworkPack?.sections.length) return;
+  downloadText(safeFilename(book?.title || "page"), coworkPack.markdown);
+  $("cowork-status").textContent = "Markdown draft downloaded.";
+};
+$("cowork-open").addEventListener("click", (event) => {
+  if (!coworkPack?.sections.length) {
+    event.preventDefault();
+    return;
+  }
+  copyText(coworkPack.brief).catch(() => {});
+  $("cowork-status").textContent = "Opening Indus Cowork and copying the brief for your draft.";
+});
+document.addEventListener("keydown", (event) => {
+  if ($("cowork-sheet")?.hidden) return;
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeCoworkSheet();
+  } else if (event.key === "Tab") {
+    trapSheetFocus(event);
+  }
+});
 resize(0);
+refreshCompanion();
 
 $("open-page").onsubmit = async (event) => {
   event.preventDefault();
@@ -728,6 +941,8 @@ export function start({ languages, pages, agent: caller }) {
   agent = caller;
   names = languages;
   $("page-talk").hidden = !agent;
+  if ($("companion-talk")) $("companion-talk").hidden = !agent;
+  refreshCompanion();
   $("page-language").append(...Object.entries(languages).map(([code, name]) => new Option(name, code)));
   $("page-samples").replaceChildren(
     ...pages.map((sample) => {

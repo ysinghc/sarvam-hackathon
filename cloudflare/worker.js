@@ -574,7 +574,7 @@ async function handleApi(request, env, url) {
   if (path === "/api/admin/upload" && method === "PUT") {
     if (!env.ADMIN_TOKEN || request.headers.get("x-admin-token") !== env.ADMIN_TOKEN) return fail(403, "Forbidden.");
     const key = url.searchParams.get("key") || "";
-    const webFiles = ["index.html", "watch.html", "demos.html", "read.html", "style.css", "site.js", "app.js", "read.js", "talk.js", "sound.js", "home.js"];
+    const webFiles = ["index.html", "watch.html", "demos.html", "read.html", "cowork.html", "style.css", "site.js", "app.js", "read.js", "talk.js", "sound.js", "home.js", "cowork.js"];
     if (!key || key.startsWith("/") || key.includes("..") || !(key.startsWith("samples/") || key.startsWith("demo/") || key.startsWith("img/") || webFiles.includes(key))) {
       return fail(400, "Bad key.");
     }
