@@ -291,6 +291,8 @@ async function deleteAccount(event) {
 
 function requireAuth(reason = "Sign in to continue.") {
   if (state.user) return true;
+  // The local FastAPI server has no accounts.
+  if (!state.available && ["localhost", "127.0.0.1"].includes(location.hostname)) return true;
   open("signin", reason);
   return false;
 }
