@@ -1,5 +1,58 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "fastapi",
-  "regions": ["bom1"]
+  "regions": [
+    "bom1"
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "drishya.lothnic.dev"
+        }
+      ],
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": {
+            "key": "origin"
+          },
+          "args": "https://drishya.ysinghc.workers.dev"
+        }
+      ],
+      "continue": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!api/pages|api/speech|api/talk/).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "drishya.lothnic.dev"
+        }
+      ],
+      "destination": "https://drishya.ysinghc.workers.dev/$1"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "drishya.lothnic.dev"
+        }
+      ],
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "0"
+        }
+      ]
+    }
+  ]
 }
