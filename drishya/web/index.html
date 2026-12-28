@@ -53,317 +53,99 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
 </header>
 
 <main id="main">
-  <section class="hero" aria-labelledby="hero-title">
-    <span class="orb orb-a" aria-hidden="true"></span>
-    <span class="orb orb-b" aria-hidden="true"></span>
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="pill reveal">Sarvam Year-End Hackathon · 2026</p>
-        <h1 id="hero-title" class="hero-title reveal" style="--i:1">Every graph and every page, <span class="mark">read aloud</span> in your language.</h1>
-        <p class="hero-lead lead reveal" style="--i:2">Drishya reads textbook pages and lecture graphs aloud in ten Indian languages — with pictures, tables and formulas in words, for blind and low-vision students.</p>
-        <div class="hero-actions reveal" style="--i:3">
+  <section class="home-hero" aria-labelledby="hero-title">
+    <div class="wrap home-hero-grid">
+      <div>
+        <h1 id="hero-title" class="home-title">Every graph and every page, read aloud in your language.</h1>
+        <p class="lead">Drishya reads textbook pages and lecture graphs aloud in ten Indian languages — with pictures, tables and formulas in words, for blind and low-vision students.</p>
+        <div class="hero-actions">
           <a class="btn btn-primary" href="read.html">Read a page <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn" href="watch.html">Try the lecture demo</a>
-          <a class="hero-text-link" href="cowork.html">For teachers: Cowork <span aria-hidden="true">→</span></a>
         </div>
       </div>
-
-      <div class="hero-visual reveal" style="--i:2">
-        <span class="halo" aria-hidden="true"></span>
-        <div class="listen-shell">
-          <div class="mock-bar">
-            <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="mock-title">Real textbook page · Hindi</span>
-          </div>
-          <div class="listen" id="listen" role="group" aria-label="Hear part of a real textbook page">
-            <div class="listen-page">
-              <img id="listen-image" src="img/picture.jpg" width="1240" height="783" alt="">
-              <i id="listen-box" aria-hidden="true"></i>
-            </div>
-            <div class="listen-now">
-              <button class="listen-play" id="listen-play" type="button"><span class="listen-icon" aria-hidden="true"></span><span id="listen-label">Play</span></button>
-              <div class="listen-words">
-                <p id="listen-text" lang="hi">यह कोशिका चक्र का एक वृत्ताकार आरेख है।</p>
-                <p id="listen-gloss">This is a circular diagram of the cell cycle.</p>
-              </div>
-            </div>
-            <div class="listen-parts" id="listen-parts" role="group" aria-label="Choose what to hear">
-              <button type="button" data-part="picture" aria-pressed="true">Picture, in Hindi</button>
-              <button type="button" data-part="table" aria-pressed="false">Table, in Bengali</button>
-              <button type="button" data-part="formula" aria-pressed="false">Formula, in English</button>
-            </div>
-            <p class="listen-status" id="listen-status" role="status"></p>
-          </div>
-          <span class="float-chip float-a"><kbd>K</kbd> Hear the page</span>
-          <span class="float-chip float-b"><kbd>Q</kbd> Ask aloud</span>
-        </div>
-      </div>
+      <figure class="demo-player">
+        <video controls preload="none" playsinline poster="demo/poster.jpg" src="demo/charts-hindi.mp4" aria-label="Drishya demo film: a lecture graph explained aloud in Hindi"></video>
+        <figcaption><span>A lecture graph, explained aloud in Hindi.</span><a href="demos.html">More demos →</a></figcaption>
+      </figure>
     </div>
-
-    <section class="strip" aria-label="Built with Sarvam AI">
-      <div class="wrap strip-row">
-        <p class="strip-label">Built with Sarvam AI</p>
-        <div class="strip-marquee">
-          <div class="strip-track">
-            <div class="strip-group">
-              <span class="strip-chip">Saaras v4 · speech to text</span>
-              <span class="strip-chip">Bulbul v4 Flash · voice</span>
-              <span class="strip-chip">Gemma 4 · reads graphs &amp; pictures</span>
-              <span class="strip-chip">Document AI · slides &amp; pages</span>
-              <span class="strip-chip">Sarvam 105B · reasoning</span>
-              <span class="strip-chip">Sarvam Translate</span>
-              <span class="strip-chip">Content Studio · dubbing</span>
-              <span class="strip-chip">Voice Agents · calls</span>
-              <span class="strip-chip">Drishya Co-work · study packs</span>
-            </div>
-            <div class="strip-group" aria-hidden="true">
-              <span class="strip-chip">Saaras v4 · speech to text</span>
-              <span class="strip-chip">Bulbul v4 Flash · voice</span>
-              <span class="strip-chip">Gemma 4 · reads graphs &amp; pictures</span>
-              <span class="strip-chip">Document AI · slides &amp; pages</span>
-              <span class="strip-chip">Sarvam 105B · reasoning</span>
-              <span class="strip-chip">Sarvam Translate</span>
-              <span class="strip-chip">Content Studio · dubbing</span>
-              <span class="strip-chip">Voice Agents · calls</span>
-              <span class="strip-chip">Drishya Co-work · study packs</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <p class="home-built">Built with Sarvam AI — speech, voice, translation and Managed Agents.</p>
   </section>
 
-  <section class="section product-section" id="product" aria-roledescription="carousel" aria-label="Our two products">
-    <div class="product-sticky">
-      <div class="wrap product-wrap">
-        <div class="product-head reveal">
-          <div class="product-heading">
-            <p class="kicker">The product</p>
-            <h2>Two ways Drishya makes a page speak.</h2>
-            <p class="lead">One sits beside a lecture and explains every graph. The other reads a whole textbook page — text, tables, formulas and pictures — aloud in the student’s language, then hands it to Cowork for a study pack.</p>
-          </div>
-          <div class="product-rail" role="tablist" aria-label="Our products">
-            <button class="prod-tab" id="tab-lecture" role="tab" type="button" aria-selected="true" aria-controls="slide-lecture" tabindex="0">
-              <span class="prod-tab-num">01</span><span>Drishya Shruti</span>
-            </button>
-            <button class="prod-tab" id="tab-reader" role="tab" type="button" aria-selected="false" aria-controls="slide-reader" tabindex="-1">
-              <span class="prod-tab-num">02</span><span>Drishya Path</span>
-            </button>
-            <span class="product-progress" aria-hidden="true"><i></i></span>
-          </div>
-        </div>
-
-        <div class="product-stage" id="product-stage" aria-live="polite">
-          <div class="product-track" id="product-track">
-            <article class="product-slide is-active" id="slide-lecture" role="tabpanel" aria-labelledby="tab-lecture">
-              <div class="product-slide-inner">
-                <div class="slide-copy">
-                  <span class="slide-badge">Drishya Shruti · Paused at a graph</span>
-                  <h3>It doesn’t just transcribe the lecture. It stops, looks, checks and speaks.</h3>
-                  <p class="lead">Drishya watches for each new graph, reads the slide and chart, checks each sentence, and explains it aloud in the student’s language — then lets the lecture carry on.</p>
-                  <ul class="point-list slide-points">
-                    <li><strong>Reads the slide, then the graph.</strong> Document AI pulls labels and axis ranges; Gemma 4 describes the panel and Clef drops anything the picture doesn’t support.</li>
-                    <li><strong>Explains it in the student’s language.</strong> Each checked description is spoken aloud with every symbol spelled out.</li>
-                    <li><strong>Hands control to the student.</strong> Ask aloud <kbd>Q</kbd>, try practice <kbd>P</kbd>, hear the teacher <kbd>T</kbd>, or dictate a note <kbd>D</kbd>.</li>
-                  </ul>
-                  <div class="key-row" aria-label="Lecture shortcuts">
-                    <span class="mini-key"><kbd>K</kbd> Play / pause</span>
-                    <span class="mini-key"><kbd>R</kbd> Repeat</span>
-                    <span class="mini-key"><kbd>N</kbd> Next graph</span>
-                    <span class="mini-key"><kbd>Q</kbd> Ask</span>
-                  </div>
-                  <div class="slide-actions">
-                    <a class="btn btn-primary" href="watch.html">Open Drishya Shruti <span class="arrow" aria-hidden="true">→</span></a>
-                    <a class="slide-link" href="demos.html">Watch the film <span class="arrow" aria-hidden="true">→</span></a>
-                  </div>
-                </div>
-                <div class="slide-visual">
-                  <div class="lecture-visual">
-                    <div class="slide-media-frame">
-                      <img src="img/lecture.jpg" width="1440" height="810" alt="A lecture slide with four small line charts, titled An Original Line Chart.">
-                      <span class="media-badge"><span class="pulse-dot" aria-hidden="true"></span> Graph detected · paused</span>
-                    </div>
-                    <div class="proof-stack slide-proof">
-                      <div class="proof-card">
-                        <span class="proof-tag">Sentence check</span>
-                        <p>“The x-axis is Years, from 0 to 5, and one line dips near year 3.”</p>
-                        <div class="proof-meter" aria-hidden="true"><i></i></div>
-                        <span class="proof-ok">Checked against the frame · 0.95</span>
-                      </div>
-                      <div class="proof-card">
-                        <span class="proof-tag">Student asks</span>
-                        <p class="q">“Which line is highest at year 5?”</p>
-                        <p class="a">“The top line rises to the highest point at year 5.”</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="pipeline-line" aria-label="How the lecture explainer works">
-                  <span class="pipeline-title">Under the hood</span>
-                  <ol class="pipeline-flow">
-                    <li><b>01</b> Saaras v4 listens</li>
-                    <li><b>02</b> Graphs found</li>
-                    <li><b>03</b> Themis decides</li>
-                    <li><b>04</b> Document AI reads</li>
-                    <li><b>05</b> Gemma 4 describes</li>
-                    <li><b>06</b> Clef checks</li>
-                    <li><b>07</b> Bulbul speaks</li>
-                  </ol>
-                </div>
-              </div>
-            </article>
-
-            <article class="product-slide" id="slide-reader" role="tabpanel" aria-labelledby="tab-reader" aria-hidden="true" inert>
-              <div class="product-slide-inner">
-                <div class="slide-copy">
-                  <span class="slide-badge">Drishya Path · Photo or PDF · 10 languages</span>
-                  <h3>Every textbook page, read aloud — pictures, tables and formulas included.</h3>
-                  <p class="lead">A screen reader goes silent at the diagram, runs a table together and drops the small 2 in H₂O. Drishya reads the whole page in order and describes every picture.</p>
-                  <ul class="point-list slide-points">
-                    <li><strong>Photos and PDFs, part by part.</strong> Choose a language and follow every sentence while the printed-page box keeps your place.</li>
-                    <li><strong>Tables, formulas and pictures.</strong> Rows are spoken with their headings, symbols are spelled out, and each picture is described and checked.</li>
-                    <li><strong>Ask, talk, or make a study pack.</strong> Press <kbd>Q</kbd> for a spoken question, <kbd>T</kbd> for the Voice Agent, or <kbd>W</kbd> to turn the page into notes, a quiz and a revision plan with Drishya Co-work.</li>
-                  </ul>
-                  <div class="key-row" aria-label="Reader shortcuts">
-                    <span class="mini-key"><kbd>K</kbd> Play</span>
-                    <span class="mini-key"><kbd>Q</kbd> Ask</span>
-                    <span class="mini-key"><kbd>T</kbd> Talk</span>
-                    <span class="mini-key"><kbd>W</kbd> Study pack</span>
-                  </div>
-                  <div class="slide-actions">
-                    <a class="btn btn-primary" href="read.html">Open Drishya Path <span class="arrow" aria-hidden="true">→</span></a>
-                    <a class="slide-link" href="cowork.html">Cowork for teachers <span class="arrow" aria-hidden="true">→</span></a>
-                  </div>
-                </div>
-                <div class="slide-visual">
-                  <div class="reader-visual">
-                    <div class="reader-feature-frame">
-                      <img src="img/reader.jpg" width="1440" height="900" alt="The page reader on a laptop. A Hindi sentence is highlighted, and a box marks its place on the printed English page.">
-                      <img class="reader-phone-thumb" src="img/reader-phone.jpg" width="585" height="1200" alt="The page reader on a phone, with the text made very large.">
-                      <span class="media-badge"><span class="pulse-dot" aria-hidden="true"></span> Sentence highlighted · boxed on print</span>
-                    </div>
-                    <div class="slide-cowork-card">
-                      <span class="cowork-orb" aria-hidden="true"></span>
-                      <div>
-                        <strong>Study pack · Drishya Co-work</strong>
-                        <small>Notes · Practice quiz · Revision plan · Accessible doc</small>
-                      </div>
-                      <em>Draft for review</em>
-                    </div>
-                  </div>
-                </div>
-                <div class="pipeline-line" aria-label="How the page reader works">
-                  <span class="pipeline-title">Under the hood</span>
-                  <ol class="pipeline-flow">
-                    <li><b>01</b> Photo or PDF</li>
-                    <li><b>02</b> Document AI finds blocks</li>
-                    <li><b>03</b> Sarvam 105B translates</li>
-                    <li><b>04</b> Tables &amp; symbols spoken</li>
-                    <li><b>05</b> Gemma 4 + Clef describe pictures</li>
-                    <li><b>06</b> Bulbul · Saaras · Voice Agents</li>
-                    <li><b>07</b> Drishya Co-work packs</li>
-                  </ol>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="product-snap" aria-hidden="true"></div>
-    <div class="product-snap product-snap-2" aria-hidden="true"></div>
-  </section>
-
-  <section class="section" id="languages">
+  <section class="section" id="product" aria-labelledby="product-title">
     <div class="wrap">
-      <div class="section-head reveal">
+      <div class="section-head">
+        <p class="kicker">The product</p>
+        <h2 id="product-title">Two ways Drishya makes a page speak.</h2>
+        <p class="lead">One sits beside a lecture and explains every graph. The other reads a whole textbook page aloud, then hands it to Co-work for a study pack.</p>
+      </div>
+      <div class="product-rows">
+        <article class="product-row">
+          <div>
+            <h3>Drishya Shruti · live lectures</h3>
+            <p class="lead">The lecture pauses at each graph. Drishya reads the slide and chart, checks every sentence against the picture, and explains it in the student’s language before the lecture carries on. Students can ask aloud, hear the teacher again, or try a practice question.</p>
+            <p><a class="btn btn-primary" href="watch.html">Open Drishya Shruti <span class="arrow" aria-hidden="true">→</span></a></p>
+          </div>
+          <img src="img/lecture.jpg" width="1440" height="810" loading="lazy" alt="A lecture slide with four small line charts, titled An Original Line Chart.">
+        </article>
+        <article class="product-row">
+          <div>
+            <h3>Drishya Path · page reader</h3>
+            <p class="lead">Upload a photo or PDF of any textbook page. Drishya reads it in order — text, tables, formulas and pictures described — in the language you choose, and keeps your place on the printed page. A voice call can answer questions about it.</p>
+            <p><a class="btn btn-primary" href="read.html">Open Drishya Path <span class="arrow" aria-hidden="true">→</span></a></p>
+          </div>
+          <img src="img/reader.jpg" width="1440" height="900" loading="lazy" alt="The page reader on a laptop. A Hindi sentence is highlighted, and a box marks its place on the printed English page.">
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="languages" aria-labelledby="languages-title">
+    <div class="wrap">
+      <div class="section-head">
         <p class="kicker">Languages</p>
-        <h2>One graph, ready in ten Indian languages.</h2>
-        <p class="lead">Tap a language to hear the same graph described in it. Samples spend no credits.</p>
+        <h2 id="languages-title">One graph, ready in ten Indian languages.</h2>
+        <p class="lead">Every lecture in the library is prepared in Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu. The samples below are free to listen to.</p>
       </div>
-      <div class="langs-grid stagger" role="group" aria-label="Languages">
-        <button type="button" class="lang-link" data-lecture="charts-hindi" data-lang="hi" data-name="Hindi" aria-pressed="false"><span class="lang-native" lang="hi">हिन्दी</span><span class="lang-en">Hindi</span></button>
-        <button type="button" class="lang-link" data-lecture="charts-bengali" data-lang="bn" data-name="Bengali" aria-pressed="false"><span class="lang-native" lang="bn">বাংলা</span><span class="lang-en">Bengali</span></button>
-        <button type="button" class="lang-link" data-lecture="charts-gujarati" data-lang="gu" data-name="Gujarati" aria-pressed="false"><span class="lang-native" lang="gu">ગુજરાતી</span><span class="lang-en">Gujarati</span></button>
-        <button type="button" class="lang-link" data-lecture="charts-kannada" data-lang="kn" data-name="Kannada" aria-pressed="false"><span class="lang-native" lang="kn">ಕನ್ನಡ</span><span class="lang-en">Kannada</span></button>
-        <button type="button" class="lang-link" data-lecture="charts-malayalam" data-lang="ml" data-name="Malayalam" aria-pressed="false"><span class="lang-native" lang="ml">മലയാളം</span><span class="lang-en">Malayalam</span></button>
-        <button type="button" class="lang-link" data-lecture="charts-marathi" data-lang="mr" data-name="Marathi" aria-pressed="false"><span class="lang-native" lang="mr">मराठी</span><span class="lang-en">Marathi</span></button>
-        <button type="button" class="lang-link" data-lecture="charts-odia" data-lang="or" data-name="Odia" aria-pressed="false"><span class="lang-native" lang="or">ଓଡ଼ିଆ</span><span class="lang-en">Odia</span></button>
-        <button type="button" class="lang-link" data-lecture="charts-punjabi" data-lang="pa" data-name="Punjabi" aria-pressed="false"><span class="lang-native" lang="pa">ਪੰਜਾਬੀ</span><span class="lang-en">Punjabi</span></button>
-        <button type="button" class="lang-link" data-lecture="charts-tamil" data-lang="ta" data-name="Tamil" aria-pressed="false"><span class="lang-native" lang="ta">தமிழ்</span><span class="lang-en">Tamil</span></button>
-        <button type="button" class="lang-link" data-lecture="charts-telugu" data-lang="te" data-name="Telugu" aria-pressed="false"><span class="lang-native" lang="te">తెలుగు</span><span class="lang-en">Telugu</span></button>
-      </div>
-      <div class="tongue-now reveal">
-        <img src="img/lecture.jpg" width="1440" height="810" loading="lazy" alt="The lecture slide with four line charts">
-        <div class="tongue-copy">
-          <p class="tongue-label">Drishya · Lecture 23 graph</p>
-          <p id="tongue-text" tabindex="0">Choose a language to hear these four charts described.</p>
-          <a class="btn btn-small" id="tongue-link" href="watch.html?lecture=charts-hindi">Open the lecture in Hindi</a>
-        </div>
+      <ul class="language-list">
+        <li><span class="language-native" lang="hi">हिन्दी</span><span class="language-name">Hindi</span></li>
+        <li><span class="language-native" lang="bn">বাংলা</span><span class="language-name">Bengali</span></li>
+        <li><span class="language-native" lang="gu">ગુજરાતી</span><span class="language-name">Gujarati</span></li>
+        <li><span class="language-native" lang="kn">ಕನ್ನಡ</span><span class="language-name">Kannada</span></li>
+        <li><span class="language-native" lang="ml">മലയാളം</span><span class="language-name">Malayalam</span></li>
+        <li><span class="language-native" lang="mr">मराठी</span><span class="language-name">Marathi</span></li>
+        <li><span class="language-native" lang="or">ଓଡ଼ିଆ</span><span class="language-name">Odia</span></li>
+        <li><span class="language-native" lang="pa">ਪੰਜਾਬੀ</span><span class="language-name">Punjabi</span></li>
+        <li><span class="language-native" lang="ta">தமிழ்</span><span class="language-name">Tamil</span></li>
+        <li><span class="language-native" lang="te">తెలుగు</span><span class="language-name">Telugu</span></li>
+      </ul>
+      <p><a class="btn" href="watch.html">Listen in the lecture demo <span class="arrow" aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <section class="section" id="classroom" aria-labelledby="cowork-title">
+    <div class="wrap narrow-copy">
+      <p class="kicker">For teachers · Drishya Co-work</p>
+      <h2 id="cowork-title">A whole course, turned into accessible study packs.</h2>
+      <p class="lead">Connect the files and tools your team already uses. Drishya supplies the page context; Drishya Co-work drafts notes, quizzes and revision plans, and leaves every pack as a draft for a teacher to review.</p>
+      <ul class="point-list">
+        <li><strong>Bulk reading packs.</strong> A chapter or reading list becomes notes, quizzes and revision plans for every learner.</li>
+        <li><strong>Connect your apps.</strong> Pull from Google Drive, Docs, Notion, Slack, Gmail and Calendar.</li>
+        <li><strong>Approval built in.</strong> Nothing is shared or sent until a teacher says yes.</li>
+      </ul>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="cowork.html">Open Co-work for teachers <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
 
-  <section class="section" id="classroom">
-    <div class="wrap split cowork-split">
-      <div class="reveal">
-        <p class="kicker">For teachers · Drishya Co-work</p>
-        <h2>A whole course, turned into accessible study packs.</h2>
-        <p class="lead">Connect the files and tools your team already uses. Drishya supplies the page context; Drishya Co-work plans the work, drafts the pack and leaves it for your review.</p>
-        <ul class="point-list">
-          <li><strong>Bulk reading packs.</strong> Turn a chapter, unit or reading list into notes, quizzes and revision plans for every learner.</li>
-          <li><strong>Connect 100+ apps.</strong> Pull from Google Drive, Notion, Google Docs and Slack; run on a schedule and collect comments on one draft.</li>
-          <li><strong>Human approval built in.</strong> Every document, deck or update stays a draft until a teacher or accessibility lead says yes.</li>
-        </ul>
-        <div class="hero-actions cowork-actions">
-          <a class="btn btn-primary" href="cowork.html">Open Cowork for teachers <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn" href="read.html">Open Drishya Path</a>
-        </div>
-      </div>
-      <div class="cowork-window reveal" style="--i:1" aria-label="Drishya Co-work course workspace preview">
-        <div class="cowork-window-bar">
-          <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="cowork-window-title">Drishya Co-work · Course workspace</span>
-          <span class="cowork-status-pill"><span class="approval-dot" aria-hidden="true"></span>Draft for review</span>
-        </div>
-        <div class="cowork-window-body">
-          <div class="cowork-source-row">
-            <span class="cowork-sources-label">Sources</span>
-            <div class="cowork-source-list">
-              <span class="cowork-source"><img src="img/picture.jpg" alt="">biology-ch10.pdf</span>
-              <span class="cowork-source"><img src="img/table.jpg" alt="">refraction-table.jpg</span>
-              <span class="cowork-source-chip">Google Drive</span>
-              <span class="cowork-source-chip">Notion</span>
-            </div>
-          </div>
-          <div class="cowork-flow">
-            <div class="cowork-step done"><span class="cowork-step-num">1</span><div><strong>Drishya page context</strong><small>Text, tables, formulas and picture descriptions</small></div></div>
-            <div class="cowork-step active"><span class="cowork-step-num">2</span><div><strong>Cowork builds the pack</strong><small>Notes, quiz, revision plan and accessible doc</small></div></div>
-            <div class="cowork-step"><span class="cowork-step-num">3</span><div><strong>Teacher reviews</strong><small>Comments and approval before sharing</small></div></div>
-          </div>
-          <div class="cowork-artifacts">
-            <div class="cowork-artifact"><span class="artifact-dot notes" aria-hidden="true"></span><div><strong>Study notes</strong><small>3 pages · large print</small></div><em>Draft</em></div>
-            <div class="cowork-artifact"><span class="artifact-dot quiz" aria-hidden="true"></span><div><strong>Practice quiz</strong><small>6 questions · spoken-ready</small></div><em>Draft</em></div>
-            <div class="cowork-artifact"><span class="artifact-dot plan" aria-hidden="true"></span><div><strong>Revision plan</strong><small>3 sessions over 7 days</small></div><em>Draft</em></div>
-            <div class="cowork-artifact"><span class="artifact-dot doc" aria-hidden="true"></span><div><strong>Accessible pack</strong><small>Screen-reader headings · alt text</small></div><em>Draft</em></div>
-          </div>
-          <div class="cowork-window-foot"><span>Connected: Google Drive · Google Docs · Notion · Slack</span><span>Scheduled: Monday 8:00 AM</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta-band">
+  <section class="simple-cta" aria-labelledby="cta-title">
     <div class="wrap">
-      <div class="cta-card reveal">
-        <p class="kicker">Playground</p>
-        <h2>Try it in the playground.</h2>
-        <p class="lead">The 20-lecture library and 4 sample pages are free. Sign in for uploads, live questions and Drishya Co-work — only 5 preview accounts are open.</p>
-        <div class="cta-actions">
-          <a class="btn btn-primary" href="watch.html">Open Drishya Shruti <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn" href="read.html">Open Drishya Path</a>
-          <a class="btn" href="cowork.html">Drishya Co-work for teachers</a>
-        </div>
+      <h2 id="cta-title">Try it in the playground.</h2>
+      <p class="lead">The 20-lecture library and 4 sample pages are free. Sign in for uploads, live questions and Drishya Co-work.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="watch.html">Open Drishya Shruti <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href="read.html">Open Drishya Path</a>
+        <a class="btn" href="cowork.html">Co-work for teachers</a>
       </div>
     </div>
   </section>
@@ -397,6 +179,5 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
 </footer>
 <div id="toast" class="toast" role="alert" aria-live="assertive" hidden></div>
 <script src="site.js" type="module"></script>
-<script type="module" src="home.js"></script>
 </body>
 </html>
