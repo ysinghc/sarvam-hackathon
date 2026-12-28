@@ -59,6 +59,7 @@ DAILY = {
     "pages": int(os.environ.get("DRISHYA_PAGES_PER_DAY", 100)),
     "explanations": int(os.environ.get("DRISHYA_EXPLANATIONS_PER_DAY", 1000)),
     "calls": int(os.environ.get("DRISHYA_CALLS_PER_DAY", 20)),
+    "explorers": int(os.environ.get("DRISHYA_EXPLORERS_PER_DAY", 40)),
 }
 # The Voice Agent for calls about a page, as organisation/workspace/app. Without it there is no call button.
 AGENT = tuple(filter(None, os.environ.get("DRISHYA_AGENT", "").split("/")))
@@ -75,6 +76,7 @@ CREDIT_COST = {
     "page_questions": 3,
     "speech": 1,
     "calls": 1,
+    "explorers": 4,
 }
 # Where the big sound and video files of the lecture library are, for a host with a small upload limit.
 LIBRARY = os.environ.get("DRISHYA_LIBRARY", "").rstrip("/")
@@ -151,7 +153,8 @@ class BodyLimit:
 
     async def __call__(self, scope, receive, send):
         path = scope.get("path", "")
-        recording, of_page = "/moments/" in path, "/pages" in path
+        recording = "/moments/" in path or path.endswith("/listen")
+        of_page = "/pages" in path or path.startswith("/api/explorers")
         limit = (MAX_QUESTION_BYTES if recording else MAX_PAGE_BYTES if of_page else MAX_BYTES) + 10_000
         seen = 0
 
@@ -282,6 +285,7 @@ def start() -> dict:
         "pages": page_samples,
         "agent": dict(zip(("org_id", "workspace_id", "app_id"), AGENT)) if len(AGENT) == 3 else None,
         "credits": credit_status(),
+        "explorer": os.environ.get("DRISHYA_EXPLORER", "1") != "0",
     }
 
 
@@ -597,6 +601,10 @@ def start_a_call(request: Request, org: str, workspace: str, agent: str) -> dict
             raise HTTPException(429, "All the lines are busy.") from None
         raise HTTPException(502, "The call could not start. Please try again.") from None
 
+
+from .explorer_api import register as register_explorer
+
+register_explorer(app, picture_of, spend, reserve_credits, refund_credits, CREDIT_COST, recorded, heard)
 
 app.mount("/samples/pages", StaticFiles(directory=SAMPLES / "pages", check_dir=False), name="pages")
 app.mount("/demo", StaticFiles(directory=SAMPLES.parent / "demo", check_dir=False), name="demo")

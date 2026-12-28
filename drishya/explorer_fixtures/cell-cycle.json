@@ -1,0 +1,249 @@
+{
+ "schemaVersion": 1,
+ "kind": "diagram",
+ "title": "कोशिका चक्र",
+ "language": "hi-IN",
+ "source": {
+  "page": 1,
+  "partIndex": 8,
+  "bbox": [
+   0.1963,
+   0.3419,
+   0.8,
+   0.6606
+  ]
+ },
+ "overview": "यह कोशिका चक्र का वृत्ताकार आरेख है। लाल तीर घड़ी की दिशा में घूमते हैं। बड़ा हिस्सा अंतरावस्था है, जिसमें G1, S और G2 चरण हैं। ऊपर दाईं ओर छोटा नारंगी हिस्सा समसूत्रीय चरण है।",
+ "nodes": [
+  {
+   "id": "n1",
+   "label": "अंतरावस्था",
+   "aliases": [
+    "Interphase"
+   ],
+   "description": "चक्र का सबसे बड़ा हिस्सा है। इसमें G1, S और G2 चरण आते हैं।",
+   "evidence": {
+    "visibleLabel": "Interphase",
+    "bbox": [
+     0.2,
+     0.2,
+     0.76,
+     0.98
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n2",
+   "label": "G1 चरण",
+   "aliases": [
+    "G1",
+    "G₁",
+    "जी1"
+   ],
+   "description": "दाईं ओर का बैंगनी हिस्सा है। इसमें कोशिका की वृद्धि होती है।",
+   "evidence": {
+    "visibleLabel": "G1",
+    "bbox": [
+     0.48,
+     0.37,
+     0.76,
+     0.98
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n3",
+   "label": "S चरण",
+   "aliases": [
+    "S",
+    "एस"
+   ],
+   "description": "बाईं ओर का नीला हिस्सा है। इसमें डीएनए का संश्लेषण होता है।",
+   "evidence": {
+    "visibleLabel": "S",
+    "bbox": [
+     0.2,
+     0.32,
+     0.48,
+     0.98
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n4",
+   "label": "G2 चरण",
+   "aliases": [
+    "G2",
+    "G₂",
+    "जी2"
+   ],
+   "description": "ऊपर का हल्का हिस्सा है। इसमें कोशिका फिर से बढ़ती है।",
+   "evidence": {
+    "visibleLabel": "G2",
+    "bbox": [
+     0.28,
+     0.2,
+     0.58,
+     0.59
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n5",
+   "label": "समसूत्रीय चरण",
+   "aliases": [
+    "Mitotic Phase",
+    "M phase"
+   ],
+   "description": "ऊपर दाईं ओर का छोटा नारंगी हिस्सा है। इसमें समसूत्रण और कोशिकाद्रव्य विभाजन होते हैं।",
+   "evidence": {
+    "visibleLabel": "Mitotic Phase",
+    "bbox": [
+     0.48,
+     0.03,
+     0.81,
+     0.59
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n6",
+   "label": "समसूत्रण",
+   "aliases": [
+    "Mitosis",
+    "समसूत्री विभाजन"
+   ],
+   "description": "नारंगी हिस्से का पहला भाग है। इसमें कोशिका का केंद्रक विभाजित होता है।",
+   "evidence": {
+    "visibleLabel": "Mitosis",
+    "bbox": [
+     0.48,
+     0.13,
+     0.7,
+     0.59
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n7",
+   "label": "कोशिकाद्रव्य विभाजन",
+   "aliases": [
+    "Cytokinesis"
+   ],
+   "description": "नारंगी हिस्से का दूसरा भाग है। इसमें कोशिकाद्रव्य बँटता है और कोशिका दो भागों में विभाजित होती है।",
+   "evidence": {
+    "visibleLabel": "Cytokinesis",
+    "bbox": [
+     0.48,
+     0.19,
+     0.78,
+     0.59
+    ]
+   },
+   "status": "verified"
+  },
+  {
+   "id": "n8",
+   "label": "दो पुत्री कोशिकाएँ",
+   "aliases": [
+    "Formation of 2 daughter cells",
+    "पुत्री कोशिकाएं",
+    "daughter cells"
+   ],
+   "description": "समसूत्रीय चरण से बाहर दाईं ओर एक लाल तीर जाता है। अंत में दो नई पुत्री कोशिकाएँ बनती हैं।",
+   "evidence": {
+    "visibleLabel": "Formation of 2 daughter cells",
+    "bbox": [
+     0.8,
+     0.12,
+     0.99,
+     0.25
+    ]
+   },
+   "status": "verified"
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "from": "n2",
+   "to": "n3",
+   "relation": "आगे",
+   "sentence": "G1 चरण के बाद S चरण आता है।",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e2",
+   "from": "n3",
+   "to": "n4",
+   "relation": "आगे",
+   "sentence": "S चरण के बाद G2 चरण आता है।",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e3",
+   "from": "n4",
+   "to": "n6",
+   "relation": "आगे",
+   "sentence": "G2 चरण के बाद समसूत्रण शुरू होता है।",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e4",
+   "from": "n6",
+   "to": "n7",
+   "relation": "आगे",
+   "sentence": "समसूत्रण के बाद कोशिकाद्रव्य विभाजन होता है।",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e5",
+   "from": "n7",
+   "to": "n2",
+   "relation": "आगे",
+   "sentence": "कोशिकाद्रव्य विभाजन के बाद चक्र फिर से G1 चरण पर लौटता है।",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e6",
+   "from": "n5",
+   "to": "n8",
+   "relation": "बनाता है",
+   "sentence": "समसूत्रीय चरण से दो पुत्री कोशिकाएँ बनती हैं।",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  },
+  {
+   "id": "e7",
+   "from": "n1",
+   "to": "n5",
+   "relation": "आगे",
+   "sentence": "अंतरावस्था के बाद समसूत्रीय चरण आता है।",
+   "direction": "directed",
+   "evidence": "Arrow or link shown in the diagram",
+   "status": "verified"
+  }
+ ],
+ "limitations": [],
+ "provenance": {
+  "extractor": "sample",
+  "sample": "cell-cycle"
+ }
+}
