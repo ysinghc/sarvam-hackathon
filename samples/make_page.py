@@ -53,7 +53,7 @@ def make(photo: Path, name: str, language: str | None) -> None:
 
         list(pool.map(speak, enumerate(every, 1)))
     page = {"printed": printed, "language": language, "text": text, "parts": found}
-    (out / "page.json").write_text(json.dumps(page, ensure_ascii=False, indent=1))
+    (out / "page.json").write_text(json.dumps(page, ensure_ascii=False, indent=1), encoding="utf-8")
     print(name, language, f"{len(parts)} parts, {len(every)} sentences", flush=True)
 
 

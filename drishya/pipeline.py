@@ -120,5 +120,5 @@ def narrate(
                 **extras(sarvam, description.narration, said, spoken_language(words), language, out, name),
             }
         )
-    (out / "moments.json").write_text(json.dumps(moments, ensure_ascii=False, indent=2))
+    (out / "moments.json").write_text(json.dumps(moments, ensure_ascii=False, indent=2), encoding="utf-8")
     return moments

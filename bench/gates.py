@@ -57,7 +57,7 @@ def main(which: str) -> None:
     saved = DATA / f"answers-{which}.jsonl"
     done = {}
     if saved.exists():
-        done = {row["file"]: row for row in map(json.loads, saved.read_text().splitlines())}
+        done = {row["file"]: row for row in map(json.loads, saved.read_text(encoding="utf-8").splitlines())}
     with (DATA.parent / "labels.csv").open() as table:
         labels = {r["file"]: int(r["visual"]) for r in csv.DictReader(table) if r["visual"] != "unsure"}
 
@@ -74,7 +74,7 @@ def main(which: str) -> None:
 
     rows = [{**done[name], "visual": visual} for name, visual in labels.items()]
     result = {"gate": gate.name, **summary(rows)}
-    (Path(__file__).parent / f"results-{which}.json").write_text(json.dumps(result, indent=2) + "\n")
+    (Path(__file__).parent / f"results-{which}.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
 
 

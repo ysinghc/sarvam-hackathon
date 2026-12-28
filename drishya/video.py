@@ -116,7 +116,7 @@ def captions(moments: list[dict], lengths: list[float], lead: float) -> list[tup
 
 def build(video: Path, folder: Path, out: Path, burn_captions: bool = True) -> Path:
     """Write the narrated MP4 from the files that `narrate` left in `folder`."""
-    moments = json.loads((folder / "moments.json").read_text())
+    moments = json.loads((folder / "moments.json").read_text(encoding="utf-8"))
     (folder / "chime.wav").write_bytes(chime())
     lead = seconds(folder / "chime.wav")
     lengths = [seconds(folder / m["audio"]) for m in moments]

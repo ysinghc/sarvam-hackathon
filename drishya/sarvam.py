@@ -120,7 +120,7 @@ class Sarvam:
         )
         return base64.b64decode(result["audios"][0])
 
-    def think(self, prompt: str, quick: bool = False) -> str:
+    def think(self, prompt: str, quick: bool = False, structured: bool = False) -> str:
         """Sarvam 105B, for text that needs no picture. `quick` answers in under a second, without thinking first."""
         body = {
             "model": "sarvam-105b-conversations" if quick else "sarvam-105b",
@@ -128,8 +128,19 @@ class Sarvam:
             "temperature": 0.2,
             "max_tokens": 3000 if quick else 10_000,  # it can think for 3,000 before a short reply
         }
-        reply = self._post("/v2/chat/completions", json=body)
-        return (reply["choices"][0]["message"]["content"] or "").strip()
+        if structured:
+            body["reasoning_effort"] = "low"
+            body["response_format"] = {"type": "json_object"}
+        try:
+            reply = self._post("/v2/chat/completions", json=body)
+        except RuntimeError:
+            if not structured:
+                raise
+            body.pop("response_format", None)
+            reply = self._post("/v2/chat/completions", json=body)
+        message = reply["choices"][0]["message"]
+        text = (message.get("content") or message.get("reasoning_content") or "").strip()
+        return text
 
     def translate(self, text: str, source: str, target: str) -> str:
         """Sarvam Translate."""

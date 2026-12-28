@@ -99,7 +99,7 @@ def process_lecture(number: str, args, status_dir: Path) -> None:
     if not moments_path.exists():
         print(f"[{number}] missing Hindi base, skipping", flush=True)
         return
-    base_moments = json.loads(moments_path.read_text())
+    base_moments = json.loads(moments_path.read_text(encoding="utf-8"))
     frames = [Image.open(source_dir / m["frame"]).convert("RGB") for m in base_moments]
     sarvam = Sarvam()
     decider = Clef(sarvam)
@@ -118,7 +118,7 @@ def process_lecture(number: str, args, status_dir: Path) -> None:
         status_file = status_dir / f"{number}-{tag}.json"
         started = time.time()
         if (out / "moments.json").exists():
-            existing = json.loads((out / "moments.json").read_text())
+            existing = json.loads((out / "moments.json").read_text(encoding="utf-8"))
             if len(existing) == len(base_moments):
                 print(f"[{number}] {tag} already done", flush=True)
                 continue
@@ -200,7 +200,7 @@ def process_lecture(number: str, args, status_dir: Path) -> None:
                         **extras,
                     }
                 )
-            (out / "moments.json").write_text(json.dumps(result_moments, ensure_ascii=False, indent=2))
+            (out / "moments.json").write_text(json.dumps(result_moments, ensure_ascii=False, indent=2), encoding="utf-8")
             status_file.write_text(
                 json.dumps(
                     {
@@ -213,7 +213,8 @@ def process_lecture(number: str, args, status_dir: Path) -> None:
                     },
                     ensure_ascii=False,
                     indent=2,
-                )
+                ),
+                encoding="utf-8",
             )
             print(f"[{number}] {tag} done {len(result_moments)} moments in {round(time.time() - started, 1)}s", flush=True)
         except Exception as error:
@@ -222,7 +223,8 @@ def process_lecture(number: str, args, status_dir: Path) -> None:
                     {"lecture": number, "language": language, "status": "error", "error": str(error)[:400]},
                     ensure_ascii=False,
                     indent=2,
-                )
+                ),
+                encoding="utf-8",
             )
             print(f"[{number}] {tag} FAILED: {str(error)[:200]}", flush=True)
 

@@ -40,7 +40,7 @@ def main() -> None:
     jobs = [(f, lang, m) for f in FRAMES for lang in LANGUAGES for m in MODELS]
     with ThreadPoolExecutor(6) as pool:
         rows = list(pool.map(ask, jobs))
-    (DATA / "readers.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2))
+    (DATA / "readers.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
     for model in MODELS:
         mine = [r for r in rows if r["model"] == model]
         failed = sum("error" in r for r in mine)

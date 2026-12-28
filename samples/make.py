@@ -34,7 +34,7 @@ def make(video: Path, language: str, name: str) -> None:
                 mp3 = ["ffmpeg", "-nostdin", "-v", "error", "-i", str(wav), "-b:a", "64k", "-y", str(out / sound["audio"])]
                 subprocess.run(mp3, check=True)
             (out / moment["frame"]).write_bytes((Path(folder) / moment["frame"]).read_bytes())
-    (out / "moments.json").write_text(json.dumps(moments, ensure_ascii=False, indent=2))
+    (out / "moments.json").write_text(json.dumps(moments, ensure_ascii=False, indent=2), encoding="utf-8")
     whole = [m["pause_at"] for m in moments if "teacher" in m and "practice" in m]
     print(language, f"{len(moments)} graphs, {len(whole)} with every extra", flush=True)
 

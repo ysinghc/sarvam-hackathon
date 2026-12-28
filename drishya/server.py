@@ -28,6 +28,7 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 
 from . import page as pages
 from .catalog import lectures as ocw_lectures
+from .study.router import router as study_router
 from .decide import Clef, default_decider
 from .describe import LANGUAGES, answer
 from .pipeline import VOICES, narrate
@@ -38,6 +39,13 @@ from .video import chime
 
 load_dotenv()
 log = logging.getLogger("drishya")
+study_log = logging.getLogger("drishya.study")
+if not study_log.handlers:
+    handler = logging.StreamHandler()
+    handler.setFormatter(logging.Formatter("%(levelname)s %(name)s: %(message)s"))
+    study_log.addHandler(handler)
+    study_log.setLevel(logging.INFO)
+    study_log.propagate = False
 
 WEB = Path(__file__).parent / "web"
 SAMPLES = Path(__file__).parent.parent / "samples"
@@ -46,6 +54,7 @@ MAX_BYTES = 200 * 1024 * 1024
 MAX_SECONDS = 180
 MAX_QUESTION_BYTES = 3 * 1024 * 1024
 MAX_PAGE_BYTES = 4 * 1024 * 1024  # Vercel takes 4.5 MB
+MAX_STUDY_BYTES = 8 * 1024 * 1024
 MAX_PAGE_PIXELS = 40_000_000
 KEEP_SECONDS = 2 * 60 * 60
 # Vercel has no ffmpeg of its own, so there we use the one that comes with imageio-ffmpeg.
@@ -151,8 +160,8 @@ class BodyLimit:
 
     async def __call__(self, scope, receive, send):
         path = scope.get("path", "")
-        recording, of_page = "/moments/" in path, "/pages" in path
-        limit = (MAX_QUESTION_BYTES if recording else MAX_PAGE_BYTES if of_page else MAX_BYTES) + 10_000
+        recording, of_page, of_study = "/moments/" in path, "/pages" in path, path.startswith("/api/study")
+        limit = (MAX_QUESTION_BYTES if recording else MAX_STUDY_BYTES if of_study else MAX_PAGE_BYTES if of_page else MAX_BYTES) + 10_000
         seen = 0
 
         async def counted():
@@ -162,7 +171,11 @@ class BodyLimit:
             if seen > limit:
                 advice = "This video is over 200 MB. Please send a shorter clip."
                 advice = "Please keep it under 25 seconds." if recording else advice
-                raise HTTPException(413, "This picture is too large. Please send a smaller one." if of_page else advice)
+                if of_study:
+                    advice = "Please keep a study file under 8 MB."
+                elif of_page:
+                    advice = "This picture is too large. Please send a smaller one."
+                raise HTTPException(413, advice)
             return message
 
         await self.app(scope, counted, send)
@@ -176,7 +189,7 @@ used = Counter()
 lock = threading.Lock()
 (WORK / "chime.wav").write_bytes(chime())
 
-about = json.loads((SAMPLES / "samples.json").read_text())
+about = json.loads((SAMPLES / "samples.json").read_text(encoding="utf-8"))
 for sample in about["lectures"]:
     folder = SAMPLES / sample["id"]
     lectures[sample["id"]] = Lecture(
@@ -186,14 +199,14 @@ for sample in about["lectures"]:
         sample.get("title", about["title"]),
         "ready",
         "",
-        json.loads((folder / "moments.json").read_text()),
+        json.loads((folder / "moments.json").read_text(encoding="utf-8")),
         about["credit"],
         shared_video=SAMPLES / sample["video"],
         dubbed=sample.get("dubbed", False),
     )
 samples = list(lectures)
 page_list = SAMPLES / "pages" / "pages.json"
-page_samples = json.loads(page_list.read_text()) if page_list.exists() else []
+page_samples = json.loads(page_list.read_text(encoding="utf-8")) if page_list.exists() else []
 
 
 def visitor(request: Request) -> str:
@@ -598,6 +611,7 @@ def start_a_call(request: Request, org: str, workspace: str, agent: str) -> dict
         raise HTTPException(502, "The call could not start. Please try again.") from None
 
 
+app.include_router(study_router)
 app.mount("/samples/pages", StaticFiles(directory=SAMPLES / "pages", check_dir=False), name="pages")
 app.mount("/demo", StaticFiles(directory=SAMPLES.parent / "demo", check_dir=False), name="demo")
 app.mount("/", StaticFiles(directory=WEB, html=True, check_dir=False), name="web")

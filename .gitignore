@@ -1,4 +1,7 @@
 .env
+.study/
+references/
+docs/
 .venv/
 __pycache__/
 *.pyc

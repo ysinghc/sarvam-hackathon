@@ -91,7 +91,7 @@ def save_assets(moments: list[dict], tmp: Path, out: Path) -> None:
         buffer = io.BytesIO()
         enlarge(image).save(buffer, "JPEG", quality=92)
         (out / (moment["frame"] + ".b64")).write_text(base64.b64encode(buffer.getvalue()).decode())
-    (out / "moments.json").write_text(json.dumps(moments, ensure_ascii=False, indent=2))
+    (out / "moments.json").write_text(json.dumps(moments, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def process(number: str, args, status_dir: Path) -> dict:
@@ -107,10 +107,10 @@ def process(number: str, args, status_dir: Path) -> dict:
             status.update(update)
         status["seconds"] = round(time.time() - started, 1)
         status_dir.mkdir(parents=True, exist_ok=True)
-        (status_dir / f"{number}.json").write_text(json.dumps(status, ensure_ascii=False, indent=2))
+        (status_dir / f"{number}.json").write_text(json.dumps(status, ensure_ascii=False, indent=2), encoding="utf-8")
 
     if (out / "moments.json").exists() and video_path.exists():
-        moments = json.loads((out / "moments.json").read_text())
+        moments = json.loads((out / "moments.json").read_text(encoding="utf-8"))
         if moments:
             report({"status": "done", "moments": len(moments), "reused": True})
             return status
