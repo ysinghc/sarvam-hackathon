@@ -498,6 +498,64 @@ body.reading-page #read-browse { display: none; }
 .part.heading h3, .part.heading span { margin: 0; font: 500 1.3em/1.25 var(--display); }
 .part > b { display: block; margin-bottom: .35em; color: var(--yellow); font-size: max(.66rem, .55em); letter-spacing: .08em; text-transform: uppercase; }
 .part.picture, .part.table, .part.formula { padding: .9em 1em; background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; }
+.explore-btn { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: .75em; padding: .45rem .9rem; color: var(--yellow); border-color: var(--yellow); text-align: left; }
+.explorer { margin: 0 0 1.4rem; padding: 1.1rem 1.2rem 1.3rem; border: 2px solid var(--yellow); scroll-margin-top: calc(var(--nav-h) + 1rem); }
+.explorer button { min-height: 2.75rem; padding: .4rem .85rem; font-size: .95rem; }
+.explorer-head { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: space-between; }
+.explorer-head h2 { margin: 0; font-size: 1.35rem; }
+.explorer-status { margin: .5rem 0; color: var(--yellow); font-weight: 600; }
+.explorer-status:empty { margin: 0; }
+.explorer-audio, .explorer-controls, .explorer-zoom, .explorer-choices { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.explorer-audio { margin: .8rem 0 1rem; }
+.explorer-audio .ask { border-color: rgb(177 32 96 / .55); }
+.explorer-audio .ask.live { color: var(--on-accent); background: var(--pink); border-color: var(--pink); }
+.explorer-toggle { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; font-weight: 600; font-size: .95rem; }
+.explorer-toggle input { width: 1.2rem; height: 1.2rem; accent-color: var(--yellow); }
+.explorer-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.explorer-figure { margin: 0; }
+.explorer-view { width: fit-content; max-width: 100%; margin: 0 auto; overflow: hidden; background: #fff; border: 1px solid var(--line-strong); border-radius: 12px; }
+.explorer-view.zoomed { width: 100%; max-height: 60vh; overflow: auto; }
+.explorer-view.contrast img { filter: contrast(1.6) saturate(1.3); }
+.explorer-stage { position: relative; width: 100%; overflow: hidden; }
+.explorer-stage img { display: block; width: 100%; height: auto; }
+.explorer-view:not(.zoomed) .explorer-stage { width: auto !important; }
+.explorer-view:not(.zoomed) img { width: auto; max-width: 100%; max-height: 55vh; }
+.explorer-spots { position: absolute; inset: 0; }
+.explorer-spot { position: absolute; cursor: pointer; border: 2px dashed transparent; border-radius: 6px; }
+.explorer-spot:hover { border-color: #f38858; }
+.explorer-spot span { display: none; }
+.explorer-spot.lit { z-index: 2; border: 4px solid #f38858; outline: 2px solid #13121e; box-shadow: 0 0 0 9999px rgb(19 18 30 / .45); background: rgb(243 136 88 / .12); }
+.explorer-spot.lit span { display: block; position: absolute; left: -4px; bottom: 100%; margin-bottom: 6px; padding: .1rem .5rem; color: #13121e; background: #f38858; border-radius: 6px; font: 700 .85rem/1.4 var(--body); white-space: nowrap; }
+.explorer-spot.lit.low span { bottom: auto; top: 100%; margin: 6px 0 0; }
+.explorer-spot.lit.right span { left: auto; right: -4px; }
+.explorer.speaking .explorer-spot.lit { animation: explorer-pulse 1.4s ease-in-out infinite; }
+@keyframes explorer-pulse { 50% { border-color: #ffd23f; } }
+@media (prefers-reduced-motion: reduce) { .explorer.speaking .explorer-spot.lit { animation: none; } }
+.explorer-figure figcaption { margin: .45rem 0; }
+.explorer-zoom button[aria-pressed="true"] { color: var(--on-accent); background: var(--yellow); border-color: var(--yellow); }
+.explorer-now { margin-bottom: 1rem; padding: .9rem 1rem; background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; }
+.explorer-where { margin: 0 0 .3rem; color: var(--yellow); font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.explorer-answer { margin: 0; font-size: min(var(--size, 1.5rem), 2.2rem); line-height: 1.55; overflow-wrap: anywhere; }
+.explorer-line { border-radius: .25em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.explorer-line.now { color: var(--on-accent); background: var(--yellow); }
+.explorer-choices { margin-top: .6rem; }
+.explorer-controls { margin: 0 0 .8rem; }
+.explorer-links { display: grid; gap: .6rem; }
+.explorer-links h3 { margin: 0 0 .3rem; font: 700 .9rem var(--body); color: var(--dust); }
+.explorer-links ul, .explorer-components { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+.explorer-forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .8rem; margin: 1.1rem 0; }
+.explorer-find { gap: .3rem; }
+.explorer-find label { margin: 0; font-size: .92rem; }
+.explorer-find > div { display: flex; gap: .4rem; }
+.explorer-find input, .explorer-find select { flex: 1; min-width: 0; min-height: 2.75rem; padding: .4rem .7rem; color: var(--chalk); background: var(--bg-deep); border: 1px solid var(--line-strong); border-radius: 12px; font: 500 1rem var(--body); }
+.explorer-find button { margin: 0; }
+#explorer-components-title { margin: 0 0 .5rem; font: 700 1rem var(--body); }
+.explorer-components button { display: inline-flex; align-items: center; gap: .45rem; }
+.explorer-number { color: var(--dust); font-size: .8em; font-variant-numeric: tabular-nums; }
+.explorer-components button[aria-current="true"] { color: #13121e; background: #f38858; border-color: #f38858; }
+.explorer-components button[aria-current="true"] .explorer-number { color: #13121e; }
+.explorer-components button[aria-current="true"]:focus-visible { outline-color: var(--yellow); }
+body.exploring .reader-toolbar, body.exploring #page-text, body.exploring #page-status, body.exploring .shortcut-strip { display: none; }
 .part .waiting { color: var(--dust); font-style: italic; }
 .part.table .piece { display: block; width: fit-content; }
 .part.now { background: rgb(57 60 193 / .06); border-color: rgb(57 60 193 / .45); }

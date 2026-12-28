@@ -159,6 +159,69 @@
 
           <p id="page-status" role="status"></p>
           <div id="page-text"></div>
+          <section id="explorer" class="explorer panel" hidden role="dialog" aria-modal="true" aria-labelledby="explorer-title" aria-describedby="explorer-help">
+            <div class="explorer-head">
+              <h2 id="explorer-title" tabindex="-1">Explore diagram</h2>
+              <button id="explorer-close" type="button">Back to page <kbd>Esc</kbd></button>
+            </div>
+            <p id="explorer-help" class="note">Choose a component to hear it explained. <kbd>K</kbd> plays or stops the audio, <kbd>N</kbd> and <kbd>B</kbd> move between components, and <kbd>Esc</kbd> returns to the page.</p>
+            <p id="explorer-status" class="explorer-status" role="status" aria-live="polite"></p>
+            <div id="explorer-body" hidden>
+              <div class="explorer-audio" role="group" aria-label="Diagram audio">
+                <button id="explorer-play" class="main" type="button"><span>Play audio</span> <kbd>K</kbd></button>
+                <button id="explorer-tour" type="button">Explain all components</button>
+                <button id="explorer-talk" class="ask" type="button"><span>Talk to diagram</span> <kbd>T</kbd></button>
+                <label class="explorer-toggle"><input id="explorer-auto" type="checkbox" checked> Read each step aloud</label>
+              </div>
+              <div class="explorer-now">
+                <p id="explorer-where" class="explorer-where"></p>
+                <p id="explorer-answer" class="explorer-answer"></p>
+                <div id="explorer-choices" class="explorer-choices" hidden></div>
+              </div>
+              <div class="explorer-layout">
+                <figure id="explorer-figure" class="explorer-figure">
+                  <div id="explorer-view" class="explorer-view">
+                    <div id="explorer-stage" class="explorer-stage">
+                      <img id="explorer-image" alt="">
+                      <div id="explorer-spots" class="explorer-spots" aria-hidden="true"></div>
+                    </div>
+                  </div>
+                  <figcaption id="explorer-caption" class="note"></figcaption>
+                  <div class="explorer-zoom" role="group" aria-label="Diagram view">
+                    <button id="explorer-zoom-out" type="button" aria-label="Zoom out">−</button>
+                    <button id="explorer-zoom-in" type="button" aria-label="Zoom in">+</button>
+                    <button id="explorer-contrast" type="button" aria-pressed="false">High contrast</button>
+                  </div>
+                </figure>
+                <div class="explorer-side">
+                  <div class="explorer-controls" role="group" aria-label="Diagram explorer controls">
+                    <button id="explorer-prev" type="button">Previous <kbd>B</kbd></button>
+                    <button id="explorer-next" type="button">Next <kbd>N</kbd></button>
+                    <button id="explorer-explain" type="button">Explain component</button>
+                    <button id="explorer-connections" type="button">Connections</button>
+                    <button id="explorer-back" type="button">Go back</button>
+                    <button id="explorer-overview-btn" type="button">Overview</button>
+                    <button id="explorer-repeat" type="button">Repeat</button>
+                  </div>
+                  <div id="explorer-links" class="explorer-links" hidden></div>
+                </div>
+              </div>
+              <div class="explorer-forms">
+                <form id="explorer-find" class="explorer-find">
+                  <label for="explorer-query">Find component</label>
+                  <div><input id="explorer-query" type="text" autocomplete="off" list="explorer-names"><button type="submit">Find</button></div>
+                  <datalist id="explorer-names"></datalist>
+                </form>
+                <form id="explorer-path" class="explorer-find">
+                  <label for="explorer-target">Follow a path to</label>
+                  <div><select id="explorer-target"></select><button type="submit">Follow path</button></div>
+                </form>
+              </div>
+              <h3 id="explorer-components-title">Components</h3>
+              <ol id="explorer-components" class="explorer-components" aria-labelledby="explorer-components-title"></ol>
+              <p id="explorer-limits" class="note" hidden></p>
+            </div>
+          </section>
           <p id="page-credit" class="note"></p>
           <p class="shortcut-strip">Shortcuts: <kbd>K</kbd> play/pause · <kbd>B</kbd>/<kbd>N</kbd> part back/next · <kbd>H</kbd> next heading · <kbd>Q</kbd> ask · <kbd>T</kbd> call · <kbd>W</kbd> study pack · <kbd>J</kbd>/<kbd>L</kbd> page before/after · <kbd>+</kbd>/<kbd>−</kbd> text size</p>
         </div>
@@ -271,7 +334,7 @@
   import { api } from "./sound.js";
   try {
     const data = await api("/api/start");
-    start({ languages: data.languages, pages: data.pages ?? [], agent: data.agent ?? null });
+    start({ languages: data.languages, pages: data.pages ?? [], agent: data.agent ?? null, explorer: data.explorer !== false });
     for (const id of ["usage-read", "usage-read-watch"]) {
       const badge = document.getElementById(id);
       if (!badge || !data.credits) continue;

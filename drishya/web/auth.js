@@ -307,6 +307,9 @@ window.DrishyaAuth = {
   get user() {
     return state.user;
   },
+  get available() {
+    return state.available;
+  },
   get accounts() {
     return state.accounts;
   },
