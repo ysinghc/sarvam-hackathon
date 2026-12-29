@@ -8,6 +8,8 @@ A screen reader reads the text of a textbook. Then it goes silent at the diagram
 
 <video src="https://github.com/user-attachments/assets/78153b76-7992-4619-8f16-eda29465ced8" controls width="100%"></video>
 
+The film is 36 seconds long. If it does not play here, [watch it on our site](https://drishya.lothnic.dev/demos.html).
+
 ## What it does
 
 - **Reads a page.** Take a photo or choose a PDF, and pick a language. The first sentence plays after about 7 seconds. Tables are read row by row, formulas sign by sign, and pictures are described.
