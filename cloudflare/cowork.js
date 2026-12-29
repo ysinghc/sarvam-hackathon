@@ -953,7 +953,7 @@ function syntheticSse(events, runId = crypto.randomUUID()) {
   });
 }
 
-function normalizeHistoryMessages(payload) {
+export function normalizeHistoryMessages(payload) {
   const rawList = Array.isArray(payload?.messages)
     ? payload.messages
     : Array.isArray(payload?.data)
@@ -990,6 +990,10 @@ function normalizeHistoryMessages(payload) {
         }
       }
       text = textParts.join("\n");
+    }
+    if (role === "user") {
+      text = typedText(text);
+      if (text === CONTINUE_MESSAGE) continue;
     }
     if (!text && !artifacts.length) continue;
     messages.push({
@@ -1102,6 +1106,9 @@ export async function attachFile(env, sessionId, upload) {
   };
 }
 
+const CONTEXT_HEADING = "Context supplied by Drishya (use it faithfully):";
+const CONTINUE_MESSAGE = "Please continue from where you stopped."; // sent by drishya/web/cowork.js when a run is cut off
+
 const SOURCE_SCOPE_NOTE = [
   "Source scope rules (follow strictly):",
   "- Use ONLY the user's message, the attached files, and any Drishya context below as study/source material.",
@@ -1112,9 +1119,17 @@ const SOURCE_SCOPE_NOTE = [
   "- When uploading a local file to a connector tool that requires a file_to_upload object with s3key (e.g. GOOGLEDRIVE_UPLOAD_FILE), call the platform `upload` tool first (or prefer GOOGLEDRIVE_CREATE_FILE_FROM_TEXT for plain text/markdown). Do not loop on extra tool_search calls to find `upload`.",
 ].join("\n");
 
+/** What the person typed: a saved message also holds the scope rules before it and Drishya's context after it. */
+function typedText(text) {
+  let typed = String(text).trim();
+  if (typed.startsWith(SOURCE_SCOPE_NOTE)) typed = typed.slice(SOURCE_SCOPE_NOTE.length);
+  const context = typed.indexOf(CONTEXT_HEADING);
+  return (context >= 0 ? typed.slice(0, context) : typed).trim();
+}
+
 function contextPart(context) {
   if (!context || typeof context !== "object") return "";
-  const lines = ["Context supplied by Drishya (use it faithfully):"];
+  const lines = [CONTEXT_HEADING];
   if (context.title) lines.push(`Title: ${clean(context.title, 180)}`);
   if (context.source) lines.push(`Source: ${clean(context.source, 220)}`);
   if (context.language) lines.push(`Language: ${clean(context.language, 50)}`);

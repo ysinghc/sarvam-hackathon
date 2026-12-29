@@ -460,6 +460,7 @@ async function uploadFiles(files) {
 
 async function deleteUpload(upload) {
   if (!upload?.id) return;
+  if (!window.confirm(`Delete ${upload.name} from your account?`)) return;
   store.dispatch({ type: "UPLOAD_REMOVE_OPTIMISTIC", id: upload.id });
   try {
     await api.deleteUpload(upload.id);

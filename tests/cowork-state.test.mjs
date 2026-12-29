@@ -11,7 +11,7 @@ import {
   contextCount,
 } from "../drishya/web/cowork-store.js";
 import { mapHttpError, createCoworkApi } from "../drishya/web/cowork-api.js";
-import { normalizeUpstreamEvent, classifyCoworkError } from "../cloudflare/cowork.js";
+import { normalizeHistoryMessages, normalizeUpstreamEvent, classifyCoworkError } from "../cloudflare/cowork.js";
 
 function bootedStore(user = { id: "u1", name: "Asha", role: "teacher" }) {
   const store = createStore();
@@ -415,6 +415,23 @@ test("auto-continue runs up to MAX_AUTO_CONTINUES times, separates text, and reu
   store.dispatch({ type: "NEW_CHAT" });
   store.dispatch({ type: "SUBMIT", message: "Another", now: 2000 });
   assert.equal(store.getState().autoContinues, 0);
+});
+
+test("a reloaded chat shows only what the person typed", async () => {
+  // Take the saved message from the Worker's own source, so the test follows any change to the rules.
+  const source = await (await import("node:fs/promises")).readFile(new URL("../cloudflare/cowork.js", import.meta.url), "utf8");
+  const rules = new Function(`return ${source.match(/const SOURCE_SCOPE_NOTE = (\[[\s\S]*?\]\.join\("\\n"\));/)[1]}`)();
+  const saved = (text) => ({ role: "user", parts: [{ type: "text", text }] });
+  const shown = normalizeHistoryMessages({
+    messages: [
+      saved(`${rules}\n\nMake a quiz.\n\nContext supplied by Drishya (use it faithfully):\nTitle: Cells`),
+      { role: "assistant", content: "Here is part of it." },
+      saved(`${rules}\n\nPlease continue from where you stopped.`),
+      { role: "assistant", content: "Here is the rest." },
+      saved("An older message without rules."),
+    ],
+  });
+  assert.deepEqual(shown.map((message) => message.text), ["Make a quiz.", "Here is part of it.", "Here is the rest.", "An older message without rules."]);
 });
 
 test("run.completed emitted when a turn pauses for approval/clarify/connection preserves the blocking card", () => {
