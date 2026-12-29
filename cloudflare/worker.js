@@ -17,6 +17,7 @@ const CREDIT = "Lecture clip: MIT OpenCourseWare 14.310x, Data Analysis for Soci
 const DEFAULTS = { credits: 500, perMinute: 120, livePer10Min: 5, livePerDay: 15, dailyApiRequests: 20000, dailyLiveOps: 80, burst: 600, visitorCredits: 150 };
 const CREDIT_COST = { questions: 3, practice: 3, notes: 1 };
 const SESSION_COOKIE = "drishya_session";
+const VISITOR_COOKIE = "drishya_visitor";
 const SESSION_SECONDS = 30 * 24 * 60 * 60;
 
 const LANGUAGES = {
@@ -267,9 +268,13 @@ function parseCookies(request) {
   return result;
 }
 
-function sessionCookie(request, token, maxAge = SESSION_SECONDS) {
+function cookieLine(request, name, value, maxAge = SESSION_SECONDS) {
   const secure = new URL(request.url).protocol === "https:" ? "; Secure" : "";
-  return `${SESSION_COOKIE}=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secure}`;
+  return `${name}=${encodeURIComponent(value)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secure}`;
+}
+
+function sessionCookie(request, token, maxAge) {
+  return cookieLine(request, SESSION_COOKIE, token, maxAge);
 }
 
 function withCookie(response, cookie) {
@@ -296,11 +301,23 @@ async function currentSession(request, env) {
   return { tokenHash, user: publicUser(row), salt: row.salt, hash: row.hash };
 }
 
-/** Who pays for a live request. Reading, questions and calls need no account, so a visitor without one has a daily share. */
-async function spenderOf(request, env) {
-  const user = (await currentSession(request, env))?.user;
+/**
+ * The random name of this browser, for people without an account. An address cannot tell them apart: a school shares one,
+ * and visitors of drishya.lothnic.dev arrive through Vercel, whose address changes between requests.
+ */
+function visitorOf(request) {
+  const name = parseCookies(request)[VISITOR_COOKIE];
+  return /^[\w-]{22}$/.test(name ?? "") ? name : null;
+}
+
+function rememberVisitor(request, response, name = randomToken(16)) {
+  return visitorOf(request) ? response : withCookie(response, cookieLine(request, VISITOR_COOKIE, name));
+}
+
+/** Who pays for a live request. No account is needed, so a visitor without one has a daily share, by address if they refuse cookies. */
+function spenderOf(request, env, user) {
   if (user) return { who: user.id };
-  return { who: `visitor:${whoOf(request)}`, share: envInt(env, "VISITOR_CREDITS_PER_DAY", DEFAULTS.visitorCredits) };
+  return { who: `visitor:${visitorOf(request) ?? whoOf(request)}`, share: envInt(env, "VISITOR_CREDITS_PER_DAY", DEFAULTS.visitorCredits) };
 }
 
 function signInRequired() {
@@ -726,7 +743,7 @@ async function writeNote(env, moment, audio) {
 
 async function proxyReader(request, env, url, cost) {
   const stub = usageStub(env);
-  const spender = await spenderOf(request, env);
+  const spender = spenderOf(request, env, (await currentSession(request, env))?.user);
   const reserved = await stub.spend({ ...spender, cost });
   if (!reserved.ok) return reserveError(reserved);
   let upstream;
@@ -755,7 +772,7 @@ async function proxyReader(request, env, url, cost) {
   return new Response(upstream.body, { status: upstream.status, headers });
 }
 
-const EXPLORER_API = { LANGUAGES, VOICES, sarvamPost, transcribe, think, readJson, inOwnScript, base64FromBytes };
+const EXPLORER_API = { LANGUAGES, VOICES, sarvamPost, transcribe, think, readJson, inOwnScript, base64FromBytes, reserveError };
 
 async function handleApi(request, env, url) {
   const path = url.pathname;
@@ -763,7 +780,7 @@ async function handleApi(request, env, url) {
   const who = whoOf(request);
 
   if (path === "/api/explorers/voice-tool" && method === "POST") {
-    return handleExplorerApi(request, env, url, null, authStub(env), usageStub(env), EXPLORER_API);
+    return handleExplorerApi(request, env, url, {}, authStub(env), usageStub(env), EXPLORER_API);
   }
 
   if (method !== "GET" && method !== "HEAD" && !sameOrigin(request, url)) return fail(403, "Origin not allowed.");
@@ -814,7 +831,7 @@ async function handleApi(request, env, url) {
   if (path === "/api/start" && method === "GET") {
     const gate = await usageStub(env).gate({ who });
     if (!gate.ok) return reserveError(gate);
-    return json({
+    const response = json({
       languages: LANGUAGES,
       samples: EDITIONS.map((edition) => ({ id: edition.id, title: edition.title, language: edition.language, dubbed: edition.dubbed })),
       lectures: LECTURES,
@@ -826,6 +843,7 @@ async function handleApi(request, env, url) {
       uploads: false,
       credits: gate.credits,
     });
+    return rememberVisitor(request, response);
   }
 
   if (path === "/api/uploads" || path.startsWith("/api/uploads/")) {
@@ -841,8 +859,11 @@ async function handleApi(request, env, url) {
   }
 
   if (path === "/api/explorers" || path.startsWith("/api/explorers/")) {
-    const session = await currentSession(request, env);
-    return handleExplorerApi(request, env, url, session?.user ?? null, authStub(env), usageStub(env), EXPLORER_API);
+    const user = (await currentSession(request, env))?.user ?? null;
+    const visitor = visitorOf(request) ?? randomToken(16);
+    const caller = { user, owner: user?.id ?? `anon:${visitor}`, spender: spenderOf(request, env, user) };
+    const response = await handleExplorerApi(request, env, url, caller, authStub(env), usageStub(env), EXPLORER_API);
+    return rememberVisitor(request, response, visitor);
   }
 
   if (method === "GET" && path === "/api/speech") {
@@ -956,7 +977,7 @@ async function handleApi(request, env, url) {
 
     const stub = usageStub(env);
     const cost = CREDIT_COST[kind];
-    const spender = await spenderOf(request, env);
+    const spender = spenderOf(request, env, (await currentSession(request, env))?.user);
     const reserved = await stub.live({ ...spender, cost });
     if (!reserved.ok) return reserveError(reserved);
 
@@ -1052,7 +1073,7 @@ export class Usage extends DurableObject {
   }
 
   chargeVisitor(who, day, amount) {
-    // A visitor is known only by address, so old days are not kept.
+    // Visitors have no account to delete, so their old days are not kept.
     this.sql.exec("DELETE FROM visitor_credits WHERE day < ?", day);
     this.sql.exec("DELETE FROM live_rate WHERE day < ?", day);
     this.sql.exec("INSERT INTO visitor_credits (who, day, used) VALUES (?, ?, ?) ON CONFLICT(who, day) DO UPDATE SET used = used + excluded.used", who, day, amount);

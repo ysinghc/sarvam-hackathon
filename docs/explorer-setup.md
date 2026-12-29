@@ -38,12 +38,13 @@ Keys: `K` plays or stops the audio, `N` and `B` change rows, `L` and `J` change 
 
 - The sample diagrams and the sample table use recordings in `samples/pages/explorer-audio/`. After changing a fixture, run `uv run python samples/make_explorer_audio.py`. Comparisons in the sample table are spoken live.
 - A new picture is prepared once with Gemma 4 and checked with Clef (4 credits). Each new spoken line costs 1 credit; lines are cached.
+- No account is needed. Without one, the credits come from the visitor's share of the day (`VISITOR_CREDITS_PER_DAY` in `cloudflare/wrangler.toml`).
 - If the server's voice fails, the browser's own voice is used.
 - `DRISHYA_EXPLORER=0` hides the explorer.
 
 ## Talk to diagram
 
-By default **Talk to diagram** is push-to-talk: Saaras hears one command, the explorer carries it out, and Bulbul answers. This spends credits and needs no setup.
+By default **Talk to diagram** is push-to-talk: Saaras hears one command, the explorer carries it out, and Bulbul answers. This spends credits and needs no setup. Visitors without an account always use push-to-talk.
 
 ## Voice Agent (optional)
 

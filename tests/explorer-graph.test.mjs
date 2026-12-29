@@ -84,7 +84,8 @@ function fakes() {
   const env = { SARVAM_API_KEY: "key", EXPLORER_VOICE_SECRET: "secret" };
   const call = (path, init = {}, user = null) => {
     const url = new URL(path, "https://x.test");
-    return handleExplorerApi(new Request(url, init), env, url, user, auth, usage, api);
+    const caller = { user, owner: user?.id ?? "anon:v1", spender: { who: user?.id ?? "visitor:v1" } };
+    return handleExplorerApi(new Request(url, init), env, url, caller, auth, usage, api);
   };
   return { call, spent, api, env, rows };
 }
@@ -111,7 +112,6 @@ test("worker extracts, verifies, speaks and listens for a signed-in user", async
   const { call, spent } = fakes();
   const user = { id: "u1" };
   const image = new Blob([new Uint8Array([0xff, 0xd8, 0xff, 0])], { type: "image/jpeg" });
-  assert.equal((await call("/api/explorers", form({ image }))).status, 401);
   const created = await (await call("/api/explorers", form({ image, language: "en-IN" }), user)).json();
   assert.equal(created.status, "ready");
   assert.equal(created.artifact.provenance.verifier, "clef");
@@ -133,8 +133,8 @@ test("worker guards explorer routes", async () => {
   const first = await (await call("/api/explorers", form(sample))).json();
   const again = await (await call("/api/explorers", form({ ...sample, caption: "other", page: "2" }))).json();
   assert.equal(again.explorerId, first.explorerId);
-  assert.equal((await call(`/api/explorers/${first.explorerId}/listen`, form({ audio: new Blob(["wav"]) }))).status, 401);
-  assert.equal((await call("/api/explorers/speech?language=en-IN&text=a&seal=b")).status, 401);
+  assert.equal((await call(`/api/explorers/${first.explorerId}/listen`, form({ audio: new Blob(["wav"]) }), { id: "other" })).status, 404);
+  assert.equal((await call("/api/explorers/speech?language=en-IN&text=a&seal=b")).status, 403);
   assert.equal((await call("/api/explorers", form({ ...sample, language: "toString" }))).status, 422);
   assert.equal((await call(`/api/explorers/${first.explorerId}/actions`, post({ action: "overview", pad: "x".repeat(20000) }))).status, 400);
   assert.equal((await call("/api/explorers/voice-tool", post({ action: "overview" }))).status, 401);
@@ -153,7 +153,6 @@ test("worker sends table work to the shared table engine", async (t) => {
   const { call, spent, env } = fakes();
   const user = { id: "u1" };
   const fields = { kind: "table", table: "<table></table>", language: "en-IN" };
-  assert.equal((await call("/api/explorers", form(fields))).status, 401);
   env.EXPLORER_SERVICE_SECRET = "svc";
   env.EXPLORER_READER_URL = "https://reader.test";
   const calls = [];

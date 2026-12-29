@@ -45,14 +45,6 @@ const busy = (on) => $("explorer").setAttribute("aria-busy", on ? "true" : "fals
 const nodesOf = (graph) => (graph?.nodes || []).filter((node) => node.status === "verified");
 const autoRead = () => $("explorer-auto").checked;
 
-async function signedIn(reason) {
-  const auth = window.DrishyaAuth;
-  if (!auth) return true;
-  await auth.ready;
-  if (auth.available === false) return true;
-  return auth.requireAuth?.(reason) ?? true;
-}
-
 // ---- audio ----
 
 function showPlaying(on) {
@@ -462,7 +454,6 @@ async function talk() {
   if (owner.hangUp) return owner.hangUp();
   if (owner.recorder?.state === "recording") return owner.recorder.stop();
   if (owner.listening) return;
-  if (!(await signedIn(`Sign in to talk to this ${owner.kind}.`)) || session !== owner) return;
   stopTour();
   silence();
   if (config.agent) {
@@ -682,7 +673,6 @@ export async function openExplorer({ part, partIndex, page, language, sample, cr
   const kind = part.kind === "table" ? "table" : "diagram";
   if (session) closeExplorer(false);
   await window.DrishyaAuth?.ready;
-  if (!sample && !(await signedIn(`Sign in to explore a new ${kind}.`))) return;
   if (session) closeExplorer(false);
   const owner = { id: null, kind, page, partIndex, language, trigger, zoom: 0, abort: new AbortController(), pieces: [] };
   session = owner;

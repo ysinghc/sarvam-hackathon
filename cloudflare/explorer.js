@@ -1,4 +1,4 @@
-/** Authenticated diagram and table explorer routes for the Cloudflare Worker. */
+/** Diagram and table explorer routes for the Cloudflare Worker. They need no account. */
 
 import { ACTIONS, GraphError, PHRASES, act, applyChecks, bbox, clip, freshCursor, interpret, phrases, validateGraph, verifiedNodes } from "./explorer-graph.js";
 import { managed, attachFile } from "./cowork.js";
@@ -23,7 +23,6 @@ const PROMPT_VERSION = 3;
 const MAX_REPLY = 12000; // tokens; a large diagram with its reasoning needs more than the usual 6000
 const CUT_SHORT = "This diagram is large, so some of its components or connections may be missing.";
 const LONGEST_CLIP = 600;
-const LIMIT = "API usage limit set for abuse protection has been reached. Please try again later.";
 const sounds = new Map();
 const FLAT_ARGS = [
   "nodeId", "query", "edgeId", "targetId", "backward", "rowId", "columnId", "row", "column", "otherRowId",
@@ -416,23 +415,19 @@ async function bodyOf(request) {
   }
 }
 
-async function charged(usage, who, cost, work) {
-  const reserved = await usage.spend({ who, cost });
-  if (!reserved.ok) {
-    if (reserved.reason === "credits") return { error: fail(402, LIMIT, "usage_limit") };
-    return { error: fail(429, "Too many requests right now. Please try again in a minute.", reserved.reason === "global" ? "daily_cap" : "rate_limit") };
-  }
+async function charged(api, usage, spender, cost, work) {
+  const reserved = await usage.spend({ ...spender, cost });
+  if (!reserved.ok) return { error: api.reserveError(reserved) };
   try {
     return { value: await work() };
   } catch (error) {
-    await usage.refund({ cost });
+    await usage.refund({ ...spender, cost });
     throw error;
   }
 }
 
-async function createTable(env, auth, user, owner, form, source, language) {
+async function createTable(env, auth, owner, form, source, language) {
   const sample = sampleTable(form.get("sample"), source.partIndex);
-  if (!sample && !user) return fail(401, "Sign in to explore a new table.", "signin_required");
   const table = sample ? "" : String(form.get("table") || "");
   const spoken = sample ? "" : String(form.get("spoken") || "");
   if (!sample && !table.trim()) return fail(422, "Send the table to explore.");
@@ -476,10 +471,10 @@ async function createTable(env, auth, user, owner, form, source, language) {
   return json(publicRow(row));
 }
 
-export async function handleExplorerApi(request, env, url, user, auth, usage, api) {
+/** An explorer belongs to its `owner`, an account or a browser. The `spender` pays, and `user` is set only when signed in. */
+export async function handleExplorerApi(request, env, url, { user, owner, spender }, auth, usage, api) {
   const path = url.pathname;
   const method = request.method;
-  const owner = user?.id || `anon:${request.headers.get("cf-connecting-ip") || "local"}`;
   if (env.DRISHYA_EXPLORER === "0") return fail(404, "The diagram explorer is turned off.");
 
   if (path === "/api/explorers/voice-tool" && method === "POST") {
@@ -504,7 +499,6 @@ export async function handleExplorerApi(request, env, url, user, auth, usage, ap
   }
 
   if (path === "/api/explorers/speech" && method === "GET") {
-    if (!user) return fail(401, "Sign in to hear this diagram.", "signin_required");
     const language = url.searchParams.get("language") || "";
     const text = url.searchParams.get("text") || "";
     if (!Object.hasOwn(PHRASES, language) || !text || text.length > 2000 || !(await same(url.searchParams.get("seal") || "", await seal(env, language, text)))) {
@@ -514,7 +508,7 @@ export async function handleExplorerApi(request, env, url, user, auth, usage, ap
     let sound = sounds.get(key);
     if (!sound) {
       try {
-        const made = await charged(usage, user.id, 1, async () => {
+        const made = await charged(api, usage, spender, 1, async () => {
           const reply = await post(api, env, "/text-to-speech", {
             text,
             language_code: language,
@@ -539,7 +533,7 @@ export async function handleExplorerApi(request, env, url, user, auth, usage, ap
   }
 
   if (path === "/api/explorers" && method === "POST") {
-    const gate = await usage.gate({ who: owner });
+    const gate = await usage.gate({ who: spender.who });
     if (!gate.ok) return fail(429, "Too many requests right now. Please try again in a minute.", "rate_limit");
     if (Number(request.headers.get("content-length") || 0) > MAX_IMAGE + 100_000) return fail(413, "This picture is too large. Please send a smaller one.");
     let form;
@@ -564,13 +558,12 @@ export async function handleExplorerApi(request, env, url, user, auth, usage, ap
     } catch {
       return fail(422, "The picture box is not valid.");
     }
-    if (kind === "table") return createTable(env, auth, user, owner, form, { page, partIndex, bbox: box, caption: clip(caption, 160) }, language);
+    if (kind === "table") return createTable(env, auth, owner, form, { page, partIndex, bbox: box, caption: clip(caption, 160) }, language);
     const fixture = fixtureFor(form.get("sample"), partIndex);
     const sample = fixture ? fixture.provenance.sample : "";
     const image = form.get("image");
     let crop = new ArrayBuffer(0);
     if (!fixture) {
-      if (!user) return fail(401, "Sign in to explore a new diagram.", "signin_required");
       if (!(image instanceof Blob) || !image.size) return fail(422, "Send the cropped diagram picture to explore a new figure.");
       if (image.size > MAX_IMAGE) return fail(413, "This picture is too large. Please send a smaller one.");
       crop = await image.arrayBuffer();
@@ -619,7 +612,7 @@ export async function handleExplorerApi(request, env, url, user, auth, usage, ap
     if (!env.SARVAM_API_KEY) return fail(500, "The diagram explorer is not configured with a Sarvam API key.");
     await auth.saveExplorer(row);
     try {
-      const made = await charged(usage, user.id, 4, () => extractLive(api, env, user.id, crop, caption, context, source, language));
+      const made = await charged(api, usage, spender, 4, () => extractLive(api, env, owner, crop, caption, context, source, language));
       if (made.error) {
         await auth.deleteExplorer(row.id, owner);
         return made.error;
@@ -652,7 +645,7 @@ export async function handleExplorerApi(request, env, url, user, auth, usage, ap
     const body = await bodyOf(request);
     if (!body) return fail(400, "Send a JSON body.");
     if (row.kind === "table") {
-      const gate = await usage.gate({ who: `table:${owner}` });
+      const gate = await usage.gate({ who: `table:${spender.who}` });
       if (!gate.ok) return fail(429, "Too many requests right now. Please try again in a minute.", "rate_limit");
     }
     const ran = await runAction(env, auth, row, body);
@@ -660,7 +653,6 @@ export async function handleExplorerApi(request, env, url, user, auth, usage, ap
   }
 
   if (match[2] === "listen" && method === "POST") {
-    if (!user) return fail(401, "Sign in to talk to this diagram.", "signin_required");
     if (Number(request.headers.get("content-length") || 0) > MAX_AUDIO + 100_000) return fail(413, "Please keep it under 25 seconds.");
     let form;
     try {
@@ -674,7 +666,7 @@ export async function handleExplorerApi(request, env, url, user, auth, usage, ap
     const graph = JSON.parse(row.artifact_json);
     let heard;
     try {
-      heard = await charged(usage, user.id, 1, async () => {
+      heard = await charged(api, usage, spender, 1, async () => {
         const said = await api.transcribe(env, audio);
         if (!said) return null;
         if (row.kind === "table") return { said, ...(await interpretTable(api, env, graph, said)) };
