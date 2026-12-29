@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Drishya · Video demo — Drishya Shruti &amp; Drishya Path</title>
+<title>Drishya · Video demo</title>
 <meta name="description" content="Watch Drishya describe graphs in a lecture in Hindi, answer a spoken question, mark a practice answer, and speak one graph in ten languages.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Drishya · Video demo — Drishya Shruti &amp; Drishya Path">
+<meta property="og:title" content="Drishya · Video demo">
 <meta property="og:description" content="Watch Drishya describe graphs in a lecture in Hindi, answer a spoken question, mark a practice answer, and speak one graph in ten languages.">
 <meta property="og:url" content="https://drishya.lothnic.dev/demos.html">
 <meta property="og:image" content="https://drishya.lothnic.dev/demo/app.jpg">
@@ -56,131 +56,77 @@
 
 <main id="main">
   <section class="page-hero">
-    <span class="orb orb-a" aria-hidden="true"></span>
     <div class="wrap">
-      <p class="kicker reveal">Demos</p>
       <h1 class="reveal" style="--i:1">Watch Drishya work.</h1>
-      <p class="lead reveal" style="--i:2">The app in under two minutes, then a short film and earlier clips. The earlier clips show the real product with its earlier look.</p>
+      <p class="lead reveal" style="--i:2">The real app, in under two minutes.</p>
     </div>
   </section>
 
-  <section class="section-tight">
+  <section class="section-tight demo-main">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker">The app · 1 minute 48 seconds</p>
-        <h2>A page, a table and a lecture.</h2>
-        <p class="lead">Drishya describes the picture on a page and answers a question about it. Then it reads a table in Bengali and pauses a lecture to explain its graph.</p>
-      </div>
-      <div class="media-frame reveal" style="--i:1">
+      <div class="media-frame">
         <video controls preload="none" playsinline poster="demo/app.jpg" id="demo-app" src="demo/app.mp4" aria-label="The Drishya app in 1 minute 48 seconds: a page, a table and a lecture, with spoken questions"></video>
       </div>
-      <p class="note">Recorded on the live site, with English subtitles. Waiting times are cut. The answers are ones the app gave.</p>
+      <div class="demo-notes">
+        <p>Drishya describes the picture on a page and answers a question about it, reads a table in Bengali, then pauses a lecture to explain its graph.</p>
+        <p class="note">Recorded on the live site for the Sarvam Year-End Hackathon 2026, with English subtitles. Waiting times are cut. The answers are ones the app gave. The student, narrator and Drishya are AI voices.</p>
+      </div>
     </div>
   </section>
 
   <section class="section-tight">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker">Overview · 36 seconds</p>
-        <h2>A page, its diagram and eleven languages.</h2>
-        <p class="lead">Open a textbook page, find the water-cycle diagram, hear it described in Hindi, and see the same graph offered in eleven languages.</p>
+    <div class="wrap show-split">
+      <div>
+        <h2>The short film</h2>
+        <p class="lead">A textbook page, its water cycle diagram and eleven languages, in 36 seconds. Hindi voice, with Hindi and English subtitles.</p>
+        <a class="btn" href="read.html">Read a page</a>
       </div>
-      <div class="media-frame reveal" style="--i:1">
+      <div class="media-frame">
         <video controls preload="none" playsinline poster="demo/drishya-v3.jpg" id="demo-v3" src="demo/drishya-v3.mp4" aria-label="Drishya in 36 seconds: a textbook page and its water-cycle diagram read aloud in Hindi"></video>
       </div>
-      <p class="note">Hindi voice, with Hindi and English subtitles.</p>
     </div>
   </section>
 
   <section class="section-tight">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker">Page reader · 47 seconds</p>
-        <h2>Two textbook pages, read aloud.</h2>
-        <p class="lead">A biology page printed in English is read in Hindi, then a physics table is read in Bengali — with the sentence lit up and its place boxed on the printed page.</p>
-      </div>
-      <div class="media-frame reveal" style="--i:1">
-        <video controls preload="none" playsinline poster="demo/read.jpg" id="demo-read" src="demo/read.mp4" aria-label="Drishya reading two textbook pages aloud"></video>
-      </div>
-      <div class="section-foot reveal">
-        <p class="note" style="margin:0">Recorded on this site. Pages from OpenStax and Hindi Wikipedia.</p>
-        <a class="btn btn-small" href="read.html">Open Drishya Path <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-tight">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker">Live lecture · 2 minutes</p>
-        <h2>A lecture in Hindi, two minutes.</h2>
-        <p class="lead">A student hears a graph described, asks a question and answers a practice question.</p>
-      </div>
-      <div class="media-frame reveal" style="--i:1">
-        <video controls preload="none" playsinline poster="demo/poster.jpg" id="demo" src="demo/charts-hindi.mp4" aria-label="The two-minute Drishya demo film in Hindi"></video>
-      </div>
-      <p class="note">Waiting times and one description are shortened. The replies are ones the app gave.</p>
-    </div>
-  </section>
-
-  <section class="section-tight">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="kicker">Short clips</p>
-        <h2>The details, in seconds.</h2>
-      </div>
-      <div class="demos-grid stagger">
+      <h2>Earlier clips</h2>
+      <p class="lead">These show the real app with its first design. The answers are ones it gave. The voices are AI, except the teacher’s English speech.</p>
+      <div class="demos-grid earlier">
+        <article class="clip-card">
+          <video controls preload="none" playsinline poster="demo/read.jpg" id="demo-read" src="demo/read.mp4" aria-label="Drishya reading two textbook pages aloud"></video>
+          <div class="clip-copy">
+            <h3>Two textbook pages</h3>
+            <p class="note">A biology page read in Hindi and a physics table read in Bengali. 47 seconds.</p>
+          </div>
+        </article>
+        <article class="clip-card">
+          <video controls preload="none" playsinline poster="demo/poster.jpg" id="demo" src="demo/charts-hindi.mp4" aria-label="The two-minute Drishya demo film in Hindi"></video>
+          <div class="clip-copy">
+            <h3>A lecture in Hindi</h3>
+            <p class="note">A graph described, a question and a practice question. Waiting times and one description are shortened. 2 minutes.</p>
+          </div>
+        </article>
         <article class="clip-card">
           <video controls preload="none" playsinline poster="demo/question-live.jpg" id="demo-question" src="demo/question-live.mp4" aria-label="A spoken question on the live site"></video>
           <div class="clip-copy">
-            <span class="dur">13 seconds</span>
-            <h3>A question on this site</h3>
-            <p class="note">Recorded on the live site with nothing cut out.</p>
+            <h3>A spoken question</h3>
+            <p class="note">Recorded on the live site with nothing cut out. 13 seconds.</p>
           </div>
         </article>
         <article class="clip-card">
           <video controls preload="none" playsinline poster="demo/practice.jpg" id="demo-practice" src="demo/practice.mp4" aria-label="A practice question in the demo"></video>
           <div class="clip-copy">
-            <span class="dur">19 seconds</span>
             <h3>A practice question</h3>
-            <p class="note">From the full demo: answer aloud, get marked right away.</p>
+            <p class="note">Answered aloud and marked right away. 19 seconds.</p>
           </div>
         </article>
         <article class="clip-card">
           <video controls preload="none" playsinline poster="demo/languages.jpg" id="demo-languages" src="demo/languages.mp4" aria-label="One graph described in ten languages"></video>
           <div class="clip-copy">
-            <span class="dur">26 seconds</span>
             <h3>One graph, ten languages</h3>
-            <p class="note">The same description in all ten Indian languages.</p>
+            <p class="note">The same description in all ten Indian languages. 26 seconds.</p>
           </div>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-tight">
-    <div class="wrap">
-      <div class="limits">
-        <h2>What you are hearing</h2>
-        <div>
-          <p>The teacher’s English speech is real. Drishya, the student and the narrator are AI voices.</p>
-          <p>The answers and practice feedback are ones the app gave. Waiting times are shortened.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta-band">
-    <div class="wrap">
-      <div class="cta-card reveal">
-        <p class="kicker">Playground</p>
-        <h2>Try it in the playground.</h2>
-        <p class="lead">Open the live lecture or the page reader — or bring your course to Cowork. Samples are free and need no sign-up.</p>
-        <div class="cta-actions">
-          <a class="btn btn-primary" href="watch.html">Open Drishya Shruti <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn" href="read.html">Open Drishya Path</a>
-          <a class="btn" href="cowork.html">Drishya Co-work for teachers</a>
-        </div>
       </div>
     </div>
   </section>
@@ -206,10 +152,10 @@
       <div>
         <h2>Good to know</h2>
         <p>Descriptions are written by AI. Every sentence is checked against the picture by a second model, but mistakes can still get through.</p>
-        <p><a href="https://github.com/ysinghc/sarvam-hackathon">Source code</a> · Built with Sarvam AI for the Year-End Hackathon.</p>
+        <p><a href="https://github.com/ysinghc/sarvam-hackathon">Source code</a> · Built for the Sarvam Year-End Hackathon 2026.</p>
       </div>
     </div>
-    <p class="footer-bottom">Lecture clip: MIT OpenCourseWare 14.310x (CC BY-NC-SA 4.0). The descriptions, practice questions and translations are AI-generated.</p>
+    <p class="footer-bottom">Lecture: MIT OpenCourseWare 14.310x (CC BY-NC-SA 4.0). Pages: Hindi Wikipedia (CC BY-SA 4.0) with a USGS diagram, and OpenStax College Physics 2e and Concepts of Biology, © Rice University (CC BY-NC-SA 4.0). The descriptions, practice questions and translations are AI-generated.</p>
   </div>
 </footer>
 <div id="toast" class="toast" role="alert" aria-live="assertive" hidden></div>

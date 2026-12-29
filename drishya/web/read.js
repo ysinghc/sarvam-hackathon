@@ -789,7 +789,7 @@ async function talk() {
     onConnect() {
       if (mine !== turn || mode === "talking") return;
       setMode("talking");
-      $("call-label").textContent = "On a call — just talk";
+      $("call-label").textContent = "On a call. Just talk.";
       callStart = performance.now();
       say("You are on a call. Just talk, and interrupt at any time. Press T to end it.");
     },
