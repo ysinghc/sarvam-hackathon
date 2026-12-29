@@ -1884,7 +1884,7 @@ body.cw-open { overflow: hidden; }
   max-width: 28rem;
   text-align: center;
 }
-.cw-signed-out h2 { margin: 0 0 .6rem; font-size: 1.5rem; letter-spacing: -.03em; }
+.cw-signed-out :is(h1, h2) { margin: 0 0 .6rem; font-size: 1.5rem; letter-spacing: -.03em; }
 .cw-signed-out p { margin: 0 0 1.4rem; color: var(--dust); font-size: .95rem; line-height: 1.55; }
 .cw-signed-out-actions { display: flex; flex-direction: column; align-items: center; gap: .7rem; }
 .cw-signed-out-close { position: absolute; top: .85rem; right: .85rem; }
@@ -2273,10 +2273,10 @@ body.cw-open { overflow: hidden; }
   overflow-y: auto;
   padding: 1rem;
 }
-.cw-rail-section { display: grid; gap: .6rem; }
+.cw-rail-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: .6rem; }
 .cw-rail-section h3 { margin: 0; font-size: .82rem; font-weight: 700; color: var(--dust); text-transform: uppercase; letter-spacing: .06em; }
 .cw-rail-section-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
-.cw-rail-list { display: grid; gap: .4rem; }
+.cw-rail-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; }
 .cw-rail-row, .cw-rail-app-row {
   display: flex;
   align-items: center;

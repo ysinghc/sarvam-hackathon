@@ -170,7 +170,7 @@ export function createCoworkView({ root, mode = "drawer", intents = {}, artifact
               "×",
             )
           : null,
-        el("h2", { id: "cw-title", text: "Drishya Co-work" }),
+        el(mode === "page" ? "h1" : "h2", { id: "cw-title", text: "Drishya Co-work" }),
         el("p", { text: "Sign in to draft study packs from your pages, lectures and connected apps." }),
         el(
           "div",
@@ -213,7 +213,7 @@ export function createCoworkView({ root, mode = "drawer", intents = {}, artifact
     const topBar = el(
       "header",
       { class: "cw-topbar" },
-      el("h2", { id: "cw-title", class: "cw-title", text: "Drishya Co-work" }),
+      el(mode === "page" ? "h1" : "h2", { id: "cw-title", class: "cw-title", text: "Drishya Co-work" }),
       el("div", { class: "cw-topbar-actions" }, ctxChip, newChatBtn, closeBtn),
     );
 
