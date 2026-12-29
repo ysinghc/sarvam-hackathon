@@ -54,6 +54,8 @@ Then the lecture waits, and the student can stay with the graph. Every control h
 | T | Hear what the teacher says about this graph in their own language | Sarvam Translate, Bulbul |
 | D | Speak a note and get it back as clean text, to save with the descriptions | Dictate |
 
+**Any lecture, from a link.** On the [link page](https://drishya.lothnic.dev/learn.html), the student pastes a YouTube or MIT OpenCourseWare address and presses Enter. The lecture plays in YouTube's own player, and nothing is downloaded. The student shares the browser tab, so Drishya can see the player. When a new picture holds still, Clef decides whether it is a graph, and steps 4 to 7 describe it. The lecture plays on meanwhile, then pauses for the description. In our tests one graph took about 8 seconds and a figure with four charts 17 to 20, or up to 48 under load. Tab sharing needs Chrome or Edge on a computer.
+
 If the student does not follow English, `--dub` first dubs the whole lecture with the Content Studio dubbing API, in a stock voice. The teacher's own voice is not cloned.
 
 It can describe in 11 languages: Bengali, English, Gujarati, Hindi, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu. The web app has the same lecture ready to play in all ten Indian languages, without spending credits. No native speakers have checked them yet.

@@ -186,3 +186,46 @@ def test_a_page_question_brings_the_places_of_the_pictures(monkeypatch):
     assert seen == [[[0.5, 0.1, 0.9, 0.3]], []]
     for broken in ("[[0.9, 0.1, 0.5, 0.3]]", "[[1, 2]]", "7", "x"):
         assert ask(boxes=broken).status_code == 422
+
+
+def test_a_linked_lecture_pays_for_a_description_only_when_there_is_a_graph(monkeypatch):
+    monkeypatch.setattr(server, "credits", server.Counter())
+    monkeypatch.setattr(server, "used", server.Counter())
+    monkeypatch.setattr(server, "Sarvam", lambda: None)
+    found = server.describe.__globals__["Description"]("bar chart", ["Two bars"], "A is higher. B is red.")
+    monkeypatch.setattr(server, "describe", lambda *_, **__: found)
+    monkeypatch.setattr(server, "check_sentences", lambda *_: [0.9, 0.1])
+    picture = (server.SAMPLES / "charts-hindi" / "00.jpg").read_bytes()
+    send = lambda **more: client.post(
+        "/api/pages/frames", files={"image": ("frame.jpg", picture)}, data={"language": "en-IN"} | more
+    )
+
+    monkeypatch.setattr(server, "has_visual", lambda *_: 0.2)
+    assert send().json() == {"visual": False}
+    assert server.credit_status()["used"] == 1
+    monkeypatch.setattr(server, "has_visual", lambda *_: 0.9)
+    reply = send().json()
+    assert [piece["text"] for piece in reply["pieces"]] == ["A is higher."]  # the unsupported sentence is dropped
+    assert server.credit_status()["used"] == 6
+    assert send(language="xx").status_code == 422
+    monkeypatch.setitem(server.DAILY, "frames", 2)
+    assert send().status_code == 429
+    assert server.credit_status()["used"] == 6
+
+
+def test_a_question_about_a_linked_graph_uses_what_was_read_from_it(monkeypatch):
+    seen = []
+    monkeypatch.setattr(server, "credits", server.Counter())
+    monkeypatch.setattr(server, "Sarvam", lambda: None)
+    monkeypatch.setattr(server, "recorded", lambda *_: b"")
+    monkeypatch.setattr(server, "heard", lambda *_: "Which is higher?")
+    monkeypatch.setattr(server, "answer", lambda *given, **more: seen.append((given[4], more["readings"])) or "A.")
+    picture = (server.SAMPLES / "charts-hindi" / "00.jpg").read_bytes()
+
+    def ask(**fields):
+        files = {"audio": ("a", b"x"), "image": ("frame.jpg", picture)}
+        return client.post("/api/pages/frames/questions", files=files, data={"language": "en-IN"} | fields)
+
+    assert ask(facts='["Two bars"]', readings='[{"title": "A"}]').json()["answer"] == "A."
+    assert seen == [(["Two bars"], [{"title": "A"}])]
+    assert ask(facts="7").status_code == 422 and ask(readings="x").status_code == 422

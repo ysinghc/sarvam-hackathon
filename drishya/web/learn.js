@@ -12,6 +12,7 @@ const NEW_PICTURE = 0.03; // share of changed pixels that ends a still stretch
 const SAME_PICTURE = 0.01; // below this, the student has already heard it
 const HOLD = 2000; // ms a picture must stay
 const SETTLE = 3500; // ms for YouTube's own title and buttons to fade after it starts to play
+const LONGEST_WAIT = 60_000; // ms for one description. A figure with four charts took 17 to 40 seconds
 const BETWEEN = 5000; // ms between two requests, so a restless video cannot use up the day's limit
 
 const voice = new Audio();
@@ -159,7 +160,7 @@ async function look(place, pixels) {
     form.append("language", asked.language);
     form.append("said", saidAround(time));
     form.append("earlier", moments.at(-1)?.text ?? "");
-    const found = await api("/api/pages/frames", { method: "POST", body: form });
+    const found = await api("/api/pages/frames", { method: "POST", body: form, signal: AbortSignal.timeout(LONGEST_WAIT) });
     if (lecture !== asked) return;
     seen.push(pixels);
     if (!found.visual) return;
@@ -171,7 +172,7 @@ async function look(place, pixels) {
     if (mode === "idle") describe(moment);
     else say(`Another graph was described. It is number ${moments.length} in the list.`);
   } catch (error) {
-    if (lecture === asked) say(error.message);
+    if (lecture === asked) say(error.name === "TimeoutError" ? `A picture at ${clock(time)} took too long to describe. The lecture goes on.` : error.message);
   } finally {
     looking = false;
   }
