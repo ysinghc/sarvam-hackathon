@@ -188,7 +188,7 @@ def test_a_page_question_brings_the_places_of_the_pictures(monkeypatch):
         assert ask(boxes=broken).status_code == 422
 
 
-def test_a_linked_lecture_pays_for_a_description_only_when_there_is_a_graph(monkeypatch):
+def test_a_linked_lecture_pays_for_a_description_only_when_there_is_a_visual(monkeypatch):
     monkeypatch.setattr(server, "credits", server.Counter())
     monkeypatch.setattr(server, "used", server.Counter())
     monkeypatch.setattr(server, "Sarvam", lambda: None)
@@ -200,10 +200,10 @@ def test_a_linked_lecture_pays_for_a_description_only_when_there_is_a_graph(monk
         "/api/pages/frames", files={"image": ("frame.jpg", picture)}, data={"language": "en-IN"} | more
     )
 
-    monkeypatch.setattr(server, "has_visual", lambda *_: 0.2)
+    monkeypatch.setattr(server, "has_any_visual", lambda *_: 0.2)
     assert send().json() == {"visual": False}
     assert server.credit_status()["used"] == 1
-    monkeypatch.setattr(server, "has_visual", lambda *_: 0.9)
+    monkeypatch.setattr(server, "has_any_visual", lambda *_: 0.9)
     reply = send().json()
     assert [piece["text"] for piece in reply["pieces"]] == ["A is higher."]  # the unsupported sentence is dropped
     assert server.credit_status()["used"] == 6
@@ -213,7 +213,7 @@ def test_a_linked_lecture_pays_for_a_description_only_when_there_is_a_graph(monk
     assert server.credit_status()["used"] == 6
 
 
-def test_a_question_about_a_linked_graph_uses_what_was_read_from_it(monkeypatch):
+def test_a_question_about_a_linked_visual_uses_what_was_read_from_it(monkeypatch):
     seen = []
     monkeypatch.setattr(server, "credits", server.Counter())
     monkeypatch.setattr(server, "Sarvam", lambda: None)

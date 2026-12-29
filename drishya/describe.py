@@ -1,4 +1,4 @@
-"""One vision model reads the graph and writes the narration in the student's language."""
+"""One vision model reads the visual and writes the narration in the student's language."""
 
 import json
 import logging
@@ -54,7 +54,7 @@ PROMPT = """What the teacher said around this moment:
 Reply with one JSON object and nothing else:
 {{"kind": "type of visual, in English",
  "facts": ["each thing you can read: title, axes, units, labels, printed values, trend. In English"],
- "narration": "{limit} short spoken sentences in {language}, in its own script. Say what kind of visual it is, then the axes and where each starts and ends if that is printed, then what the data does: which lines or bars rise, fall, cross, or are highest and lowest, by name. Never say only that trends differ. Keep technical terms the teacher uses. No markdown."}}"""
+ "narration": "{limit} short spoken sentences in {language}, in its own script. Say what kind of visual it is. For a graph or chart, give the axes and where each starts and ends if that is printed, then what the data does: which lines or bars rise, fall, cross, or are highest and lowest, by name. Never say only that trends differ. For anything else, such as a diagram, map, photo, drawing or painting, say what its main parts are, where each one is, and how they connect or what is happening. For a formula, worked problem or code, read it out in order, in words, never as LaTeX. Keep technical terms the teacher uses. No markdown."}}"""
 
 FIND_PANELS = """Is this one figure made of several separate chart panels, each with its own axes?
 Reply with one JSON object and nothing else: {"panels": [{"title": "...", "box_2d": [ymin, xmin, ymax, xmax]}]}
@@ -83,10 +83,10 @@ between the panels. Write it in {language}, in its own script.
 """
 
 EARLIER = """
-You already described the graph just before this one:
+You already described the visual just before this one:
 <earlier>{narration}</earlier>
-If this is the same graph with something added or moved, narrate only what changed.
-If it is a different graph, describe it in full.
+If this is the same visual with something added or moved, narrate only what changed.
+If it is a different visual, describe it in full.
 """
 
 QUESTION = """A blind student paused the lecture at this visual and asked a question aloud.
@@ -97,7 +97,7 @@ What the teacher said around this moment: <transcript>{transcript}</transcript>
 The student's question: <question>{question}</question>
 
 The question was written down by speech recognition, so a name can be spelled by sound or in another script.
-First find the exact label, point, line or bar that the student means. Then judge it from the image, not from memory.
+First find the exact label, part, point, line or bar that the student means. Then judge it from the image, not from memory.
 Answer in {language}, in its own script, in 1 to 3 short spoken sentences. Give a value if you have one, not a range.
 If the visual does not show the answer, say so plainly. No markdown.
 Reply with one JSON object and nothing else:
@@ -117,7 +117,11 @@ def read_json(text: str) -> dict:
     match = re.search(r"\{.*\}", text, re.S)
     if not match:
         raise ValueError(f"The model did not return JSON: {text[:200]!r}")
-    return json.loads(match.group())
+    # A formula can bring LaTeX such as \sqrt or \frac. Its backslash is not a JSON escape, so double it.
+    fixed = re.sub(
+        r'\\(?:(["\\/n]|[bfrt](?![A-Za-z])|u[0-9a-fA-F]{4})|)', lambda m: m[0] if m[1] else r"\\", match.group()
+    )
+    return json.loads(fixed)
 
 
 def parse(text: str) -> Description:

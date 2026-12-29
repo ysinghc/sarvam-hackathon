@@ -1,4 +1,4 @@
-"""The web app: play a lecture that stops at each graph, and answer spoken questions about it."""
+"""The web app: play a lecture that stops at each visual, and answer spoken questions about it."""
 
 import base64
 import hashlib
@@ -28,7 +28,7 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 
 from . import page as pages
 from .catalog import lectures as ocw_lectures
-from .decide import Clef, check_sentences, default_decider, has_visual, split_sentences
+from .decide import Clef, check_sentences, default_decider, has_any_visual, split_sentences
 from .describe import LANGUAGES, answer, describe, stray_letters
 from .explorer import _bbox
 from .pipeline import THRESHOLD, VOICES, narrate
@@ -336,7 +336,7 @@ def get_video(lecture_id: str) -> Response:
 def find_moment(lecture_id: str, index: int) -> tuple[Lecture, dict]:
     lecture = find(lecture_id)
     if not 0 <= index < len(lecture.moments):
-        raise HTTPException(404, "There is no such graph.")
+        raise HTTPException(404, "There is no such visual.")
     return lecture, lecture.moments[index]
 
 
@@ -409,7 +409,7 @@ def ask(request: Request, lecture_id: str, index: int, audio: UploadFile) -> dic
 def mark_practice(request: Request, lecture_id: str, index: int, audio: UploadFile) -> dict:
     lecture, moment = find_moment(lecture_id, index)
     if "practice" not in moment:
-        raise HTTPException(404, "There is no practice question for this graph.")
+        raise HTTPException(404, "There is no practice question for this visual.")
     cost = CREDIT_COST["practice"]
     reserve_credits(cost)
     try:
@@ -586,7 +586,7 @@ def explain_frame(
     said: str = Form("", max_length=4_000),
     earlier: str = Form("", max_length=4_000),
 ) -> dict:
-    """Describe what a linked lecture shows at this moment, if it is a graph.
+    """Describe what a linked lecture shows at this moment, if there is a visual to explain.
 
     The student's own browser plays the lecture and sends a picture when a new one holds still. Nothing is downloaded
     or kept here. The address starts with /api/pages because the site sends those to this server.
@@ -600,7 +600,7 @@ def explain_frame(
     try:
         sarvam = Sarvam()
         decider = Clef(sarvam)
-        if has_visual(decider, frame) < THRESHOLD:
+        if has_any_visual(decider, frame) < THRESHOLD:
             refund_credits(tell)
             return {"visual": False}
     except Exception:
@@ -633,14 +633,14 @@ def ask_frame(
     readings: str = Form("[]", max_length=20_000),
     said: str = Form("", max_length=4_000),
 ) -> dict:
-    """Answer a spoken question about a graph from a linked lecture."""
+    """Answer a spoken question about a visual from a linked lecture."""
     if language not in LANGUAGES:
         raise HTTPException(422, "Choose one of the listed languages.")
     frame = picture_of(image)
     try:
         known, close = [str(one) for one in json.loads(facts)], list(json.loads(readings))
     except (ValueError, TypeError):
-        raise HTTPException(422, "What was read from the graph could not be used.") from None
+        raise HTTPException(422, "What was read from the picture could not be used.") from None
     cost = CREDIT_COST["questions"]
     reserve_credits(cost)
     try:

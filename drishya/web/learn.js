@@ -1,4 +1,4 @@
-/** Learn from a link: a YouTube or MIT OpenCourseWare lecture that stops at each graph.
+/** Learn from a link: a YouTube or MIT OpenCourseWare lecture that stops at each graph, diagram, map, photo or formula.
  *
  * YouTube does not let a page read its video, so the student shares this tab and we look at the player in it.
  * Nothing is downloaded. A picture that is new and holds still is sent to be described, as in drishya/frames.py.
@@ -23,7 +23,7 @@ const tab = Object.assign(document.createElement("video"), { muted: true, playsI
 let youtube = null;
 let lecture = null; // { language, title, cues }
 let moments = [];
-let current = null; // the graph that was heard last
+let current = null; // the visual that was heard last
 let mode = "idle"; // idle, narrating, asking, thinking
 let turn = 0; // goes up when a sound is interrupted, so an old one cannot carry on
 let still = null; // { pixels, since, sent }
@@ -140,7 +140,7 @@ function watch() {
   }
   if ($("status").textContent.startsWith("Drishya cannot see")) say("");
   const pixels = greys(place);
-  // Compared with the first picture of the stretch, so a graph that is drawn slowly still counts as a change.
+  // Compared with the first picture of the stretch, so a visual that is drawn slowly still counts as a change.
   if (!still || changed(still.pixels, pixels) > NEW_PICTURE) still = { pixels, since: now, sent: false };
   if (still.sent || looking || now - still.since < HOLD || now - lastLook < BETWEEN) return;
   still.sent = true;
@@ -168,9 +168,9 @@ async function look(place, pixels) {
     const moment = { ...found, time, blob, text: found.pieces.map((piece) => piece.text).join(" ") };
     moments.push(moment);
     show(moment);
-    // The student may be asking about the graph before this one. Then this one waits in the list.
+    // The student may be asking about the visual before this one. Then this one waits in the list.
     if (mode === "idle") describe(moment);
-    else say(`Another graph was described. It is number ${moments.length} in the list.`);
+    else say(`Another visual was described. It is number ${moments.length} in the list.`);
   } catch (error) {
     if (lecture === asked) say(error.name === "TimeoutError" ? `A picture at ${clock(time)} took too long to describe. The lecture goes on.` : error.message);
   } finally {
@@ -185,7 +185,7 @@ function show(moment) {
   const words = document.createElement("div");
   const head = document.createElement("div");
   head.className = "moment-head";
-  const hear = Object.assign(document.createElement("button"), { type: "button", className: "chapter", textContent: `Hear graph ${moments.length}, at ${clock(moment.time)}` });
+  const hear = Object.assign(document.createElement("button"), { type: "button", className: "chapter", textContent: `Hear visual ${moments.length}, at ${clock(moment.time)}` });
   hear.onclick = () => mode !== "asking" && mode !== "thinking" && describe(moment);
   head.append(hear, Object.assign(document.createElement("span"), { className: "kind-pill", textContent: moment.kind }));
   words.append(head, Object.assign(document.createElement("p"), { className: "narration", lang: lecture.language, textContent: moment.text }));
@@ -231,7 +231,7 @@ async function speak(pieces) {
 async function describe(moment) {
   current = moment;
   if (await speak(moment.pieces)) {
-    say("The lecture carries on. Press Q to ask about this graph.");
+    say("The lecture carries on. Press Q to ask about this visual.");
     youtube.playVideo();
   }
 }
@@ -283,7 +283,7 @@ async function ask() {
     release();
     if (mine !== turn) return;
     setMode("thinking");
-    say("Looking at the graph again…");
+    say("Looking at the visual again…");
     const form = new FormData();
     form.append("audio", new Blob(sound, { type: recorder.mimeType }), "recording");
     form.append("image", about.blob, "frame.jpg");
@@ -382,10 +382,10 @@ async function open(link, language) {
         $("lecture-title").textContent = youtube.getVideoData?.().title ?? "";
         youtube.playVideo();
       },
-      onApiChange: () => youtube.unloadModule?.("captions"), // YouTube's captions would cover the graph
+      onApiChange: () => youtube.unloadModule?.("captions"), // YouTube's captions would cover the picture
       onStateChange: ({ data }) => {
         setMode(mode);
-        if (data === YT.PlayerState.PLAYING && $("status").textContent === "The lecture is loading.") say("The lecture is playing. Drishya will pause it when it has described a graph.");
+        if (data === YT.PlayerState.PLAYING && $("status").textContent === "The lecture is loading.") say("The lecture is playing. Drishya will pause it when it has described something on the screen.");
         if (data === YT.PlayerState.ENDED) say("The lecture is over.");
       },
       onError: ({ data }) => close(YOUTUBE_PROBLEMS[data] ?? "YouTube could not play this video. Please try again."),

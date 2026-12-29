@@ -125,6 +125,21 @@ def has_visual(decider: Decider, frame: Image.Image) -> float:
     return decider.ask(frame, "One frame from a lecture video.", {"visual": question})["visual"]
 
 
+def has_any_visual(decider: Decider, frame: Image.Image) -> float:
+    """Like `has_visual`, for every kind of picture and for written working, not only graphs and diagrams."""
+    question = {
+        "type": "noul",
+        "instructions": "Does this frame show something that a blind student would need described to follow the lesson?",
+        "criteria": {
+            "true": "A graph, chart, table, diagram, map, drawing, animation, painting, a photo or model of the subject "
+            "being taught, an experiment, or a formula, worked problem or code is visible and readable",
+            "false": "Only a person talking, a room or an audience, a title, a logo, plain text without a picture, or "
+            "an empty slide or board is visible",
+        },
+    }
+    return decider.ask(frame, "One frame from a lesson video.", {"visual": question})["visual"]
+
+
 def split_sentences(text: str) -> list[str]:
     return [sentence for sentence in SENTENCE_END.split(text.strip()) if sentence]
 

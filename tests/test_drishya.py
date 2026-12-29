@@ -10,6 +10,7 @@ from drishya import pipeline
 from drishya.audio import LONGEST, RATE, Word, pause_after, quiet_cuts, said_between
 from drishya.decide import Backup, Clef, has_visual, split_sentences
 from drishya.describe import (
+    read_json,
     LANGUAGES,
     SCRIPTS,
     Description,
@@ -236,3 +237,8 @@ def test_letters_of_another_script_are_noticed():
     assert not in_own_script("ಚೀನಾವನ್ನು 標記 ಮಾಡಲಾಗಿದೆ", "kn-IN")
     assert in_own_script("α बढ़ने पर GDP 3% बढ़ता है।", "hi-IN")
     assert SCRIPTS.keys() == LANGUAGES.keys() - {"en-IN"}
+
+
+def test_reads_json_with_latex_in_it():
+    reply = r'{"a": "\sqrt{b^2} \times \frac{1}{2} \alpha", "b": "one\ntwo \"three\" \u0915 C:\\\\x"}'
+    assert read_json(reply) == {"a": r"\sqrt{b^2} \times \frac{1}{2} \alpha", "b": 'one\ntwo "three" \u0915 C:\\\\x'}
