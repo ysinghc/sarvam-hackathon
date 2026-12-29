@@ -10,7 +10,7 @@ Built for the Sarvam Year-End Hackathon (25–30 December 2026) by Team Unfortun
 
 **Drishya in 36 seconds**: a textbook page, its water-cycle diagram and eleven languages. The film also plays on the [demos page](https://drishya.lothnic.dev/demos.html).
 
-**[Watch the app in 1 minute 48 seconds](https://drishya.lothnic.dev/demos.html)**, recorded on the live site: a page and its picture, a table in Bengali, a lecture graph, and spoken questions about them.
+**[Watch the app in 1 minute 50 seconds](https://drishya.lothnic.dev/demos.html)**, recorded on the live site: a page and its picture, a table in Bengali, a lecture graph, and spoken questions about them.
 
 [![The page reader describing the water-cycle picture in Hindi, with English subtitles](demo/app.jpg)](https://drishya.lothnic.dev/demos.html)
 
