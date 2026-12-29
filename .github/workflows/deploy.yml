@@ -45,6 +45,7 @@ jobs:
           for file in drishya/web/*.js; do
             node --input-type=module --check < "$file"
           done
+          node --test tests/cowork-state.test.mjs
 
       - name: Check Cloudflare credentials
         run: |

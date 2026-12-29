@@ -121,12 +121,33 @@ function renderApps() {
         if (state.busy.apps) return;
         state.busy.apps = true;
         if (status) status.textContent = app.connected ? `Disconnecting ${app.name}…` : `Opening ${app.name} sign-in…`;
-        if (app.connected) {
-          await window.DrishyaCowork?.disconnectApp?.(app.appId, app.name);
-        } else {
-          await window.DrishyaCowork?.connectApp?.(app.appId, app.name);
+        try {
+          if (app.connected) {
+            const result = await window.DrishyaCowork?.disconnectApp?.(app.appId, app.name);
+            state.apps = window.DrishyaCowork?.apps?.length ? window.DrishyaCowork.apps : state.apps;
+            state.appsLoaded = true;
+            renderApps();
+            if (result?.disconnected === false && status) status.textContent = result.detail || `${app.name} is still connected.`;
+            else if (result?.ok && status) status.textContent = `${app.name} disconnected.`;
+            else if (result?.error && status) status.textContent = result.error;
+          } else {
+            const result = await window.DrishyaCowork?.connectApp?.(app.appId, app.name);
+            if (result?.connected) {
+              state.apps = window.DrishyaCowork?.apps?.length ? window.DrishyaCowork.apps : state.apps;
+              state.appsLoaded = true;
+              showAuthCard(null);
+              renderApps();
+              if (status) status.textContent = `${app.name} connected.`;
+            } else if (result?.authUrl) {
+              showAuthCard({ appId: app.appId, name: app.name, authUrl: result.authUrl }, app.name);
+              if (status) status.textContent = `${app.name} sign-in is ready.`;
+            } else if (result?.error && status) {
+              status.textContent = result.error;
+            }
+          }
+        } finally {
+          state.busy.apps = false;
         }
-        state.busy.apps = false;
       });
       return button;
     }),
@@ -389,20 +410,6 @@ function applyUser(user) {
 
 window.addEventListener("drishya-auth", (event) => {
   applyUser(event.detail?.user ?? auth()?.user ?? null);
-});
-
-document.addEventListener("drishya-apps", (event) => {
-  state.apps = Array.isArray(event.detail) ? event.detail : [];
-  state.appsLoaded = true;
-  renderApps();
-});
-
-document.addEventListener("drishya-auth-request", (event) => {
-  showAuthCard(event.detail);
-});
-
-document.addEventListener("drishya-uploads", async () => {
-  if (state.user) await loadUploads();
 });
 
 function init() {

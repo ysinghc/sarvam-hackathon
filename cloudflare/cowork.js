@@ -5,7 +5,11 @@ export const MAX_UPLOAD_BYTES = 12 * 1024 * 1024;
 const PENDING_CONNECTION_MS = 12 * 60 * 1000;
 const PROBE_TIMEOUT_MS = 30_000;
 const PROBE_MIN_INTERVAL_MS = 10_000;
+const KEEPALIVE_MS = 15_000;
+const RUN_STATE_TTL_MS = 24 * 60 * 60 * 1000;
+const MAX_TRACKED_RUNS = 20;
 const probeFlights = new Map();
+const activeRunFlights = new Map();
 
 export const COWORK_APPS = [
   {
@@ -148,7 +152,24 @@ function normalizeCoworkState(raw) {
       if (Number(expiresAt) > now) pending[id] = Number(expiresAt);
     }
   }
-  return { apps, pending, lastProbeAt: Number(source.lastProbeAt) || 0 };
+  const runs = {};
+  if (source.runs && typeof source.runs === "object") {
+    const entries = Object.entries(source.runs)
+      .filter(([sid, info]) => sid && info && typeof info === "object" && now - (Number(info.updatedAt) || 0) < RUN_STATE_TTL_MS)
+      .sort((a, b) => (Number(b[1].updatedAt) || 0) - (Number(a[1].updatedAt) || 0))
+      .slice(0, MAX_TRACKED_RUNS);
+    for (const [sid, info] of entries) {
+      runs[sid] = {
+        runId: String(info.runId || ""),
+        status: String(info.status || "idle"),
+        activeResponseId: info.activeResponseId ? String(info.activeResponseId) : null,
+        lastSeq: Number(info.lastSeq) || 0,
+        cancelled: Boolean(info.cancelled),
+        updatedAt: Number(info.updatedAt) || now,
+      };
+    }
+  }
+  return { apps, pending, lastProbeAt: Number(source.lastProbeAt) || 0, runs };
 }
 
 async function readCoworkState(authStub, userId) {
@@ -437,54 +458,466 @@ async function sessionOwned(env, userId, sessionId) {
   }
 }
 
-function streamFrom(upstream, prelude = null, onEvent = null) {
+function failCodeForStatus(status, explicit) {
+  if (explicit) return explicit;
+  if (status === 401 || status === 403) return "auth";
+  if (status === 402) return "usage_limit";
+  if (status === 429) return "rate_limit";
+  if (status === 404 || status === 422 || status === 400) return "attachment";
+  return "provider";
+}
+
+function appInfoForTool(toolName, fallbackApp) {
+  const hay = appKey(`${fallbackApp || ""} ${toolName || ""}`);
+  if (!hay) return null;
+  return (
+    COWORK_APPS.find((app) => {
+      const idKey = appKey(app.appId);
+      const slugKey = appKey(app.slug);
+      return hay.includes(idKey) || hay.includes(slugKey);
+    }) || null
+  );
+}
+
+function isIrreversibleCall(toolName, app, args) {
+  const name = String(toolName || "").toLowerCase();
+  const appSlug = app?.slug || "";
+  if (appSlug === "gmail" && /send|reply|forward|trash|delete/.test(name)) return true;
+  if (appSlug === "slack" && /post|send|message|chat|reply|delete/.test(name)) return true;
+  if (/delete|remove|trash|purge|send_email|send_message|post_message/.test(name)) return true;
+  if (args && typeof args === "object" && (args.sendImmediately || args.send_immediately)) return true;
+  return false;
+}
+
+function humanToolLabel(toolName, app) {
+  if (!toolName) return "Working…";
+  if (toolName === "request_authorization") return app ? `Checking ${app.name} sign-in` : "Checking app sign-in";
+  if (app) return `Using ${app.name}`;
+  const pretty = String(toolName).replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
+  return pretty ? `Using ${pretty.slice(0, 48)}` : "Using a tool";
+}
+
+function humanApprovalTitle(toolName, app) {
+  const appName = app?.name || "connected app";
+  const lower = String(toolName || "").toLowerCase();
+  if (app?.slug === "gmail" && /send|reply|forward/.test(lower)) return `Send email via ${appName}`;
+  if (app?.slug === "gmail" && /draft/.test(lower)) return `Create draft in ${appName}`;
+  if (app?.slug === "slack" && /post|send|message|chat/.test(lower)) return `Post message in ${appName}`;
+  if (/delete|remove|trash/.test(lower)) return `Delete item in ${appName}`;
+  if (/create|insert|add|write|new/.test(lower)) return `Create item in ${appName}`;
+  if (/update|edit|modify|append|patch/.test(lower)) return `Update item in ${appName}`;
+  if (toolName) {
+    const pretty = String(toolName).replace(/[_-]+/g, " ").trim();
+    return pretty.charAt(0).toUpperCase() + pretty.slice(1);
+  }
+  return `Approve ${appName} action`;
+}
+
+function parseMaybeJson(value) {
+  if (typeof value !== "string") return value;
+  const trimmed = value.trim();
+  if (!trimmed || !(trimmed.startsWith("{") || trimmed.startsWith("["))) return value;
+  try {
+    return JSON.parse(trimmed);
+  } catch {
+    return value;
+  }
+}
+
+function redactSummaryValue(key, value) {
+  const k = String(key || "").toLowerCase();
+  if (/token|secret|password|authorization|auth_?url|credential|cookie|api_?key/.test(k)) return "[redacted]";
+  if (typeof value === "string") {
+    const trimmed = value.replace(/Bearer\s+\S+/gi, "Bearer [redacted]").replace(/https?:\/\/\S*[?&](token|code|key|sig)=\S+/gi, "[link]");
+    return clean(trimmed, 80);
+  }
+  if (typeof value === "number" || typeof value === "boolean") return String(value);
+  return "";
+}
+
+function summarizeArgs(args) {
+  const parsed = parseMaybeJson(args);
+  if (!parsed) return "";
+  if (typeof parsed !== "object" || Array.isArray(parsed)) return clean(redactSummaryValue("", String(parsed)), 120);
+  const entries = [];
+  for (const [key, value] of Object.entries(parsed)) {
+    const safe = redactSummaryValue(key, value);
+    if (!safe) continue;
+    entries.push(`${key}: ${safe}`);
+    if (entries.length >= 3) break;
+  }
+  return clean(entries.join(" · "), 180);
+}
+
+function summarizeToolResult(output, ok) {
+  const parsed = parseMaybeJson(output);
+  if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+    if (parsed.status === "connected") return "Connected.";
+    if (parsed.status === "auth_required" || parsed.status === "not_connected") return "Sign-in needed.";
+    if (typeof parsed.summary === "string" && parsed.summary.trim()) return redactSummaryValue("summary", parsed.summary);
+    if (typeof parsed.message === "string" && parsed.message.trim()) return redactSummaryValue("message", parsed.message);
+    if (typeof parsed.error === "string" && parsed.error.trim()) return redactSummaryValue("error", parsed.error);
+    if (typeof parsed.title === "string" && parsed.title.trim()) return clean(`Done: ${parsed.title}`, 100);
+  }
+  return ok ? "Done." : "Step did not succeed.";
+}
+
+export function classifyCoworkError(message, codeHint) {
+  const lower = String(message || "").toLowerCase();
+  if (codeHint) {
+    const retryable = codeHint === "rate_limit" || codeHint === "network" || codeHint === "provider";
+    return { code: codeHint, retryable };
+  }
+  if (/usage limit|credits?|quota/.test(lower)) return { code: "usage_limit", retryable: false };
+  if (/too many|rate limit|slow down/.test(lower)) return { code: "rate_limit", retryable: true };
+  if (/daily.*cap|today's usage cap/.test(lower)) return { code: "global_limit", retryable: false };
+  if (/sign in|unauthoriz|forbidden|session.*belong|401|403/.test(lower)) return { code: "auth", retryable: false };
+  if (/network|fetch failed|timed out|timeout|aborted|socket|econn/.test(lower)) return { code: "network", retryable: true };
+  if (/attach|upload|file.*not found|12 mb/.test(lower)) return { code: "attachment", retryable: false };
+  if (/conflict|already|no longer open|expired/.test(lower)) return { code: "conflict", retryable: false };
+  return { code: "provider", retryable: true };
+}
+
+function extractResponseId(event) {
+  if (!event || typeof event !== "object") return null;
+  const data = event.data && typeof event.data === "object" ? event.data : {};
+  const id = event.responseId || event.response_id || event.activeResponseId || event.active_response_id || data.responseId || data.response_id || data.activeResponseId || data.active_response_id;
+  return id ? String(id) : null;
+}
+
+export function normalizeUpstreamEvent(event, ctx = {}) {
+  if (!event || typeof event !== "object") return [];
+  const data = event.data && typeof event.data === "object" ? event.data : event;
+  const respId = extractResponseId(event);
+  if (respId && ctx) ctx.activeResponseId = respId;
+  const callNames = ctx?.callNames instanceof Map ? ctx.callNames : new Map();
+
+  switch (event.type) {
+    case "data-session":
+      return [];
+    case "text-delta": {
+      const delta = typeof event.delta === "string" ? event.delta : typeof data.delta === "string" ? data.delta : "";
+      if (!delta) return [];
+      return [{ type: "text-delta", delta }];
+    }
+    case "tool-input-available": {
+      const callId = String(event.toolCallId || event.callId || event.id || crypto.randomUUID());
+      const toolName = String(event.toolName || data.toolName || "tool");
+      const input = parseMaybeJson(event.input ?? data.input);
+      const app = appInfoForTool(toolName, input?.integration || input?.app || input?.toolkit);
+      callNames.set(callId, { toolName, app });
+      return [
+        {
+          type: "tool_start",
+          callId,
+          toolName,
+          label: humanToolLabel(toolName, app),
+          ...(app ? { app: app.slug } : {}),
+        },
+      ];
+    }
+    case "tool-output-available": {
+      const callId = String(event.toolCallId || event.callId || event.id || "");
+      const known = callNames.get(callId) || {};
+      const toolName = String(event.toolName || known.toolName || "tool");
+      const parsed = parseMaybeJson(event.output);
+      const failed =
+        event.isError === true ||
+        (parsed && typeof parsed === "object" && (parsed.ok === false || parsed.error === true || typeof parsed.error === "string"));
+      const ok = !failed;
+      return [
+        {
+          type: "tool_result",
+          callId: callId || undefined,
+          toolName,
+          ok,
+          summary: summarizeToolResult(event.output, ok),
+        },
+      ];
+    }
+    case "data-auth-request": {
+      const matched = appForIntegration(data.integration || data.appId || data.app_id || data.displayName);
+      return [
+        {
+          type: "awaiting_connection",
+          app: matched?.appId || String(data.appId || data.integration || ""),
+          displayName: data.displayName || matched?.name || "This app",
+          authUrl: data.authUrl || null,
+          expiresIn: Number(data.expiresIn) || 0,
+          status: data.status || (data.authUrl ? "auth_required" : undefined),
+        },
+      ];
+    }
+    case "data-approval-request": {
+      const rawCalls = Array.isArray(data.calls) ? data.calls : [];
+      const requestId = String(data.requestId || data.id || crypto.randomUUID());
+      const calls = rawCalls.map((call, idx) => {
+        const toolName = String(call.toolName || call.name || "app_action");
+        const args = parseMaybeJson(call.arguments ?? call.input ?? {});
+        const app = appInfoForTool(toolName, call.app || call.integration || call.toolkit);
+        const approvalId = String(call.approvalId || call.approval_id || call.id || call.requestId || requestId);
+        const callId = String(call.callId || call.toolCallId || call.id || `${requestId}-${idx}`);
+        return {
+          callId,
+          approvalId,
+          requestId,
+          toolName,
+          app: app?.slug || String(call.app || ""),
+          appName: app?.name || "",
+          title: humanApprovalTitle(toolName, app),
+          summary: summarizeArgs(args),
+          arguments: args && typeof args === "object" ? args : {},
+          irreversible: isIrreversibleCall(toolName, app, args),
+        };
+      });
+      return [{ type: "awaiting_user_approval", requestId, calls }];
+    }
+    case "data-approval-closed":
+      return [{ type: "approval_closed", requestId: String(data.requestId || data.id || "") }];
+    case "data-clarify-request": {
+      const requestId = String(data.requestId || data.id || "");
+      const questions = (Array.isArray(data.questions) ? data.questions : []).map((q, i) => ({
+        id: String(q.id || `q${i + 1}`),
+        prompt: String(q.prompt || q.question || q.id || "Please clarify"),
+        inputType: q.inputType === "choice" || Array.isArray(q.choices) ? "choice" : "text",
+        ...(Array.isArray(q.choices) ? { choices: q.choices.map((c) => String(c)) } : {}),
+      }));
+      return [{ type: "awaiting_user_input", requestId, questions }];
+    }
+    case "data-file-shared":
+      return [
+        {
+          type: "artifact_ready",
+          artifactId: String(data.artifactId || data.id || ""),
+          filename: String(data.filename || "drishya-artifact"),
+          mimeType: String(data.mimeType || "application/octet-stream"),
+          caption: String(data.caption || ""),
+        },
+      ];
+    case "data-turn-limit":
+      return [
+        {
+          type: "run.limit_reached",
+          responseId: respId || ctx?.activeResponseId || null,
+          finishReason: String(data.finishReason || "length"),
+        },
+      ];
+    case "data-output-error":
+    case "error": {
+      const message = clean(event.errorText || event.message || data.message || "Drishya Co-work could not finish that run.", 240);
+      const { code, retryable } = classifyCoworkError(message, event.code || data.code);
+      return [{ type: "run.failed", code, message, retryable }];
+    }
+    case "finish": {
+      const reason = String(data.finishReason || event.finishReason || "stop");
+      if (reason === "length" || reason === "max_tokens") {
+        return [{ type: "run.limit_reached", responseId: respId || ctx?.activeResponseId || null, finishReason: reason }];
+      }
+      return [{ type: "run.completed", finishReason: reason }];
+    }
+    default:
+      return [];
+  }
+}
+
+async function setRunState(authStub, userId, sessionId, patch) {
+  if (!authStub || !userId || !sessionId) return;
+  try {
+    await updateCoworkState(authStub, userId, (state) => {
+      const existing = state.runs?.[sessionId] || {};
+      state.runs = state.runs || {};
+      state.runs[sessionId] = {
+        ...existing,
+        ...patch,
+        updatedAt: Date.now(),
+      };
+    });
+  } catch {}
+}
+
+function streamFrom(
+  upstream,
+  {
+    sessionId = null,
+    runId = crypto.randomUUID(),
+    created = false,
+    afterSeq = 0,
+    initialResponseId = null,
+    dualEmit = true,
+    onEvent = null,
+    onState = null,
+    abortController = null,
+    userId = null,
+  } = {},
+) {
   const encoder = new TextEncoder();
   const decoder = new TextDecoder();
   const reader = upstream.body.getReader();
+  const ctx = { activeResponseId: initialResponseId, callNames: new Map() };
+  let seq = 0;
+  let closed = false;
+  let terminal = false;
+  let pingTimer = null;
+
+  const flightEntry = sessionId
+    ? {
+        runId,
+        controller: abortController,
+        cancelled: false,
+        lastSeq: 0,
+        activeResponseId: initialResponseId,
+      }
+    : null;
+  if (flightEntry && sessionId) activeRunFlights.set(sessionId, flightEntry);
+
   const stream = new ReadableStream({
     async start(controller) {
       let buffer = "";
-      try {
-        if (prelude) controller.enqueue(encoder.encode(`data: ${JSON.stringify(prelude)}\n\n`));
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          if (onEvent) {
-            buffer += decoder.decode(value, { stream: true });
-            const blocks = buffer.split(/\r?\n\r?\n/);
-            buffer = blocks.pop() ?? "";
-            for (const block of blocks) {
-              for (const event of parseSseEvents(block)) {
-                try {
-                  await onEvent(event);
-                } catch {}
-              }
-            }
-          }
-          controller.enqueue(value);
+
+      const safeEnqueue = (chunk) => {
+        if (closed) return;
+        try {
+          controller.enqueue(encoder.encode(chunk));
+        } catch {
+          closed = true;
         }
-        if (onEvent) {
-          buffer += decoder.decode();
-          for (const block of buffer.split(/\r?\n\r?\n/)) {
-            for (const event of parseSseEvents(block)) {
+      };
+
+      const emitNormalized = (payload) => {
+        seq += 1;
+        if (flightEntry) flightEntry.lastSeq = seq;
+        if (seq <= afterSeq) return;
+        safeEnqueue(`id: ${seq}\ndata: ${JSON.stringify({ ...payload, runId, seq })}\n\n`);
+      };
+
+      const emitLegacy = (legacyEvent) => {
+        if (!dualEmit || afterSeq > 0) return;
+        safeEnqueue(`data: ${JSON.stringify(legacyEvent)}\n\n`);
+      };
+
+      const clearPing = () => {
+        if (pingTimer) {
+          clearInterval(pingTimer);
+          pingTimer = null;
+        }
+      };
+
+      pingTimer = setInterval(() => {
+        safeEnqueue(": ping\n\n");
+      }, KEEPALIVE_MS);
+
+      try {
+        if (sessionId) {
+          emitLegacy({ type: "data-session", data: { sessionId, created } });
+          emitNormalized({ type: "run.queued", sessionId, created });
+        } else {
+          emitNormalized({ type: "run.queued", sessionId: null, created: false });
+        }
+        emitNormalized({ type: "run.thinking" });
+        if (onState) {
+          await onState({ runId, status: "thinking", activeResponseId: ctx.activeResponseId, lastSeq: seq, cancelled: false });
+        }
+
+        const processBlock = async (block) => {
+          const events = parseSseEvents(block);
+          for (const event of events) {
+            if (flightEntry?.cancelled) break;
+            if (onEvent) {
               try {
                 await onEvent(event);
               } catch {}
             }
+            const normalized = normalizeUpstreamEvent(event, ctx);
+            if (flightEntry) flightEntry.activeResponseId = ctx.activeResponseId;
+            for (const item of normalized) {
+              emitNormalized(item);
+              if (item.type === "awaiting_user_approval") {
+                if (onState) await onState({ runId, status: "awaiting_approval", activeResponseId: ctx.activeResponseId, lastSeq: seq, cancelled: false });
+              } else if (item.type === "awaiting_user_input") {
+                if (onState) await onState({ runId, status: "awaiting_clarify", activeResponseId: ctx.activeResponseId, lastSeq: seq, cancelled: false });
+              } else if (item.type === "awaiting_connection") {
+                if (onState) await onState({ runId, status: "awaiting_connection", activeResponseId: ctx.activeResponseId, lastSeq: seq, cancelled: false });
+              } else if (item.type === "run.limit_reached") {
+                terminal = true;
+                if (onState) await onState({ runId, status: "paused_limit", activeResponseId: item.responseId || ctx.activeResponseId, lastSeq: seq, cancelled: false });
+              } else if (item.type === "run.completed") {
+                terminal = true;
+                if (onState) await onState({ runId, status: "completed", activeResponseId: ctx.activeResponseId, lastSeq: seq, cancelled: false });
+              } else if (item.type === "run.failed") {
+                terminal = true;
+                if (onState) await onState({ runId, status: "failed", activeResponseId: ctx.activeResponseId, lastSeq: seq, cancelled: false });
+              }
+            }
+            if (event.type !== "text-delta") emitLegacy(event);
+          }
+        };
+
+        while (true) {
+          if (flightEntry?.cancelled) {
+            terminal = true;
+            emitNormalized({ type: "run.cancelled" });
+            break;
+          }
+          const { done, value } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const blocks = buffer.split(/\r?\n\r?\n/);
+          buffer = blocks.pop() ?? "";
+          for (const block of blocks) {
+            await processBlock(block);
           }
         }
-        controller.close();
+        if (!flightEntry?.cancelled) {
+          buffer += decoder.decode();
+          for (const block of buffer.split(/\r?\n\r?\n/)) {
+            if (block.trim()) await processBlock(block);
+          }
+        }
+        if (flightEntry?.cancelled && !terminal) {
+          terminal = true;
+          emitNormalized({ type: "run.cancelled" });
+        }
+        if (!closed) {
+          closed = true;
+          controller.close();
+        }
       } catch (error) {
-        try {
-          controller.enqueue(encoder.encode(`data: ${JSON.stringify({ type: "error", errorText: clean(error.message, 200) })}\n\n`));
-        } catch {}
-        controller.close();
+        if (flightEntry?.cancelled || error?.name === "AbortError") {
+          if (!terminal) {
+            terminal = true;
+            emitNormalized({ type: "run.cancelled" });
+          }
+          if (onState) await onState({ runId, status: "cancelled", activeResponseId: ctx.activeResponseId, lastSeq: seq, cancelled: true });
+        } else {
+          const message = clean(error?.message || "Stream interrupted.", 200);
+          const { code, retryable } = classifyCoworkError(message);
+          emitLegacy({ type: "error", errorText: message });
+          emitNormalized({ type: "run.failed", code, message, retryable });
+          if (onState) await onState({ runId, status: "failed", activeResponseId: ctx.activeResponseId, lastSeq: seq, cancelled: false });
+        }
+        if (!closed) {
+          closed = true;
+          try {
+            controller.close();
+          } catch {}
+        }
+      } finally {
+        clearPing();
+        if (sessionId && activeRunFlights.get(sessionId) === flightEntry) activeRunFlights.delete(sessionId);
+        void userId;
       }
     },
     cancel() {
+      closed = true;
+      if (pingTimer) {
+        clearInterval(pingTimer);
+        pingTimer = null;
+      }
       reader.cancel().catch(() => {});
+      if (sessionId && activeRunFlights.get(sessionId) === flightEntry) activeRunFlights.delete(sessionId);
     },
   });
+
   return new Response(stream, {
     status: 200,
     headers: {
@@ -492,8 +925,99 @@ function streamFrom(upstream, prelude = null, onEvent = null) {
       "Cache-Control": "no-store",
       "X-Accel-Buffering": "no",
       "X-Content-Type-Options": "nosniff",
+      "X-Cowork-Run-Id": runId,
     },
   });
+}
+
+function syntheticSse(events, runId = crypto.randomUUID()) {
+  const encoder = new TextEncoder();
+  const body = events
+    .map((evt, idx) => `id: ${idx + 1}\ndata: ${JSON.stringify({ ...evt, runId, seq: idx + 1 })}\n\n`)
+    .join("");
+  return new Response(encoder.encode(body), {
+    status: 200,
+    headers: {
+      "Content-Type": "text/event-stream; charset=utf-8",
+      "Cache-Control": "no-store",
+      "X-Accel-Buffering": "no",
+      "X-Content-Type-Options": "nosniff",
+      "X-Cowork-Run-Id": runId,
+    },
+  });
+}
+
+function normalizeHistoryMessages(payload) {
+  const rawList = Array.isArray(payload?.messages)
+    ? payload.messages
+    : Array.isArray(payload?.data)
+      ? payload.data
+      : Array.isArray(payload?.items)
+        ? payload.items
+        : [];
+  const messages = [];
+  for (const item of rawList) {
+    if (!item || typeof item !== "object") continue;
+    const role = item.role === "user" ? "user" : item.role === "assistant" ? "assistant" : null;
+    if (!role) continue;
+    let text = "";
+    const artifacts = [];
+    if (typeof item.content === "string") {
+      text = item.content;
+    } else if (typeof item.text === "string") {
+      text = item.text;
+    } else if (Array.isArray(item.parts)) {
+      const textParts = [];
+      for (const part of item.parts) {
+        if (!part || typeof part !== "object") continue;
+        if (part.type === "text" && typeof part.text === "string") textParts.push(part.text);
+        else if (part.type === "file") {
+          const artifactId = part.providerMetadata?.custom?.artifactId || String(part.url || "").replace(/^artifact:\/\//, "");
+          if (artifactId) {
+            artifacts.push({
+              artifactId: String(artifactId),
+              filename: String(part.filename || part.providerMetadata?.custom?.filename || "drishya-artifact"),
+              mimeType: String(part.mediaType || part.mimeType || "application/octet-stream"),
+              caption: "",
+            });
+          }
+        }
+      }
+      text = textParts.join("\n");
+    }
+    if (!text && !artifacts.length) continue;
+    messages.push({
+      id: String(item.id || crypto.randomUUID()),
+      role,
+      text: String(text).slice(0, 24_000),
+      artifacts,
+    });
+  }
+  return messages;
+}
+
+function normalizePendingApproval(list, sessionId) {
+  const pending = (Array.isArray(list) ? list : []).filter((item) => item && item.status === "pending");
+  if (!pending.length) return null;
+  const requestId = String(pending[0].requestId || pending[0].request_id || pending[0].id || sessionId);
+  const calls = pending.map((call, idx) => {
+    const toolName = String(call.toolName || call.tool_name || call.name || "app_action");
+    const args = parseMaybeJson(call.arguments ?? call.input ?? {});
+    const app = appInfoForTool(toolName, call.app || call.integration || call.toolkit);
+    return {
+      callId: String(call.callId || call.toolCallId || call.id || `${requestId}-${idx}`),
+      approvalId: String(call.approvalId || call.approval_id || call.id || requestId),
+      requestId,
+      toolName,
+      app: app?.slug || String(call.app || ""),
+      appName: app?.name || "",
+      title: humanApprovalTitle(toolName, app),
+      summary: summarizeArgs(args),
+      arguments: args && typeof args === "object" ? args : {},
+      irreversible: isIrreversibleCall(toolName, app, args),
+    };
+  });
+  return { requestId, calls };
 }
 
 async function waitForAuth(response, timeoutMs = 25_000) {
@@ -572,6 +1096,16 @@ export async function attachFile(env, sessionId, upload) {
   };
 }
 
+const SOURCE_SCOPE_NOTE = [
+  "Source scope rules (follow strictly):",
+  "- Use ONLY the user's message, the attached files, and any Drishya context below as study/source material.",
+  "- NEVER treat system or runtime metadata (today's date, day of week, timezone, account info, available integrations, or authorization status) as course content.",
+  "- NEVER mention 'runtime context' to the user and NEVER write quiz questions or notes about metadata/integrations unless the user explicitly asks about them.",
+  "- If an attached file has multiple pages, cover its main topics across the document rather than stopping after the first few pages (unless the user asks for specific pages).",
+  "- Do not output raw internal citation tags like [cite:...]. If referencing a page, write plain text like (p. 4).",
+  "- When uploading a local file to a connector tool that requires a file_to_upload object with s3key (e.g. GOOGLEDRIVE_UPLOAD_FILE), call the platform `upload` tool first (or prefer GOOGLEDRIVE_CREATE_FILE_FROM_TEXT for plain text/markdown). Do not loop on extra tool_search calls to find `upload`.",
+].join("\n");
+
 function contextPart(context) {
   if (!context || typeof context !== "object") return "";
   const lines = ["Context supplied by Drishya (use it faithfully):"];
@@ -586,8 +1120,8 @@ function contextPart(context) {
     });
     if (parts.length) lines.push("Parts:", ...parts);
   }
-  if (context.text) lines.push("Full text:", clean(context.text, 7000));
-  return lines.join("\n").slice(0, 12_000);
+  if (context.text) lines.push("Full text:", String(context.text).replace(/\s+/g, " ").trim());
+  return lines.join("\n");
 }
 
 async function getUploadFile(env, authStub, userId, id) {
@@ -785,7 +1319,7 @@ export async function handleCoworkApi(request, env, url, user, authStub, usageSt
     } catch {
       return fail(400, "Send a JSON body.");
     }
-    const message = String(body.message ?? "").trim().slice(0, 12_000);
+    const message = String(body.message ?? "").trim();
     const contextText = contextPart(body.context);
     if (!message && !contextText) return fail(422, "Add a message or some Drishya context.");
     if (!env.SARVAM_API_KEY) return fail(500, "Drishya Co-work is not configured with a Sarvam API key.");
@@ -824,16 +1358,19 @@ export async function handleCoworkApi(request, env, url, user, authStub, usageSt
       } catch (error) {
         if (created) await managed(env, `/v1/conversations/${encodeURIComponent(sessionId)}`, { method: "DELETE" }).catch(() => {});
         await usageStub.refund({ cost: 2 });
-        return fail(422, `Could not attach ${file.name}: ${clean(error.message, 180)}`);
+        return fail(422, `Could not attach ${file.name}: ${clean(error.message, 180)}`, "attachment");
       }
     }
-    const prompt = [message, contextText].filter(Boolean).join("\n\n");
+    const prompt = [SOURCE_SCOPE_NOTE, message, contextText].filter(Boolean).join("\n\n");
     parts.unshift({ type: "text", text: prompt });
 
+    const runId = crypto.randomUUID();
+    const abortController = new AbortController();
     let upstream;
     try {
       upstream = await managed(env, "/v1/responses", {
         method: "POST",
+        signal: abortController.signal,
         body: {
           id: sessionId,
           agentId: aid,
@@ -843,14 +1380,139 @@ export async function handleCoworkApi(request, env, url, user, authStub, usageSt
     } catch (error) {
       if (created) await managed(env, `/v1/conversations/${encodeURIComponent(sessionId)}`, { method: "DELETE" }).catch(() => {});
       await usageStub.refund({ cost: 2 });
-      return fail(502, clean(error.message, 240));
+      return fail(502, clean(error.message, 240), failCodeForStatus(502, "network"));
     }
     if (!upstream.ok) {
       if (created) await managed(env, `/v1/conversations/${encodeURIComponent(sessionId)}`, { method: "DELETE" }).catch(() => {});
       await usageStub.refund({ cost: 2 });
-      return fail(502, await errorText(upstream));
+      return fail(502, await errorText(upstream), failCodeForStatus(upstream.status));
     }
-    return streamFrom(upstream, { type: "data-session", data: { sessionId, created } }, authEventTracker(authStub, user.id));
+    return streamFrom(upstream, {
+      sessionId,
+      runId,
+      created,
+      abortController,
+      userId: user.id,
+      onEvent: authEventTracker(authStub, user.id),
+      onState: (patch) => setRunState(authStub, user.id, sessionId, patch),
+    });
+  }
+
+  const cancelMatch = /^\/api\/cowork\/sessions\/([^/]+)\/cancel$/.exec(path);
+  if (cancelMatch && method === "POST") {
+    const sessionId = decodeURIComponent(cancelMatch[1]);
+    if (!(await sessionOwned(env, user.id, sessionId))) return fail(403, "That Co-work session does not belong to this account.", "auth");
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {}
+    const requestedRunId = body.runId ? String(body.runId) : "";
+    let cancelled = false;
+    const flight = activeRunFlights.get(sessionId);
+    if (flight && (!requestedRunId || flight.runId === requestedRunId)) {
+      flight.cancelled = true;
+      try {
+        flight.controller?.abort();
+        cancelled = true;
+      } catch {}
+    }
+    await setRunState(authStub, user.id, sessionId, {
+      runId: requestedRunId || flight?.runId || "",
+      status: "cancelled",
+      cancelled: true,
+    });
+    return json({ ok: true, cancelled });
+  }
+
+  const stateMatch = /^\/api\/cowork\/sessions\/([^/]+)\/state$/.exec(path);
+  if (stateMatch && method === "GET") {
+    const sessionId = decodeURIComponent(stateMatch[1]);
+    if (!(await sessionOwned(env, user.id, sessionId))) return fail(403, "That Co-work session does not belong to this account.", "auth");
+    const coworkState = await readCoworkState(authStub, user.id);
+    const savedRun = coworkState.runs?.[sessionId] || null;
+    let convPayload = {};
+    let messages = [];
+    let activeResponseId = savedRun?.activeResponseId || null;
+    try {
+      const convRes = await managed(env, `/v1/conversations/${encodeURIComponent(sessionId)}`);
+      if (convRes.ok) {
+        convPayload = await convRes.json().catch(() => ({}));
+        activeResponseId = activeResponseId || convPayload.activeResponseId || convPayload.active_response_id || null;
+        messages = normalizeHistoryMessages(convPayload);
+      }
+      if (!messages.length) {
+        const msgRes = await managed(env, `/v1/conversations/${encodeURIComponent(sessionId)}/messages`);
+        if (msgRes.ok) {
+          const msgPayload = await msgRes.json().catch(() => ({}));
+          messages = normalizeHistoryMessages(msgPayload);
+        }
+      }
+    } catch {}
+    let pendingApproval = null;
+    try {
+      const appRes = await managed(env, `/v1/conversations/${encodeURIComponent(sessionId)}/approvals`);
+      if (appRes.ok) {
+        const appPayload = await appRes.json().catch(() => ({}));
+        pendingApproval = normalizePendingApproval(appPayload.data || appPayload.approvals || [], sessionId);
+      }
+    } catch {}
+    const activeStatuses = new Set(["submitting", "thinking", "streaming", "tool_running", "awaiting_approval", "awaiting_clarify", "awaiting_connection"]);
+    const activeRun =
+      savedRun && (activeStatuses.has(savedRun.status) || activeRunFlights.has(sessionId))
+        ? {
+            runId: savedRun.runId || activeRunFlights.get(sessionId)?.runId || "",
+            status: savedRun.status,
+            activeResponseId,
+            lastSeq: savedRun.lastSeq || 0,
+          }
+        : null;
+    return json({ sessionId, activeRun, messages, pendingApproval });
+  }
+
+  const streamMatch = /^\/api\/cowork\/sessions\/([^/]+)\/stream$/.exec(path);
+  if (streamMatch && method === "GET") {
+    const sessionId = decodeURIComponent(streamMatch[1]);
+    if (!(await sessionOwned(env, user.id, sessionId))) return fail(403, "That Co-work session does not belong to this account.", "auth");
+    const coworkState = await readCoworkState(authStub, user.id);
+    const savedRun = coworkState.runs?.[sessionId] || null;
+    const requestedRunId = url.searchParams.get("runId") || savedRun?.runId || crypto.randomUUID();
+    const afterParam = Number(url.searchParams.get("after") || request.headers.get("Last-Event-ID") || 0) || 0;
+    const activeResponseId = savedRun?.activeResponseId || activeRunFlights.get(sessionId)?.activeResponseId || null;
+
+    if (savedRun && savedRun.status === "cancelled") {
+      return syntheticSse([{ type: "run.queued", sessionId, created: false }, { type: "run.cancelled" }], requestedRunId);
+    }
+    if (savedRun && savedRun.status === "completed") {
+      return syntheticSse([{ type: "run.queued", sessionId, created: false }, { type: "run.completed", finishReason: "stop" }], requestedRunId);
+    }
+    if (!activeResponseId) {
+      return fail(404, "No active run is available to reconnect.", "conflict");
+    }
+    const headers = {};
+    if (afterParam > 0) headers["Last-Event-ID"] = String(afterParam);
+    const abortController = new AbortController();
+    let upstream;
+    try {
+      upstream = await managed(
+        env,
+        `/v1/conversations/${encodeURIComponent(sessionId)}/stream?activeResponseId=${encodeURIComponent(activeResponseId)}`,
+        { headers, signal: abortController.signal },
+      );
+    } catch (error) {
+      return fail(502, clean(error.message, 240), "network");
+    }
+    if (!upstream.ok) return fail(upstream.status === 404 ? 404 : 502, await errorText(upstream), upstream.status === 404 ? "conflict" : "provider");
+    return streamFrom(upstream, {
+      sessionId,
+      runId: requestedRunId,
+      created: false,
+      afterSeq: afterParam,
+      initialResponseId: activeResponseId,
+      abortController,
+      userId: user.id,
+      onEvent: authEventTracker(authStub, user.id),
+      onState: (patch) => setRunState(authStub, user.id, sessionId, patch),
+    });
   }
 
   if (path === "/api/cowork/approvals" && method === "POST") {
@@ -918,13 +1580,23 @@ export async function handleCoworkApi(request, env, url, user, authStub, usageSt
     if (!body.responseId) return fail(422, "No continuation was requested.");
     const headers = {};
     if (body.lastEventId) headers["Last-Event-ID"] = body.lastEventId;
+    const abortController = new AbortController();
     const upstream = await managed(
       env,
       `/v1/conversations/${encodeURIComponent(body.sessionId)}/stream?activeResponseId=${encodeURIComponent(body.responseId)}`,
-      { headers },
+      { headers, signal: abortController.signal },
     );
-    if (!upstream.ok) return fail(502, await errorText(upstream));
-    return streamFrom(upstream, null, authEventTracker(authStub, user.id));
+    if (!upstream.ok) return fail(502, await errorText(upstream), failCodeForStatus(upstream.status));
+    return streamFrom(upstream, {
+      sessionId: body.sessionId,
+      runId: crypto.randomUUID(),
+      created: false,
+      initialResponseId: String(body.responseId),
+      abortController,
+      userId: user.id,
+      onEvent: authEventTracker(authStub, user.id),
+      onState: (patch) => setRunState(authStub, user.id, body.sessionId, patch),
+    });
   }
 
   if (path === "/api/cowork/clarify" && method === "POST") {
@@ -936,12 +1608,22 @@ export async function handleCoworkApi(request, env, url, user, authStub, usageSt
     }
     if (!(await sessionOwned(env, user.id, body.sessionId))) return fail(403, "That Co-work session does not belong to this account.");
     if (!body.requestId || !body.answers) return fail(422, "Answer the Co-work question first.");
+    const abortController = new AbortController();
     const upstream = await managed(env, `/v1/conversations/${encodeURIComponent(body.sessionId)}/clarify`, {
       method: "POST",
+      signal: abortController.signal,
       body: { requestId: body.requestId, answers: body.answers },
     });
-    if (!upstream.ok) return fail(502, await errorText(upstream));
-    return streamFrom(upstream, null, authEventTracker(authStub, user.id));
+    if (!upstream.ok) return fail(502, await errorText(upstream), failCodeForStatus(upstream.status));
+    return streamFrom(upstream, {
+      sessionId: body.sessionId,
+      runId: crypto.randomUUID(),
+      created: false,
+      abortController,
+      userId: user.id,
+      onEvent: authEventTracker(authStub, user.id),
+      onState: (patch) => setRunState(authStub, user.id, body.sessionId, patch),
+    });
   }
 
   const downloadMatch = /^\/api\/cowork\/sessions\/([^/]+)\/artifacts\/([^/]+)\/download$/.exec(path);
