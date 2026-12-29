@@ -99,7 +99,7 @@ function ensureDrawer() {
       </section>
       <section class="cw-files" aria-label="Files for this run">
         <div class="cw-apps-head">
-          <div><strong>Files for this run</strong><small>PDFs, slides, images or text — up to 12 MB each.</small></div>
+          <div><strong>Files for this run</strong><small>PDFs, slides, images or text, up to 12 MB each.</small></div>
           <label class="cw-mini-btn cw-upload-label">Attach file<input id="cw-file" type="file" multiple hidden></label>
         </div>
         <div class="cw-file-list" id="cw-file-list"></div>
@@ -166,7 +166,7 @@ function welcomeMessage() {
       { class: "cw-welcome" },
       el("span", { class: "cw-welcome-icon", text: "✦" }),
       el("h3", { text: "Ask Drishya Co-work" }),
-      el("p", { text: "Use the current page, lecture or files as context. Connect an app to draft a Doc, Notion page, Slack update, email or calendar entry — those stay drafts until you approve them." }),
+      el("p", { text: "Use the current page, lecture or files as context. Connect an app to draft a Doc, Notion page, Slack update, email or calendar entry. Those stay drafts until you approve them." }),
     ),
   );
 }
@@ -184,7 +184,7 @@ function setContextLabel() {
     const extra = state.context.language ? ` · ${state.context.language}` : "";
     node.textContent = `Context: ${state.context.title}${extra}`;
   } else {
-    node.textContent = "No page context yet — attach a file or ask directly";
+    node.textContent = "No page context yet. Attach a file or ask directly";
   }
 }
 
@@ -448,7 +448,7 @@ function appendText(assistant, delta) {
 }
 
 function offerContinue(assistant, text) {
-  addStatus(assistant, `${text} Nothing was lost — continue to get the rest.`);
+  addStatus(assistant, `${text} Nothing was lost. Continue to get the rest.`);
   if (assistant.body.querySelector("[data-continue]")) return;
   const button = el("button", { type: "button", class: "cw-mini-btn", text: "Continue", "data-continue": "1" });
   button.addEventListener("click", () => continueRun(assistant, button));
@@ -536,7 +536,7 @@ function cleanToolCall(call) {
           .map(([key, value]) => `${key}: ${typeof value === "string" ? value.slice(0, 80) : JSON.stringify(value).slice(0, 80)}`)
           .join(" · ")
       : String(input).slice(0, 120);
-  return `${name}${summary ? ` — ${summary}` : ""}`;
+  return `${name}${summary ? `: ${summary}` : ""}`;
 }
 
 async function handleEvent(event, assistant) {

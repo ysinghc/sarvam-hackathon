@@ -67,58 +67,57 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
         <h1 id="hero-title" class="home-title">Every visual and every page, read aloud in your language.</h1>
         <p class="lead">Graphs, diagrams, maps, photos, tables and formulas: Drishya describes them aloud in ten Indian languages, in lectures and on textbook pages, for blind and low-vision students.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="read.html">Read a page <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-primary" href="read.html">Read a page</a>
           <a class="btn" href="watch.html">Try a lecture</a>
           <a class="btn" href="learn.html">Paste a link</a>
         </div>
       </div>
       <figure class="demo-player">
         <video autoplay muted loop playsinline preload="auto" poster="demo/drishya-v3.jpg" src="demo/drishya-v3.mp4" aria-label="Drishya in 36 seconds: a textbook page and its water-cycle diagram read aloud in Hindi"></video>
-        <figcaption><span>Drishya in 36 seconds: a page, its diagram and eleven languages.</span><a href="demos.html">More demos →</a></figcaption>
+        <figcaption><span>Drishya in 36 seconds: a page, its diagram and eleven languages.</span><a href="demos.html">Watch all demos</a></figcaption>
       </figure>
     </div>
-    <p class="home-built">Built with Sarvam AI — speech, voice, translation and Managed Agents.</p>
   </section>
 
   <section class="section" id="product" aria-labelledby="product-title">
     <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">The product</p>
-        <h2 id="product-title">Hear what is on the page and on the screen.</h2>
-        <p class="lead">Read a textbook page, explore a diagram, follow a lecture or bring your own. None of it needs an account.</p>
+      <div class="show-head">
+        <h2 id="product-title">Read any textbook page</h2>
+        <div>
+          <p class="lead">Send a photo or PDF. Drishya reads the text, tables and formulas in order, describes every picture, and keeps your place on the printed page. Then ask about it aloud, or call the voice agent.</p>
+          <a class="btn" href="read.html">Open the reader</a>
+        </div>
       </div>
-      <div class="product-rows">
-        <article class="product-row">
-          <div>
-            <h3>Read any textbook page</h3>
-            <p class="lead">Send a photo or PDF. Drishya Path reads the text, tables and formulas in order, describes every picture, and keeps your place on the printed page. Ask about it aloud, or call the voice agent.</p>
-            <p><a class="btn btn-primary" href="read.html">Read a page <span class="arrow" aria-hidden="true">→</span></a></p>
-          </div>
-          <img src="img/home-reader.jpg" width="1200" height="751" loading="lazy" alt="The page reader on a Hindi page. A sentence about the water cycle picture is highlighted, and the picture is boxed on the printed page.">
+      <img class="shot" src="img/home-reader.jpg" width="1788" height="912" loading="lazy" alt="The page reader on a Hindi page. A sentence about the water cycle picture is highlighted, and the picture is boxed on the printed page.">
+    </div>
+  </section>
+
+  <section class="section" id="explore" aria-labelledby="explore-title">
+    <div class="wrap show-split">
+      <img class="shot" src="img/home-explore.jpg" width="1124" height="774" loading="lazy" alt="The diagram explorer. The evaporation arrow of a water cycle diagram is highlighted and explained in Hindi.">
+      <div>
+        <h2 id="explore-title">Explore a diagram, part by part</h2>
+        <p class="lead">Move through a diagram by key or by voice. Drishya explains each part, highlights it, and follows the arrows to what it connects to. Tables open up too, by cell, row or column.</p>
+        <a class="btn" href="read.html">Open a sample page</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lectures" aria-labelledby="lectures-title">
+    <div class="wrap">
+      <h2 id="lectures-title">Lectures that wait for you</h2>
+      <div class="show-pair">
+        <article>
+          <img class="shot" src="img/home-lecture.jpg" width="1420" height="800" loading="lazy" alt="A lecture paused at four line charts, with a Hindi caption.">
+          <h3>From our library</h3>
+          <p>Choose one of 20 MIT lectures. It pauses at each graph, table or diagram and explains it in your language. Ask aloud, or try a practice question.</p>
+          <a class="btn" href="watch.html">Choose a lecture</a>
         </article>
-        <article class="product-row">
-          <div>
-            <h3>Explore a diagram, part by part</h3>
-            <p class="lead">Move through a diagram by key or by voice. Drishya explains each part, highlights it on the picture and follows the arrows to what it connects to. Tables work the same way, one cell, row or column at a time.</p>
-            <p><a class="btn btn-primary" href="read.html">Open a sample page <span class="arrow" aria-hidden="true">→</span></a></p>
-          </div>
-          <img src="img/home-explore.jpg" width="1200" height="750" loading="lazy" alt="The diagram explorer on a water cycle diagram. The evaporation arrow is highlighted and explained in Hindi.">
-        </article>
-        <article class="product-row">
-          <div>
-            <h3>Follow a lecture</h3>
-            <p class="lead">Drishya Shruti pauses the lecture at each graph, table or diagram, checks every sentence against the picture and explains it in your language. Then ask aloud, hear the teacher’s words again, or try a practice question.</p>
-            <p><a class="btn btn-primary" href="watch.html">Try a lecture <span class="arrow" aria-hidden="true">→</span></a></p>
-          </div>
-          <img src="img/home-lecture.jpg" width="1200" height="750" loading="lazy" alt="A lecture paused at four line charts, with the description beside it in Hindi.">
-        </article>
-        <article class="product-row">
-          <div>
-            <h3>Bring your own lecture link</h3>
-            <p class="lead">Paste a YouTube or MIT OpenCourseWare link. Drishya watches with you and pauses to describe graphs, diagrams, maps, photos, formulas and code. It works in Chrome or Edge on a computer.</p>
-            <p><a class="btn btn-primary" href="learn.html">Paste a link <span class="arrow" aria-hidden="true">→</span></a></p>
-          </div>
-          <img src="img/home-link.jpg" width="1200" height="610" loading="lazy" alt="The link page, with a box for the lecture link and a choice of language.">
+        <article>
+          <img class="shot" src="img/home-link.jpg" width="1140" height="642" loading="lazy" alt="The link page, with a box for the lecture link and a choice of language.">
+          <h3>From your own link</h3>
+          <p>Paste a YouTube or MIT OpenCourseWare link. Drishya also describes maps, photos, formulas and code. It needs Chrome or Edge on a computer.</p>
+          <a class="btn" href="learn.html">Paste a link</a>
         </article>
       </div>
     </div>
@@ -126,51 +125,52 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
 
   <section class="section" id="languages" aria-labelledby="languages-title">
     <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">Languages</p>
-        <h2 id="languages-title">Every lecture, ready in ten Indian languages.</h2>
-        <p class="lead">All 20 lectures in the library are prepared in Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu. They are free to listen to.</p>
+      <h2 id="languages-title">Hear one graph in ten languages</h2>
+      <p class="lead">Choose a language to hear the description. Choose it again to stop.</p>
+      <div class="hear">
+        <div class="hear-languages" role="group" aria-label="Languages">
+          <button type="button" data-lecture="charts-hindi" aria-pressed="false"><span lang="hi">हिन्दी</span> <small>Hindi</small></button>
+          <button type="button" data-lecture="charts-bengali" aria-pressed="false"><span lang="bn">বাংলা</span> <small>Bengali</small></button>
+          <button type="button" data-lecture="charts-gujarati" aria-pressed="false"><span lang="gu">ગુજરાતી</span> <small>Gujarati</small></button>
+          <button type="button" data-lecture="charts-kannada" aria-pressed="false"><span lang="kn">ಕನ್ನಡ</span> <small>Kannada</small></button>
+          <button type="button" data-lecture="charts-malayalam" aria-pressed="false"><span lang="ml">മലയാളം</span> <small>Malayalam</small></button>
+          <button type="button" data-lecture="charts-marathi" aria-pressed="false"><span lang="mr">मराठी</span> <small>Marathi</small></button>
+          <button type="button" data-lecture="charts-odia" aria-pressed="false"><span lang="or">ଓଡ଼ିଆ</span> <small>Odia</small></button>
+          <button type="button" data-lecture="charts-punjabi" aria-pressed="false"><span lang="pa">ਪੰਜਾਬੀ</span> <small>Punjabi</small></button>
+          <button type="button" data-lecture="charts-tamil" aria-pressed="false"><span lang="ta">தமிழ்</span> <small>Tamil</small></button>
+          <button type="button" data-lecture="charts-telugu" aria-pressed="false"><span lang="te">తెలుగు</span> <small>Telugu</small></button>
+        </div>
+        <figure class="hear-figure">
+          <img src="img/lecture.jpg" width="1440" height="810" loading="lazy" alt="A lecture slide with four small line charts, titled An Original Line Chart.">
+          <figcaption id="hear-text" lang="hi">यहाँ चार लाइन चार्ट्स हैं। X-axis 'Years' है जो 0 से 5 तक है, और Y-axis 'Percent change in caseload' है जो -15% से 15% तक है। Caseload AO की सॉलिड लाइन लगभग 4% से शुरू होकर साल 2 पर 8% तक बढ़ती है, साल 3 पर 7% गिरती है, और फिर साल 5 तक 10% तक पहुँचती है। Caseload NC की सॉलिड लाइन लगभग 4% से शुरू होकर साल 1 पर 6% तक बढ़ती है, साल 3 पर 3% तक गिरती है, और फिर साल 5 तक 5% पर रहती है। Caseload WE की सॉलिड लाइन लगभग 4% पर शुरू होकर साल 1 तक स्थिर रहती है, साल 3 पर 9% तक बढ़ती है, और फिर साल 5 तक 12% तक पहुँचती है। Caseload SS की सॉलिड लाइन 0% से शुरू होकर साल 1 पर 2% तक बढ़ती है, साल 2 पर -2% तक गिरती है, साल 3 पर 0% तक बढ़ती है, और फिर साल 5 तक -6% पर रहती है। सबसे बड़ा अंतर यह है कि Caseload SS की वैल्यूज़ नेगेटिव हैं, जबकि बाकी सब पॉजिटिव हैं।</figcaption>
+        </figure>
       </div>
-      <ul class="language-list">
-        <li><span class="language-native" lang="hi">हिन्दी</span><span class="language-name">Hindi</span></li>
-        <li><span class="language-native" lang="bn">বাংলা</span><span class="language-name">Bengali</span></li>
-        <li><span class="language-native" lang="gu">ગુજરાતી</span><span class="language-name">Gujarati</span></li>
-        <li><span class="language-native" lang="kn">ಕನ್ನಡ</span><span class="language-name">Kannada</span></li>
-        <li><span class="language-native" lang="ml">മലയാളം</span><span class="language-name">Malayalam</span></li>
-        <li><span class="language-native" lang="mr">मराठी</span><span class="language-name">Marathi</span></li>
-        <li><span class="language-native" lang="or">ଓଡ଼ିଆ</span><span class="language-name">Odia</span></li>
-        <li><span class="language-native" lang="pa">ਪੰਜਾਬੀ</span><span class="language-name">Punjabi</span></li>
-        <li><span class="language-native" lang="ta">தமிழ்</span><span class="language-name">Tamil</span></li>
-        <li><span class="language-native" lang="te">తెలుగు</span><span class="language-name">Telugu</span></li>
-      </ul>
-      <p><a class="btn" href="watch.html">Listen in the lecture demo <span class="arrow" aria-hidden="true">→</span></a></p>
+      <p class="note" id="hear-status" role="status"></p>
     </div>
   </section>
 
   <section class="section" id="classroom" aria-labelledby="cowork-title">
-    <div class="wrap narrow-copy">
-      <p class="kicker">For teachers · Drishya Co-work</p>
-      <h2 id="cowork-title">A whole course, turned into accessible study packs.</h2>
-      <p class="lead">Connect the files and tools your team already uses. Drishya supplies the page context; Drishya Co-work drafts notes, quizzes and revision plans, and leaves every pack as a draft for a teacher to review.</p>
-      <ul class="point-list">
-        <li><strong>Bulk reading packs.</strong> A chapter or reading list becomes notes, quizzes and revision plans for every learner.</li>
-        <li><strong>Connect your apps.</strong> Pull from Google Drive, Docs, Notion, Slack, Gmail and Calendar.</li>
-        <li><strong>Approval built in.</strong> Nothing is shared or sent until a teacher says yes.</li>
-      </ul>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="cowork.html">Open Co-work for teachers <span class="arrow" aria-hidden="true">→</span></a>
+    <div class="wrap show-split teach">
+      <div>
+        <h2 id="cowork-title">Study packs for the whole class</h2>
+        <p class="lead">Drishya Co-work turns a chapter or reading list into accessible notes, a quiz and a revision plan. It runs on Sarvam Managed Agents.</p>
+        <a class="btn" href="cowork.html">See Co-work for teachers</a>
       </div>
+      <ul class="point-list">
+        <li><strong>Use the files you have.</strong> Connect Google Drive, Docs, Notion, Slack, Gmail or Calendar.</li>
+        <li><strong>Approve every change.</strong> Nothing is shared or sent until a teacher says yes.</li>
+        <li><strong>Needs an account.</strong> Everything else on this page works without one.</li>
+      </ul>
     </div>
   </section>
 
   <section class="simple-cta" aria-labelledby="cta-title">
     <div class="wrap">
-      <h2 id="cta-title">Try it now.</h2>
-      <p class="lead">Hear a lecture, read your own page and ask about it, with no account. Only Drishya Co-work needs one.</p>
+      <h2 id="cta-title">Start with a page you know</h2>
+      <p class="lead">Take a photo of it, choose a language and listen. No account needed.</p>
       <div class="cta-actions">
-        <a class="btn btn-primary" href="watch.html">Open Drishya Shruti <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn" href="read.html">Open Drishya Path</a>
-        <a class="btn" href="learn.html">Paste a lecture link</a>
+        <a class="btn btn-primary" href="read.html">Read a page</a>
+        <a class="btn" href="demos.html">Watch the demos</a>
       </div>
     </div>
   </section>
@@ -196,7 +196,7 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
       <div>
         <h2>Good to know</h2>
         <p>Descriptions are written by AI. Every sentence is checked against the picture by a second model, but mistakes can still get through.</p>
-        <p><a href="https://github.com/ysinghc/sarvam-hackathon">Source code</a> · Built with Sarvam AI for the Year-End Hackathon.</p>
+        <p><a href="https://github.com/ysinghc/sarvam-hackathon">Source code</a> · Built for the Sarvam Year-End Hackathon 2026.</p>
       </div>
     </div>
     <p class="footer-bottom">Lecture clip: MIT OpenCourseWare 14.310x (CC BY-NC-SA 4.0). Pages: OpenStax College Physics 2e and Concepts of Biology, © Rice University (CC BY-NC-SA 4.0), and the Hindi Wikipedia article जल चक्र (CC BY-SA 4.0). The descriptions, practice questions and translations are AI-generated; study pack drafts are prepared with Drishya Co-work.</p>
@@ -204,5 +204,6 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
 </footer>
 <div id="toast" class="toast" role="alert" aria-live="assertive" hidden></div>
 <script src="site.js" type="module"></script>
+<script src="home.js" type="module"></script>
 </body>
 </html>

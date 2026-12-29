@@ -741,7 +741,7 @@ function selectLecture(lectureEntry, scroll = false) {
   if (note) {
     const langs = (lectureEntry.editions ?? []).filter((edition) => !edition.dubbed).map((edition) => names[edition.language]);
     const dub = (lectureEntry.editions ?? []).some((edition) => edition.dubbed) ? ", plus a Hindi dub of the whole lecture" : "";
-    note.textContent = `Lecture ${lectureEntry.number} — ${lectureEntry.title}. Prepared in ${langs.join(", ")}${dub}. Pick a language to open the player.`;
+    note.textContent = `Lecture ${lectureEntry.number}: ${lectureEntry.title}. Prepared in ${langs.join(", ")}${dub}. Pick a language to open the player.`;
   }
   $("samples").replaceChildren(...(lectureEntry.editions ?? []).map(editionButton));
   if (scroll) $("samples").scrollIntoView({ block: "center", behavior: "smooth" });
@@ -762,18 +762,19 @@ function renderLibrary(items) {
       text.className = "lib-text";
       const tag = Object.assign(document.createElement("span"), {
         className: "lib-tag",
-        textContent: `MIT OCW · Lecture ${item.number}`,
+        textContent: `Lecture ${item.number}`,
       });
       const title = Object.assign(document.createElement("span"), { className: "lib-title", textContent: item.title });
-      const meta = Object.assign(document.createElement("span"), { className: "lib-meta", textContent: item.course });
-      text.append(tag, title, meta);
+      text.append(tag, title);
       const editions = item.editions ?? [];
       const languages = editions.filter((edition) => !edition.dubbed).length;
       const badge = Object.assign(document.createElement("span"), {
         className: "lib-badge",
         textContent: item.status !== "ready" ? "Preparing" : languages > 1 ? `${languages} languages` : names[editions[0]?.language] ?? "Ready",
       });
-      button.append(text, badge);
+      // The heading already says that each lecture is ready in ten languages.
+      button.append(text);
+      if (item.status !== "ready" || languages < 10) button.append(badge);
       button.onclick = () => {
         if (item.status === "ready") selectLecture(item, window.innerWidth < 1040);
         else window.showToast?.(`Lecture ${item.number} is in the MIT OCW library, but its descriptions are not prepared yet.`, "info");
