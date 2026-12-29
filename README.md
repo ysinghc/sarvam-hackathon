@@ -8,13 +8,17 @@ Built for the Sarvam Year-End Hackathon (25–30 December 2026).
 
 <video src="https://github.com/user-attachments/assets/78153b76-7992-4619-8f16-eda29465ced8" controls width="100%"></video>
 
-**Drishya in 36 seconds**: a textbook page, its water-cycle diagram and eleven languages. The film also plays at the top of the [demos page](https://drishya.lothnic.dev/demos.html).
+**Drishya in 36 seconds**: a textbook page, its water-cycle diagram and eleven languages. The film also plays on the [demos page](https://drishya.lothnic.dev/demos.html).
+
+**[Watch the app in 1 minute 48 seconds](https://drishya.lothnic.dev/demos.html)**, recorded on the live site: a page and its picture, a table in Bengali, a lecture graph, and spoken questions about them.
+
+[![The page reader describing the water-cycle picture in Hindi, with English subtitles](demo/app.jpg)](https://drishya.lothnic.dev/demos.html)
 
 **[Read a page](https://drishya.lothnic.dev/read.html)**: open a sample page or send your own photo or PDF. Press K to listen, Q to ask about the page, T to talk through it with the Voice Agent.
 
 **[Try the lecture demo](https://drishya.lothnic.dev/watch.html)**: choose one of 20 MIT OCW lectures and a language, press K to play, and press Q after a graph to ask about it.
 
-**[Watch the demos](https://drishya.lothnic.dev/demos.html)**: 47 seconds of reading two textbook pages, and the two-minute lecture demo plus three short clips.
+**[Watch the demos](https://drishya.lothnic.dev/demos.html)**: the app, the short film, 47 seconds of reading two textbook pages, the two-minute lecture demo and three short clips.
 
 ## Reading a page
 
@@ -66,7 +70,7 @@ Hear the same graph in each: [Hindi](https://drishya.lothnic.dev/watch.html?lect
 
 ## Status
 
-Day 3. Everything above works on our test pages and test clip.
+Everything above works on our test pages and test clip.
 
 - [x] Compare Clef and Themis on lecture frames
 - [x] Choose the vision model
