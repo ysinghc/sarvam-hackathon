@@ -710,6 +710,10 @@ async function ask() {
     form.append("page", about.text);
     form.append("part", [part?.text, ...(part?.pieces ?? []).map((piece) => piece.text)].join("\n").slice(0, 4000));
     form.append("before", JSON.stringify(about.asked.slice(-3)));
+    // The nearest pictures, which the server cuts out and looks at closely.
+    const away = (one) => Math.abs(about.parts.indexOf(one) - about.parts.indexOf(part));
+    const near = about.parts.filter((one) => one.kind === "picture").sort((a, b) => away(a) - away(b));
+    form.append("boxes", JSON.stringify(near.slice(0, 4).map((one) => one.box)));
     try {
       const reply = await api("/api/pages/questions", { method: "POST", body: form });
       hideQuestionHud();

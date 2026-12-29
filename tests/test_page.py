@@ -1,9 +1,16 @@
+import base64
+import io
+import json
+
+import httpx
 import pytest
+from PIL import Image
 
 from drishya.page import (
-    BARE, Part, boxed_text, join_pictures, language_of, pieces, say_rows, table_rows, to_parts, translate, translate_rows,
-    with_terms,
+    BARE, Part, answer, boxed_text, cut_out, join_pictures, language_of, pieces, say_rows, table_rows, to_parts, translate,
+    translate_rows, with_terms,
 )
+from drishya.sarvam import Sarvam
 
 
 class Translator:
@@ -124,3 +131,20 @@ def test_formulas_are_kept_when_a_line_is_translated():
     text = "Test tube B: NaHCO₃ + HCl → NaCl + H₂O + CO₂"
     said = "परखनली B: NaHCO₃ + HCl → NaCl + H₂O + CO₂"
     assert translate(Translator(said), text, "", "en-IN", "hi-IN") == said
+
+
+def test_a_question_comes_with_each_picture_cut_out_of_the_page():
+    images = []
+
+    def handler(request):
+        for item in json.loads(request.content)["messages"][1]["content"][1:]:
+            images.append(Image.open(io.BytesIO(base64.b64decode(item["image_url"]["url"].split(",")[1]))))
+        return httpx.Response(200, json={"choices": [{"message": {"content": '{"answer": "On the right."}'}}]})
+
+    page, box = Image.new("RGB", (1000, 1400), "white"), [0.5, 0.1, 0.9, 0.3]
+    page.paste("red", (500, 140, 900, 420))
+    sarvam = Sarvam("test-key", transport=httpx.MockTransport(handler))
+    assert answer(sarvam, page, [box], "text", "", [], "Where is the sun?", "en-IN") == "On the right."
+    whole, picture = images
+    assert whole.size == (1600, 2240) and picture.size == cut_out(page, box).size
+    assert picture.getpixel((picture.width // 2, picture.height // 2))[1] < 40  # red, so it is the picture
