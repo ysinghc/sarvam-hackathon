@@ -499,7 +499,6 @@ function cancelRecording() {
 async function listen(name) {
   if (!lecture || heard < 0 || mode === "thinking") return;
   if (mode === "asking") return recording === name ? recorder?.stop() : undefined;
-  if (!window.DrishyaAuth?.requireAuth?.("Sign in to ask questions, answer practice or save spoken notes in Drishya Shruti.")) return;
   const task = tasks[name];
   const wasPlaying = !player.paused;
   const asked = lecture;

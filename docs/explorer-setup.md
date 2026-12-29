@@ -32,18 +32,19 @@ Keys: `K` plays or stops the audio, `N` and `B` change rows, `L` and `J` change 
 - Labels are spoken in the page's language when the table's narration is already translated. Numbers are never changed.
 - Tables are capped at 200 rows and 30 columns, and a cut is announced.
 - The Cloudflare Worker calls `/api/explorers/table-engine` on the FastAPI site, so deploy FastAPI with or before the Worker. This endpoint keeps no data and spends no credits.
-- To lock that endpoint, set the same `EXPLORER_SERVICE_SECRET` on both the Worker and FastAPI. `EXPLORER_READER_URL` on the Worker can point to a preview FastAPI.
+- To lock that endpoint, set the same `EXPLORER_SERVICE_SECRET` on both the Worker and FastAPI. `EXPLORER_READER_URL` on the Worker can point to a preview FastAPI. Use its own `vercel.app` address, not `drishya.lothnic.dev`: Vercel sends explorer requests on that name back to the Worker, so the table cannot open.
 
 ## Audio and credits
 
 - The sample diagrams and the sample table use recordings in `samples/pages/explorer-audio/`. After changing a fixture, run `uv run python samples/make_explorer_audio.py`. Comparisons in the sample table are spoken live.
 - A new picture is prepared once with Gemma 4 and checked with Clef (4 credits). Each new spoken line costs 1 credit; lines are cached.
+- No account is needed. Without one, the credits come from the visitor's share of the day (`VISITOR_CREDITS_PER_DAY` in `cloudflare/wrangler.toml`).
 - If the server's voice fails, the browser's own voice is used.
 - `DRISHYA_EXPLORER=0` hides the explorer.
 
 ## Talk to diagram
 
-By default **Talk to diagram** is push-to-talk: Saaras hears one command, the explorer carries it out, and Bulbul answers. This spends credits and needs no setup.
+By default **Talk to diagram** is push-to-talk: Saaras hears one command, the explorer carries it out, and Bulbul answers. This spends credits and needs no setup. Visitors without an account always use push-to-talk.
 
 ## Voice Agent (optional)
 
