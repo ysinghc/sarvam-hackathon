@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   STATES,
+  MAX_AUTO_CONTINUES,
   createStore,
   canSubmit,
   canCancel,
@@ -375,4 +376,43 @@ test("continuation stream with new runId resets lastSeq so frames are not droppe
 
   store.dispatch({ type: "EVENT", runToken: token, event: { type: "text-delta", runId: "r2", seq: 2, delta: "B" } });
   assert.equal(store.getState().messages[1].text, "AB");
+});
+
+test("auto-continue runs up to MAX_AUTO_CONTINUES times, separates text, and reuses the assistant turn", () => {
+  const store = bootedStore();
+  store.dispatch({ type: "SUBMIT", message: "Full pack", now: 1000 });
+  const token = store.getState().runToken;
+  store.dispatch({ type: "EVENT", runToken: token, event: { type: "run.queued", runId: "r1", seq: 1, sessionId: "s1" } });
+  store.dispatch({ type: "EVENT", runToken: token, event: { type: "text-delta", runId: "r1", seq: 2, delta: "Part 1" } });
+  store.dispatch({ type: "EVENT", runToken: token, event: { type: "run.limit_reached", runId: "r1", seq: 3, responseId: null, finishReason: "length" } });
+  assert.equal(store.getState().status, STATES.PAUSED_LIMIT);
+
+  // Auto-continue 1
+  store.dispatch({ type: "AUTO_CONTINUE" });
+  assert.equal(store.getState().status, STATES.THINKING);
+  assert.equal(store.getState().autoContinues, 1);
+  assert.equal(store.getState().messages[1].text, "Part 1\n\n");
+  assert.equal(store.getState().messages[1].pending, true);
+  store.dispatch({ type: "EVENT", runToken: token, event: { type: "run.queued", runId: "r2", seq: 1, sessionId: "s1" } });
+  store.dispatch({ type: "EVENT", runToken: token, event: { type: "text-delta", runId: "r2", seq: 2, delta: "Part 2" } });
+  assert.equal(store.getState().messages.length, 2);
+  assert.equal(store.getState().messages[1].text, "Part 1\n\nPart 2");
+
+  // Auto-continue 2
+  store.dispatch({ type: "EVENT", runToken: token, event: { type: "run.limit_reached", runId: "r2", seq: 3, responseId: null, finishReason: "length" } });
+  store.dispatch({ type: "AUTO_CONTINUE" });
+  assert.equal(store.getState().autoContinues, MAX_AUTO_CONTINUES);
+  assert.equal(store.getState().status, STATES.THINKING);
+
+  // Hit limit again after MAX_AUTO_CONTINUES -> blocked on PAUSED_LIMIT
+  store.dispatch({ type: "EVENT", runToken: token, event: { type: "run.limit_reached", runId: "r2", seq: 4, responseId: null, finishReason: "length" } });
+  store.dispatch({ type: "AUTO_CONTINUE" });
+  assert.equal(store.getState().status, STATES.PAUSED_LIMIT);
+  assert.equal(store.getState().autoContinues, MAX_AUTO_CONTINUES);
+
+  // Complete, then new submit resets autoContinues
+  store.dispatch({ type: "EVENT", runToken: token, event: { type: "run.completed", runId: "r2", seq: 5, finishReason: "stop" } });
+  store.dispatch({ type: "NEW_CHAT" });
+  store.dispatch({ type: "SUBMIT", message: "Another", now: 2000 });
+  assert.equal(store.getState().autoContinues, 0);
 });

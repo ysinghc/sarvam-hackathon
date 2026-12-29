@@ -3,7 +3,7 @@
  * Mounts in page mode on cowork.html ([data-cowork-page]) and as a drawer everywhere else.
  */
 
-import { STATES, isActive, createStore } from "./cowork-store.js";
+import { STATES, MAX_AUTO_CONTINUES, isActive, createStore } from "./cowork-store.js";
 import { createCoworkApi, artifactUrl } from "./cowork-api.js";
 import { createCoworkView } from "./cowork-view.js";
 import { createCoworkRail } from "./cowork-rail.js";
@@ -92,17 +92,53 @@ async function fetchSessionState(sessionId) {
 }
 
 function makeStreamHandlers(runToken) {
+  let limitReached = false;
   return {
     onEvent(event) {
       if (event.type === "run.queued" && event.sessionId) {
         saveSessionId(event.sessionId);
       }
+      if (event.type === "run.limit_reached") {
+        limitReached = true;
+      }
       store.dispatch({ type: "EVENT", event, runToken });
+      if (event.type === "run.limit_reached") {
+        queueMicrotask(() => maybeAutoContinue(runToken));
+      }
     },
     onEof() {
+      if (limitReached) {
+        maybeAutoContinue(runToken);
+        return;
+      }
       store.dispatch({ type: "STREAM_EOF", runToken });
     },
   };
+}
+
+async function maybeAutoContinue(runToken) {
+  const curr = store.getState();
+  if (curr.runToken !== runToken) return;
+  if (curr.status !== STATES.PAUSED_LIMIT) return;
+  if (!curr.sessionId || curr.pendingContinue) return;
+  if ((curr.autoContinues || 0) >= MAX_AUTO_CONTINUES) return;
+  const responseId = curr.limitState?.responseId || curr.activeResponseId || null;
+  const beforeCount = curr.autoContinues || 0;
+  store.dispatch({ type: "AUTO_CONTINUE" });
+  const after = store.getState();
+  if (after.autoContinues === beforeCount || after.status !== STATES.THINKING) return;
+  try {
+    if (responseId) {
+      await api.continueRun({ sessionId: after.sessionId, responseId }, makeStreamHandlers(runToken));
+    } else {
+      await api.run(
+        { sessionId: after.sessionId, message: "Please continue from where you stopped." },
+        makeStreamHandlers(runToken),
+      );
+    }
+  } catch (error) {
+    store.dispatch({ type: "CONTINUE_FAIL", message: error.message || "Couldn't continue. Try again." });
+  }
 }
 
 async function runMessage(rawText) {

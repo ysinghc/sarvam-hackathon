@@ -43,6 +43,8 @@ export const ACTIVE_STATES = new Set([
   STATES.PAUSED_LIMIT,
 ]);
 
+export const MAX_AUTO_CONTINUES = 2;
+
 export const DEFAULT_SUGGESTIONS = Object.freeze([
   {
     label: "Study notes",
@@ -184,6 +186,7 @@ function makeInitialState() {
     pendingClarifySubmit: false,
     pendingConnection: null,
     pendingContinue: false,
+    autoContinues: 0,
     limitState: null,
     railOpen: false,
     drawerOpen: false,
@@ -496,6 +499,7 @@ export function createStore(initialOverrides = {}) {
           pendingClarifySubmit: false,
           pendingConnection: null,
           pendingContinue: false,
+          autoContinues: 0,
           limitState: null,
           messages: [...curr.messages, userMsg, assistantMsg],
         };
@@ -553,6 +557,7 @@ export function createStore(initialOverrides = {}) {
           pendingClarifySubmit: false,
           pendingConnection: null,
           pendingContinue: false,
+          autoContinues: 0,
           limitState: null,
           inFlightUploadIds: curr.lastMessage.uploadIds?.slice() || [],
           messages: [...markedMessages, freshAssistant],
@@ -802,12 +807,17 @@ export function createStore(initialOverrides = {}) {
                 finishReason: evt.finishReason || "length",
                 error: null,
               },
+              messages: updateLastAssistant(curr.messages, (turn) => ({
+                ...turn,
+                note: "",
+              })),
             };
           }
 
           case "run.completed": {
             const msgs = updateLastAssistant(ensureAssistantTurn(curr.messages, evt.runId, now), (turn) => ({
               ...stampDuration(turn, now),
+              note: "",
               status: "done",
             }));
             return {
@@ -1073,6 +1083,30 @@ export function createStore(initialOverrides = {}) {
             connected: Boolean(action.connected),
             error: action.connected ? null : "Not connected yet — finish sign-in and check again.",
           },
+        };
+      }
+
+      case "AUTO_CONTINUE": {
+        if (curr.status !== STATES.PAUSED_LIMIT) return curr;
+        if (!curr.sessionId || curr.pendingContinue) return curr;
+        if (curr.pendingApproval || curr.pendingClarify || curr.pendingConnection) return curr;
+        if ((curr.autoContinues || 0) >= MAX_AUTO_CONTINUES) return curr;
+        const count = (curr.autoContinues || 0) + 1;
+        const msgs = updateLastAssistant(curr.messages, (turn) => ({
+          ...turn,
+          text: turn.text.trim() ? `${turn.text.trimEnd()}\n\n` : turn.text,
+          pending: true,
+          note: "This is a long one. Carrying on…",
+          activity: [...turn.activity, { kind: "tool", toolName: "continue", label: `Auto-continued (${count}/${MAX_AUTO_CONTINUES})`, status: "ok", summary: "" }],
+        }));
+        return {
+          ...curr,
+          status: STATES.THINKING,
+          pendingContinue: true,
+          autoContinues: count,
+          streamOpen: true,
+          limitState: null,
+          messages: msgs,
         };
       }
 
