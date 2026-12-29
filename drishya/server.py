@@ -30,6 +30,7 @@ from . import page as pages
 from .catalog import lectures as ocw_lectures
 from .decide import Clef, default_decider
 from .describe import LANGUAGES, answer
+from .explorer import _bbox
 from .pipeline import VOICES, narrate
 from .sarvam import Sarvam
 from .symbols import sayable
@@ -548,7 +549,9 @@ def ask_page(
     page: str = Form("", max_length=20_000),
     part: str = Form("", max_length=20_000),
     before: str = Form("[]", max_length=8_000),
+    boxes: str = Form("[]", max_length=1_000),
 ) -> dict:
+    """Answer a spoken question about a page. `boxes` are the places of up to four pictures on it."""
     if language not in LANGUAGES:
         raise HTTPException(422, "Choose one of the listed languages.")
     picture = picture_of(image)
@@ -556,12 +559,16 @@ def ask_page(
         earlier = [str(line) for line in json.loads(before)]
     except (ValueError, TypeError):
         raise HTTPException(422, "The earlier questions could not be read.") from None
+    try:
+        places = [place for box in json.loads(boxes) if (place := _bbox(box))][:4]
+    except (ValueError, TypeError):
+        raise HTTPException(422, "The places of the pictures could not be read.") from None
     cost = CREDIT_COST["page_questions"]
     reserve_credits(cost)
     try:
         wav, sarvam = recorded(request, audio), Sarvam()
         question = heard(sarvam, wav)
-        text = pages.answer(sarvam, picture, page, part, earlier, question, language)
+        text = pages.answer(sarvam, picture, places, page, part, earlier, question, language)
         return {"question": question, "answer": text, "pieces": spoken(text, language)}
     except Exception:
         refund_credits(cost)

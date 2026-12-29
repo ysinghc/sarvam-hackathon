@@ -166,3 +166,23 @@ def test_a_busy_line_is_said_plainly(monkeypatch):
     monkeypatch.setattr(server, "AGENT", ("a", "b", "c"))
     reply = client.get("/api/talk/orgs/a/workspaces/b/apps/c/url")
     assert reply.status_code == 429 and "busy" in reply.json()["detail"]
+
+
+def test_a_page_question_brings_the_places_of_the_pictures(monkeypatch):
+    seen = []
+    monkeypatch.setattr(server, "credits", server.Counter())
+    monkeypatch.setattr(server, "Sarvam", lambda: None)
+    monkeypatch.setattr(server, "recorded", lambda *_: b"")
+    monkeypatch.setattr(server, "heard", lambda *_: "Where is the sun?")
+    monkeypatch.setattr(server.pages, "answer", lambda _, image, places, *rest: seen.append(places) or "On the right.")
+    page = (server.SAMPLES / "pages" / "water-cycle" / "page.jpg").read_bytes()
+
+    def ask(**fields):
+        files = {"audio": ("a", b"x"), "image": ("page.jpg", page)}
+        return client.post("/api/pages/questions", files=files, data={"language": "en-IN"} | fields)
+
+    assert ask(boxes="[[0.5, 0.1, 0.9, 0.3]]").json()["answer"] == "On the right."
+    assert ask().status_code == 200  # a page that was open before the update does not send them
+    assert seen == [[[0.5, 0.1, 0.9, 0.3]], []]
+    for broken in ("[[0.9, 0.1, 0.5, 0.3]]", "[[1, 2]]", "7", "x"):
+        assert ask(boxes=broken).status_code == 422

@@ -85,11 +85,12 @@ class Sarvam:
             },
         )
 
-    def see(self, model: str, system: str, prompt: str, image: Image.Image, **options) -> dict:
-        """Ask a Token Factory vision model about one image. Returns the whole response."""
+    def see(self, model: str, system: str, prompt: str, image: Image.Image, *closer: Image.Image, **options) -> dict:
+        """Ask a Token Factory vision model about an image and any parts cut out of it. Returns the whole response."""
+        images = [enlarge(image), *closer]
         content = [
             {"type": "text", "text": prompt},
-            {"type": "image_url", "image_url": {"url": data_uri(enlarge(image))}},
+            *({"type": "image_url", "image_url": {"url": data_uri(one)}} for one in images),
         ]
         messages = [{"role": "system", "content": system}, {"role": "user", "content": content}]
         return self._post(
