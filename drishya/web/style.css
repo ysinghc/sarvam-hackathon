@@ -2193,3 +2193,19 @@ body.home footer.footer { scroll-snap-align: none; }
   .home-hero { padding-top: calc(var(--nav-h) + 1.6rem); }
   .language-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Learn from a link */
+.link-panel { margin-bottom: 1.5rem; }
+.link-steps { margin: .6rem 0 0; padding-left: 1.2rem; line-height: 1.5; }
+.link-steps li + li { margin-top: .5rem; }
+input[type=url] { width: 100%; min-height: 2.9rem; padding: .5rem .9rem; color: var(--chalk); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; font: inherit; }
+.learn-player { width: min(100%, (100vh - var(--nav-h) - 11rem) * 16 / 9); min-width: min(100%, 420px); margin-inline: auto; aspect-ratio: 16 / 9; background: #000; }
+.learn-player iframe { display: block; width: 100%; height: 100%; border: 0; }
+.learn-status { min-height: 3.2em; margin: .8rem 0 0; font-size: 1.1rem; font-weight: 600; line-height: 1.5; text-align: center; }
+.learn-wrap .stream-actions { justify-content: center; }
+.learn-title { margin: 2rem 0 .8rem; font-size: 1.5rem; }
+.learn-moments { display: grid; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.learn-moments .moment-card { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 1rem; }
+.learn-moments img { width: 100%; border-radius: 8px; }
+.learn-moments .narration, .learn-moments .bubble p { font-size: 1.05rem; }
+@media (max-width: 640px) { .learn-moments .moment-card { grid-template-columns: 1fr; } }

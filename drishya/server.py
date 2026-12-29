@@ -28,10 +28,10 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 
 from . import page as pages
 from .catalog import lectures as ocw_lectures
-from .decide import Clef, default_decider
-from .describe import LANGUAGES, answer
+from .decide import Clef, check_sentences, default_decider, has_visual, split_sentences
+from .describe import LANGUAGES, answer, describe, stray_letters
 from .explorer import _bbox
-from .pipeline import VOICES, narrate
+from .pipeline import THRESHOLD, VOICES, narrate
 from .sarvam import Sarvam
 from .symbols import sayable
 from .tutor import mark, note
@@ -59,6 +59,7 @@ DAILY = {
     "questions": int(os.environ.get("DRISHYA_QUESTIONS_PER_DAY", 400)),
     "pages": int(os.environ.get("DRISHYA_PAGES_PER_DAY", 100)),
     "explanations": int(os.environ.get("DRISHYA_EXPLANATIONS_PER_DAY", 1000)),
+    "frames": int(os.environ.get("DRISHYA_FRAMES_PER_DAY", 600)),
     "calls": int(os.environ.get("DRISHYA_CALLS_PER_DAY", 20)),
     "explorers": int(os.environ.get("DRISHYA_EXPLORERS_PER_DAY", 40)),
 }
@@ -76,6 +77,8 @@ CREDIT_COST = {
     "parts": 2,
     "page_questions": 3,
     "speech": 1,
+    "frames": 1,
+    "frame_descriptions": 4,
     "calls": 1,
     "explorers": 4,
 }
@@ -569,6 +572,81 @@ def ask_page(
         wav, sarvam = recorded(request, audio), Sarvam()
         question = heard(sarvam, wav)
         text = pages.answer(sarvam, picture, places, page, part, earlier, question, language)
+        return {"question": question, "answer": text, "pieces": spoken(text, language)}
+    except Exception:
+        refund_credits(cost)
+        raise
+
+
+@app.post("/api/pages/frames")
+def explain_frame(
+    request: Request,
+    image: UploadFile,
+    language: str = Form(),
+    said: str = Form("", max_length=4_000),
+    earlier: str = Form("", max_length=4_000),
+) -> dict:
+    """Describe what a linked lecture shows at this moment, if it is a graph.
+
+    The student's own browser plays the lecture and sends a picture when a new one holds still. Nothing is downloaded
+    or kept here. The address starts with /api/pages because the site sends those to this server.
+    """
+    if language not in LANGUAGES:
+        raise HTTPException(422, "Choose one of the listed languages.")
+    frame = picture_of(image)
+    spend("frames", visitor(request))
+    look, tell = CREDIT_COST["frames"], CREDIT_COST["frame_descriptions"]
+    reserve_credits(look + tell)
+    try:
+        sarvam = Sarvam()
+        decider = Clef(sarvam)
+        if has_visual(decider, frame) < THRESHOLD:
+            refund_credits(tell)
+            return {"visual": False}
+    except Exception:
+        refund_credits(look + tell)
+        raise
+    try:
+        found = describe(sarvam, frame, language, said, earlier=earlier)
+        sentences = split_sentences(found.narration)
+        scores = check_sentences(decider, frame, sentences) if sentences else []
+        kept = [s for s, score in zip(sentences, scores) if score >= THRESHOLD and not stray_letters(s, language)]
+        return {
+            "visual": True,
+            "kind": found.kind,
+            "facts": found.facts,
+            "readings": found.readings,
+            "pieces": spoken(" ".join(kept), language) if kept else [],
+        }
+    except Exception:
+        refund_credits(tell)
+        raise
+
+
+@app.post("/api/pages/frames/questions")
+def ask_frame(
+    request: Request,
+    audio: UploadFile,
+    image: UploadFile,
+    language: str = Form(),
+    facts: str = Form("[]", max_length=20_000),
+    readings: str = Form("[]", max_length=20_000),
+    said: str = Form("", max_length=4_000),
+) -> dict:
+    """Answer a spoken question about a graph from a linked lecture."""
+    if language not in LANGUAGES:
+        raise HTTPException(422, "Choose one of the listed languages.")
+    frame = picture_of(image)
+    try:
+        known, close = [str(one) for one in json.loads(facts)], list(json.loads(readings))
+    except (ValueError, TypeError):
+        raise HTTPException(422, "What was read from the graph could not be used.") from None
+    cost = CREDIT_COST["questions"]
+    reserve_credits(cost)
+    try:
+        wav, sarvam = recorded(request, audio), Sarvam()
+        question = heard(sarvam, wav)
+        text = answer(sarvam, frame, language, question, known, said, readings=close)
         return {"question": question, "answer": text, "pieces": spoken(text, language)}
     except Exception:
         refund_credits(cost)

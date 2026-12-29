@@ -878,6 +878,12 @@ async function handleApi(request, env, url) {
   if (method === "POST" && path === "/api/pages/questions") {
     return proxyReader(request, env, url, 3);
   }
+  if (method === "POST" && path === "/api/pages/frames") {
+    return proxyReader(request, env, url, 3); // 1 for a look, 5 with a description. The reader counts them exactly
+  }
+  if (method === "POST" && path === "/api/pages/frames/questions") {
+    return proxyReader(request, env, url, 3);
+  }
   if (method === "GET" && path.startsWith("/api/talk/")) {
     return proxyReader(request, env, url, 1);
   }
