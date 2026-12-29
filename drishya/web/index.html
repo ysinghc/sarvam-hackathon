@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="home">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,14 +9,15 @@
 <meta property="og:title" content="Drishya · Read pages and lectures aloud in Indian languages">
 <meta property="og:description" content="Drishya describes the graphs, diagrams, maps, photos, tables and formulas in lectures and textbook pages, aloud in Indian languages.">
 <meta property="og:url" content="https://drishya.lothnic.dev/">
-<meta property="og:image" content="https://drishya.lothnic.dev/demo/app.jpg">
-<meta property="og:image:alt" content="Drishya reading a Hindi textbook page, with its water-cycle picture described in words">
+<meta property="og:image" content="https://drishya.lothnic.dev/img/share.jpg">
+<meta property="og:image:alt" content="Every visual, read aloud. A Hindi diagram of the water cycle, with the words Press K to listen.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2313121e'/><path d='M6 24 13 15l5 4 8-11' fill='none' stroke='%236a88e2' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='3' fill='%23b8ff00'/><path d='M7 14v4M11.5 10v12M16 6v20M20.5 11v10M25 14v4' stroke='%23111' stroke-width='2.6' stroke-linecap='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rozha+One&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Mukta:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="home.css">
 <script>
 document.documentElement.classList.add("js");
 try { const s = localStorage.getItem("drishya-theme"); const d = s === "dark" || s === "light" ? s : (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.dataset.theme = d; } catch (e) {}
@@ -25,7 +26,7 @@ if (location.hash.startsWith("#charts-")) location.replace(`watch.html?lecture=$
 else if (location.hash.startsWith("#demo")) location.replace(`demos.html${location.hash}`);
 </script>
 </head>
-<body class="home">
+<body class="front">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap nav-wrap">
@@ -61,75 +62,70 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
 </header>
 
 <main id="main">
-  <section class="home-hero" aria-labelledby="hero-title">
-    <div class="wrap home-hero-grid">
+  <section class="opening" aria-labelledby="hero-title">
+    <div class="wrap">
       <div>
-        <h1 id="hero-title" class="home-title">Every visual and every page, read aloud in your language.</h1>
-        <p class="lead">Graphs, diagrams, maps, photos, tables and formulas: Drishya describes them aloud in ten Indian languages, in lectures and on textbook pages, for blind and low-vision students.</p>
+        <h1 id="hero-title">Every visual, read aloud.</h1>
+        <p class="lead">Drishya describes the graphs, diagrams, maps and photos in textbooks and lectures, in ten Indian languages. Made for blind and low-vision students.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="read.html">Read a page</a>
           <a class="btn" href="watch.html">Try a lecture</a>
-          <a class="btn" href="learn.html">Paste a link</a>
         </div>
       </div>
-      <figure class="demo-player">
-        <video autoplay muted loop playsinline preload="auto" poster="demo/drishya-v3.jpg" src="demo/drishya-v3.mp4" aria-label="Drishya in 36 seconds: a textbook page and its water-cycle diagram read aloud in Hindi"></video>
-        <figcaption><span>Drishya in 36 seconds: a page, its diagram and eleven languages.</span><a href="demos.html">Watch all demos</a></figcaption>
+      <figure class="hear-it">
+        <div class="print"><img src="img/water.jpg" width="840" height="581" alt="A diagram of the water cycle, labelled in Hindi."></div>
+        <button class="play-bar" id="cycle-play" type="button"><span class="play-key" aria-hidden="true"><b>K</b><svg class="wave" viewBox="0 0 44 32" aria-hidden="true"><path d="M4 14v4"/><path d="M10 10v12"/><path d="M16 4v24"/><path d="M22 9v14"/><path d="M28 3v26"/><path d="M34 10v12"/><path d="M40 14v4"/></svg></span><span class="play-label">Press K to listen</span></button>
+        <figcaption class="said"><p id="cycle-said" lang="hi">इसमें बाईं ओर पहाड़, दाईं ओर समुद्र और ऊपर सूरज और बादल दिखाए गए हैं।</p><p id="cycle-english">It shows mountains on the left, the sea on the right, and the sun and clouds above.</p></figcaption>
+        <div id="cycle-hindi" lang="hi" hidden><p>यह जल चक्र का एक चित्र है।</p><p>इसमें बाईं ओर पहाड़, दाईं ओर समुद्र और ऊपर सूरज और बादल दिखाए गए हैं।</p><p>नीले तीर जल की गति को दर्शाते हैं।</p><p>तीर समुद्र से वायुमंडल की ओर 'वाष्पीकरण' और बादलों से भूमि की ओर 'वर्षा' और 'हिम और बर्फ का संचित करना' के रूप में जाते हैं।</p><p>अन्य तीर 'नदी प्रवाह' और 'भूमि सतह प्रवाह' के माध्यम से जल को वापस समुद्र की ओर ले जाते हैं।</p><p>कुछ तीर जल को 'समावेश', 'भूमिगत जल बहाव' और 'भूमिगत जल संग्रह' के रूप में जमीन के नीचे दिखाते हैं।</p></div>
       </figure>
     </div>
   </section>
 
-  <section class="section" id="product" aria-labelledby="product-title">
+  <section class="film-band" id="film-band" aria-label="The Drishya film">
     <div class="wrap">
-      <div class="show-head">
-        <h2 id="product-title">Read any textbook page</h2>
-        <div>
-          <p class="lead">Send a photo or PDF. Drishya reads the text, tables and formulas in order, describes every picture, and keeps your place on the printed page. Then ask about it aloud, or call the voice agent.</p>
-          <a class="btn" href="read.html">Open the reader</a>
-        </div>
+      <video id="film" muted loop playsinline preload="metadata" poster="demo/drishya-v3.jpg" src="demo/drishya-v3.mp4" aria-label="Drishya in 36 seconds: a textbook page and its water cycle diagram, read aloud in Hindi"></video>
+      <div class="film-row">
+        <p>Drishya in 36 seconds. To see the real app, <a href="demos.html">watch the demo</a>.</p>
+        <button class="btn" id="film-play" type="button">Pause</button>
+        <button class="btn" id="film-sound" type="button">Play with sound</button>
       </div>
-      <img class="shot" src="img/home-reader.jpg" width="1788" height="912" loading="lazy" alt="The page reader on a Hindi page. A sentence about the water cycle picture is highlighted, and the picture is boxed on the printed page.">
     </div>
   </section>
 
-  <section class="section" id="explore" aria-labelledby="explore-title">
-    <div class="wrap show-split">
-      <img class="shot" src="img/home-explore.jpg" width="1124" height="774" loading="lazy" alt="The diagram explorer. The evaporation arrow of a water cycle diagram is highlighted and explained in Hindi.">
+  <section id="product" aria-labelledby="ways-title">
+    <div class="wrap">
+      <h2 id="ways-title" class="sr-only">What Drishya can read</h2>
+      <ul class="ways">
+        <li><h3>A textbook page</h3><p>Send a photo or PDF. Hear the text, tables and formulas in order, with every picture described. Then ask about it aloud.</p><a class="btn" href="read.html">Read a page</a></li>
+        <li><h3>A lecture from our library</h3><p>Choose one of 20 MIT lectures. It pauses at each visual and explains it in your language.</p><a class="btn" href="watch.html">Choose a lecture</a></li>
+        <li><h3>A lecture from a link</h3><p>Paste a YouTube or MIT OpenCourseWare link. You need Chrome or Edge on a computer.</p><a class="btn" href="learn.html">Paste a link</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="explore" aria-labelledby="explore-title">
+    <div class="wrap parts">
+      <div class="part-stage"><img src="img/cell-parts.jpg" width="933" height="637" loading="lazy" alt="A round diagram of the cell cycle from a biology textbook, labelled in English."><span class="part-spot" id="part-spot" hidden></span></div>
       <div>
-        <h2 id="explore-title">Explore a diagram, part by part</h2>
-        <p class="lead">Move through a diagram by key or by voice. Drishya explains each part, highlights it, and follows the arrows to what it connects to. Tables open up too, by cell, row or column.</p>
-        <a class="btn" href="read.html">Open a sample page</a>
+        <h2 id="explore-title">One part at a time.</h2>
+        <p class="lead">Choose a part of the diagram to hear about it. In the app you can also move by voice or keyboard.</p>
+        <div class="part-buttons" role="group" aria-label="Parts of the cell cycle">
+          <button type="button" aria-pressed="false" data-part="718d1b229ad5a3e6" data-box="48 37 76 98" data-hindi="G1 चरण। दाईं ओर का बैंगनी हिस्सा है। इसमें कोशिका की वृद्धि होती है।" data-english="G1 phase. The purple part on the right. The cell grows here.">G1 phase</button>
+          <button type="button" aria-pressed="false" data-part="56b2be6559519126" data-box="20 32 48 98" data-hindi="S चरण। बाईं ओर का नीला हिस्सा है। इसमें डीएनए का संश्लेषण होता है।" data-english="S phase. The blue part on the left. DNA is made here.">S phase</button>
+          <button type="button" aria-pressed="false" data-part="47d9422bdb200fc3" data-box="28 20 58 59" data-hindi="G2 चरण। ऊपर का हल्का हिस्सा है। इसमें कोशिका फिर से बढ़ती है।" data-english="G2 phase. The pale part at the top. The cell grows again here.">G2 phase</button>
+          <button type="button" aria-pressed="false" data-part="065fa7473d8e6cf3" data-box="48 3 81 59" data-hindi="समसूत्रीय चरण। ऊपर दाईं ओर का छोटा नारंगी हिस्सा है। इसमें समसूत्रण और कोशिकाद्रव्य विभाजन होते हैं।" data-english="Mitotic phase. The small orange part at the top right. Mitosis and cytokinesis happen here.">Mitotic phase</button>
+          <button type="button" aria-pressed="false" data-part="00f2ef9ff864d159" data-box="80 12 99 25" data-hindi="दो पुत्री कोशिकाएँ। समसूत्रीय चरण से बाहर दाईं ओर एक लाल तीर जाता है। अंत में दो नई पुत्री कोशिकाएँ बनती हैं।" data-english="Two daughter cells. A red arrow leads out to the right. Two new cells form at the end.">Daughter cells</button>
+        </div>
+        <div class="said"><p id="part-said" lang="hi"></p><p id="part-english"></p></div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="lectures" aria-labelledby="lectures-title">
+  <section id="languages" aria-labelledby="languages-title">
     <div class="wrap">
-      <h2 id="lectures-title">Lectures that wait for you</h2>
-      <div class="show-pair">
-        <article>
-          <img class="shot" src="img/home-lecture.jpg" width="1420" height="800" loading="lazy" alt="A lecture paused at four line charts, with a Hindi caption.">
-          <h3>From our library</h3>
-          <p>Choose one of 20 MIT lectures. It pauses at each graph, table or diagram and explains it in your language. Ask aloud, or try a practice question.</p>
-          <a class="btn" href="watch.html">Choose a lecture</a>
-        </article>
-        <article>
-          <img class="shot" src="img/home-link.jpg" width="1140" height="642" loading="lazy" alt="The link page, with a box for the lecture link and a choice of language.">
-          <h3>From your own link</h3>
-          <p>Paste a YouTube or MIT OpenCourseWare link. Drishya also describes maps, photos, formulas and code. It needs Chrome or Edge on a computer.</p>
-          <a class="btn" href="learn.html">Paste a link</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="languages" aria-labelledby="languages-title">
-    <div class="wrap">
-      <h2 id="languages-title">Hear one graph in ten languages</h2>
-      <p class="lead">Choose a language to hear the description. Choose it again to stop.</p>
-      <div class="hear">
-        <div class="hear-languages" role="group" aria-label="Languages">
-          <button type="button" data-lecture="charts-hindi" aria-pressed="false"><span lang="hi">हिन्दी</span> <small>Hindi</small></button>
+      <h2 id="languages-title">One graph, ten languages.</h2>
+      <div class="tongue-grid" role="group" aria-label="Hear the graph in">
+<!--L-->          <button type="button" data-lecture="charts-hindi" aria-pressed="false"><span lang="hi">हिन्दी</span> <small>Hindi</small></button>
           <button type="button" data-lecture="charts-bengali" aria-pressed="false"><span lang="bn">বাংলা</span> <small>Bengali</small></button>
           <button type="button" data-lecture="charts-gujarati" aria-pressed="false"><span lang="gu">ગુજરાતી</span> <small>Gujarati</small></button>
           <button type="button" data-lecture="charts-kannada" aria-pressed="false"><span lang="kn">ಕನ್ನಡ</span> <small>Kannada</small></button>
@@ -138,40 +134,32 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
           <button type="button" data-lecture="charts-odia" aria-pressed="false"><span lang="or">ଓଡ଼ିଆ</span> <small>Odia</small></button>
           <button type="button" data-lecture="charts-punjabi" aria-pressed="false"><span lang="pa">ਪੰਜਾਬੀ</span> <small>Punjabi</small></button>
           <button type="button" data-lecture="charts-tamil" aria-pressed="false"><span lang="ta">தமிழ்</span> <small>Tamil</small></button>
-          <button type="button" data-lecture="charts-telugu" aria-pressed="false"><span lang="te">తెలుగు</span> <small>Telugu</small></button>
-        </div>
-        <figure class="hear-figure">
-          <img src="img/lecture.jpg" width="1440" height="810" loading="lazy" alt="A lecture slide with four small line charts, titled An Original Line Chart.">
-          <figcaption id="hear-text" lang="hi">यहाँ चार लाइन चार्ट्स हैं। X-axis 'Years' है जो 0 से 5 तक है, और Y-axis 'Percent change in caseload' है जो -15% से 15% तक है। Caseload AO की सॉलिड लाइन लगभग 4% से शुरू होकर साल 2 पर 8% तक बढ़ती है, साल 3 पर 7% गिरती है, और फिर साल 5 तक 10% तक पहुँचती है। Caseload NC की सॉलिड लाइन लगभग 4% से शुरू होकर साल 1 पर 6% तक बढ़ती है, साल 3 पर 3% तक गिरती है, और फिर साल 5 तक 5% पर रहती है। Caseload WE की सॉलिड लाइन लगभग 4% पर शुरू होकर साल 1 तक स्थिर रहती है, साल 3 पर 9% तक बढ़ती है, और फिर साल 5 तक 12% तक पहुँचती है। Caseload SS की सॉलिड लाइन 0% से शुरू होकर साल 1 पर 2% तक बढ़ती है, साल 2 पर -2% तक गिरती है, साल 3 पर 0% तक बढ़ती है, और फिर साल 5 तक -6% पर रहती है। सबसे बड़ा अंतर यह है कि Caseload SS की वैल्यूज़ नेगेटिव हैं, जबकि बाकी सब पॉजिटिव हैं।</figcaption>
-        </figure>
+          <button type="button" data-lecture="charts-telugu" aria-pressed="false"><span lang="te">తెలుగు</span> <small>Telugu</small></button><!--/L-->
       </div>
       <p class="note" id="hear-status" role="status"></p>
+      <figure class="graph">
+        <img src="img/lecture.jpg" width="1440" height="810" loading="lazy" alt="A lecture slide with four small line charts, titled An Original Line Chart.">
+        <figcaption><div class="graph-text" id="hear-text" lang="hi" tabindex="0" role="region" aria-label="Description of the graph">यहाँ चार लाइन चार्ट्स हैं। X-axis 'Years' है जो 0 से 5 तक है, और Y-axis 'Percent change in caseload' है जो -15% से 15% तक है। Caseload AO की सॉलिड लाइन लगभग 4% से शुरू होकर साल 2 पर 8% तक बढ़ती है, साल 3 पर 7% गिरती है, और फिर साल 5 तक 10% तक पहुँचती है। Caseload NC की सॉलिड लाइन लगभग 4% से शुरू होकर साल 1 पर 6% तक बढ़ती है, साल 3 पर 3% तक गिरती है, और फिर साल 5 तक 5% पर रहती है। Caseload WE की सॉलिड लाइन लगभग 4% पर शुरू होकर साल 1 तक स्थिर रहती है, साल 3 पर 9% तक बढ़ती है, और फिर साल 5 तक 12% तक पहुँचती है। Caseload SS की सॉलिड लाइन 0% से शुरू होकर साल 1 पर 2% तक बढ़ती है, साल 2 पर -2% तक गिरती है, साल 3 पर 0% तक बढ़ती है, और फिर साल 5 तक -6% पर रहती है। सबसे बड़ा अंतर यह है कि Caseload SS की वैल्यूज़ नेगेटिव हैं, जबकि बाकी सब पॉजिटिव हैं।</div></figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="section" id="classroom" aria-labelledby="cowork-title">
-    <div class="wrap show-split teach">
-      <div>
-        <h2 id="cowork-title">Study packs for the whole class</h2>
-        <p class="lead">Drishya Co-work turns a chapter or reading list into accessible notes, a quiz and a revision plan. It runs on Sarvam Managed Agents.</p>
-        <a class="btn" href="cowork.html">See Co-work for teachers</a>
-      </div>
-      <ul class="point-list">
-        <li><strong>Use the files you have.</strong> Connect Google Drive, Docs, Notion, Slack, Gmail or Calendar.</li>
-        <li><strong>Approve every change.</strong> Nothing is shared or sent until a teacher says yes.</li>
-        <li><strong>Needs an account.</strong> Everything else on this page works without one.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="simple-cta" aria-labelledby="cta-title">
+  <section class="teachers" id="classroom" aria-labelledby="cowork-title">
     <div class="wrap">
-      <h2 id="cta-title">Start with a page you know</h2>
-      <p class="lead">Take a photo of it, choose a language and listen. No account needed.</p>
-      <div class="cta-actions">
-        <a class="btn btn-primary" href="read.html">Read a page</a>
-        <a class="btn" href="demos.html">Watch the demos</a>
+      <h2 id="cowork-title">For teachers.</h2>
+      <div>
+        <p class="lead">Drishya Co-work turns a chapter into accessible notes, a quiz and a revision plan. Nothing is shared or sent until you approve it. It needs an account.</p>
+        <a class="btn" href="cowork.html">See Co-work</a>
       </div>
+    </div>
+  </section>
+
+  <section class="try" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div><span class="tile"><svg class="wave" viewBox="0 0 44 32" aria-hidden="true"><path d="M4 14v4"/><path d="M10 10v12"/><path d="M16 4v24"/><path d="M22 9v14"/><path d="M28 3v26"/><path d="M34 10v12"/><path d="M40 14v4"/></svg></span></div>
+      <h2 id="cta-title">Try Drishya</h2>
+      <a class="circled" href="read.html"><svg viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M372 18C300 2 120 0 40 22-20 42 10 74 110 84c110 9 250 2 278-28 18-26-60-42-158-46"/></svg>Read your first page</a>
+      <p class="note">Free, with no account.</p>
     </div>
   </section>
 </main>
