@@ -73,6 +73,7 @@ function isImage(upload) {
 function setGate() {
   const signedIn = Boolean(state.user);
   if ($("pg-gate")) $("pg-gate").hidden = signedIn;
+  if ($("pg-side")) $("pg-side").hidden = signedIn;
   if ($("pg-app")) $("pg-app").hidden = !signedIn;
   if (signedIn) {
     const name = (state.user.name || state.user.email || "there").trim().split(/\s+/)[0];

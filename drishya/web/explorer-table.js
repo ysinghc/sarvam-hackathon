@@ -133,7 +133,7 @@ const options = (items) => items.map((item, i) => new Option(numbered(items, i),
 export function buildTable(table, language, act, status) {
   view = { table, act, status, cursor: {}, cells: drawTable(table) };
   const { rows, columns } = table;
-  for (const id of ["table-view", "table-columns", "table-rows", "table-go-row", "table-go-col", "table-compare-row", "table-calc-col"]) $(id).lang = language;
+  for (const id of ["table-view", "table-columns", "table-rows", "table-go-row", "table-go-col", "table-compare-row", "table-calc-col"]) $(id).lang = language.replace("od-", "or-");
   $("table-go-row").replaceChildren(...options(rows));
   $("table-go-col").replaceChildren(...options(columns));
   $("table-compare-row").replaceChildren(new Option("Choose a row", ""), ...options(rows));

@@ -391,7 +391,7 @@ function fill(part) {
   if (!spoken) body.textContent = part.kind === "picture" ? "Getting a description…" : part.text && part.kind !== "table" ? part.text : "Getting this ready…";
   else if (!spoken.length) body.textContent = "This part could not be described safely, so it is left out. You can ask about it.";
   else body.replaceChildren(...spoken.flatMap((span) => [span, " "]));
-  box.lang = page.language;
+  box.lang = page.language.replace("od-", "or-");
 }
 
 function show() {
@@ -757,7 +757,7 @@ function write(part, reply) {
     p.classList.toggle("q", mine);
     return p;
   };
-  const box = Object.assign(document.createElement("div"), { className: "answered", lang: page.language });
+  const box = Object.assign(document.createElement("div"), { className: "answered", lang: page.language.replace("od-", "or-") });
   if (reply.question) box.append(line("Your question", reply.question, true));
   if (reply.answer) box.append(line("Answer", reply.answer, false));
   (part?.element ?? $("page-text")).append(box);

@@ -188,7 +188,7 @@ function show(moment) {
   const hear = Object.assign(document.createElement("button"), { type: "button", className: "chapter", textContent: `Hear visual ${moments.length}, at ${clock(moment.time)}` });
   hear.onclick = () => mode !== "asking" && mode !== "thinking" && describe(moment);
   head.append(hear, Object.assign(document.createElement("span"), { className: "kind-pill", textContent: moment.kind }));
-  words.append(head, Object.assign(document.createElement("p"), { className: "narration", lang: lecture.language, textContent: moment.text }));
+  words.append(head, Object.assign(document.createElement("p"), { className: "narration", lang: lecture.language.replace("od-", "or-"), textContent: moment.text }));
   item.append(picture, words);
   moment.words = words;
   $("moments").append(item);
