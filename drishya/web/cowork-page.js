@@ -63,6 +63,7 @@ function isImage(upload) {
 function setGate() {
   const signedIn = Boolean(state.user);
   if ($("cw-page-gate")) $("cw-page-gate").hidden = signedIn;
+  if ($("cw-page-side")) $("cw-page-side").hidden = signedIn;
   if ($("cw-page-app")) $("cw-page-app").hidden = !signedIn;
   if (signedIn && $("cw-page-name")) {
     $("cw-page-name").textContent = (state.user.name || state.user.email || "teacher").trim().split(/\s+/)[0];

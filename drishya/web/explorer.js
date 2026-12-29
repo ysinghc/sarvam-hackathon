@@ -181,7 +181,7 @@ function build() {
   const graph = session.graph;
   if (isTable()) {
     $("explorer-title").textContent = `Explore table: ${graph.title}`;
-    for (const id of ["explorer-answer", "explorer-choices"]) $(id).lang = session.language;
+    for (const id of ["explorer-answer", "explorer-choices"]) $(id).lang = session.language.replace("od-", "or-");
     buildTable(graph, session.language, act, status);
     const limits = graph.limitations || [];
     $("explorer-limits").hidden = !limits.length;
@@ -191,7 +191,7 @@ function build() {
   }
   const nodes = nodesOf(graph);
   $("explorer-title").textContent = `Explore diagram: ${graph.title}`;
-  for (const id of ["explorer-answer", "explorer-components", "explorer-links", "explorer-target", "explorer-choices"]) $(id).lang = session.language;
+  for (const id of ["explorer-answer", "explorer-components", "explorer-links", "explorer-target", "explorer-choices"]) $(id).lang = session.language.replace("od-", "or-");
   $("explorer-image").alt = `Diagram: ${graph.title}`;
   $("explorer-components").replaceChildren(
     ...nodes.map((node, i) => {

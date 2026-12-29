@@ -285,11 +285,14 @@ async function narrate(index, text, url) {
   player.pause();
   setMode("narrating");
   captionFor(text);
-  $("caption").lang = lecture.language;
+  $("caption").lang = lecture.language.replace("od-", "or-");
   $("caption").hidden = false;
   setCurrentGraph(index);
   [...$("moments").children].forEach((li, i) => li.classList.toggle("now", i === index));
-  $("moments").children[index]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  // Scroll the list only. Scrolling the page would push the lecture off a phone screen.
+  const card = $("moments").children[index];
+  const list = card?.closest(".gemini-scroll");
+  list?.scrollTo({ top: list.scrollTop + card.getBoundingClientRect().top - list.getBoundingClientRect().top - 12, behavior: "smooth" });
   await playSound(bell);
   if (mine !== turn) return false;
   const finished = await playSound(voice, url);
@@ -425,7 +428,7 @@ function toggleFullscreen() {
 function write(index, text, { label = "", mine = false, lang = lecture.language } = {}) {
   const bubble = document.createElement("div");
   bubble.className = `bubble ${mine ? "user" : "assistant"}`;
-  bubble.lang = lang;
+  bubble.lang = lang?.replace("od-", "or-");
   if (label) {
     const tag = document.createElement("span");
     tag.className = "bubble-label";
@@ -639,7 +642,7 @@ function buildMoments() {
       });
       head.append(jump, kind);
       const text = Object.assign(document.createElement("p"), { className: "narration", textContent: moment.narration });
-      text.lang = lecture.language;
+      text.lang = lecture.language.replace("od-", "or-");
       li.append(head, text);
       return li;
     }),
@@ -783,7 +786,7 @@ function renderLibrary(items) {
 
 function editionButton(edition) {
   const button = document.createElement("button");
-  const strong = Object.assign(document.createElement("strong"), { textContent: own(edition.language), lang: edition.language });
+  const strong = Object.assign(document.createElement("strong"), { textContent: own(edition.language), lang: edition.language.replace("od-", "or-") });
   const what = `${names[edition.language]}${edition.dubbed ? ", teacher too" : ""}`;
   button.append(strong, Object.assign(document.createElement("span"), { textContent: what }));
   button.onclick = () => openWatch(edition.id);

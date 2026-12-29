@@ -36,6 +36,7 @@
           <a href="playground.html" role="menuitem" aria-current="page"><strong>Playground home</strong><small>Connect apps, upload files and account</small></a>
           <a href="watch.html" role="menuitem"><strong>Drishya Shruti</strong><small>Live lecture · pause at every visual and ask aloud</small></a>
           <a href="read.html" role="menuitem"><strong>Drishya Path</strong><small>Page reader + Voice Agent · photos, PDFs, tables and pictures</small></a>
+          <a href="learn.html" role="menuitem"><strong>Learn from a link</strong><small>YouTube or MIT OpenCourseWare · described as it plays</small></a>
         </div>
       </div>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
@@ -54,15 +55,21 @@
       <div id="pg-gate" class="pg-gate panel reveal" hidden>
         <span class="cowork-orb" aria-hidden="true"></span>
         <p class="kicker">Drishya Playground</p>
-        <h1>Your playground for reading, listening and creating.</h1>
-        <p class="lead">Sign in or create one of the 5 preview accounts to connect your apps, upload files and use Drishya Co-work with Drishya Shruti and Drishya Path. Lectures, pages, questions and calls work without an account.</p>
+        <h1>One place for your pages, lectures and files.</h1>
+        <p class="lead">An account keeps your files, connects your apps and opens Drishya Co-work. There are 5 during this preview. Everything else works without one.</p>
         <div class="hero-actions">
           <button class="btn btn-primary" id="pg-signin" type="button">Sign in</button>
           <button class="btn" id="pg-signup" type="button">Create account</button>
           <a class="btn" href="watch.html">Explore free demos</a>
         </div>
-        <p class="auth-fine">Your password is hashed in Cloudflare's managed storage, sessions use secure HttpOnly cookies, and you can delete your account and all its data from the account menu.</p>
+        <p class="auth-fine">Your password is stored only as a hash, and you can delete your account and all its data from the account menu.</p>
       </div>
+      <ul class="gate-side" id="pg-side" hidden>
+        <li><h2><a href="read.html">Read a page</a></h2><p>A photo, a PDF or a sample. No account needed.</p></li>
+        <li><h2><a href="watch.html">Follow a lecture</a></h2><p>20 MIT lectures in ten Indian languages. No account needed.</p></li>
+        <li><h2><a href="learn.html">Learn from a link</a></h2><p>Paste a YouTube or MIT lecture. No account needed.</p></li>
+        <li><h2><a href="cowork.html">Make a study pack</a></h2><p>Drishya Co-work for teachers. This one needs an account.</p></li>
+      </ul>
 
       <div id="pg-app" hidden>
         <div class="pg-welcome reveal">
@@ -171,18 +178,17 @@
         <p>Describes textbook pages and lecture visuals aloud in Indian languages, and pairs with Drishya Co-work for study packs and connected apps.</p>
       </div>
       <div>
-        <h4>Explore</h4>
+        <h2>Explore</h2>
         <ul class="footer-links">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="read.html">Drishya Path · page reader</a></li>
+          <li><a href="watch.html">Drishya Shruti · lectures</a></li>
+          <li><a href="learn.html">Learn from a link</a></li>
+          <li><a href="cowork.html">Drishya Co-work · for teachers</a></li>
           <li><a href="demos.html">Video demo</a></li>
-          <li><a href="playground.html">Playground</a></li>
-          <li><a href="cowork.html">For teachers · Drishya Co-work</a></li>
-          <li><a href="watch.html">Drishya Shruti</a></li>
-          <li><a href="read.html">Drishya Path</a></li>
         </ul>
       </div>
       <div>
-        <h4>Good to know</h4>
+        <h2>Good to know</h2>
         <p>Drishya accounts are limited to 5 people during this preview. Your password is hashed, sessions use secure cookies, and you can delete your account and all its data at any time.</p>
         <p><a href="https://github.com/ysinghc/sarvam-hackathon">Source code</a> · Built with Sarvam AI for the Year-End Hackathon.</p>
       </div>

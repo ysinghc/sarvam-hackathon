@@ -88,7 +88,9 @@ Everything above works on our test pages and test clip.
 - [x] Spoken questions about a page
 - [x] Calls about a page
 - [x] Accounts, Playground hub and Drishya Co-work on Managed Agents with OAuth connectors and approval-gated writes
-- [ ] Take new videos on the public site
+- [x] Lectures from a YouTube or MIT link, with every kind of visual described
+- [x] Explore a diagram or a table part by part
+- [x] Record the app on the public site
 - [ ] Try it with more pages and lectures, and with blind and low-vision students
 
 **Known limits**

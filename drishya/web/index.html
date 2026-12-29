@@ -49,6 +49,7 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
           <a href="playground.html" role="menuitem"><strong>Playground home</strong><small>Connect apps, upload files and account</small></a>
           <a href="watch.html" role="menuitem"><strong>Drishya Shruti</strong><small>Live lecture · pause at every visual and ask aloud</small></a>
           <a href="read.html" role="menuitem"><strong>Drishya Path</strong><small>Page reader + Voice Agent · photos, PDFs, tables and pictures</small></a>
+          <a href="learn.html" role="menuitem"><strong>Learn from a link</strong><small>YouTube or MIT OpenCourseWare · described as it plays</small></a>
         </div>
       </div>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
@@ -67,7 +68,8 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
         <p class="lead">Graphs, diagrams, maps, photos, tables and formulas: Drishya describes them aloud in ten Indian languages, in lectures and on textbook pages, for blind and low-vision students.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="read.html">Read a page <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn" href="watch.html">Try the lecture demo</a>
+          <a class="btn" href="watch.html">Try a lecture</a>
+          <a class="btn" href="learn.html">Paste a link</a>
         </div>
       </div>
       <figure class="demo-player">
@@ -82,25 +84,41 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
     <div class="wrap">
       <div class="section-head">
         <p class="kicker">The product</p>
-        <h2 id="product-title">Two ways Drishya makes a page speak.</h2>
-        <p class="lead">One sits beside a lecture and explains what is on the screen. The other reads a whole textbook page aloud, then hands it to Co-work for a study pack.</p>
+        <h2 id="product-title">Hear what is on the page and on the screen.</h2>
+        <p class="lead">Read a textbook page, explore a diagram, follow a lecture or bring your own. None of it needs an account.</p>
       </div>
       <div class="product-rows">
         <article class="product-row">
           <div>
-            <h3>Drishya Shruti · live lectures</h3>
-            <p class="lead">The lecture pauses at each graph, table or diagram. Drishya reads the slide, checks every sentence against the picture, and explains it in the student’s language before the lecture carries on. Students can ask aloud, hear the teacher again, or try a practice question.</p>
-            <p><a class="btn btn-primary" href="watch.html">Open Drishya Shruti <span class="arrow" aria-hidden="true">→</span></a></p>
+            <h3>Read any textbook page</h3>
+            <p class="lead">Send a photo or PDF. Drishya Path reads the text, tables and formulas in order, describes every picture, and keeps your place on the printed page. Ask about it aloud, or call the voice agent.</p>
+            <p><a class="btn btn-primary" href="read.html">Read a page <span class="arrow" aria-hidden="true">→</span></a></p>
           </div>
-          <img src="img/lecture.jpg" width="1440" height="810" loading="lazy" alt="A lecture slide with four small line charts, titled An Original Line Chart.">
+          <img src="img/home-reader.jpg" width="1200" height="751" loading="lazy" alt="The page reader on a Hindi page. A sentence about the water cycle picture is highlighted, and the picture is boxed on the printed page.">
         </article>
         <article class="product-row">
           <div>
-            <h3>Drishya Path · page reader</h3>
-            <p class="lead">Upload a photo or PDF of any textbook page. Drishya reads it in order — text, tables, formulas and pictures described — in the language you choose, and keeps your place on the printed page. A voice call can answer questions about it.</p>
-            <p><a class="btn btn-primary" href="read.html">Open Drishya Path <span class="arrow" aria-hidden="true">→</span></a></p>
+            <h3>Explore a diagram, part by part</h3>
+            <p class="lead">Move through a diagram by key or by voice. Drishya explains each part, highlights it on the picture and follows the arrows to what it connects to. Tables work the same way, one cell, row or column at a time.</p>
+            <p><a class="btn btn-primary" href="read.html">Open a sample page <span class="arrow" aria-hidden="true">→</span></a></p>
           </div>
-          <img src="img/reader.jpg" width="1440" height="900" loading="lazy" alt="The page reader on a laptop. A Hindi sentence is highlighted, and a box marks its place on the printed English page.">
+          <img src="img/home-explore.jpg" width="1200" height="750" loading="lazy" alt="The diagram explorer on a water cycle diagram. The evaporation arrow is highlighted and explained in Hindi.">
+        </article>
+        <article class="product-row">
+          <div>
+            <h3>Follow a lecture</h3>
+            <p class="lead">Drishya Shruti pauses the lecture at each graph, table or diagram, checks every sentence against the picture and explains it in your language. Then ask aloud, hear the teacher’s words again, or try a practice question.</p>
+            <p><a class="btn btn-primary" href="watch.html">Try a lecture <span class="arrow" aria-hidden="true">→</span></a></p>
+          </div>
+          <img src="img/home-lecture.jpg" width="1200" height="750" loading="lazy" alt="A lecture paused at four line charts, with the description beside it in Hindi.">
+        </article>
+        <article class="product-row">
+          <div>
+            <h3>Bring your own lecture link</h3>
+            <p class="lead">Paste a YouTube or MIT OpenCourseWare link. Drishya watches with you and pauses to describe graphs, diagrams, maps, photos, formulas and code. It works in Chrome or Edge on a computer.</p>
+            <p><a class="btn btn-primary" href="learn.html">Paste a link <span class="arrow" aria-hidden="true">→</span></a></p>
+          </div>
+          <img src="img/home-link.jpg" width="1200" height="610" loading="lazy" alt="The link page, with a box for the lecture link and a choice of language.">
         </article>
       </div>
     </div>
@@ -110,8 +128,8 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
     <div class="wrap">
       <div class="section-head">
         <p class="kicker">Languages</p>
-        <h2 id="languages-title">One graph, ready in ten Indian languages.</h2>
-        <p class="lead">Every lecture in the library is prepared in Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu. The samples below are free to listen to.</p>
+        <h2 id="languages-title">Every lecture, ready in ten Indian languages.</h2>
+        <p class="lead">All 20 lectures in the library are prepared in Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil and Telugu. They are free to listen to.</p>
       </div>
       <ul class="language-list">
         <li><span class="language-native" lang="hi">हिन्दी</span><span class="language-name">Hindi</span></li>
@@ -147,12 +165,12 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
 
   <section class="simple-cta" aria-labelledby="cta-title">
     <div class="wrap">
-      <h2 id="cta-title">Try it in the playground.</h2>
+      <h2 id="cta-title">Try it now.</h2>
       <p class="lead">Hear a lecture, read your own page and ask about it, with no account. Only Drishya Co-work needs one.</p>
       <div class="cta-actions">
         <a class="btn btn-primary" href="watch.html">Open Drishya Shruti <span class="arrow" aria-hidden="true">→</span></a>
         <a class="btn" href="read.html">Open Drishya Path</a>
-        <a class="btn" href="cowork.html">Co-work for teachers</a>
+        <a class="btn" href="learn.html">Paste a lecture link</a>
       </div>
     </div>
   </section>
@@ -166,17 +184,17 @@ else if (location.hash.startsWith("#demo")) location.replace(`demos.html${locati
         <p>Explains the graphs, diagrams and other visuals in lecture videos and reads whole textbook pages aloud, in Indian languages, for blind and low-vision students.</p>
       </div>
       <div>
-        <h4>Explore</h4>
+        <h2>Explore</h2>
         <ul class="footer-links">
-          <li><a href="index.html">Home</a></li>
+          <li><a href="read.html">Drishya Path · page reader</a></li>
+          <li><a href="watch.html">Drishya Shruti · lectures</a></li>
+          <li><a href="learn.html">Learn from a link</a></li>
+          <li><a href="cowork.html">Drishya Co-work · for teachers</a></li>
           <li><a href="demos.html">Video demo</a></li>
-          <li><a href="cowork.html">For teachers · Drishya Co-work</a></li>
-          <li><a href="watch.html">Live lecture</a></li>
-          <li><a href="read.html">Page reader + Voice Agent</a></li>
         </ul>
       </div>
       <div>
-        <h4>Good to know</h4>
+        <h2>Good to know</h2>
         <p>Descriptions are written by AI. Every sentence is checked against the picture by a second model, but mistakes can still get through.</p>
         <p><a href="https://github.com/ysinghc/sarvam-hackathon">Source code</a> · Built with Sarvam AI for the Year-End Hackathon.</p>
       </div>
