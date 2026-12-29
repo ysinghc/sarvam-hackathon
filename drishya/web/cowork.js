@@ -432,6 +432,7 @@ function finishBusy() {
   const button = drawer?.querySelector("#cw-send");
   if (button) button.disabled = false;
   drawer?.classList.remove("is-busy");
+  if (/(is working|Continuing the run)…$/.test(drawer?.querySelector("#cw-hint")?.textContent || "")) setHint("App changes wait for your approval.");
 }
 
 function setBusy() {
@@ -447,25 +448,42 @@ function appendText(assistant, delta) {
   assistant.bubble.scrollIntoView({ block: "end" });
 }
 
-function offerContinue(assistant, text) {
-  addStatus(assistant, `${text} Nothing was lost. Continue to get the rest.`);
-  if (assistant.body.querySelector("[data-continue]")) return;
+const MAX_AUTO_CONTINUES = 2;
+
+function offerContinue(assistant) {
+  addStatus(assistant, "This run stopped before it finished. Nothing was lost. Continue to get the rest.");
   const button = el("button", { type: "button", class: "cw-mini-btn", text: "Continue", "data-continue": "1" });
-  button.addEventListener("click", () => continueRun(assistant, button));
   const row = el("div", { class: "cw-approval-actions" }, button);
+  button.addEventListener("click", async () => {
+    if (state.busy) return;
+    row.remove();
+    await continueRun(assistant);
+  });
   assistant.body.append(row);
   assistant.bubble.scrollIntoView({ block: "end" });
 }
 
-async function continueRun(assistant, button) {
-  if (state.busy) return;
+// A long pack can pass the agent's limit for one turn. Carry on in the same
+// session a couple of times before asking the person to press Continue.
+async function resumeIfCut(assistant) {
+  if (!assistant.cutOff) return;
+  assistant.cutOff = false;
+  if (!state.sessionId || !assistant.bubble.isConnected) return; // "New chat" was pressed
+  const waiting = assistant.body.querySelector(".cw-approval, .cw-clarify, .cw-auth-request, .cw-error");
+  if (waiting || (assistant.autoContinues || 0) >= MAX_AUTO_CONTINUES) return offerContinue(assistant);
+  assistant.autoContinues = (assistant.autoContinues || 0) + 1;
+  addStatus(assistant, "This is a long one. Carrying on…");
+  await continueRun(assistant);
+}
+
+async function continueRun(assistant) {
   if (!state.sessionId) {
     setHint("Start a new run first, then continue it.");
     return;
   }
-  if (button) button.disabled = true;
   setBusy();
   setHint("Continuing the run…");
+  if (assistant.textNode.textContent.trim()) assistant.textNode.textContent = `${assistant.textNode.textContent.trimEnd()}\n\n`;
   try {
     const response = await fetch("/api/cowork/run", {
       method: "POST",
@@ -477,7 +495,7 @@ async function continueRun(assistant, button) {
     await consumeStream(response, assistant);
   } catch (error) {
     assistant.body.append(el("p", { class: "cw-error", text: error.message }));
-    finishBusy();
+    offerContinue(assistant);
   } finally {
     if (state.busy) finishBusy();
   }
@@ -519,6 +537,7 @@ async function consumeStream(response, assistant) {
       }
     }
   }
+  await resumeIfCut(assistant);
 }
 
 function cleanToolCall(call) {
@@ -678,7 +697,7 @@ async function handleEvent(event, assistant) {
       break;
     }
     case "data-turn-limit":
-      offerContinue(assistant, "The run reached a response-length limit before finishing.");
+      assistant.cutOff = true;
       break;
     case "data-output-error":
     case "error":
@@ -687,7 +706,7 @@ async function handleEvent(event, assistant) {
       break;
     case "finish":
       if (data && (data.finishReason === "length" || data.finishReason === "max_tokens")) {
-        offerContinue(assistant, "The run reached a response-length limit before finishing.");
+        assistant.cutOff = true;
       }
       finishBusy();
       break;
