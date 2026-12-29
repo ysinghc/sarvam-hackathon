@@ -1113,8 +1113,10 @@ export class Usage extends DurableObject {
     if (!amount) return { ok: false, reason: "rate", credits };
     const dailyCap = envInt(this.env, "GLOBAL_DAILY_API_REQUESTS", DEFAULTS.dailyApiRequests);
     const perMinute = envInt(this.env, "RATE_LIMIT_PER_MIN", DEFAULTS.perMinute);
-    const livePer10Min = envInt(this.env, "LIVE_PER_10_MIN", DEFAULTS.livePer10Min);
-    const livePerDay = envInt(this.env, "LIVE_PER_DAY", DEFAULTS.livePerDay);
+    // Many people share the one test account given to the hackathon's judges, so it has its own, higher limits.
+    const shared = Boolean(this.env.SHARED_ACCOUNT_ID) && who === this.env.SHARED_ACCOUNT_ID;
+    const livePer10Min = envInt(this.env, shared ? "SHARED_LIVE_PER_10_MIN" : "LIVE_PER_10_MIN", DEFAULTS.livePer10Min);
+    const livePerDay = envInt(this.env, shared ? "SHARED_LIVE_PER_DAY" : "LIVE_PER_DAY", DEFAULTS.livePerDay);
     const dailyLiveCap = envInt(this.env, "GLOBAL_DAILY_LIVE_OPS", DEFAULTS.dailyLiveOps);
     const counter = this.sql.exec("SELECT requests, live FROM counters WHERE day = ?", day).toArray()[0];
     const requestsToday = Number(counter?.requests ?? 0);

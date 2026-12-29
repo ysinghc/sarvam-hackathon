@@ -146,6 +146,13 @@ test("visitors at one address do not use up each other's questions", async (t) =
   assert.equal((await note(second)).status, 200);
 });
 
+test("the judges' shared account has its own limits, and no other account does", () => {
+  const usage = site({ LIVE_PER_10_MIN: "2", LIVE_PER_DAY: "60", SHARED_ACCOUNT_ID: "judges", SHARED_LIVE_PER_10_MIN: "4", SHARED_LIVE_PER_DAY: "3" }).USAGE.get();
+  const allowed = (who) => [1, 2, 3, 4].map(() => usage.live({ who, cost: 2 }).ok);
+  assert.deepEqual(allowed("teacher"), [true, true, false, false]);
+  assert.deepEqual(allowed("judges"), [true, true, true, false]);
+});
+
 test("a page can be read without an account, but Co-work and saved files need one", async (t) => {
   sarvam(t);
   const visit = browser(site());
