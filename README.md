@@ -2,7 +2,7 @@
 
 **Reads textbook pages and lectures aloud in Indian languages, with the pictures, tables and formulas in words. For blind and low-vision students.**
 
-A screen reader can read the text of a textbook. It goes silent at the diagram, runs a table together and drops the small 2 in H₂O. Drishya reads the whole page: the text in order, each table row by row with its headings, each formula sign by sign, and each picture described and checked. It also pauses a lecture at every graph and describes it aloud.
+A screen reader can read the text of a textbook. It goes silent at the diagram, runs a table together and drops the small 2 in H₂O. Drishya reads the whole page: the text in order, each table row by row with its headings, each formula sign by sign, and each picture described and checked. It also pauses a lecture at its graphs, diagrams, tables and other visuals and describes them aloud.
 
 Built for the Sarvam Year-End Hackathon (25–30 December 2026).
 
@@ -16,7 +16,7 @@ Built for the Sarvam Year-End Hackathon (25–30 December 2026).
 
 **[Read a page](https://drishya.lothnic.dev/read.html)**: open a sample page or send your own photo or PDF. Press K to listen, Q to ask about the page, T to talk through it with the Voice Agent.
 
-**[Try the lecture demo](https://drishya.lothnic.dev/watch.html)**: choose one of 20 MIT OCW lectures and a language, press K to play, and press Q after a graph to ask about it.
+**[Try the lecture demo](https://drishya.lothnic.dev/watch.html)**: choose one of 20 MIT OCW lectures and a language, press K to play, and press Q after a description to ask about it.
 
 **[Watch the demos](https://drishya.lothnic.dev/demos.html)**: the app, the short film, 47 seconds of reading two textbook pages, the two-minute lecture demo and three short clips.
 
@@ -45,18 +45,20 @@ Keys: K play or pause, B/N part before or next, H next heading, Q ask, T start o
 | 2. Find each new picture that holds still | ffmpeg and NumPy, no model |
 | 3. Decide whether the picture needs describing | [Themis](https://huggingface.co/lothnic/themis-vl-2b), our own 2B decision model, with Clef as backup |
 | 4. Read the printed words and axis ranges off the slide | Document AI (Sarvam Vision) |
-| 5. Read the graph, one panel at a time if it has several, and write the description | Gemma 4 on Sarvam Token Factory |
+| 5. Read the visual, one panel at a time if it has several, and write the description | Gemma 4 on Sarvam Token Factory |
 | 6. Check each sentence against the picture, and drop the ones it does not support | Themis, with Clef as backup |
 | 7. Speak it | Bulbul v4 Flash |
 
-Then the lecture waits, and the student can stay with the graph. Every control has a key.
+Then the lecture waits, and the student can stay with the visual. Every control has a key.
 
 | Key | What the student can do | What runs it |
 |---|---|---|
 | Q | Ask a question aloud and hear the answer | Saaras, Gemma 4, Bulbul |
 | P | Get a practice question, answer it aloud and hear whether it was right | Sarvam 105B, Saaras, Bulbul |
-| T | Hear what the teacher says about this graph in their own language | Sarvam Translate, Bulbul |
+| T | Hear what the teacher says about this visual in their own language | Sarvam Translate, Bulbul |
 | D | Speak a note and get it back as clean text, to save with the descriptions | Dictate |
+
+**Any lecture, from a link.** On the [link page](https://drishya.lothnic.dev/learn.html), the student pastes a YouTube or MIT OpenCourseWare address and presses Enter. The lecture plays in YouTube's own player, and nothing is downloaded. The student shares the browser tab, so Drishya can see the player. When a new picture holds still, Clef decides whether it needs describing: a graph, table, diagram, map, photo, drawing, formula, worked problem or code. Steps 4 to 7 then describe it. In a check on 29 lecture frames and pictures, it judged all 29 correctly. The lecture plays on meanwhile, then pauses for the description. In our tests one graph took about 8 seconds and a figure with four charts 17 to 20, or up to 48 under load. Tab sharing needs Chrome or Edge on a computer.
 
 If the student does not follow English, `--dub` first dubs the whole lecture with the Content Studio dubbing API, in a stock voice. The teacher's own voice is not cloned.
 
@@ -143,7 +145,7 @@ To open the web app (page reader and lecture demo) at http://localhost:8000:
 uv run drishya-web
 ```
 
-In a lecture, K plays and pauses, R repeats a description, N goes to the next graph, and Q, P, T and D work as described above. In the page reader, K plays, Q asks, T calls, N/B step between parts and H jumps to the next heading. The samples play without using any credits. To make them again, run `samples/make.py` and `samples/make_page.py`.
+In a lecture, K plays and pauses, R repeats a description, N goes to the next visual, and Q, P, T and D work as described above. In the page reader, K plays, Q asks, T calls, N/B step between parts and H jumps to the next heading. The samples play without using any credits. To make them again, run `samples/make.py` and `samples/make_page.py`.
 
 To add the call button to your own copy, create a Voice Agent with the input variables `page`, `part` and `language`. Then set `DRISHYA_AGENT` to `organisation/workspace/agent` and `SARVAM_AGENT_KEY` to a Voice Agents key, which is not the same as the usual Sarvam key.
 

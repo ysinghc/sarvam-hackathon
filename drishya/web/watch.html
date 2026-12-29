@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Drishya Shruti · Live lecture</title>
-<meta name="description" content="Pick an MIT OCW lecture and language, then watch Drishya pause at each graph and explain it aloud, with spoken questions, practice and notes.">
+<meta name="description" content="Pick an MIT OCW lecture and language, then watch Drishya pause at each graph, table or diagram and explain it aloud, with spoken questions, practice and notes.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Drishya Shruti · Live lecture">
-<meta property="og:description" content="Pick an MIT OCW lecture and language, then watch Drishya pause at each graph and explain it aloud, with spoken questions, practice and notes.">
+<meta property="og:description" content="Pick an MIT OCW lecture and language, then watch Drishya pause at each graph, table or diagram and explain it aloud, with spoken questions, practice and notes.">
 <meta property="og:url" content="https://drishya.lothnic.dev/watch.html">
 <meta property="og:image" content="https://drishya.lothnic.dev/demo/app.jpg">
 <meta property="og:image:alt" content="Drishya reading a Hindi textbook page, with its water-cycle picture described in words">
@@ -41,7 +41,7 @@
         </button>
         <div class="playground-links" id="playground-links" role="menu" aria-labelledby="playground-toggle">
           <a href="playground.html" role="menuitem"><strong>Playground home</strong><small>Connect apps, upload files and account</small></a>
-          <a href="watch.html" role="menuitem" aria-current="page"><strong>Drishya Shruti</strong><small>Live lecture · pause at every graph and ask aloud</small></a>
+          <a href="watch.html" role="menuitem" aria-current="page"><strong>Drishya Shruti</strong><small>Live lecture · pause at every visual and ask aloud</small></a>
           <a href="read.html" role="menuitem"><strong>Drishya Path</strong><small>Page reader + Voice Agent · photos, PDFs, tables and pictures</small></a>
         </div>
       </div>
@@ -70,7 +70,18 @@
       <div class="wrap">
         <p class="kicker reveal">Drishya Shruti · Live lecture</p>
         <h1 id="choose-title" class="reveal" style="--i:1">Try it on a lecture.</h1>
-        <p class="lead reveal" style="--i:2">Pick a lecture from the MIT OCW library and a language. Drishya opens a player that stops at every graph and explains it aloud — then lets you ask, practise and take notes.</p>
+        <p class="lead reveal" style="--i:2">Pick a lecture from the MIT OCW library and a language. Drishya opens a player that stops at each graph, table or diagram and explains it aloud — then lets you ask, practise and take notes.</p>
+        <form class="panel link-panel reveal" action="learn.html">
+          <div>
+            <h2 class="panel-title">Learn from any link</h2>
+            <p class="note">Paste a YouTube or MIT OpenCourseWare lecture. Drishya pauses at its graphs, diagrams, maps, photos and formulas and explains them. Chrome or Edge on a computer.</p>
+          </div>
+          <label for="link">Link to the lecture</label>
+            <input id="link" name="link" type="url" inputmode="url" required autocomplete="off" placeholder="https://www.youtube.com/watch?v=…">
+            <label for="link-language">Explain the visuals in</label>
+            <select id="link-language" name="language"><option value="hi-IN">Hindi</option><option value="bn-IN">Bengali</option><option value="en-IN">English</option><option value="gu-IN">Gujarati</option><option value="kn-IN">Kannada</option><option value="ml-IN">Malayalam</option><option value="mr-IN">Marathi</option><option value="od-IN">Odia</option><option value="pa-IN">Punjabi</option><option value="ta-IN">Tamil</option><option value="te-IN">Telugu</option></select>
+            <button type="submit">Open this lecture</button>
+        </form>
         <div class="panel-grid">
           <div class="panel reveal">
             <h2 class="panel-title">20 clips from MIT OpenCourseWare</h2>
@@ -181,9 +192,9 @@
             </label>
           </div>
 
-          <div class="stream-actions" role="group" aria-label="Actions for this graph">
+          <div class="stream-actions" role="group" aria-label="Actions for this visual">
             <button id="repeat" disabled><span>Repeat description</span> <kbd>R</kbd></button>
-            <button id="next"><span>Next graph</span> <kbd>N</kbd></button>
+            <button id="next"><span>Next visual</span> <kbd>N</kbd></button>
             <button id="ask" class="ask-btn" disabled><span>Ask a question</span> <kbd>Q</kbd></button>
             <button id="practice" disabled><span>Practice question</span> <kbd>P</kbd></button>
             <button id="teacher" disabled><span>Teacher’s words</span> <kbd>T</kbd></button>
@@ -210,12 +221,12 @@
               </span>
               <div>
                 <h3>Lecture companion</h3>
-                <p id="current-graph">Pick a graph to hear it explained.</p>
+                <p id="current-graph">Pick a visual to hear it explained.</p>
               </div>
             </div>
           </div>
           <div class="gemini-chips">
-            <button type="button" class="chip" id="chip-ask"><span>Ask about this graph</span></button>
+            <button type="button" class="chip" id="chip-ask"><span>Ask about this visual</span></button>
             <button type="button" class="chip" id="chip-practice"><span>Practice question</span></button>
             <button type="button" class="chip" id="chip-teacher"><span>Teacher’s words</span></button>
             <button type="button" class="chip" id="chip-note"><span>Speak a note</span></button>
@@ -231,7 +242,7 @@
         </aside>
       </div>
 
-      <p class="shortcut-strip">Shortcuts: <kbd>K</kbd> play/pause · <kbd>←</kbd>/<kbd>→</kbd> seek 5s · <kbd>M</kbd> mute · <kbd>F</kbd> fullscreen · <kbd>R</kbd> repeat description · <kbd>N</kbd> next graph · <kbd>Q</kbd> ask · <kbd>P</kbd> practice · <kbd>T</kbd> teacher’s words · <kbd>D</kbd> speak a note</p>
+      <p class="shortcut-strip">Shortcuts: <kbd>K</kbd> play/pause · <kbd>←</kbd>/<kbd>→</kbd> seek 5s · <kbd>M</kbd> mute · <kbd>F</kbd> fullscreen · <kbd>R</kbd> repeat description · <kbd>N</kbd> next visual · <kbd>Q</kbd> ask · <kbd>P</kbd> practice · <kbd>T</kbd> teacher’s words · <kbd>D</kbd> speak a note</p>
     </div>
   </section>
 </main>
@@ -241,7 +252,7 @@
     <div class="footer-grid">
       <div>
         <a class="brand" href="index.html"><span class="brand-mark" lang="hi">दृश्य</span><span class="brand-name">Drishya</span></a>
-        <p>Reads textbook pages and lecture graphs aloud in Indian languages, for blind and low-vision students.</p>
+        <p>Describes graphs, diagrams, maps, photos, tables and formulas aloud in Indian languages, from lectures and textbook pages, for blind and low-vision students.</p>
       </div>
       <div>
         <h4>Explore</h4>

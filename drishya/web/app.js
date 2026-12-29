@@ -141,13 +141,13 @@ function setCurrentGraph(index) {
   const el = $("current-graph");
   if (!el || !lecture) return;
   if (index >= 0 && lecture.moments[index]) {
-    el.textContent = `Graph ${index + 1} of ${lecture.moments.length} · ${lecture.moments[index].kind || "visual"}`;
+    el.textContent = `Visual ${index + 1} of ${lecture.moments.length} · ${lecture.moments[index].kind || "visual"}`;
     return;
   }
   const count = lecture.moments.length;
   el.textContent = count
-    ? `${count} ${count === 1 ? "graph" : "graphs"} described in ${names[lecture.language]}. Press play to begin.`
-    : "No graphs were found in this lecture.";
+    ? `${count} ${count === 1 ? "visual" : "visuals"} described in ${names[lecture.language]}. Press play to begin.`
+    : "No visuals were found in this lecture.";
 }
 
 function setMode(next) {
@@ -304,10 +304,10 @@ async function describe(index) {
   const moment = lecture.moments[index];
   if (!moment) return;
   heard = index;
-  say(`Graph ${index + 1} of ${lecture.moments.length}.`);
+  say(`Visual ${index + 1} of ${lecture.moments.length}.`);
   const url = `/api/lectures/${lecture.id}/moments/${index}/audio`;
   if (await narrate(index, moment.narration, url)) {
-    say("The lecture carries on. Press Q to ask about this graph, or P for a practice question.");
+    say("The lecture carries on. Press Q to ask about this visual, or P for a practice question.");
     playVideo();
   }
 }
@@ -355,7 +355,7 @@ function togglePlay() {
 function nextGraph() {
   if (!lecture || mode === "asking" || mode === "thinking") return;
   const next = lecture.moments[heard + 1];
-  if (!next) return say("There are no more graphs in this lecture.");
+  if (!next) return say("There are no more visuals in this lecture.");
   hush();
   player.currentTime = next.pause_at;
   describe(heard + 1);
@@ -444,7 +444,7 @@ const tasks = {
   ask: {
     label: "Ask a question",
     path: "questions",
-    waiting: "Looking at the graph again…",
+    waiting: "Looking at the visual again…",
     listening: "Listening. Ask in any Indian language, then press Q to send.",
     async done(reply, about) {
       write(about, reply.question, { label: "Your question", mine: true });
@@ -587,7 +587,7 @@ async function hearTeacher() {
   if (!lecture) return;
   const moment = lecture.moments[heard];
   if (!moment?.teacher || mode === "asking" || mode === "thinking") return;
-  say(`What the teacher says about this graph, in ${names[lecture.language]}.`);
+  say(`What the teacher says about this visual, in ${names[lecture.language]}.`);
   if (await narrate(heard, moment.teacher, `/api/lectures/${lecture.id}/moments/${heard}/audio/teacher`)) say("Press K to carry on.");
 }
 
@@ -600,7 +600,7 @@ function saveNotes() {
     "",
   ];
   [...$("moments").children].forEach((item, i) => {
-    lines.push(`Graph ${i + 1}, at ${clock(lecture.moments[i].pause_at)}`);
+    lines.push(`Visual ${i + 1}, at ${clock(lecture.moments[i].pause_at)}`);
     const narration = item.querySelector(".narration")?.textContent;
     if (narration) lines.push(narration);
     for (const bubble of item.querySelectorAll(".bubble")) {
@@ -630,7 +630,7 @@ function buildMoments() {
       const jump = document.createElement("button");
       jump.type = "button";
       jump.className = "chapter";
-      jump.setAttribute("aria-label", `Jump to graph ${i + 1} at ${clock(moment.pause_at)}`);
+      jump.setAttribute("aria-label", `Jump to visual ${i + 1} at ${clock(moment.pause_at)}`);
       jump.innerHTML = `<span class="chapter-icon" aria-hidden="true"></span>${clock(moment.pause_at)}`;
       jump.onclick = () => jumpToGraph(i);
       const kind = Object.assign(document.createElement("span"), {
@@ -656,8 +656,8 @@ function renderMarkers() {
     mark.type = "button";
     mark.className = "mark";
     mark.style.left = `${(100 * moment.pause_at) / player.duration}%`;
-    mark.setAttribute("aria-label", `Jump to graph ${index + 1} at ${clock(moment.pause_at)}`);
-    mark.title = `Graph ${index + 1} · ${clock(moment.pause_at)}`;
+    mark.setAttribute("aria-label", `Jump to visual ${index + 1} at ${clock(moment.pause_at)}`);
+    mark.title = `Visual ${index + 1} · ${clock(moment.pause_at)}`;
     mark.onclick = (event) => {
       event.stopPropagation();
       jumpToGraph(index);
@@ -702,7 +702,7 @@ function show(found) {
   $("subtitle").textContent = [
     owner ? `Lecture ${owner.number} · ${owner.course}` : "",
     names[lecture.language] + (currentEditionMeta?.dubbed ? " (teacher dubbed)" : ""),
-    `${count} ${count === 1 ? "graph" : "graphs"}`,
+    `${count} ${count === 1 ? "visual" : "visuals"}`,
   ]
     .filter(Boolean)
     .join(" · ");
@@ -721,8 +721,8 @@ function show(found) {
   setCurrentGraph(-1);
   say(
     count
-      ? `${count} ${count === 1 ? "graph" : "graphs"} described in ${names[lecture.language]}. Press play to begin.`
-      : "No graphs were found in this lecture.",
+      ? `${count} ${count === 1 ? "visual" : "visuals"} described in ${names[lecture.language]}. Press play to begin.`
+      : "No visuals were found in this lecture.",
   );
   document.title = `${lecture.title} · Drishya`;
 }
@@ -856,14 +856,14 @@ $("chip-note").onclick = () => listen("note");
 $("chip-cowork").onclick = () => {
   if (!lecture) return;
   if (!window.DrishyaAuth?.requireAuth?.("Sign in to use Drishya Co-work with this lecture.")) return;
-  const moments = lecture.moments.map((moment, index) => `Graph ${index + 1} at ${clock(moment.pause_at)}: ${moment.narration}${moment.teacher ? ` Teacher: ${moment.teacher}` : ""}${moment.practice ? ` Practice: ${moment.practice}` : ""}`);
+  const moments = lecture.moments.map((moment, index) => `Visual ${index + 1} at ${clock(moment.pause_at)}: ${moment.narration}${moment.teacher ? ` Teacher: ${moment.teacher}` : ""}${moment.practice ? ` Practice: ${moment.practice}` : ""}`);
   window.DrishyaCowork?.open({
     title: lecture.title,
     source: currentEditionMeta?.owner ? `MIT OpenCourseWare Lecture ${currentEditionMeta.owner.number} · ${currentEditionMeta.owner.course}` : "MIT OpenCourseWare lecture",
     language: names[lecture.language],
     text: moments.join("\n"),
-    parts: lecture.moments.map((moment, index) => ({ kind: "lecture graph", text: `Graph ${index + 1}: ${moment.narration}` })),
-    prompt: "Make an accessible study pack from this lecture: study notes, a practice quiz with answers, a short revision plan, and an accessible pack checklist. Keep the same language as the lecture and preserve Drishya's descriptions of every graph.",
+    parts: lecture.moments.map((moment, index) => ({ kind: "lecture visual", text: `Visual ${index + 1}: ${moment.narration}` })),
+    prompt: "Make an accessible study pack from this lecture: study notes, a practice quiz with answers, a short revision plan, and an accessible pack checklist. Keep the same language as the lecture and preserve Drishya's descriptions of every visual.",
   });
 };
 $("save").onclick = saveNotes;
