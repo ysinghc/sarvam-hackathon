@@ -652,9 +652,9 @@ export function normalizeUpstreamEvent(event, ctx = {}) {
       const rawCalls = Array.isArray(data.calls) ? data.calls : [];
       const requestId = String(data.requestId || data.id || crypto.randomUUID());
       const calls = rawCalls.map((call, idx) => {
-        const toolName = String(call.toolName || call.name || "app_action");
+        const toolName = String(call.toolName || call.name || call.tool?.name || "app_action");
         const args = parseMaybeJson(call.arguments ?? call.input ?? {});
-        const app = appInfoForTool(toolName, call.app || call.integration || call.toolkit);
+        const app = appInfoForTool(toolName, call.mcpSlug || call.tool?.mcpSlug || call.app || call.integration || call.toolkit);
         const approvalId = String(call.approvalId || call.approval_id || call.id || call.requestId || requestId);
         const callId = String(call.callId || call.toolCallId || call.id || `${requestId}-${idx}`);
         return {
@@ -757,6 +757,7 @@ function streamFrom(
   let seq = 0;
   let closed = false;
   let terminal = false;
+  let pausedForHitl = false;
   let pingTimer = null;
 
   const flightEntry = sessionId
@@ -832,17 +833,22 @@ function streamFrom(
             for (const item of normalized) {
               emitNormalized(item);
               if (item.type === "awaiting_user_approval") {
+                pausedForHitl = true;
                 if (onState) await onState({ runId, status: "awaiting_approval", activeResponseId: ctx.activeResponseId, lastSeq: seq, cancelled: false });
+              } else if (item.type === "approval_closed") {
+                pausedForHitl = false;
               } else if (item.type === "awaiting_user_input") {
+                pausedForHitl = true;
                 if (onState) await onState({ runId, status: "awaiting_clarify", activeResponseId: ctx.activeResponseId, lastSeq: seq, cancelled: false });
               } else if (item.type === "awaiting_connection") {
+                pausedForHitl = true;
                 if (onState) await onState({ runId, status: "awaiting_connection", activeResponseId: ctx.activeResponseId, lastSeq: seq, cancelled: false });
               } else if (item.type === "run.limit_reached") {
                 terminal = true;
                 if (onState) await onState({ runId, status: "paused_limit", activeResponseId: item.responseId || ctx.activeResponseId, lastSeq: seq, cancelled: false });
               } else if (item.type === "run.completed") {
                 terminal = true;
-                if (onState) await onState({ runId, status: "completed", activeResponseId: ctx.activeResponseId, lastSeq: seq, cancelled: false });
+                if (onState && !pausedForHitl) await onState({ runId, status: "completed", activeResponseId: ctx.activeResponseId, lastSeq: seq, cancelled: false });
               } else if (item.type === "run.failed") {
                 terminal = true;
                 if (onState) await onState({ runId, status: "failed", activeResponseId: ctx.activeResponseId, lastSeq: seq, cancelled: false });
@@ -1005,9 +1011,9 @@ function normalizePendingApproval(list, sessionId) {
   if (!pending.length) return null;
   const requestId = String(pending[0].requestId || pending[0].request_id || pending[0].id || sessionId);
   const calls = pending.map((call, idx) => {
-    const toolName = String(call.toolName || call.tool_name || call.name || "app_action");
+    const toolName = String(call.toolName || call.tool_name || call.name || call.tool?.name || "app_action");
     const args = parseMaybeJson(call.arguments ?? call.input ?? {});
-    const app = appInfoForTool(toolName, call.app || call.integration || call.toolkit);
+    const app = appInfoForTool(toolName, call.tool?.mcpSlug || call.mcpSlug || call.app || call.integration || call.toolkit);
     return {
       callId: String(call.callId || call.toolCallId || call.id || `${requestId}-${idx}`),
       approvalId: String(call.approvalId || call.approval_id || call.id || requestId),

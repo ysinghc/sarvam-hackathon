@@ -433,3 +433,29 @@ test("a reloaded chat shows only what the person typed", async () => {
   });
   assert.deepEqual(shown.map((message) => message.text), ["Make a quiz.", "Here is part of it.", "Here is the rest.", "An older message without rules."]);
 });
+
+test("run.completed emitted when a turn pauses for approval/clarify/connection preserves the blocking card", () => {
+  const store = bootedStore();
+  store.dispatch({ type: "SUBMIT", message: "Save notes to Google Docs", now: 1000 });
+  const token = store.getState().runToken;
+  store.dispatch({ type: "EVENT", runToken: token, event: { type: "run.queued", runId: "r1", seq: 1, sessionId: "s1" } });
+  store.dispatch({
+    type: "EVENT",
+    runToken: token,
+    event: {
+      type: "awaiting_user_approval",
+      runId: "r1",
+      seq: 2,
+      requestId: "apq_1",
+      calls: [{ callId: "c1", approvalId: "apv_1", toolName: "GOOGLEDOCS_CREATE_DOCUMENT", title: "Create doc", arguments: { title: "Notes" } }],
+    },
+  });
+  // Managed Agents emits `finish` (normalized to run.completed) to close the paused turn
+  store.dispatch({ type: "EVENT", runToken: token, event: { type: "run.completed", runId: "r1", seq: 3, finishReason: "stop" } });
+
+  const s = store.getState();
+  assert.equal(s.status, STATES.AWAITING_APPROVAL);
+  assert.equal(s.streamOpen, false);
+  assert.equal(s.pendingApproval.requestId, "apq_1");
+  assert.equal(s.pendingApproval.calls.length, 1);
+});

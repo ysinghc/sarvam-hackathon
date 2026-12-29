@@ -815,6 +815,23 @@ export function createStore(initialOverrides = {}) {
           }
 
           case "run.completed": {
+            // Managed Agents closes the paused turn with `finish` right after
+            // emitting an approval/clarify/connection request. Keep the card open!
+            if (
+              curr.status === STATES.AWAITING_APPROVAL ||
+              curr.status === STATES.AWAITING_CLARIFY ||
+              curr.status === STATES.AWAITING_CONNECTION
+            ) {
+              return {
+                ...curr,
+                streamOpen: false,
+                lastSeq: nextSeq,
+                activeToolName: null,
+                activeToolLabel: null,
+                pendingCancel: false,
+                pendingContinue: false,
+              };
+            }
             const msgs = updateLastAssistant(ensureAssistantTurn(curr.messages, evt.runId, now), (turn) => ({
               ...stampDuration(turn, now),
               note: "",
