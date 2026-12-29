@@ -32,7 +32,7 @@ Keys: `K` plays or stops the audio, `N` and `B` change rows, `L` and `J` change 
 - Labels are spoken in the page's language when the table's narration is already translated. Numbers are never changed.
 - Tables are capped at 200 rows and 30 columns, and a cut is announced.
 - The Cloudflare Worker calls `/api/explorers/table-engine` on the FastAPI site, so deploy FastAPI with or before the Worker. This endpoint keeps no data and spends no credits.
-- To lock that endpoint, set the same `EXPLORER_SERVICE_SECRET` on both the Worker and FastAPI. `EXPLORER_READER_URL` on the Worker can point to a preview FastAPI.
+- To lock that endpoint, set the same `EXPLORER_SERVICE_SECRET` on both the Worker and FastAPI. `EXPLORER_READER_URL` on the Worker can point to a preview FastAPI. Use its own `vercel.app` address, not `drishya.lothnic.dev`: Vercel sends explorer requests on that name back to the Worker, so the table cannot open.
 
 ## Audio and credits
 

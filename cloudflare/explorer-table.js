@@ -6,6 +6,8 @@ export const TABLE_ACTIONS = new Set([
 ]);
 export const MAX_TABLE_HTML = 60_000;
 export const SAMPLE_TABLES = { "speed-of-light": 0 };
+// The FastAPI site by its own address. On drishya.lothnic.dev, Vercel sends explorer requests back to this Worker.
+const READER = "https://drishya-mauve.vercel.app";
 
 export class TableError extends Error {
   constructor(status, message) {
@@ -20,7 +22,7 @@ export function sampleTable(sample, partIndex) {
 }
 
 export async function tableEngine(env, body) {
-  const base = String(env.EXPLORER_READER_URL || "https://drishya.lothnic.dev").replace(/\/+$/, "");
+  const base = String(env.EXPLORER_READER_URL || READER).replace(/\/+$/, "");
   const headers = { "Content-Type": "application/json" };
   if (env.EXPLORER_SERVICE_SECRET) headers["x-explorer-service"] = env.EXPLORER_SERVICE_SECRET;
   let response;

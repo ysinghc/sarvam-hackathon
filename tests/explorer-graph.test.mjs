@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { act, allSegments, interpret, validateGraph } from "../cloudflare/explorer-graph.js";
 import { extractLive, handleExplorerApi, managedText, salvage } from "../cloudflare/explorer.js";
+import { tableEngine } from "../cloudflare/explorer-table.js";
 import { looksLikeTable } from "../drishya/web/explorer-table.js";
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
@@ -184,6 +185,15 @@ test("worker sends table work to the shared table engine", async (t) => {
   assert.deepEqual(calls.at(-1).args, { columnId: "c2", operation: "max" });
   const sample = await (await call("/api/explorers", form({ kind: "table", sample: "samples/pages/speed-of-light", partIndex: "0", language: "en-IN" }))).json();
   assert.equal(sample.source.sample, "speed-of-light");
+});
+
+test("the table engine is not called at an address that leads back to the worker", async (t) => {
+  const proxied = read("../vercel.json").rewrites.flatMap((rule) => rule.has.map((host) => host.value));
+  assert.ok(proxied.length);
+  let host;
+  t.mock.method(globalThis, "fetch", async (url) => ((host = new URL(url).host), Response.json({})));
+  await tableEngine({}, { op: "build" });
+  assert.ok(!proxied.includes(host), host);
 });
 
 test("only real tables get an Explore table button", () => {
